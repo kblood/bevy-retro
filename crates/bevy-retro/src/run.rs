@@ -90,6 +90,8 @@ pub struct Told {
     pub draw: Duration,
     pub show: Duration,
     pub counts: Vec<(&'static str, u32)>,
+    /// Meshes in the world that are not hidden; in the last picture.
+    pub things: u32,
     pub(crate) begun: Option<Instant>,
     pub(crate) screen: String,
 }

@@ -1,4 +1,5 @@
 //! A window on the PC: to work in, and to see what the old machines will show. It is silent and has no 3D card.
+mod maths;
 use minifb::{MouseButton, MouseMode, Scale, ScaleMode, Window, WindowOptions};
 use retro_platform::{Button, Event, Key, Machine, Opened, Picture, Wanted};
 

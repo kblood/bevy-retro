@@ -8,3 +8,5 @@ license = "MIT OR Apache-2.0"
 [dependencies]
 retro-platform = { path = "../platform" }
 minifb = "0.28"
+# The code that Rust's compiler_builtins gives programs for DOS and the Amiga.
+libm = { version = "0.2.16", default-features = false }

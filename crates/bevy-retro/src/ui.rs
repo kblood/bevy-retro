@@ -176,6 +176,18 @@ pub(crate) type Boxes<'w, 's> = Query<
     ),
 >;
 
+/// Anything that could make the texts and boxes look different, except one that is gone.
+pub(crate) type NewBox = Or<(
+    Changed<Node>,
+    Changed<Text>,
+    Changed<TextFont>,
+    Changed<TextColor>,
+    Changed<BackgroundColor>,
+    Changed<Children>,
+    Changed<ChildOf>,
+    Changed<InheritedVisibility>,
+)>;
+
 /// Something on the panel.
 #[derive(Clone, PartialEq, Debug)]
 enum Item {
@@ -195,6 +207,8 @@ impl Item {
 #[derive(Default)]
 pub(crate) struct Ui {
     items: Vec<Item>,
+    /// Dots for each unit of the window when it was last laid out.
+    dot: f32,
 }
 
 struct Lay<'a, 'w, 's> {
@@ -345,7 +359,11 @@ impl Lay<'_, '_, '_> {
 }
 
 impl Ui {
+    pub fn fits(&self, dot: f32) -> bool {
+        self.dot == dot
+    }
     pub fn paint(&mut self, panel: &mut Panel, boxes: &Boxes, dot: f32) {
+        self.dot = dot;
         let window = Vec2::new(panel.width as f32, panel.height as f32);
         let mut lay = Lay { boxes, window, dot, items: Vec::new() };
         let mut roots: Vec<Entity> = boxes.iter().filter(|b| b.7.is_none_or(|p| !boxes.contains(p.parent()))).map(|b| b.0).collect();

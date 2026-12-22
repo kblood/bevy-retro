@@ -2160,6 +2160,7 @@ version = "0.1.0"
 name = "retro-machine"
 version = "0.1.0"
 dependencies = [
+ "libm",
  "minifb",
  "retro-platform",
 ]

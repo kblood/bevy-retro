@@ -100,6 +100,27 @@ pub fn length(v: [i32; 3]) -> i32 {
     v.iter().map(|&c| (c as i64 * c as i64) as u64).sum::<u64>().isqrt() as i32
 }
 
+/// The length of the longest of three directions. Most things are not stretched, and then no root has to be worked out.
+pub fn longest(axes: [[Dir; 3]; 3]) -> Dir {
+    let square = axes.iter().map(|a| a.iter().map(|&c| (c as i64 * c as i64) as u64).sum::<u64>()).max().unwrap_or(0);
+    const ONE: u64 = 1 << 40;
+    // The next whole number begins at (2^20 + 1)^2, the one before at (2^20 - 1)^2.
+    match square {
+        ONE..=0x100_0020_0000 => UNIT,
+        0xFF_FFE0_0001..ONE => UNIT - 1,
+        _ => square.isqrt() as Dir,
+    }
+}
+
+#[test]
+fn the_longest_of_three() {
+    for x in (UNIT - 3..=UNIT + 3).chain([1, 5 << 20]) {
+        for y in [0, 1, 1023, 1448, 1449, 2048] {
+            assert_eq!(longest([[x, 0, 0], [x, y, 0], [0, 0, x - 1]]), length([x, y, 0]), "{x} {y}");
+        }
+    }
+}
+
 #[test]
 fn numbers_go_in_and_out() {
     for v in [0.0f32, 1.0, -1.0, 0.1, 639.75, -0.000_01, 1.428_571, 32767.0] {

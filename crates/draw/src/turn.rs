@@ -288,7 +288,7 @@ impl<F: Fill> Turn<F> {
         let shift = self.wide.map(|w| dot(w, shift));
         let to = |p: [Fx; 3]| -> [Fx; 3] { core::array::from_fn(|i| dot(turn[i], p).saturating_add(shift[i])) };
         // The ball around it against the edges of the picture.
-        let long = axes.map(length).into_iter().max().unwrap_or(0);
+        let long = longest(axes);
         let radius = mul_dir(m.radius, long);
         let [x, y, w] = to(m.middle);
         let out = |v: Fx, slack: Dir| v.saturating_abs().saturating_sub(w.max(0)) > mul_dir(radius, slack);
