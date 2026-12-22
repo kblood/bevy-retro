@@ -3,10 +3,11 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-const USAGE: &str = "usage: retro <command> dos|amiga|pc [folder of the game] [--cpu NAME]
+const USAGE: &str = "usage: retro <command> dos|amiga|pc [folder of the game] [--cpu NAME] [--disk]
   retro build  the finished program and what belongs beside it, into <folder of the game>/retro/<machine>
   retro test   the same, and then thirty pictures without window or sound
   retro run    pc only: builds and starts the game; what follows -- is for the game
+--disk (dos only) makes a hard disk image too, which starts by itself.
 The folder is the one you are in if you name none. rust-dos and rust-amiga are looked for beside bevy-retro, or where
 RETRO_DOS and RETRO_AMIGA say.";
 
@@ -44,6 +45,8 @@ fn go(words: &[String]) -> Result<(), String> {
     while let Some(word) = rest.next() {
         if word == "--cpu" {
             options.extend([word.clone(), rest.next().ok_or("--cpu needs a name")?.clone()]);
+        } else if word == "--disk" && machine == "dos" {
+            options.push(word.clone());
         } else if word.starts_with('-') || folder.is_some() {
             return Err(format!("{word}?\n{USAGE}"));
         } else {

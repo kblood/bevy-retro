@@ -1,10 +1,10 @@
 [package]
 name = "retro-machine"
 description = "bevy-retro in a window of a PC"
-version.workspace = true
-edition.workspace = true
-license.workspace = true
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
 
 [dependencies]
-retro-platform.workspace = true
+retro-platform = { path = "../platform" }
 minifb = "0.28"

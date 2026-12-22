@@ -1,6 +1,8 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "games/*"]
+# Every machine's package is called retro-machine, so none of them may be a member: a build has exactly one.
+exclude = ["crates/pc", "tools"]
 
 [workspace.package]
 version = "0.1.0"

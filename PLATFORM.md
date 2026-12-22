@@ -6,12 +6,13 @@ A game uses Bevy and the crate `bevy-retro`, and nothing of any machine. A back 
 | Target | Where its crate is |
 |---|---|
 | `pc` | here, `crates/pc` |
-| `dos` | `rust-dos/bevy/retro-dos` |
+| `dos` | `rust-dos/crates/retro-dos` |
 | `amiga` | `rust-amiga/crates/retro-amiga` |
 
 Every one of these packages is called **`retro-machine`**, version 0.1.x. `bevy-retro` depends on that name, and a `[patch.crates-io]`
 says where it is: the game's `Cargo.toml` names the one of the PC, and the build tool of another machine puts its own in its place with
-`--config 'patch.crates-io.retro-machine.path="..."'`. So nobody needs the repositories of machines they do not build for.
+`--config 'patch.crates-io.retro-machine.path="..."'`. So nobody needs the repositories of machines they do not build for. For
+the same reason `crates/pc` is no member of this workspace: two members of one name and version cannot stand in one lock file.
 
 A back end depends on `retro-platform` (and with it `retro-draw`) and exports one function, which does nothing to the machine yet:
 
