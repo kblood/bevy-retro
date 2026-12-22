@@ -1,5 +1,4 @@
-# The PC side of the kit: tests, and forty pictures of Skiff without a window. Building for DOS compiles Bevy a second time and takes
-# too long for every push; the DOS tools have a build of their own in rust-dos.
+# The PC side of the kit: tests, and forty pictures of Skiff without a window. dos.yml builds it for DOS.
 name: PC
 
 on:

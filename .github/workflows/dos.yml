@@ -1,0 +1,44 @@
+# Skiff as a DOS program with a disk that starts by itself, from fresh clones of both repositories, and thirty pictures of it in DOSBox-X without
+# a window. Nothing is kept or published.
+name: DOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  skiff:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: bevy-retro
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: bevy-retro
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: kblood/rust-dos
+          path: rust-dos
+          persist-credentials: false
+      - run: rustup toolchain install 1.99.0 --profile minimal && rustup default 1.99.0
+      - name: Skiff for DOS, with its disk
+        run: cargo retro build dos games/skiff --disk
+      - name: Everything that belongs together is there
+        run: ls -l games/skiff/retro/dos/{SKIFF.EXE,SKIFF.VHD,LICENCES.TXT,CWSDPMI.TXT}
+      - name: Thirty pictures on DOS
+        run: |
+          cargo retro test dos games/skiff | tee pictures.txt
+          tr -d '\r' < pictures.txt | grep -x last_picture=0a187fba
