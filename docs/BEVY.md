@@ -60,6 +60,8 @@ table; expect more work with a game that has its own shaders, glTF models or a r
 ## Old machines are different
 
 - **Everything in the picture costs.** Keep meshes simple: `Cylinder::new(1.0, 3.0).mesh().resolution(6)`. See [SPEED.md](SPEED.md).
+- Other crates work if they are Rust alone and need no threads or network. One that compiles C code stops the DOS build with
+  `no-c-compiler-for-dos`; many have a feature that does without.
 - `f32`, not `f64`: some targets have no FPU at all, and each operation is then a function call.
 - Use `Time`: a picture may take 20 ms or 200. Long steps need care where things collide.
 - Use `bevy::math::ops` for sines and roots if the game must run exactly alike everywhere.
