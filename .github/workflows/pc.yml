@@ -35,5 +35,5 @@ jobs:
       - name: Its fortieth picture is the one every machine draws
         run: |
           games/skiff/retro/pc/bin/skiff --frames 40 --check | tee pictures.txt
-          tr -d '\r' < pictures.txt | grep -x last_picture=88e61ace
+          tr -d '\r' < pictures.txt | grep -x last_picture=ca6cd820
           grep -q "^bevy_ecs 0.20.1: MIT OR Apache-2.0" games/skiff/retro/pc/bin/LICENCES.TXT

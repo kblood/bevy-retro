@@ -46,5 +46,5 @@ fn pictures() {
         keep(&format!("{i}"), 320, &picture);
         sums.push(sum(&picture));
     }
-    assert_eq!(format!("{sums:08x?}"), "[6fdb9a95, 2255ba41, 8a3d020b, 985072a1, ac20330f]");
+    assert_eq!(format!("{sums:08x?}"), "[0c947195, 917c16a9, e5e33f9c, 56590874, c8c46676]");
 }

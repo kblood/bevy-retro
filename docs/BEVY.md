@@ -64,7 +64,8 @@ table; expect more work with a game that has its own shaders, glTF models or a r
   `no-c-compiler-for-dos`; many have a feature that does without.
 - `f32`, not `f64`: some targets have no FPU at all, and each operation is then a function call.
 - Use `Time`: a picture may take 20 ms or 200. Long steps need care where things collide.
-- Use `bevy::math::ops` for sines and roots if the game must run exactly alike everywhere.
+- The renderer draws exactly alike everywhere, but Bevy and your rules calculate with the machine's FPU, which rounds the last digit in its own way. So
+  positions drift apart by hair's breadths, and a checksum of `--check` can differ between two machines without a fault. Never build on it.
 - 16 or 32 MB of memory is a lot there. Reuse meshes and materials instead of adding new ones in every picture.
 - File names on DOS have eight letters and three. The build tool packs the folder `assets` into one file, in which any name works;
   what the game writes itself needs a short name.

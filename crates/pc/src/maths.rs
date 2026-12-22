@@ -1,6 +1,6 @@
 //! Sine, powers and logarithms differ in the last bit from one C library to the next, and so does a game after some hundred steps. Programs for the
-//! Amiga and for DOS have these functions from Rust's compiler_builtins, which is the code of the crate `libm`; here they take the place of the
-//! PC's own, so that results can be compared. From the crate `same-maths` of rust-amiga.
+//! Amiga have these functions from Rust's compiler_builtins, which is the code of the crate `libm`; here they take the place of the PC's own, so
+//! that results can be compared. (On DOS the FPU does some of them, so there a long run may differ.) From the crate `same-maths` of rust-amiga.
 
 macro_rules! functions {
     ($t:ty: $($name:ident($($a:ident),*))*) => {$(

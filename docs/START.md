@@ -70,7 +70,7 @@ fn setup(mut commands: Commands, mut meshes: ResMut<Assets<Mesh>>, mut materials
     commands.spawn((Mesh3d(meshes.add(Cuboid::new(1.0, 1.0, 1.0))), MeshMaterial3d(materials.add(Color::srgb(0.9, 0.4, 0.1))), Turns));
     commands.spawn((DirectionalLight::default(), Transform::from_xyz(2.0, 4.0, 3.0).looking_at(Vec3::ZERO, Vec3::Y)));
     commands.spawn((Camera3d::default(), Transform::from_xyz(0.0, 1.5, 3.0).looking_at(Vec3::ZERO, Vec3::Y)));
-    commands.spawn(Text::new("Hello, DOS!"));
+    commands.spawn(Text::new("Hello, Bevy!"));
 }
 
 fn turn(time: Res<Time>, mut all: Query<&mut Transform, With<Turns>>) {
@@ -138,7 +138,7 @@ Every game knows these words, after its name:
 | `--size 640x480` | another size of screen |
 | `--soft` | draw without the 3D card, even if there is one |
 | `--bench 200` | end after 200 pictures, silently, and say how fast they were |
-| `--frames 30 --check` | end after 30, without screen, keyboard and sound; prints a checksum, which is the same on every machine if the game is |
+| `--frames 30 --check` | end after 30, without screen, keyboard and sound; prints a checksum, which stays the same from run to run on one machine; between machines single pixels can differ |
 | `--picture FILE.BMP` | with one of the last two: keep the last picture |
 | `--tape FILE` | with `--check`: keep everything that was drawn, to play it to a renderer without the game (`retro_draw::tape`) |
 | `--log FILE.TXT` | add a line to this file at each step, with the time: started, screen, first picture drawn and shown, results, ended. If the machine hangs, its last line tells where |

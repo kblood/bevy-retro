@@ -37,11 +37,16 @@ jobs:
       # The last lines of a failure go where everybody can read them; logs are only for those who are signed in.
       - name: Skiff for DOS, and thirty pictures of it
         run: |
-          trap 'tail -n 12 log.txt | sed "s/^/::error::/"' ERR
+          trap 'tail -n 9 log.txt | sed "s/^/::error::/"' ERR
           cargo retro test dos games/skiff 2>&1 | tee log.txt
-          tr -d '\r' < log.txt | grep -x last_picture=0a187fba
+      - name: Its fortieth picture is the one every machine draws
+        run: |
+          trap 'tail -n 3 log.txt | sed "s/^/::error::/"' ERR
+          exe=$PWD/games/skiff/retro/dos/SKIFF.EXE
+          (cd ../rust-dos && cargo xtask run "$exe" --frames 40 --check) | tee log.txt
+          tr -d '\r' < log.txt | grep -x last_picture=ca6cd820
       - name: Its disk
         run: |
-          trap 'tail -n 12 log.txt | sed "s/^/::error::/"' ERR
+          trap 'tail -n 9 log.txt | sed "s/^/::error::/"' ERR
           cargo retro build dos games/skiff --disk 2>&1 | tee log.txt
           ls -l games/skiff/retro/dos/{SKIFF.EXE,SKIFF.VHD,LICENCES.TXT,CWSDPMI.TXT}

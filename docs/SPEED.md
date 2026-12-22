@@ -29,4 +29,4 @@ a PC says nothing about any of them.
     GAME.EXE --soft --bench 400 --log BENCH.LOG
 
 ends by itself and says `fps`, `ms_draw` and `ms_show`. A game plays by itself if it looks at `Trial`, as Skiff does; otherwise you see how fast
-its first scene is. The `last_…` figures count the work in the last picture and are the same on every machine if the game is.
+its first scene is. The `last_…` figures count the work in the last picture and are nearly the same on every machine.
