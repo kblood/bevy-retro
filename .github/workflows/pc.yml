@@ -1,0 +1,40 @@
+# The PC side of the kit: tests, and forty pictures of Skiff without a window. Building for DOS compiles Bevy a second time and takes
+# too long for every push; the DOS tools have a build of their own in rust-dos.
+name: PC
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pc-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.99.0 --profile minimal && rustup default 1.99.0
+      - name: Tests of the build tool
+        run: cargo test --release --locked --manifest-path tools/retro/Cargo.toml
+      - name: Tests of the kit and the game
+        run: cargo test --release --locked -p retro-platform -p retro-draw -p bevy-retro -p skiff
+      - name: Skiff as a player gets it
+        run: cargo retro build pc games/skiff
+      - name: Its fortieth picture is the one every machine draws
+        run: |
+          games/skiff/retro/pc/bin/skiff --frames 40 --check | tee pictures.txt
+          tr -d '\r' < pictures.txt | grep -x last_picture=88e61ace
+          grep -q "^bevy_ecs 0.20.1: MIT OR Apache-2.0" games/skiff/retro/pc/bin/LICENCES.TXT

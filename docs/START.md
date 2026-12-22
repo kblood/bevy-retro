@@ -6,6 +6,11 @@
 - These two repositories, side by side, and your game beside them:
 
 ```
+git clone https://github.com/kblood/bevy-retro
+git clone https://github.com/kblood/rust-dos
+```
+
+```
 bevy-retro/
 rust-dos/
 my-game/
@@ -46,6 +51,7 @@ async-io = { path = "../bevy-retro/crates/async-io" }
 
 [profile.release]
 panic = "abort"
+codegen-units = 1 # slower to build, but a smaller .EXE
 ```
 
 `my-game/src/main.rs` is an ordinary Bevy program:
@@ -104,6 +110,7 @@ What lies in `retro/dos` belongs together:
 |---|---|
 | `MYGAME.EXE` | the whole program. Its name is the package's, without signs, cut to eight letters; or `[package.metadata.retro]` with `exe = "NAME"` in `Cargo.toml` |
 | `ASSETS.DAT` | your folder `assets`, if there is one |
+| `LICENCES.TXT` | the notices of all crates in the program, which have to go with it: see [LICENCES.md](LICENCES.md) |
 | `CWSDPMI.TXT` | a note that has to go with the program: it contains the DOS extender CWSDPMI by Charles W Sandmann |
 
 `--cpu` picks the processor:
@@ -121,8 +128,8 @@ What lies in `retro/dos` belongs together:
   VGA, MS-DOS 5 or later or FreeDOS. A mouse needs its driver; the disk that `--disk` makes has one.
 - **DOSBox**: `mount c my-game/retro/dos`, `c:`, `MYGAME`.
 - **A disk that starts by itself**: `retro build dos --disk` also writes `MYGAME.VHD`, a raw hard disk image with FreeDOS and the game on it,
-  for a PC core of the MiSTer or for QEMU (`qemu-system-i386 -drive format=raw,file=MYGAME.VHD`). FreeDOS is under the GPL: read
-  `FREEDOS.TXT` on the disk before you pass that image on. The `.EXE` alone has nothing to do with it.
+  for a PC core of the MiSTer or for QEMU (`qemu-system-i386 -drive format=raw,file=MYGAME.VHD`). FreeDOS and the mouse driver on it are under
+  the GPL: whoever passes that image on has to offer their source too. Read `FREEDOS.TXT` on the disk first. The `.EXE` alone has nothing to do with it.
 
 Every game knows these words, after its name:
 
@@ -140,5 +147,5 @@ A **3D card** is used if it speaks Glide 2.x and its driver `GLIDE2X.OVL`, which
 
 ## For the Amiga
 
-The same project, the repository `rust-amiga` beside the others, and `retro build amiga`. What that needs and which Amigas are enough
+The same project, the repository [rust-amiga](https://github.com/kblood/rust-amiga) beside the others, and `retro build amiga`. What that needs and which Amigas are enough
 is told there.

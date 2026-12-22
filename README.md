@@ -10,6 +10,9 @@ Bevy itself does the work it always does: entities, systems, schedules, states, 
 come along, because it needs a modern graphics interface. This kit has its place: a plugin that draws ordinary Bevy scenes on the processor, or with
 an old 3D card where there is one. The components keep Bevy's names, so a small game needs few changes or none.
 
+**This is young and unofficial.** It is a hobby project, not part of the Bevy project and not endorsed by it. Parts of the code and the texts
+were written with the help of AI. What has been tried and what has not stands [below](#what-is-proved).
+
 - [docs/START.md](docs/START.md): from a new project to an `.EXE` on a DOS disk
 - [docs/BEVY.md](docs/BEVY.md): what of Bevy works, what does not, and how to move a game over
 - [docs/SPEED.md](docs/SPEED.md): how much an old machine can draw
@@ -20,14 +23,17 @@ an old 3D card where there is one. The components keep Bevy's names, so a small 
 With [Rust](https://rustup.rs) 1.99 or newer:
 
 ```
-git clone <this repository>
+git clone https://github.com/kblood/bevy-retro
 cd bevy-retro
 cargo retro run pc games/skiff
 ```
 
-For DOS or the Amiga fetch the repository `rust-dos` or `rust-amiga` too, and put it beside this one:
+For DOS or the Amiga fetch [rust-dos](https://github.com/kblood/rust-dos) or [rust-amiga](https://github.com/kblood/rust-amiga) too, and put
+it beside this one:
 
 ```
+git clone https://github.com/kblood/rust-dos ../rust-dos
+git clone https://github.com/kblood/rust-amiga ../rust-amiga
 cargo retro build dos games/skiff        # games/skiff/retro/dos/SKIFF.EXE
 cargo retro build amiga games/skiff
 cargo retro test dos games/skiff         # and thirty pictures in an emulator, without window or sound
@@ -40,6 +46,25 @@ quick succession count more. Hunters come, one more every 16 seconds; when one t
 stones: that gives points and time.
 
 Arrow keys or WASD steer, Space boosts, Enter starts, Esc ends. With the mouse: left button ahead, right button boosts. A joystick works too.
+
+## What is proved
+
+| | |
+|---|---|
+| The same picture everywhere | Skiff's 40th picture at 320x200 has the same checksum, `88e61ace`, on Windows, on DOS and on the Amiga |
+| DOS | plays on FreeDOS in an emulator with keyboard and mouse; runs by itself on 486 cores of the MiSTer: 10 pictures a second on TetriumDX, 8.7 on z486 |
+| Amiga | runs on BigMig, an Amiga core of the MiSTer: 15 pictures a second; the controls were tried with simulated keys |
+| A stranger's way | [docs/START.md](docs/START.md), followed word for word from a fresh clone on Windows, gives a DOS program and a disk that starts |
+
+Not proved, so expect surprises:
+
+- **Sound**: the notes are sent to the sound hardware, but nobody has listened to them on DOS or the Amiga yet.
+- **Real old machines**: no real 486, Pentium or Amiga has run it, only cores of an FPGA and emulators.
+- **Joysticks** on DOS and the Amiga.
+- **Linux and macOS** as the PC: only Windows has been tried.
+- **Drawing with a Glide 2.x card**: this part is new and little tried.
+
+This repository holds source only: no finished `.EXE` and no disk images.
 
 ## What is in here
 
@@ -56,4 +81,8 @@ Arrow keys or WASD steer, Space boosts, Enter starts, Esc ends. With the mouse: 
 ## Licence
 
 MIT or Apache-2.0, as you like. `games/parenting/src/main.rs` is `examples/3d/parenting.rs` of [Bevy](https://github.com/bevyengine/bevy)
-0.20.1, by the Bevy contributors, under the same two licences. What a finished game contains and has to say: [docs/LICENCES.md](docs/LICENCES.md).
+0.20.1, by the Bevy contributors, under the same two licences.
+
+A finished game contains the work of many others. `retro build` puts what their licences ask for beside the program, in `LICENCES.TXT`, and for
+DOS a note about the DOS extender CWSDPMI in `CWSDPMI.TXT`: pass both on with the game. **A disk that starts by itself also holds FreeDOS
+and a mouse driver, both under the GPL: whoever passes such a disk on has to offer their source too.** More in [docs/LICENCES.md](docs/LICENCES.md).

@@ -66,7 +66,9 @@ names it to cargo with `--config resolver.lockfile-path="<folder>/Cargo.lock"`. 
 standard library as well, which then gets the newest version of each crate it needs, and they may not compile: pin those versions.
 
 It has to leave the finished program there with whatever it needs beside it (assets, a DPMI host), print one line for each file, and
-end with 0 only if all is there. `--cpu NAME` picks a processor; each repository says which names it knows.
+end with 0 only if all is there. Before that, `retro` has put `LICENCES.TXT` into the folder for the result: the notices of all crates in the
+program, for which it reads the repository's `crates/retro-<machine>` and the first `targets/*.json`. It stays there, and goes onto a disk image
+too. `--cpu NAME` picks a processor; each repository says which names it knows.
 
 `retro test dos|amiga|pc` works likewise with `--test` added: run the program without window or sound with the arguments
 `--frames 30 --check`, and pass on its exit code. Every game built with the kit knows these arguments: it draws that many
