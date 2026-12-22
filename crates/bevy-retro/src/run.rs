@@ -188,7 +188,7 @@ fn run(mut app: App) -> AppExit {
         if let (false, Some(begun)) = (trial.blind, told.begun) {
             // The first picture is not counted: it carries all the loading.
             let all = begun.elapsed().as_secs_f32().max(0.001);
-            let each = |d: Duration| d.as_secs_f32() * 1000.0 / told.frames.max(1) as f32;
+            let each = |d: Duration| d.as_secs_f32() * 1000.0 / told.frames.saturating_sub(1).max(1) as f32;
             say(format!("fps={:.2}", told.frames.saturating_sub(1) as f32 / all));
             say(format!("ms_draw={:.1}", each(told.draw)));
             say(format!("ms_show={:.1}", each(told.show)));
