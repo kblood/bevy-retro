@@ -6,7 +6,7 @@ textures. Not suitable are games built on Bevy's renderer itself: own shaders, `
 ## Unchanged, Bevy's own code
 
 `bevy_ecs`, `bevy_app`, `bevy_state`, `bevy_time`, `bevy_transform`, `bevy_math`, `bevy_reflect`, `bevy_input` with keyboard, mouse and gamepad,
-`bevy_asset`, `bevy_scene` (`bsn!`), `bevy_mesh` with all its shapes, `bevy_image`, `bevy_color`; and the types of `bevy_camera`,
+`bevy_asset`, `bevy_mesh` with all its shapes, `bevy_image`, `bevy_color`; and the types of `bevy_camera`,
 `bevy_light` and `bevy_window`.
 
 ## Replaced, by the same names
@@ -39,7 +39,11 @@ PC for now), and `Trial`, which tells the game that it is being tested and shoul
 | Threads: `std::thread`, waiting for tasks that wait for each other | systems run one after the other |
 | Hot reloading, networking | |
 
-PNG textures: feature `png`. Images made in code need none.
+Two features of `bevy-retro` are off, so that nobody waits for what they do not use:
+
+    bevy = { package = "bevy-retro", path = "...", features = ["scene", "png"] }
+
+`scene` is `bevy_scene` with `bsn!`; `png` reads PNG textures. Images made in code need neither.
 
 ## Moving a game over
 

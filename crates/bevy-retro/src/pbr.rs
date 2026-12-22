@@ -3,7 +3,7 @@ use bevy::{
     asset::AsAssetId,
     color::{Alpha, Color, LinearRgba},
     ecs::reflect::ReflectComponent,
-    prelude::{AlphaMode, Asset, AssetId, Component, Deref, DerefMut, FromTemplate, Handle, Image, Reflect, ReflectDefault},
+    prelude::{Asset, AssetId, Component, Deref, DerefMut, FromTemplate, Handle, Image, Reflect, ReflectDefault},
 };
 use crate::render::render_resource::Face;
 
@@ -48,6 +48,24 @@ impl<M: Material> AsAssetId for MeshMaterial3d<M> {
         self.id()
     }
 }
+
+/// What the transparency of a colour or a texture does. Bevy's own is in `bevy_material`, which would bring a whole compiler for shaders.
+#[derive(Debug, Default, Reflect, Copy, Clone, PartialEq)]
+#[reflect(Default, Debug, Clone)]
+pub enum AlphaMode {
+    /// Nothing.
+    #[default]
+    Opaque,
+    /// Less than this is a hole, everything else is solid.
+    Mask(f32),
+    /// The more transparent, the more is seen of what is behind. The other kinds do the same here.
+    Blend,
+    Premultiplied,
+    AlphaToCoverage,
+    Add,
+    Multiply,
+}
+impl Eq for AlphaMode {}
 
 /// How a surface looks: flat light on each face, a colour, a texture. The fields in the second half are there so that a game made for
 /// a GPU needs no change; they do nothing.

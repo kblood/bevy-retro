@@ -30,7 +30,7 @@ pub use run::{DefaultPlugins, RetroPlugin, Told, Trial};
 pub mod prelude {
     pub use crate::{
         DefaultPlugins, RetroPlugin, Trial,
-        pbr::{DistanceFog, FogFalloff, Material, MeshMaterial3d, SkyAbove, StandardMaterial},
+        pbr::{AlphaMode, DistanceFog, FogFalloff, Material, MeshMaterial3d, SkyAbove, StandardMaterial},
         sound::{Beep, Sound, Wave},
         ui::{
             AlignItems, BackgroundColor, Display, FlexDirection, FontSize, JustifyContent, Node, PositionType, Text, TextColor, TextFont, UiRect,

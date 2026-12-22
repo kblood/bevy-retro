@@ -6,8 +6,8 @@ edition.workspace = true
 license.workspace = true
 
 [features]
-default = ["scene"]
-# `bsn!` and scenes made with it.
+default = []
+# Off unless a game asks for them. `bsn!` and scenes made with it.
 scene = ["bevy/bevy_scene"]
 # Pictures from PNG files.
 png = ["bevy/png"]
@@ -15,7 +15,7 @@ png = ["bevy/png"]
 [dependencies]
 bevy = { version = "=0.20.1", default-features = false, features = [
     "std", "bevy_color", "bevy_state", "keyboard", "mouse", "gamepad", "bevy_asset", "bevy_image", "bevy_mesh", "bevy_camera",
-    "bevy_light", "bevy_window", "bevy_material",
+    "bevy_light", "bevy_window",
 ] }
 # As in Bevy 0.20.
 wgpu-types = { version = "30", default-features = false }

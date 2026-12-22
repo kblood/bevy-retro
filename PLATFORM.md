@@ -61,6 +61,10 @@ Rules on both sides:
 
     cargo run --release --manifest-path <repository>/tools/retro/Cargo.toml -- <folder of the game> <folder for the result> [options]
 
+It never writes to the game's `Cargo.lock`, because another build may be using it: it takes a copy without the package `retro-machine` and
+names it to cargo with `--config resolver.lockfile-path="<folder>/Cargo.lock"`. With `-Zbuild-std`, cargo 1.99 takes that file for the
+standard library as well, which then gets the newest version of each crate it needs, and they may not compile: pin those versions.
+
 It has to leave the finished program there with whatever it needs beside it (assets, a DPMI host), print one line for each file, and
 end with 0 only if all is there. `--cpu NAME` picks a processor; each repository says which names it knows.
 

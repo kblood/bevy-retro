@@ -1,7 +1,7 @@
 //! From the world to the screen: finds the camera, the lights and the meshes and hands them to the renderer.
 use crate::{
     convert,
-    pbr::{DistanceFog, MeshMaterial3d, SkyAbove, StandardMaterial},
+    pbr::{AlphaMode, DistanceFog, MeshMaterial3d, SkyAbove, StandardMaterial},
     run::{RetroPlugin, Told, Trial},
     ui::{self, Boxes, Ui},
 };
