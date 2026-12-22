@@ -3,7 +3,7 @@ use crate::{
     convert,
     pbr::{AlphaMode, DistanceFog, MeshMaterial3d, SkyAbove, StandardMaterial},
     run::{RetroPlugin, Told, Trial},
-    ui::{self, Boxes, Ui},
+    ui::{self, Boxes, NewBox, Ui},
 };
 use bevy::{
     camera::{ClearColorConfig, Exposure, RenderTargetInfo},
@@ -40,6 +40,32 @@ struct Look {
     /// Drawn after the solid things.
     clear: bool,
 }
+/// What the camera sees, to leave out whole meshes before anything else is done with them. The renderer looks again and more
+/// closely, so this only has to be sure of what it leaves out.
+struct View {
+    from: Vec3,
+    /// Of the four edges of the picture: straight away from them, into it.
+    sides: [Vec3; 4],
+    ahead: Vec3,
+    near: f32,
+    far: f32,
+}
+impl View {
+    fn new(eye: &Eye) -> View {
+        let [right, up, back] = eye.place.axes.map(Vec3::from);
+        let [x, y] = eye.half;
+        let sides = [right - back * x, -right - back * x, up - back * y, -up - back * y].map(Vec3::normalize_or_zero);
+        View { from: eye.place.middle.into(), sides, ahead: -back, near: eye.near, far: eye.far }
+    }
+    /// Nothing of a ball is in the picture; `square` is that of its radius.
+    fn misses(&self, middle: Vec3, square: f32) -> bool {
+        let to = middle - self.from;
+        let ahead = self.ahead.dot(to);
+        // How far it is beyond an edge, and whether that is more than the radius.
+        let beyond = |d: f32| d > 0.0 && d * d > square;
+        beyond(self.near - ahead) || beyond(ahead - self.far) || self.sides.iter().any(|s| beyond(-s.dot(to)))
+    }
+}
 #[derive(Clone, Copy, PartialEq)]
 struct Lain {
     mesh: u16,
@@ -57,6 +83,8 @@ pub(crate) struct Screen {
     ui: Ui,
     meshes: HashMap<AssetId<Mesh>, Parts>,
     looks: HashMap<AssetId<StandardMaterial>, Look>,
+    /// A look has gone, so all things are asked for theirs again, seen or not: the palette is better made once than twice.
+    asks: bool,
     textures: HashMap<(AssetId<Image>, Option<u8>), u16>,
     /// Numbers that are free again.
     free: [Vec<u16>; 2],
@@ -78,6 +106,7 @@ impl Screen {
             ui: Ui::default(),
             meshes: default(),
             looks: default(),
+            asks: true,
             textures: default(),
             free: default(),
             last: [0; 2],
@@ -175,7 +204,7 @@ type Cameras<'w, 's> = Query<
     With<Camera3d>,
 >;
 type Things<'w, 's> =
-    Query<'w, 's, (Entity, &'static Mesh3d, &'static MeshMaterial3d<StandardMaterial>, &'static GlobalTransform, &'static InheritedVisibility)>;
+    Query<'w, 's, (Entity, &'static Mesh3d, Ref<'static, MeshMaterial3d<StandardMaterial>>, &'static GlobalTransform, &'static InheritedVisibility)>;
 
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn draw(
@@ -186,12 +215,13 @@ pub(crate) fn draw(
     cameras: Cameras,
     things: Things,
     (suns, lamps): (Query<(&DirectionalLight, &GlobalTransform, &InheritedVisibility)>, Query<(&PointLight, &GlobalTransform, &InheritedVisibility)>),
-    boxes: Boxes,
+    (boxes, new_boxes, mut gone_boxes): (Boxes, Query<(), NewBox>, RemovedComponents<ui::Node>),
     (meshes, materials, images): (Res<Assets<Mesh>>, Res<Assets<StandardMaterial>>, Res<Assets<Image>>),
     (mut meshed, mut painted, mut pictured): (MessageReader<AssetEvent<Mesh>>, MessageReader<AssetEvent<StandardMaterial>>, MessageReader<AssetEvent<Image>>),
     mut exit: MessageWriter<AppExit>,
 ) {
     let begun = Instant::now();
+    told.things = 0;
     let screen = &mut *screen;
     let Some(mut out) = screen.out.take() else { return };
     let keeps = matches!(out, Out::Card(_));
@@ -212,6 +242,7 @@ pub(crate) fn draw(
     for event in painted.read() {
         if let AssetEvent::Modified { id } | AssetEvent::Removed { id } = event {
             screen.looks.remove(id);
+            screen.asks = true;
         }
     }
     for event in pictured.read() {
@@ -223,6 +254,7 @@ pub(crate) fn draw(
                     screen.free[1].push(number);
                 }
                 screen.looks.clear();
+                screen.asks = true;
             }
         }
     }
@@ -259,23 +291,24 @@ pub(crate) fn draw(
         let fog = fog.zip(ends).map(|(f, (start, end))| Fog { colour: bytes(f.color), start, end });
         gl.begin(&eye, &lights, &sky, fog.as_ref());
 
-        let from = at.translation();
+        let view = View::new(&eye);
+        let asks = std::mem::take(&mut screen.asks);
         for (id, mesh, material, at, visible) in &things {
             if !visible.get() {
                 continue;
             }
-            let look = match screen.looks.get(&material.id()) {
-                Some(l) => *l,
-                None => {
-                    let Some(m) = materials.get(material.id()) else { continue };
-                    let look = look(m, screen, gl, &images);
-                    screen.looks.insert(material.id(), look);
-                    look
-                }
-            };
-            if !screen.meshes.contains_key(&mesh.id()) {
-                let Some(m) = meshes.get(mesh.id()) else { continue };
-                let mut parts = Vec::new();
+            let at = at.affine();
+            let stretch = at.x_axis.length_squared().max(at.y_axis.length_squared()).max(at.z_axis.length_squared()) * 1.01;
+            let place_of = |middle: Vec3| at.transform_point3(middle);
+            let misses = |&(_, middle, radius): &(u16, Vec3, f32)| view.misses(place_of(middle), radius * radius * stretch + 0.01);
+            let mut parts = screen.meshes.get(&mesh.id());
+            if parts.is_none() {
+                let Some(m) = meshes.get(mesh.id()) else {
+                    // Its look has to wait as well.
+                    screen.asks = true;
+                    continue;
+                };
+                let mut new = Vec::new();
                 for part in convert::mesh(m).unwrap_or_default() {
                     let number = screen.number(0);
                     let all = || part.places.iter().map(|p| Vec3::from(*p));
@@ -283,14 +316,32 @@ pub(crate) fn draw(
                     let middle = (low + high) / 2.0;
                     let radius = all().map(|p| p.distance_squared(middle)).fold(0.0, f32::max).sqrt();
                     gl.mesh(number, Some(&part));
-                    parts.push((number, middle, radius));
+                    new.push((number, middle, radius));
                 }
-                screen.meshes.insert(mesh.id(), parts);
+                screen.meshes.insert(mesh.id(), new);
+                parts = screen.meshes.get(&mesh.id());
             }
-            let there = place(at);
-            for &(number, middle, radius) in &screen.meshes[&mesh.id()] {
+            told.things += 1;
+            if parts.is_none_or(|p| p.iter().all(misses)) && !asks && !material.is_changed() {
+                continue;
+            }
+            let look = match screen.looks.get(&material.id()) {
+                Some(l) => *l,
+                None => {
+                    let Some(m) = materials.get(material.id()) else {
+                        screen.asks = true;
+                        continue;
+                    };
+                    let look = look(m, screen, gl, &images);
+                    screen.looks.insert(material.id(), look);
+                    look
+                }
+            };
+            let there = Place { axes: [at.x_axis.into(), at.y_axis.into(), at.z_axis.into()], middle: at.translation.into() };
+            for part in screen.meshes.get(&mesh.id()).into_iter().flatten().filter(|p| !misses(p)) {
+                let &(number, middle, radius) = part;
                 // Large things, such as the ground, count from their middle too: whatever stands on them is nearer.
-                let away = at.affine().transform_point3(middle).distance_squared(from) + if radius > 50.0 { 1e9 } else { 0.0 };
+                let away = place_of(middle).distance_squared(view.from) + if radius > 50.0 { 1e9 } else { 0.0 };
                 if look.clear { &mut late } else { &mut order }.push((away, id, number, there, look.paint));
             }
         }
@@ -321,13 +372,16 @@ pub(crate) fn draw(
     }
     screen.lain = lain;
     let dot = window.single().map_or(1.0, |w| w.scale_factor());
-    screen.ui.paint(&mut screen.panel, &boxes, dot);
+    if gone_boxes.read().count() > 0 || !new_boxes.is_empty() || !screen.ui.fits(dot) {
+        screen.ui.paint(&mut screen.panel, &boxes, dot);
+    }
     ui::lay(gl, &mut screen.panel);
 
     told.frames += 1;
     let last = trial.frames.is_some_and(|n| told.frames >= n);
     if last {
-        told.counts = gl.told();
+        told.counts = vec![("things", told.things)];
+        told.counts.extend(gl.told());
         let pixels = gl.read();
         told.checksum = pixels.as_deref().map(checksum);
         if let (Some(file), Some(pixels)) = (&trial.picture, &pixels)
