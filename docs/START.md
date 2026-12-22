@@ -118,7 +118,7 @@ What lies in `retro/dos` belongs together:
 ## 5. Onto a DOS disk
 
 - **A real machine**: copy the files of `retro/dos` to its disk, by CF card, floppies or network, and start `MYGAME`. A 386 or later,
-  VGA, MS-DOS 5 or later or FreeDOS. A mouse needs its driver.
+  VGA, MS-DOS 5 or later or FreeDOS. A mouse needs its driver; the disk that `--disk` makes has one.
 - **DOSBox**: `mount c my-game/retro/dos`, `c:`, `MYGAME`.
 - **A disk that starts by itself**: `retro build dos --disk` also writes `MYGAME.VHD`, a raw hard disk image with FreeDOS and the game on it,
   for a PC core of the MiSTer or for QEMU (`qemu-system-i386 -drive format=raw,file=MYGAME.VHD`). FreeDOS is under the GPL: read

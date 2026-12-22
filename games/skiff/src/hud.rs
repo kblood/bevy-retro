@@ -54,7 +54,7 @@ fn build(mut commands: Commands) {
             line("SKIFF", 45.0, INK),
             line("Gather crystals before the time runs out.", 9.0, INK),
             line("Lead the red hunters into the stones.", 9.0, INK),
-            line("Arrows: fly   Space: boost   Esc: leave", 9.0, AQUA),
+            line("Arrows or mouse: fly   Space: boost   Esc: leave", 9.0, AQUA),
             line("ENTER to start", 9.0, INK),
         ],
     ));

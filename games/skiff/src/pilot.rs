@@ -1,6 +1,6 @@
 //! Who steers: the player, or nobody.
 use crate::{Body, Crystal, Phase, Skiff, Stones, Want};
-use bevy::prelude::*;
+use bevy::{input::mouse::AccumulatedMouseMotion, prelude::*};
 
 pub fn plugin(app: &mut App) {
     app.init_resource::<Want>().add_systems(Update, (steer.run_if(played), alone.run_if(not(played))));
@@ -11,11 +11,21 @@ fn played(phase: Res<State<Phase>>, trial: Res<Trial>) -> bool {
     *phase.get() == Phase::Play && trial.frames.is_none()
 }
 
-fn steer(keys: Res<ButtonInput<KeyCode>>, pads: Query<&Gamepad>, mut want: ResMut<Want>) {
+fn steer(
+    keys: Res<ButtonInput<KeyCode>>,
+    pads: Query<&Gamepad>,
+    (buttons, mouse, time): (Res<ButtonInput<MouseButton>>, Res<AccumulatedMouseMotion>, Res<Time>),
+    mut lean: Local<f32>,
+    mut want: ResMut<Want>,
+) {
     let one = |a: bool| a as u8 as f32;
     let mut turn = one(keys.any_pressed([KeyCode::ArrowLeft, KeyCode::KeyA])) - one(keys.any_pressed([KeyCode::ArrowRight, KeyCode::KeyD]));
     let mut thrust = one(keys.any_pressed([KeyCode::ArrowUp, KeyCode::KeyW])) - one(keys.any_pressed([KeyCode::ArrowDown, KeyCode::KeyS]));
-    let mut boost = keys.pressed(KeyCode::Space);
+    let mut boost = keys.pressed(KeyCode::Space) || buttons.pressed(MouseButton::Right);
+    // The mouse pushes a stick that comes back to the middle by itself.
+    *lean = (*lean * (1.0 - 3.0 * time.delta_secs()).max(0.0) - mouse.delta.x / 60.0).clamp(-1.0, 1.0);
+    turn += *lean;
+    thrust += one(buttons.pressed(MouseButton::Left));
     for pad in &pads {
         turn -= pad.left_stick().x + pad.dpad().x;
         thrust += pad.left_stick().y + pad.dpad().y;

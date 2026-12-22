@@ -59,11 +59,14 @@ fn end(mut game: ResMut<Game>, mut sound: ResMut<Sound>, trial: Res<Trial>) {
 fn change_phase(
     keys: Res<ButtonInput<KeyCode>>,
     pads: Query<&Gamepad>,
+    buttons: Res<ButtonInput<MouseButton>>,
     (phase, game, trial): (Res<State<Phase>>, Res<Game>, Res<Trial>),
     mut next: ResMut<NextState<Phase>>,
     mut exit: MessageWriter<AppExit>,
 ) {
-    let go = keys.just_pressed(KeyCode::Enter) || pads.iter().any(|p| p.any_just_pressed([GamepadButton::Start, GamepadButton::South]));
+    let go = keys.just_pressed(KeyCode::Enter)
+        || buttons.just_pressed(MouseButton::Left)
+        || pads.iter().any(|p| p.any_just_pressed([GamepadButton::Start, GamepadButton::South]));
     let back = keys.just_pressed(KeyCode::Escape);
     match phase.get() {
         Phase::Title if back => _ = exit.write(AppExit::Success),

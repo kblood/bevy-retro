@@ -39,7 +39,7 @@ You fly a hover sled over a foggy plain. A minute is on the clock; each crystal 
 quick succession count more. Hunters come, one more every 16 seconds; when one touches you it costs eight seconds. Lure them into the
 stones: that gives points and time.
 
-Arrow keys or WASD steer, Space boosts, Enter starts, Esc ends. A joystick works too.
+Arrow keys or WASD steer, Space boosts, Enter starts, Esc ends. With the mouse: left button ahead, right button boosts. A joystick works too.
 
 ## What is in here
 
