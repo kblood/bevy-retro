@@ -18,6 +18,7 @@ const FOGS: usize = 16;
 const LIGHTS: usize = 32;
 /// Most colours a texture keeps.
 const INKS: usize = 64;
+/// Pixels from one place where a texture is right to the next; twice as many where the distance hardly changes along a row.
 const PIECE: i32 = 16;
 
 /// A texture in 8 bits.
@@ -304,7 +305,7 @@ struct Job<'a> {
     write_depth: bool,
 }
 
-/// Up to 16 pixels of a texture. `u` and `v` are 16.16 in texels.
+/// Up to 32 pixels of a texture. `u` and `v` are 16.16 in texels.
 #[inline(always)]
 #[allow(clippy::too_many_arguments)]
 fn strip<const HOLES: bool, const DOOR: bool>(
@@ -340,26 +341,42 @@ fn strip<const HOLES: bool, const DOOR: bool>(
     count
 }
 
-/// Writes the depth of up to 16 pixels that are not behind what is there. The others are the bits that come back, the first pixel's lowest.
-#[inline(always)]
+/// Writes the depth of up to 32 pixels that are not behind what is there. The others are the bits that come back, the first pixel's lowest.
+#[inline(never)]
 fn hidden(depth: &mut [u16], mut z: i32, dz: i32) -> u32 {
     // Where nothing has been drawn yet there is nothing to compare with. That is found out for two pixels at a time.
-    let (pairs, odd) = depth.as_chunks::<2>();
-    // SAFETY: two numbers of 16 bits are one of 32, wherever they lie.
-    let any = pairs.iter().fold(0, |any, p| any | unsafe { p.as_ptr().cast::<u32>().read_unaligned() });
-    if any == 0 && odd.iter().all(|d| *d == 0) {
-        let mut one = |d: &mut u16| {
+    let (eights, rest) = depth.as_chunks::<8>();
+    let mut any = rest.iter().fold(0, |any, d| any | *d as u32);
+    for e in eights {
+        for p in e.as_chunks::<2>().0 {
+            // SAFETY: two numbers of 16 bits are one of 32, wherever they lie.
+            any |= unsafe { p.as_ptr().cast::<u32>().read_unaligned() };
+        }
+    }
+    if any == 0 {
+        if dz == 0 {
+            let near = (z >> 14) as u32 as u16;
+            let (eights, rest) = depth.as_chunks_mut::<8>();
+            for e in eights {
+                for p in e.as_chunks_mut::<2>().0 {
+                    // SAFETY: as above.
+                    unsafe { p.as_mut_ptr().cast::<u32>().write_unaligned(near as u32 * 0x1_0001) };
+                }
+            }
+            rest.fill(near);
+            return 0;
+        }
+        let (fours, rest) = depth.as_chunks_mut::<4>();
+        for four in fours {
+            for d in four {
+                *d = (z >> 14) as u32 as u16;
+                z = z.wrapping_add(dz);
+            }
+        }
+        for d in rest {
             *d = (z >> 14) as u32 as u16;
             z = z.wrapping_add(dz);
-        };
-        let (fours, rest) = depth.as_chunks_mut::<4>();
-        for [a, b, c, d] in fours {
-            one(a);
-            one(b);
-            one(c);
-            one(d);
         }
-        rest.iter_mut().for_each(one);
         return 0;
     }
     let (mut hidden, mut bit) = (0, 1);
@@ -376,42 +393,57 @@ fn hidden(depth: &mut [u16], mut z: i32, dz: i32) -> u32 {
     hidden
 }
 
-/// Up to 16 pixels of a texture of 2^BITS x 2^BITS, 1 to 8, without holes, whose depth is settled.
-/// The place in the texture stands in the uppermost bits, so that it needs no more than two shifts.
+/// The same number, but the compiler does not know that. It would turn four additions in a row into four sums with registers of their own, of
+/// which an x86 has too few.
+#[inline(always)]
+fn apart(v: u32) -> u32 {
+    #[cfg(target_arch = "x86")]
+    let v = {
+        let mut v = v;
+        // SAFETY: no instruction at all.
+        unsafe { core::arch::asm!("/* {0} */", inout(reg) v, options(pure, nomem, nostack, preserves_flags)) };
+        v
+    };
+    v
+}
+
+/// Up to 32 pixels of a texture of 2^BITS x 2^BITS, 1 to 8, without holes, whose depth is settled.
+///
+/// One register holds the place in the texture: v in its upper half, u in its lower, each with its whole part at the top. The
+/// rest, 8 bits or more, is enough for so few pixels.
 #[inline(never)]
 fn weave<const BITS: u32>(out: &mut [u8], texels: &[u8], ink: &[u8; INKS], uv: [u32; 2], step: [u32; 2], hidden: u32) {
     let up = |v: u32| v << (16 - BITS);
-    let (mut u, mut v, du, dv) = (up(uv[0]), up(uv[1]), up(step[0]), up(step[1]));
-    let one = |o: &mut u8, u: u32, v: u32| {
-        let at = v >> (32 - 2 * BITS) & ((1 << BITS) - 1) << BITS | u >> (32 - BITS);
-        debug_assert!((at as usize) < texels.len());
+    let mut at = up(uv[1]) & 0xFFFF_0000 | up(uv[0]) >> 16;
+    let half = |v: u32| (up(v).wrapping_add(0x8000) as i32 >> 16) as u32;
+    let step = (half(step[1]) << 16).wrapping_add(half(step[0]));
+    let read = |at: u32| -> u8 {
+        let i = at >> (32 - 2 * BITS) & ((1 << BITS) - 1) << BITS | (at & 0xFFFF) >> (16 - BITS);
+        debug_assert!((i as usize) < texels.len());
         // SAFETY: both parts are below 2^BITS, and `Soft::polygon` has checked that there are 2^(2 BITS) texels.
-        let texel = unsafe { *texels.get_unchecked(at as usize) };
+        let texel = unsafe { *texels.get_unchecked(i as usize) };
         debug_assert!((texel as usize) < INKS);
         // SAFETY: `Cloth::new` numbers no more than `INKS` colours.
-        *o = unsafe { *ink.get_unchecked(texel as usize) };
+        unsafe { *ink.get_unchecked(texel as usize) }
     };
     if hidden == 0 {
-        let mut next = |o: &mut u8| {
-            one(o, u, v);
-            u = u.wrapping_add(du);
-            v = v.wrapping_add(dv);
-        };
         let (fours, rest) = out.as_chunks_mut::<4>();
-        for [a, b, c, d] in fours {
-            next(a);
-            next(b);
-            next(c);
-            next(d);
+        for four in fours {
+            for o in four {
+                *o = read(at);
+                at = apart(at.wrapping_add(step));
+            }
         }
-        rest.iter_mut().for_each(next);
+        for o in rest {
+            *o = read(at);
+            at = at.wrapping_add(step);
+        }
     } else {
         for (i, o) in out.iter_mut().enumerate() {
             if hidden >> i & 1 == 0 {
-                one(o, u, v);
+                *o = read(at);
             }
-            u = u.wrapping_add(du);
-            v = v.wrapping_add(dv);
+            at = at.wrapping_add(step);
         }
     }
 }
@@ -676,10 +708,12 @@ impl Fill for Soft {
             let mut uz = [start(1), start(2)].map(|v| v.clamp(0, LIMIT as i64) as i32);
             // u = uz / z * 2^31 / 2^fine, 16.16 of the whole texture.
             let whole = |uz: [i32; 2], z: i32| uz.map(|v| over((v as u64) << 31, z.max(1) as u32) >> fine);
+            // Over 32 pixels a straight line is then less than half a texel off.
+            let piece = if (dz.unsigned_abs() as i64) << 10 <= zlow { 2 * PIECE } else { PIECE };
             let mut level = first;
             // At the beginning of the piece, if the one before it has worked it out.
             let mut known = None;
-            for (out, depth) in out.chunks_mut(PIECE as usize).zip(depth.chunks_mut(PIECE as usize)) {
+            for (out, depth) in out.chunks_mut(piece as usize).zip(depth.chunks_mut(piece as usize)) {
                 let long = out.len() as i32;
                 let next_z = z.wrapping_add(dz.wrapping_mul(long));
                 // Whatever does not fit in 32 bits is beyond the limit as well.
@@ -688,7 +722,7 @@ impl Fill for Soft {
                 // What is solid settles its depth first, and where all is hidden nothing else is worked out.
                 let solid = job.write_depth && !holes;
                 let behind = if solid { hidden(depth, z >> lift, down) } else { 0 };
-                if behind == (1 << long) - 1 {
+                if behind == u32::MAX >> (32 - long) {
                     (z, uz, known) = (next_z, next_uz, None);
                     continue;
                 }
@@ -701,7 +735,11 @@ impl Fill for Soft {
                     let next = whole(next_uz, next_z);
                     let way = |k: usize| next[k].wrapping_sub(uv[k]) as i32;
                     // Nearly all are full, and a number known here needs no division.
-                    let step = if long == PIECE { [way(0) / PIECE, way(1) / PIECE] } else { [way(0) / long, way(1) / long] };
+                    let step = match long {
+                        PIECE => [way(0) / PIECE, way(1) / PIECE],
+                        32 => [way(0) / 32, way(1) / 32],
+                        _ => [way(0) / long, way(1) / long],
+                    };
                     (next, step.map(|v| v as u32))
                 } else if long > 1 {
                     let last_z = z.wrapping_add(dz.wrapping_mul(long - 1));
