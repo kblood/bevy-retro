@@ -56,4 +56,4 @@ Arrow keys or WASD steer, Space boosts, Enter starts, Esc ends. A joystick works
 ## Licence
 
 MIT or Apache-2.0, as you like. `games/parenting/src/main.rs` is `examples/3d/parenting.rs` of [Bevy](https://github.com/bevyengine/bevy)
-0.20.1, by the Bevy contributors, under the same two licences.
+0.20.1, by the Bevy contributors, under the same two licences. What a finished game contains and has to say: [docs/LICENCES.md](docs/LICENCES.md).
