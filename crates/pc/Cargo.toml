@@ -1,0 +1,10 @@
+[package]
+name = "retro-machine"
+description = "bevy-retro in a window of a PC"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+retro-platform.workspace = true
+minifb = "0.28"

@@ -1,0 +1,408 @@
+//! From the world to the screen: finds the camera, the lights and the meshes and hands them to the renderer.
+use crate::{
+    convert,
+    pbr::{DistanceFog, MeshMaterial3d, SkyAbove, StandardMaterial},
+    run::{RetroPlugin, Told, Trial},
+    ui::{self, Boxes, Ui},
+};
+use bevy::{
+    camera::{ClearColorConfig, Exposure, RenderTargetInfo},
+    color::ColorToPacked,
+    platform::collections::HashMap,
+    prelude::*,
+    window::PrimaryWindow,
+};
+use retro_draw::{
+    gl::{Camera as Eye, Fog, Gl, Lamp, Lights, Paint, Place, Sky},
+    panel::Panel,
+    soft::Soft,
+    turn::Turn,
+};
+use retro_platform::{Machine, Picture, Wanted};
+use std::time::Instant;
+
+#[derive(Resource)]
+pub(crate) struct Wish(pub RetroPlugin);
+
+enum Out {
+    Soft(Box<Turn<Soft>>),
+    Card(Box<dyn Gl>),
+}
+
+/// A mesh as the renderer has it: its number, middle and radius. Large ones have several.
+type Parts = Vec<(u16, Vec3, f32)>;
+#[derive(Clone, Copy)]
+struct Look {
+    paint: Paint,
+    /// Drawn after the solid things.
+    clear: bool,
+}
+#[derive(Clone, Copy, PartialEq)]
+struct Lain {
+    mesh: u16,
+    place: Place,
+    paint: Paint,
+}
+
+pub(crate) struct Screen {
+    pub machine: Box<dyn Machine>,
+    out: Option<Out>,
+    size: (u16, u16),
+    aspect: f32,
+    palette: u32,
+    panel: Panel,
+    ui: Ui,
+    meshes: HashMap<AssetId<Mesh>, Parts>,
+    looks: HashMap<AssetId<StandardMaterial>, Look>,
+    textures: HashMap<(AssetId<Image>, Option<u8>), u16>,
+    /// Numbers that are free again.
+    free: [Vec<u16>; 2],
+    last: [u16; 2],
+    /// Only for cards: what lay where in the last picture, and the number it has if it has lain there before.
+    lain: HashMap<(Entity, u16), (Lain, u32)>,
+    stills: u32,
+}
+
+impl Screen {
+    pub fn new(machine: Box<dyn Machine>) -> Screen {
+        Screen {
+            machine,
+            out: None,
+            size: (0, 0),
+            aspect: 4.0 / 3.0,
+            palette: 0,
+            panel: Panel::new(1, 1),
+            ui: Ui::default(),
+            meshes: default(),
+            looks: default(),
+            textures: default(),
+            free: default(),
+            last: [0; 2],
+            lain: default(),
+            stills: 0,
+        }
+    }
+    /// The card first: it needs the screen it draws on.
+    pub fn close(mut self) {
+        self.out = None;
+        self.machine.close();
+    }
+    fn number(&mut self, kind: usize) -> u16 {
+        self.free[kind].pop().unwrap_or_else(|| {
+            self.last[kind] += 1;
+            self.last[kind]
+        })
+    }
+}
+
+pub(crate) fn open(
+    wish: Res<Wish>,
+    trial: Res<Trial>,
+    mut screen: NonSendMut<Screen>,
+    mut told: ResMut<Told>,
+    mut window: Query<&mut Window, With<PrimaryWindow>>,
+    mut exit: MessageWriter<AppExit>,
+) {
+    let asked = window.single().map_or(Vec2::new(320.0, 200.0), |w| w.size());
+    let fits = asked.x <= 640.0 && asked.y <= 480.0;
+    let (width, height) = wish.0.size.unwrap_or(if fits { (asked.x as u16, asked.y as u16) } else { (320, 200) });
+    let title = window.single().map_or(String::new(), |w| w.title.clone());
+    let wanted = Wanted { title, width, height, card: wish.0.card, blind: trial.blind };
+    let opened = match screen.machine.open(&wanted) {
+        Ok(o) => o,
+        Err(e) => {
+            screen.machine.close();
+            eprintln!("No screen: {e}");
+            exit.write(AppExit::error());
+            return;
+        }
+    };
+    let (w, h) = (opened.width as i32, opened.height as i32);
+    screen.size = (opened.width, opened.height);
+    // A trial run looks the same everywhere.
+    screen.aspect = if trial.blind { 4.0 / 3.0 } else { opened.aspect };
+    screen.panel = Panel::new(w, h);
+    screen.out = Some(match opened.card {
+        Some(card) => Out::Card(card),
+        None => Out::Soft(Box::new(Turn::new(Soft::new(w, h)))),
+    });
+    told.screen = opened.name;
+    if let Ok(mut window) = window.single_mut() {
+        window.resolution.set_physical_resolution(w as u32, h as u32);
+        window.resolution.set_scale_factor_override(Some(w as f32 / asked.x.max(1.0)));
+    }
+}
+
+/// Tells the cameras how large the picture is, so that rays through it can be asked for.
+pub(crate) fn shape_cameras(screen: NonSend<Screen>, window: Query<&Window, With<PrimaryWindow>>, mut cameras: Query<(&mut Camera, &mut Projection)>) {
+    let Ok(window) = window.single() else { return };
+    let size = window.physical_size();
+    for (mut camera, mut projection) in &mut cameras {
+        let known = camera.computed.target_info.as_ref().is_some_and(|t| t.physical_size == size);
+        if known && !projection.is_changed() {
+            continue;
+        }
+        projection.bypass_change_detection().update(size.y as f32 * screen.aspect, size.y as f32);
+        camera.computed.target_info = Some(RenderTargetInfo { physical_size: size, scale_factor: window.scale_factor() });
+        camera.computed.clip_from_view = projection.get_clip_from_view();
+    }
+}
+
+fn bytes(c: impl Into<Srgba>) -> [u8; 3] {
+    c.into().to_u8_array_no_alpha()
+}
+/// A light's colour counts only for how bright it is.
+fn strength(c: Color) -> f32 {
+    let c = c.to_linear();
+    0.2126 * c.red + 0.7152 * c.green + 0.0722 * c.blue
+}
+fn place(t: &GlobalTransform) -> Place {
+    let a = t.affine();
+    Place { axes: [a.x_axis.into(), a.y_axis.into(), a.z_axis.into()], middle: a.translation.into() }
+}
+
+type Cameras<'w, 's> = Query<
+    'w,
+    's,
+    (&'static Camera, &'static Projection, &'static GlobalTransform, Option<&'static DistanceFog>, Option<&'static SkyAbove>, Option<&'static AmbientLight>, Option<&'static Exposure>),
+    With<Camera3d>,
+>;
+type Things<'w, 's> =
+    Query<'w, 's, (Entity, &'static Mesh3d, &'static MeshMaterial3d<StandardMaterial>, &'static GlobalTransform, &'static InheritedVisibility)>;
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn draw(
+    mut screen: NonSendMut<Screen>,
+    (wish, trial, clear, ambient): (Res<Wish>, Res<Trial>, Res<ClearColor>, Res<GlobalAmbientLight>),
+    mut told: ResMut<Told>,
+    window: Query<&Window, With<PrimaryWindow>>,
+    cameras: Cameras,
+    things: Things,
+    (suns, lamps): (Query<(&DirectionalLight, &GlobalTransform, &InheritedVisibility)>, Query<(&PointLight, &GlobalTransform, &InheritedVisibility)>),
+    boxes: Boxes,
+    (meshes, materials, images): (Res<Assets<Mesh>>, Res<Assets<StandardMaterial>>, Res<Assets<Image>>),
+    (mut meshed, mut painted, mut pictured): (MessageReader<AssetEvent<Mesh>>, MessageReader<AssetEvent<StandardMaterial>>, MessageReader<AssetEvent<Image>>),
+    mut exit: MessageWriter<AppExit>,
+) {
+    let begun = Instant::now();
+    let screen = &mut *screen;
+    let Some(mut out) = screen.out.take() else { return };
+    let keeps = matches!(out, Out::Card(_));
+    let gl: &mut dyn Gl = match &mut out {
+        Out::Soft(s) => &mut **s,
+        Out::Card(c) => &mut **c,
+    };
+    // What has changed is made anew when it is next seen.
+    for event in meshed.read() {
+        if let AssetEvent::Modified { id } | AssetEvent::Removed { id } = event {
+            for (number, ..) in screen.meshes.remove(id).into_iter().flatten() {
+                gl.mesh(number, None);
+                screen.free[0].push(number);
+            }
+        }
+    }
+    for event in painted.read() {
+        if let AssetEvent::Modified { id } | AssetEvent::Removed { id } = event {
+            screen.looks.remove(id);
+        }
+    }
+    for event in pictured.read() {
+        if let AssetEvent::Modified { id } | AssetEvent::Removed { id } | AssetEvent::Added { id } = event {
+            let gone: Vec<_> = screen.textures.keys().filter(|k| k.0 == *id).copied().collect();
+            for key in gone {
+                if let Some(number) = screen.textures.remove(&key).filter(|n| *n > 0) {
+                    gl.texture(number, None);
+                    screen.free[1].push(number);
+                }
+                screen.looks.clear();
+            }
+        }
+    }
+
+    let camera = cameras.iter().filter(|c| c.0.is_active).max_by_key(|c| c.0.order);
+    let mut order: Vec<(f32, Entity, u16, Place, Paint)> = Vec::new();
+    let mut late = Vec::new();
+    if let Some((camera, projection, at, fog, above, own_ambient, exposure)) = camera {
+        let level = match (fog, camera.clear_color) {
+            (Some(f), _) => bytes(f.color),
+            (_, ClearColorConfig::Custom(c)) => bytes(c),
+            _ => bytes(clear.0),
+        };
+        let sky = Sky { level, above: above.map_or(level, |a| bytes(a.0)) };
+        let ends = fog.map(|f| f.falloff.ends());
+        let (half_y, near, far) = match projection {
+            Projection::Perspective(p) => (bevy::math::ops::tan(p.fov / 2.0), p.near, p.far),
+            // As good as from very far away; nothing of ours is drawn without perspective.
+            other => (0.41421356, 0.2, other.far()),
+        };
+        let far = ends.map_or(far, |e| e.1.min(far));
+        let eye = Eye { place: place(&GlobalTransform::from(at.compute_transform().with_scale(Vec3::ONE))), half: [half_y * screen.aspect, half_y], near: near.max(0.2), far };
+        // Bevy's physical units, as its camera would see them on a white wall.
+        let film = 1.0 / (bevy::math::ops::exp2(exposure.map_or(Exposure::default().ev100, |e| e.ev100)) * 1.2);
+        let (colour, brightness) = own_ambient.map_or((ambient.color, ambient.brightness), |a| (a.color, a.brightness));
+        let pi = std::f32::consts::PI;
+        let lights = Lights {
+            ambient: strength(colour) * brightness * film,
+            suns: suns.iter().filter(|s| s.2.get()).map(|(s, at, _)| (at.back().to_array(), strength(s.color) * s.illuminance * film / pi)).collect(),
+            lamps: (lamps.iter().filter(|l| l.2.get()))
+                .map(|(l, at, _)| Lamp { at: at.translation().into(), strength: strength(l.color) * l.intensity * film / (4.0 * pi * pi), reach: l.range })
+                .collect(),
+        };
+        let fog = fog.zip(ends).map(|(f, (start, end))| Fog { colour: bytes(f.color), start, end });
+        gl.begin(&eye, &lights, &sky, fog.as_ref());
+
+        let from = at.translation();
+        for (id, mesh, material, at, visible) in &things {
+            if !visible.get() {
+                continue;
+            }
+            let look = match screen.looks.get(&material.id()) {
+                Some(l) => *l,
+                None => {
+                    let Some(m) = materials.get(material.id()) else { continue };
+                    let look = look(m, screen, gl, &images);
+                    screen.looks.insert(material.id(), look);
+                    look
+                }
+            };
+            if !screen.meshes.contains_key(&mesh.id()) {
+                let Some(m) = meshes.get(mesh.id()) else { continue };
+                let mut parts = Vec::new();
+                for part in convert::mesh(m).unwrap_or_default() {
+                    let number = screen.number(0);
+                    let all = || part.places.iter().map(|p| Vec3::from(*p));
+                    let (low, high) = all().fold((Vec3::MAX, Vec3::MIN), |(l, h), p| (l.min(p), h.max(p)));
+                    let middle = (low + high) / 2.0;
+                    let radius = all().map(|p| p.distance_squared(middle)).fold(0.0, f32::max).sqrt();
+                    gl.mesh(number, Some(&part));
+                    parts.push((number, middle, radius));
+                }
+                screen.meshes.insert(mesh.id(), parts);
+            }
+            let there = place(at);
+            for &(number, middle, radius) in &screen.meshes[&mesh.id()] {
+                // Large things, such as the ground, count from their middle too: whatever stands on them is nearer.
+                let away = at.affine().transform_point3(middle).distance_squared(from) + if radius > 50.0 { 1e9 } else { 0.0 };
+                if look.clear { &mut late } else { &mut order }.push((away, id, number, there, look.paint));
+            }
+        }
+    } else {
+        // No camera: nothing but the texts.
+        let still = Place { axes: [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], middle: [0.0; 3] };
+        let plain = bytes(clear.0);
+        gl.begin(&Eye { place: still, half: [1.0; 2], near: 0.2, far: 1.0 }, &Lights::default(), &Sky { level: plain, above: plain }, None);
+    }
+    order.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+    late.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+    let mut lain = HashMap::new();
+    for (_, id, mesh, place, paint) in order.into_iter().chain(late) {
+        let mut still = 0;
+        if keeps {
+            let now = Lain { mesh, place, paint };
+            still = match screen.lain.get(&(id, mesh)) {
+                Some((was, number)) if *was == now && *number > 0 => *number,
+                Some((was, _)) if *was == now => {
+                    screen.stills += 1;
+                    screen.stills
+                }
+                _ => 0,
+            };
+            lain.insert((id, mesh), (now, still));
+        }
+        gl.draw(mesh, &place, &paint, still);
+    }
+    screen.lain = lain;
+    let dot = window.single().map_or(1.0, |w| w.scale_factor());
+    screen.ui.paint(&mut screen.panel, &boxes, dot);
+    ui::lay(gl, &mut screen.panel);
+
+    told.frames += 1;
+    let last = trial.frames.is_some_and(|n| told.frames >= n);
+    if last {
+        told.counts = gl.told();
+        let pixels = gl.read();
+        told.checksum = pixels.as_deref().map(checksum);
+        if let (Some(file), Some(pixels)) = (&trial.picture, &pixels)
+            && let Err(e) = std::fs::write(file, bmp(screen.size.0 as usize, pixels))
+        {
+            eprintln!("{file}: {e}");
+        }
+        exit.write(AppExit::Success);
+    }
+    gl.end();
+    let drawn = Instant::now();
+    if let Out::Soft(s) = &out {
+        let new = s.fill.palettes != screen.palette;
+        screen.palette = s.fill.palettes;
+        screen.machine.show(&Picture { pixels: &s.fill.pixels, palette: s.fill.colours(), new_palette: new, wait: wish.0.wait });
+    }
+    screen.out = Some(out);
+    // The first picture carries all the loading, so time begins after it.
+    if told.begun.is_none() {
+        told.begun = Some(Instant::now());
+    } else {
+        told.draw += drawn - begun;
+        told.show += drawn.elapsed();
+    }
+}
+
+fn look(m: &StandardMaterial, screen: &mut Screen, gl: &mut dyn Gl, images: &Assets<Image>) -> Look {
+    let see_through = !matches!(m.alpha_mode, AlphaMode::Opaque | AlphaMode::Mask(_));
+    let holes = match m.alpha_mode {
+        AlphaMode::Opaque => None,
+        AlphaMode::Mask(least) => Some(least),
+        _ => Some(0.5),
+    };
+    let mut texture = 0;
+    if let Some(image) = &m.base_color_texture {
+        let key = (image.id(), holes.map(|h| (h * 255.0) as u8));
+        texture = match screen.textures.get(&key) {
+            Some(&number) => number,
+            None => {
+                let number = match images.get(image.id()).and_then(|i| convert::texture(i, holes)) {
+                    Some(t) => {
+                        let number = screen.number(1);
+                        gl.texture(number, Some(&t));
+                        number
+                    }
+                    // Not loaded yet: it is asked for again when it comes.
+                    None => 0,
+                };
+                screen.textures.insert(key, number);
+                number
+            }
+        };
+    }
+    let own = m.base_color.to_linear();
+    let shines = m.emissive.red.max(m.emissive.green).max(m.emissive.blue) > 0.0;
+    let shine = LinearRgba::rgb(own.red.max(m.emissive.red).min(1.0), own.green.max(m.emissive.green).min(1.0), own.blue.max(m.emissive.blue).min(1.0));
+    let cover = if see_through { (m.base_color.alpha() * 255.0 + 0.5) as u8 } else { 255 };
+    let paint = Paint {
+        colour: if shines { bytes(shine) } else { bytes(m.base_color) },
+        texture,
+        bright: m.unlit || shines,
+        both_sides: m.double_sided || m.cull_mode.is_none(),
+        cover,
+        fog: m.fog_enabled,
+    };
+    Look { paint, clear: cover < 255 }
+}
+
+/// 24 bits a pixel, the bottom row first.
+fn bmp(width: usize, pixels: &[u16]) -> Vec<u8> {
+    let (row, height) = ((width * 3).next_multiple_of(4), pixels.len() / width);
+    let words = [(54 + row * height) as u32, 0, 54, 40, width as u32, height as u32, 1 | 24 << 16, 0, (row * height) as u32, 2835, 2835, 0, 0];
+    let mut file = b"BM".to_vec();
+    file.extend(words.iter().flat_map(|w| w.to_le_bytes()));
+    for line in pixels.chunks_exact(width).rev() {
+        let start = file.len();
+        file.extend(line.iter().flat_map(|&p| [p << 3 | p >> 2 & 7, p >> 3 & 0xFC | p >> 9 & 3, p >> 8 & 0xF8 | p >> 13].map(|c| c as u8)));
+        file.resize(start + row, 0);
+    }
+    file
+}
+
+/// FNV-1a over the picture's 5-6-5, the upper byte of each pixel first.
+fn checksum(picture: &[u16]) -> u32 {
+    picture.iter().flat_map(|p| [p >> 8, p & 255]).fold(0x811C_9DC5, |h, b| (h ^ b as u32).wrapping_mul(0x0100_0193))
+}

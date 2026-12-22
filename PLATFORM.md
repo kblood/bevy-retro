@@ -1,16 +1,19 @@
 # What a machine has to bring
 
 A game uses Bevy and the crate `bevy-retro`, and nothing of any machine. A back end is one crate that fills the trait
-[`Machine`](crates/platform/src/lib.rs); `bevy-retro` picks it by `target_os`.
+[`Machine`](crates/platform/src/lib.rs).
 
-| Target | Crate | Where | `target_os` |
-|---|---|---|---|
-| `pc` | `retro-pc` | here, `crates/pc` | everything else |
-| `dos` | `retro-dos` | `rust-dos/bevy/retro-dos` | `dos` |
-| `amiga` | `retro-amiga` | `rust-amiga/crates/retro-amiga` | `amigaos` |
+| Target | Where its crate is |
+|---|---|
+| `pc` | here, `crates/pc` |
+| `dos` | `rust-dos/bevy/retro-dos` |
+| `amiga` | `rust-amiga/crates/retro-amiga` |
 
-The three repositories lie side by side in one folder. A back end depends on `retro-platform` (and with it `retro-draw`) and
-exports one function:
+Every one of these packages is called **`retro-machine`**, version 0.1.x. `bevy-retro` depends on that name, and a `[patch.crates-io]`
+says where it is: the game's `Cargo.toml` names the one of the PC, and the build tool of another machine puts its own in its place with
+`--config 'patch.crates-io.retro-machine.path="..."'`. So nobody needs the repositories of machines they do not build for.
+
+A back end depends on `retro-platform` (and with it `retro-draw`) and exports one function, which does nothing to the machine yet:
 
     pub fn machine() -> Box<dyn retro_platform::Machine>
 

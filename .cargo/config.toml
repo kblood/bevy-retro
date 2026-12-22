@@ -1,0 +1,2 @@
+[alias]
+retro = "run --quiet --release --manifest-path tools/retro/Cargo.toml --"

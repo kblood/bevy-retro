@@ -20,6 +20,8 @@ pub struct Opened {
     pub height: u16,
     /// Pictures come from here instead of through `show`.
     pub card: Option<Box<dyn Gl>>,
+    /// How wide the picture is on the monitor, over how high: 4/3 for 320x200 as for 320x240.
+    pub aspect: f32,
     /// For the log: "VGA 320x200", "CyberGraphX 640x480".
     pub name: String,
 }

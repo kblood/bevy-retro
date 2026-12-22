@@ -1,0 +1,9 @@
+[package]
+name = "skiff"
+description = "Two minutes on a hover sled: a small 3D game for DOS, the Amiga and the PC"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bevy = { package = "bevy-retro", path = "../../crates/bevy-retro" }

@@ -1,0 +1,26 @@
+[package]
+name = "bevy-retro"
+description = "Bevy games for DOS, the Amiga and the PC: window, input, sound and drawing without a GPU"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["scene"]
+# `bsn!` and scenes made with it.
+scene = ["bevy/bevy_scene"]
+# Pictures from PNG files.
+png = ["bevy/png"]
+
+[dependencies]
+bevy = { version = "=0.20.1", default-features = false, features = [
+    "std", "bevy_color", "bevy_state", "keyboard", "mouse", "gamepad", "bevy_asset", "bevy_image", "bevy_mesh", "bevy_camera",
+    "bevy_light", "bevy_window", "bevy_material",
+] }
+# As in Bevy 0.20.
+wgpu-types = { version = "30", default-features = false }
+retro-draw.workspace = true
+retro-platform.workspace = true
+# The back end. Not on crates.io: a game's `[patch.crates-io]` names the one of the PC, and `retro build` puts that of another
+# machine in its place.
+retro-machine = "0.1"

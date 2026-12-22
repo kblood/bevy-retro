@@ -1,0 +1,12 @@
+# Stands in for the real `async-io`, of which `bevy_asset` wants only `Timer`. The real one waits on sockets through crates that
+# know neither DOS nor AmigaOS. A game takes it with
+#
+#   [patch.crates-io]
+#   async-io = { path = "<bevy-retro>/crates/async-io" }
+[package]
+name = "async-io"
+description = "Only `Timer` of the crate of the same name, for systems without sockets"
+version = "2.7.0"
+edition.workspace = true
+license.workspace = true
+publish = false
