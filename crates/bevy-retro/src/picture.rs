@@ -16,6 +16,7 @@ use retro_draw::{
     gl::{Camera as Eye, Fog, Gl, Lamp, Lights, Paint, Place, Sky},
     panel::Panel,
     soft::Soft,
+    tape::Tape,
     turn::Turn,
 };
 use retro_platform::{Machine, Picture, Wanted};
@@ -27,6 +28,8 @@ pub(crate) struct Wish(pub RetroPlugin);
 enum Out {
     Soft(Box<Turn<Soft>>),
     Card(Box<dyn Gl>),
+    /// Only in a trial run without a screen.
+    Tape(Box<Tape>),
 }
 
 /// A mesh as the renderer has it: its number, middle and radius. Large ones have several.
@@ -126,6 +129,7 @@ pub(crate) fn open(
     screen.panel = Panel::new(w, h);
     screen.out = Some(match opened.card {
         Some(card) => Out::Card(card),
+        None if trial.blind && trial.tape.is_some() => Out::Tape(Box::new(Tape::new(Box::new(Turn::new(Soft::new(w, h)))))),
         None => Out::Soft(Box::new(Turn::new(Soft::new(w, h)))),
     });
     trial.log(&format!("screen {}", opened.name));
@@ -194,6 +198,7 @@ pub(crate) fn draw(
     let gl: &mut dyn Gl = match &mut out {
         Out::Soft(s) => &mut **s,
         Out::Card(c) => &mut **c,
+        Out::Tape(t) => &mut **t,
     };
     // What has changed is made anew when it is next seen.
     for event in meshed.read() {
@@ -333,6 +338,11 @@ pub(crate) fn draw(
         exit.write(AppExit::Success);
     }
     gl.end();
+    if let (true, Out::Tape(t), Some(file)) = (last, &out, &trial.tape)
+        && let Err(e) = std::fs::write(file, t.bytes())
+    {
+        eprintln!("{file}: {e}");
+    }
     if told.begun.is_none() {
         trial.log("first picture drawn");
     }

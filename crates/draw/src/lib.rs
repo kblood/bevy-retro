@@ -14,4 +14,5 @@ pub mod num;
 pub mod palette;
 pub mod panel;
 pub mod soft;
+pub mod tape;
 pub mod turn;

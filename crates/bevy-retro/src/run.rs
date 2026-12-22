@@ -37,6 +37,7 @@ impl PluginGroup for DefaultPlugins {
 /// | `--bench 200` | end after so many pictures, in steps of 1/20 second, and say how long they took |
 /// | `--frames 30 --check` | the same without screen, keyboard and sound, and say the checksum of the last one |
 /// | `--picture FILE.BMP` | with one of the last two: keep the last picture |
+/// | `--tape FILE` | with `--check`: keep everything that was drawn, for `retro_draw::tape` |
 /// | `--log FILE.TXT` | add a line to this file at each step: started, screen, first picture drawn and shown, results, ended |
 #[derive(Clone, Debug)]
 pub struct RetroPlugin {
@@ -62,6 +63,8 @@ pub struct Trial {
     pub blind: bool,
     /// Where the last one is written to.
     pub picture: Option<String>,
+    /// Where all that was drawn is written to.
+    pub tape: Option<String>,
     /// The file for [`Trial::log`], and when the program began.
     log: Option<(String, Instant)>,
 }
@@ -107,6 +110,7 @@ impl Plugin for RetroPlugin {
                 "--bench" | "--frames" => trial.frames = words.next().and_then(|n| n.parse().ok()),
                 "--check" => trial.blind = true,
                 "--picture" => trial.picture = words.next(),
+                "--tape" => trial.tape = words.next(),
                 "--log" => trial.log = words.next().map(|file| (file, Instant::now())),
                 // For the game.
                 _ => {}
