@@ -11,6 +11,7 @@ use bevy::{
     time::TimeUpdateStrategy,
     transform::TransformSystems,
 };
+use std::io::Write as _;
 use std::time::{Duration, Instant};
 
 /// Bevy's own `DefaultPlugins` with everything that needs a GPU replaced by [`RetroPlugin`].
@@ -36,6 +37,7 @@ impl PluginGroup for DefaultPlugins {
 /// | `--bench 200` | end after so many pictures, in steps of 1/20 second, and say how long they took |
 /// | `--frames 30 --check` | the same without screen, keyboard and sound, and say the checksum of the last one |
 /// | `--picture FILE.BMP` | with one of the last two: keep the last picture |
+/// | `--log FILE.TXT` | add a line to this file at each step: started, screen, first picture drawn and shown, results, ended |
 #[derive(Clone, Debug)]
 pub struct RetroPlugin {
     /// Dots of the screen. `None`: those of the window if it is no larger than 640x480, or else 320x200.
@@ -60,6 +62,20 @@ pub struct Trial {
     pub blind: bool,
     /// Where the last one is written to.
     pub picture: Option<String>,
+    /// The file for [`Trial::log`], and when the program began.
+    log: Option<(String, Instant)>,
+}
+
+impl Trial {
+    /// Adds a line to the file of `--log`, if there is one, with the milliseconds since the start. The file is closed each time:
+    /// if the machine hangs after that, the line is on its disk.
+    pub fn log(&self, line: &str) {
+        let Some((file, begun)) = &self.log else { return };
+        let written = std::fs::OpenOptions::new().create(true).append(true).open(file);
+        if let Err(e) = written.and_then(|mut f| writeln!(f, "{} ms {line}", begun.elapsed().as_millis())) {
+            eprintln!("{file}: {e}");
+        }
+    }
 }
 
 /// How long things took, and how many pictures there were.
@@ -91,6 +107,7 @@ impl Plugin for RetroPlugin {
                 "--bench" | "--frames" => trial.frames = words.next().and_then(|n| n.parse().ok()),
                 "--check" => trial.blind = true,
                 "--picture" => trial.picture = words.next(),
+                "--log" => trial.log = words.next().map(|file| (file, Instant::now())),
                 // For the game.
                 _ => {}
             }
@@ -98,6 +115,7 @@ impl Plugin for RetroPlugin {
         if trial.frames.is_some() {
             app.insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(50)));
         }
+        trial.log("started");
         app.insert_resource(trial)
             .insert_resource(picture::Wish(plugin))
             .init_resource::<Told>()
@@ -158,22 +176,27 @@ fn run(mut app: App) -> AppExit {
     }
     let (told, trial) = (app.world().resource::<Told>(), app.world().resource::<Trial>());
     if trial.frames.is_some() {
-        println!("screen={}", told.screen);
-        println!("pictures={}", told.frames);
+        let say = |line: String| {
+            println!("{line}");
+            trial.log(&line);
+        };
+        say(format!("screen={}", told.screen));
+        say(format!("pictures={}", told.frames));
         for (name, count) in &told.counts {
-            println!("last_{name}={count}");
+            say(format!("last_{name}={count}"));
         }
         if let (false, Some(begun)) = (trial.blind, told.begun) {
             // The first picture is not counted: it carries all the loading.
             let all = begun.elapsed().as_secs_f32().max(0.001);
             let each = |d: Duration| d.as_secs_f32() * 1000.0 / told.frames.max(1) as f32;
-            println!("fps={:.2}", told.frames.saturating_sub(1) as f32 / all);
-            println!("ms_draw={:.1}", each(told.draw));
-            println!("ms_show={:.1}", each(told.show));
+            say(format!("fps={:.2}", told.frames.saturating_sub(1) as f32 / all));
+            say(format!("ms_draw={:.1}", each(told.draw)));
+            say(format!("ms_show={:.1}", each(told.show)));
         }
         if let Some(sum) = told.checksum {
-            println!("last_picture={sum:08x}");
+            say(format!("last_picture={sum:08x}"));
         }
     }
+    trial.log("ended");
     exit
 }

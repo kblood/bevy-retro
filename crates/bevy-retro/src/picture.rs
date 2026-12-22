@@ -108,11 +108,13 @@ pub(crate) fn open(
     let (width, height) = wish.0.size.unwrap_or(if fits { (asked.x as u16, asked.y as u16) } else { (320, 200) });
     let title = window.single().map_or(String::new(), |w| w.title.clone());
     let wanted = Wanted { title, width, height, card: wish.0.card, blind: trial.blind };
+    trial.log("opening the screen");
     let opened = match screen.machine.open(&wanted) {
         Ok(o) => o,
         Err(e) => {
             screen.machine.close();
             eprintln!("No screen: {e}");
+            trial.log(&format!("no screen: {e}"));
             exit.write(AppExit::error());
             return;
         }
@@ -126,6 +128,7 @@ pub(crate) fn open(
         Some(card) => Out::Card(card),
         None => Out::Soft(Box::new(Turn::new(Soft::new(w, h)))),
     });
+    trial.log(&format!("screen {}", opened.name));
     told.screen = opened.name;
     if let Ok(mut window) = window.single_mut() {
         window.resolution.set_physical_resolution(w as u32, h as u32);
@@ -330,6 +333,9 @@ pub(crate) fn draw(
         exit.write(AppExit::Success);
     }
     gl.end();
+    if told.begun.is_none() {
+        trial.log("first picture drawn");
+    }
     let drawn = Instant::now();
     if let Out::Soft(s) = &out {
         let new = s.fill.palettes != screen.palette;
@@ -339,6 +345,7 @@ pub(crate) fn draw(
     screen.out = Some(out);
     // The first picture carries all the loading, so time begins after it.
     if told.begun.is_none() {
+        trial.log("first picture shown");
         told.begun = Some(Instant::now());
     } else {
         told.draw += drawn - begun;

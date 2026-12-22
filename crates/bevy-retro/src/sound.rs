@@ -32,7 +32,7 @@ impl Sound {
     }
 }
 
-pub(crate) fn advance(time: Res<Time>, mut sound: ResMut<Sound>, mut screen: NonSendMut<crate::picture::Screen>) {
+pub(crate) fn advance(time: Res<Time>, trial: Res<crate::Trial>, mut sound: ResMut<Sound>, mut screen: NonSendMut<crate::picture::Screen>) {
     let Sound { beeps, held, sent } = &mut *sound;
     for voice in 0..VOICES as usize {
         let mut now = held[voice];
@@ -49,7 +49,8 @@ pub(crate) fn advance(time: Res<Time>, mut sound: ResMut<Sound>, mut screen: Non
                 beeps[voice] = None;
             }
         }
-        if now != sent[voice] {
+        // Trials are silent.
+        if now != sent[voice] && trial.frames.is_none() {
             sent[voice] = now;
             screen.machine.tone(voice as u8, now);
         }

@@ -133,6 +133,7 @@ Every game knows these words, after its name:
 | `--bench 200` | end after 200 pictures, silently, and say how fast they were |
 | `--frames 30 --check` | end after 30, without screen, keyboard and sound; prints a checksum, which is the same on every machine if the game is |
 | `--picture FILE.BMP` | with one of the last two: keep the last picture |
+| `--log FILE.TXT` | add a line to this file at each step, with the time: started, screen, first picture drawn and shown, results, ended. If the machine hangs, its last line tells where |
 
 A **3D card** is used if it speaks Glide 2.x and its driver `GLIDE2X.OVL`, which comes with the card, lies beside the program or on the
 `PATH`. Without one the processor draws.
