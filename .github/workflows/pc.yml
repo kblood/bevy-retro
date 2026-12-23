@@ -37,3 +37,8 @@ jobs:
           games/skiff/retro/pc/bin/skiff --frames 40 --check | tee pictures.txt
           tr -d '\r' < pictures.txt | grep -x last_picture=ca6cd820
           grep -q "^bevy_ecs 0.20.1: MIT OR Apache-2.0" games/skiff/retro/pc/bin/LICENCES.TXT
+      # Neither the runner's home nor its work folder: on another PC they would tell a person's name.
+      - name: No folder of the builder in it
+        run: |
+          test -s games/skiff/retro/pc/bin/skiff.exe
+          if grep -aoE 'runneradmin|[A-Za-z]:[\\/]+(a|Users)[\\/][^[:cntrl:]]{0,60}' games/skiff/retro/pc/bin/skiff.exe | sort | uniq -c | sort -rn | head -5 | sed 's/^/::error::/' | grep .; then exit 1; fi

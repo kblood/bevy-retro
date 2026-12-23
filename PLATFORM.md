@@ -66,7 +66,8 @@ names it to cargo with `--config resolver.lockfile-path="<folder>/Cargo.lock"`. 
 standard library as well, which then gets the newest version of each crate it needs, and they may not compile: pin those versions.
 
 It has to leave the finished program there with whatever it needs beside it (assets, a DPMI host), print one line for each file, and
-end with 0 only if all is there. Before that, `retro` has put `LICENCES.TXT` into the folder for the result: the notices of all crates in the
+end with 0 only if all is there. No folder of the builder may be in the program, because Rust puts the names of source files into it and
+they often hold a person's name: see `tools/retro/src/names.rs` for how the PC does it. Before all that, `retro` has put `LICENCES.TXT` into the folder for the result: the notices of all crates in the
 program, for which it reads the repository's `crates/retro-<machine>` and the first `targets/*.json`. It stays there, and goes onto a disk image
 too. `--cpu NAME` picks a processor; each repository says which names it knows.
 

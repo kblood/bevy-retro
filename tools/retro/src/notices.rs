@@ -68,6 +68,12 @@ fn read(line: &str) -> Option<Crate> {
     Some(Crate { name, version, folder, licence: licence.replace('/', " OR ").replace("  ", " "), repository })
 }
 
+/// The folders of the crates that have one of their own, and their names.
+pub fn local(tree: &str) -> Vec<(PathBuf, String)> {
+    let all: BTreeSet<_> = tree.lines().filter_map(read).filter_map(|c| Some((c.folder?, c.name))).collect();
+    all.into_iter().collect()
+}
+
 /// Same words, same text, however the lines are broken.
 fn words(text: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ").to_lowercase()

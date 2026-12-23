@@ -113,6 +113,10 @@ What lies in `retro/dos` belongs together:
 | `LICENCES.TXT` | the notices of all crates in the program, which have to go with it: see [LICENCES.md](LICENCES.md) |
 | `CWSDPMI.TXT` | a note that has to go with the program: it contains the DOS extender CWSDPMI by Charles W Sandmann |
 
+The program does not tell where you built it: the folders in Rust's error messages are cut to short names such as `cargo\registry\…`, so your
+own name does not go along. `retro build` searches the finished program and says `NOTE:` if one of your folders is still in it, for example
+because a crate uses `env!("CARGO_MANIFEST_DIR")`. A plain `cargo build` does not do this.
+
 `--cpu` picks the processor:
 
 | | |

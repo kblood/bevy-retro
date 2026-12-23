@@ -1,5 +1,6 @@
 //! `retro build dos|amiga|pc`: the same words for every machine. What it takes to build for an old one is in that machine's own
 //! repository; PLATFORM.md says how it is asked.
+mod names;
 mod notices;
 
 use std::path::{Path, PathBuf};
@@ -31,7 +32,10 @@ fn done(c: &mut Command) -> Result<(), String> {
 
 /// A cargo without the settings of the one that may have started us.
 fn cargo() -> Command {
-    let mut c = Command::new("cargo");
+    plain("cargo")
+}
+fn plain(program: &str) -> Command {
+    let mut c = Command::new(program);
     ["CARGO", "RUSTC", "RUSTUP_TOOLCHAIN", "CARGO_MANIFEST_DIR"].iter().for_each(|name| _ = c.env_remove(name));
     c
 }
@@ -108,8 +112,11 @@ fn other(repo: &Path, machine: &str, folder: &Path) -> Result<notices::Machine, 
 }
 
 fn pc(folder: &Path, out: &Path, command: &str, for_game: &[String]) -> Result<(), String> {
+    let folders = names::folders(plain, folder)?;
     let in_folder = |words: &[&str]| {
         let mut c = cargo();
+        // The same flags each time, or `run` and `build` would compile Bevy in turn.
+        names::shorten(&mut c, &folders);
         c.current_dir(folder).args(words);
         c
     };
@@ -122,6 +129,9 @@ fn pc(folder: &Path, out: &Path, command: &str, for_game: &[String]) -> Result<(
     // cargo itself knows best where the program is.
     done(in_folder(&["install", "--quiet", "--force", "--no-track", "--path", ".", "--root"]).arg(out))?;
     println!("{}", out.join("bin").display());
+    for entry in std::fs::read_dir(out.join("bin")).map_err(|e| e.to_string())?.flatten().filter(|e| e.path().is_file()) {
+        names::check(&entry.path(), &folders)?;
+    }
     notices::write(cargo(), folder, &out.join("bin"), None)?;
     let assets = folder.join("assets");
     if assets.is_dir() {

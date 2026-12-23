@@ -45,6 +45,11 @@ jobs:
           exe=$PWD/games/skiff/retro/dos/SKIFF.EXE
           (cd ../rust-dos && cargo xtask run "$exe" --frames 40 --check) | tee log.txt
           tr -d '\r' < log.txt | grep -x last_picture=ca6cd820
+      # Neither the runner's home nor its work folder: on another PC they would tell a person's name.
+      - name: No folder of the builder in it
+        run: |
+          test -s games/skiff/retro/dos/SKIFF.EXE
+          if grep -aoE 'runneradmin|[A-Za-z]:[\\/]+(a|Users)[\\/][^[:cntrl:]]{0,60}' games/skiff/retro/dos/SKIFF.EXE | sort | uniq -c | sort -rn | head -5 | sed 's/^/::error::/' | grep .; then exit 1; fi
       - name: Its disk
         run: |
           trap 'tail -n 9 log.txt | sed "s/^/::error::/"' ERR
