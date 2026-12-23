@@ -1,19 +1,20 @@
 # How much an old machine can draw
 
-Measured on 2026-12-22 with the example game [Skiff](../games/skiff), which plays by itself in these runs. All times are of the software
+Measured on 2026-12-22 and 23 with the example game [Skiff](../games/skiff), which plays by itself in these runs. All times are of the software
 renderer, in milliseconds for one picture, on real MiSTer hardware. The first picture, which carries the loading, is not counted.
 
 | | pictures a second | drawing | copying to the screen | all else: Bevy, rules |
 |---|---|---|---|---|
 | TetriumDX (fast 486-class core), 320x200, VGA | **13.5** | 64 | 2.4 | 7 |
 | z486 (486 core), 320x200, VGA | **11.0** | 78 | 1.9 | 11 |
+| BigMig (Amiga core), 320x200, graphics card | **19.6** | 43 | 0.7 | 7 |
 | TetriumDX, 640x480 | 4.7 | 199 | 2.6 | 9 |
 | z486, 640x480 | 4.0 | 227 | 8.9 | 13 |
 
-320x200 is over 400 pictures (`--bench 400`), 640x480 over 100. From the start of the program to the first picture: 0.65 s and 0.81 s.
-Both cores ran the same `.EXE`, built for a Pentium. The Amiga core BigMig reached 15.1
-to 15.5 at 320x200 with the renderer as it was before; the PC cores had 10.2 and 8.7 then. Not measured: a real 486 or Pentium, a 3D card. A figure from an emulator on
-a PC says nothing about any of them.
+320x200 is over 400 pictures (`--bench 400`) on the PC cores and 200 on BigMig, 640x480 over 100. From the start of the program to the first
+picture: 0.65 s on TetriumDX and 0.81 s on z486. Both PC cores ran the same `.EXE`, built for a Pentium. An earlier, slower renderer had 10.2,
+8.7 and about 15.3 pictures a second at 320x200. Not measured: a real 486, Pentium or Amiga, a 3D card. A figure from an emulator on a PC says
+nothing about any of them.
 
 ## What that means for a game
 
