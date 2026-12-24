@@ -17,6 +17,7 @@ mod picture;
 pub mod render;
 mod run;
 pub mod sound;
+pub mod sprite;
 pub mod ui;
 /// Text is part of [`ui`] here.
 pub mod text {
@@ -32,6 +33,7 @@ pub mod prelude {
         DefaultPlugins, RetroPlugin, Trial,
         pbr::{AlphaMode, DistanceFog, FogFalloff, Material, MeshMaterial3d, SkyAbove, StandardMaterial},
         sound::{Beep, Sound, Wave},
+        sprite::{Sheet, Sprite3d, Sprites},
         ui::{
             AlignItems, BackgroundColor, Display, FlexDirection, FontSize, JustifyContent, Node, PositionType, Text, TextColor, TextFont, UiRect,
             Val, auto, percent, px, vh, vw,

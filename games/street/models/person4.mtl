@@ -1,0 +1,10 @@
+newmtl hair
+Kd 0.24 0.16 0.11
+newmtl paint
+Kd 1 1 1
+newmtl shoe
+Kd 0.13 0.11 0.1
+newmtl skin
+Kd 0.87 0.68 0.55
+newmtl trousers
+Kd 0.23 0.27 0.4

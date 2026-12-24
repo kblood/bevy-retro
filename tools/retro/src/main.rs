@@ -1,5 +1,6 @@
 //! `retro build dos|amiga|pc`: the same words for every machine. What it takes to build for an old one is in that machine's own
 //! repository; PLATFORM.md says how it is asked.
+mod bake;
 mod names;
 mod notices;
 
@@ -10,6 +11,7 @@ const USAGE: &str = "usage: retro <command> dos|amiga|pc [folder of the game] [-
   retro build  the finished program and what belongs beside it, into <folder of the game>/retro/<machine>
   retro test   the same, and then thirty pictures without window or sound
   retro run    pc only: builds and starts the game; what follows -- is for the game
+  retro bake   makes a sheet of pictures of a model, for Sprite3d; `retro bake` alone says more
 --disk (dos only) makes a hard disk image too, which starts by itself.
 The folder is the one you are in if you name none. rust-dos and rust-amiga are looked for beside bevy-retro, or where
 RETRO_DOS and RETRO_AMIGA say.";
@@ -41,6 +43,9 @@ fn plain(program: &str) -> Command {
 }
 
 fn go(words: &[String]) -> Result<(), String> {
+    if words.first().is_some_and(|w| w == "bake") {
+        return bake::go(&words[1..]);
+    }
     let (ours, for_game) = words.split_at(words.iter().position(|w| w == "--").unwrap_or(words.len()));
     let (command, machine) = match ours {
         [c, m, ..] if ["build", "test", "run"].contains(&c.as_str()) => (c.as_str(), m.as_str()),

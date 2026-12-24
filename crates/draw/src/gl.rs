@@ -1,5 +1,6 @@
 //! What a 3D card, or a library on it, has to do. Numbers come in as `f32`; a machine without floating point takes their bits.
-use alloc::vec::Vec;
+use crate::sprite::Sheet;
+use alloc::{sync::Arc, vec::Vec};
 
 /// Up to 65,535 corners; a mesh with more is split before it gets here.
 #[derive(Clone, Debug, Default)]
@@ -102,6 +103,23 @@ pub struct Paint {
     pub fog: bool,
 }
 
+/// A thing drawn as one of the pictures of its sheet.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Sprite {
+    pub sheet: u16,
+    /// Where its origin is, which stands on the ground.
+    pub at: [f32; 3],
+    /// Where its front looks to: x and z, of any length.
+    pub ahead: [f32; 2],
+    pub size: f32,
+    pub step: u16,
+    /// Of the inks that are paint.
+    pub colour: [u8; 3],
+    pub fog: bool,
+    /// It hangs before the eye, in front of everything, as a windscreen does: `at` and `ahead` mean nothing.
+    pub fixed: bool,
+}
+
 pub trait Gl {
     /// Keeps a texture under a number from 1 on, instead of the one that was there. `None` forgets it.
     fn texture(&mut self, id: u16, texture: Option<&Texture>);
@@ -113,6 +131,12 @@ pub trait Gl {
     /// [`crate::light`], which is never more than 1. `still` is 0, or a number that has stood for the same mesh, place and paint in
     /// every picture so far: what was worked out for it holds as long as the lights do.
     fn draw(&mut self, mesh: u16, place: &Place, paint: &Paint, still: u32);
+    /// Keeps a sheet under a number from 1 on, or forgets it. `false`: this one does not draw sprites; the caller then draws meshes.
+    fn sheet(&mut self, _id: u16, _sheet: Option<&Arc<Sheet>>) -> bool {
+        false
+    }
+    /// Among the solid things, in the same order.
+    fn sprite(&mut self, _sprite: &Sprite) {}
     /// Lays a tile of 64 x 64 dots over the picture, its upper left corner at a pixel; it may hang over the right and the lower
     /// edge. 4-4-4-4: red highest, cover lowest. `pixels` is there when tile `id` is new or has changed. Tiles have their own
     /// numbers, apart from the textures'. Only more tiles follow.

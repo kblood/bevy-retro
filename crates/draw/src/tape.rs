@@ -1,6 +1,6 @@
 //! Everything a game tells its renderer, kept as numbers: to draw the same pictures again on another machine, without the game.
-use crate::gl::*;
-use alloc::{boxed::Box, vec, vec::Vec};
+use crate::{gl::*, sprite::Sheet};
+use alloc::{boxed::Box, sync::Arc, vec, vec::Vec};
 
 const TEXTURE: u32 = 1;
 const MESH: u32 = 2;
@@ -8,6 +8,8 @@ const BEGIN: u32 = 3;
 const DRAW: u32 = 4;
 const FLAT: u32 = 5;
 const END: u32 = 6;
+const SHEET: u32 = 7;
+const SPRITE: u32 = 8;
 
 /// Passes everything on and keeps it.
 pub struct Tape {
@@ -86,6 +88,17 @@ impl Gl for Tape {
         self.words.extend([DRAW, mesh as u32 | (paint.texture as u32) << 16, packed(paint.colour, paint.cover), flags, still]);
         self.place(place);
         self.to.draw(mesh, place, paint, still);
+    }
+    fn sheet(&mut self, id: u16, sheet: Option<&Arc<Sheet>>) -> bool {
+        let file = sheet.map(|s| s.write()).unwrap_or_default();
+        self.words.extend([SHEET, id as u32, file.len() as u32]);
+        self.words.extend(file.chunks(4).map(|c| u32::from_le_bytes(core::array::from_fn(|i| *c.get(i).unwrap_or(&0)))));
+        self.to.sheet(id, sheet)
+    }
+    fn sprite(&mut self, s: &Sprite) {
+        self.words.extend([SPRITE, s.sheet as u32 | (s.step as u32) << 16, packed(s.colour, s.fog as u8 | (s.fixed as u8) << 1)]);
+        self.floats(&[s.at[0], s.at[1], s.at[2], s.ahead[0], s.ahead[1], s.size]);
+        self.to.sprite(s);
     }
     fn flat(&mut self, id: u16, x: i32, y: i32, pixels: Option<&[u16]>) {
         self.words.extend([FLAT, id as u32, x as u32, y as u32]);
@@ -206,6 +219,22 @@ impl<'a> Player<'a> {
                     let pixels = self.shorts();
                     if let Some(to) = to.as_mut().filter(|_| draw || !pixels.is_empty()) {
                         to.flat(id, x, y, (!pixels.is_empty()).then_some(&pixels));
+                    }
+                }
+                SHEET => {
+                    let (id, long) = (self.word() as u16, self.word() as usize);
+                    let mut file: Vec<u8> = (0..long.div_ceil(4)).flat_map(|_| self.word().to_le_bytes()).collect();
+                    file.truncate(long);
+                    if let Some(to) = &mut to {
+                        to.sheet(id, Sheet::read(&file).map(Arc::new).as_ref());
+                    }
+                }
+                SPRITE => {
+                    let (which, [r, g, b, flags]) = (self.word(), self.colour());
+                    let (at, ahead, [size]) = (self.floats(), self.floats(), self.floats());
+                    let s = Sprite { sheet: which as u16, at, ahead, size, step: (which >> 16) as u16, colour: [r, g, b], fog: flags & 1 != 0, fixed: flags & 2 != 0 };
+                    if let Some(to) = to.as_mut().filter(|_| draw) {
+                        to.sprite(&s);
                     }
                 }
                 END => return true,

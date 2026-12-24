@@ -84,6 +84,31 @@ pub fn over(a: u64, b: u32) -> u32 {
     if (a >> 32) as u32 >= b { u32::MAX } else { (a / b as u64) as u32 }
 }
 
+/// The angle from `ahead` to the left, 65536 for a whole turn, right to a quarter of a degree.
+pub fn angle(left: i32, ahead: i32) -> u16 {
+    let (a, b) = (left.unsigned_abs(), ahead.unsigned_abs());
+    let (low, high) = (a.min(b), a.max(b));
+    if high == 0 {
+        return 0;
+    }
+    let r = over((low as u64) << 16, high).min(1 << 16);
+    // The arc tangent up to an eighth of a turn.
+    let eighth = (r >> 3) + ((r as u64 * (65536 - r as u64) >> 16) * 2848 >> 16) as u32;
+    let quarter = if a > b { 16384 - eighth } else { eighth };
+    let half = if ahead < 0 { 32768 - quarter } else { quarter };
+    (if left < 0 { half.wrapping_neg() } else { half }) as u16
+}
+
+#[test]
+fn angles() {
+    for i in 0..720 {
+        let a = i as f64 / 720.0 * core::f64::consts::TAU;
+        let got = angle((a.sin() * 1e6) as i32, (a.cos() * 1e6) as i32);
+        let wrong = got.wrapping_sub((i as f64 / 720.0 * 65536.0) as u16) as i16;
+        assert!(wrong.abs() < 48, "{i} {wrong}");
+    }
+}
+
 /// The whole part of the third root.
 pub fn cube_root(v: u64) -> u32 {
     let mut root = 0u64;

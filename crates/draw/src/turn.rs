@@ -1,6 +1,6 @@
 //! Turns, lights and cuts meshes for whatever can fill polygons.
-use crate::{gl::*, light, num::*};
-use alloc::vec::Vec;
+use crate::{gl::*, light, num::*, sprite::{Level, Sheet}};
+use alloc::{sync::Arc, vec::Vec};
 
 /// A corner on the screen.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -33,6 +33,25 @@ pub struct Haze {
     pub end: Fx,
 }
 
+/// A picture of a sheet and where it goes. Its rows and columns stay straight.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Stamp {
+    pub sheet: u16,
+    pub frame: u32,
+    /// Left and right change places.
+    pub over: bool,
+    /// Its foot in sixteenths of a pixel; it may be outside the picture.
+    pub foot: [i32; 2],
+    /// Pixels to a texel, across and down, and texels to a pixel.
+    pub pixels: [Fx; 2],
+    pub texels: [Fx; 2],
+    /// Depth as in [`Point::near`]: down to the foot this one, and in each row below it so much more.
+    pub near: i32,
+    pub fall: i32,
+    pub colour: [u8; 3],
+    pub fog: bool,
+}
+
 /// Something that fills polygons on a screen.
 pub trait Fill {
     fn size(&self) -> (i32, i32);
@@ -41,6 +60,11 @@ pub trait Fill {
     fn begin(&mut self, near: Fx, sky: &mut dyn FnMut(i32) -> [u8; 3], haze: Option<&Haze>);
     /// Flat, convex, 3 to 10 corners, either way round. Depth decides what is seen; of equals the later one.
     fn polygon(&mut self, corners: &[Point], style: &Style);
+    /// As [`Gl::sheet`].
+    fn sheet(&mut self, _id: u16, _sheet: Option<&Arc<Sheet>>) -> bool {
+        false
+    }
+    fn stamp(&mut self, _stamp: &Stamp) {}
     fn flat(&mut self, id: u16, x: i32, y: i32, pixels: Option<&[u16]>);
     fn end(&mut self);
     fn read(&mut self) -> Option<Vec<u16>> {
@@ -93,6 +117,7 @@ pub struct Work {
     /// Faces too small to meet the middle of a pixel.
     pub tiny: u32,
     pub polygons: u32,
+    pub sprites: u32,
 }
 
 pub struct Turn<F> {
@@ -112,6 +137,11 @@ pub struct Turn<F> {
     far: Fx,
     /// The mesh at hand is mirrored.
     mirrored: bool,
+    sheets: Vec<Option<Arc<Sheet>>>,
+    /// Pixels to a metre that is one metre ahead, across and down.
+    focal: [Fx; 2],
+    /// The row in which the ground would end, in sixteenths of a pixel.
+    horizon: i64,
 }
 
 impl<F: Fill> Turn<F> {
@@ -130,6 +160,9 @@ impl<F: Fill> Turn<F> {
             near: ONE,
             far: ONE,
             mirrored: false,
+            sheets: Vec::new(),
+            focal: [ONE; 2],
+            horizon: 0,
         }
     }
 
@@ -155,6 +188,20 @@ impl<F: Fill> Turn<F> {
         let (half_x, half_y) = (width as i64 * 8, height as i64 * 8);
         (half_x as i32 + pixel(x, half_x), half_y as i32 - pixel(y, half_y), near)
     }
+}
+
+/// `near` over the distance, 2.30.
+fn over_near(near: Fx, away: Fx) -> i32 {
+    over((near as u64) << 30, away.max(near) as u32).min(1 << 30) as i32
+}
+
+/// Pixels to a texel and texels to a pixel, for a picture made `made` metres away with `own` texels to a metre and seen `away` metres off.
+fn scale(focal: [Fx; 2], own: [Fx; 2], made: Fx, away: Fx, size: Fx) -> ([Fx; 2], [Fx; 2]) {
+    let pixels = core::array::from_fn(|i| {
+        let here = (focal[i] as i64 * made as i64 >> 16) * size as i64 >> 16;
+        ((here << 16) / (own[i] as i64 * away as i64 >> 16).max(1)).clamp(256, 1 << 24) as i32
+    });
+    (pixels, pixels.map(|p: i32| over(1 << 32, p as u32) as i32))
 }
 
 fn cut(all: &mut [Cut; 10], count: usize, edge: usize, near: Fx) -> usize {
@@ -232,6 +279,11 @@ impl<F: Fill> Gl for Turn<F> {
         self.slack = half.map(|h| ((((1u64 << 40) + h as u64 * h as u64).isqrt() << 20) / h as u64) as i32);
         self.near = fixed(camera.near, 16).max(ONE / 64);
         self.far = fixed(camera.far, 16);
+        let (wide, high) = self.fill.size();
+        self.focal = [(wide, half[0]), (high, half[1])].map(|(size, half)| (((size as i64) << 35) / half as i64).min(i32::MAX as i64) as i32);
+        // A ray level with the ground climbs as much as the camera looks down.
+        let level = -((self.axes[2][1] as i64) << 20) / (up[1] as i64).max(UNIT as i64 / 64);
+        self.horizon = high as i64 * 8 - (level * self.focal[1] as i64 >> 32);
         // The sky's colour in a row follows from how steeply the ray through its middle climbs.
         let (_, height) = self.fill.size();
         let (climb, step) = (self.axes[2][1], mul_dir(up[1], half[1]) as i64);
@@ -253,6 +305,77 @@ impl<F: Fill> Gl for Turn<F> {
         self.meshes[mesh as usize] = Some(m);
     }
 
+    fn sheet(&mut self, id: u16, sheet: Option<&Arc<Sheet>>) -> bool {
+        let i = id as usize;
+        if self.sheets.len() <= i {
+            self.sheets.resize_with(i + 1, || None);
+        }
+        self.sheets[i] = sheet.cloned();
+        self.fill.sheet(id, sheet)
+    }
+
+    fn sprite(&mut self, s: &Sprite) {
+        let Some(sheet) = self.sheets.get(s.sheet as usize).and_then(Option::as_ref) else { return };
+        let size = fixed(s.size, 16).max(1);
+        let first = |l: &Level| (fixed(l.away, 16).max(1), l.focal.map(|f| fixed(f, 16).max(1)));
+        let stamp = if s.fixed {
+            let Some(level) = sheet.views.first().and_then(|v| v.levels.first()) else { return };
+            let (width, height) = self.fill.size();
+            let (frame, over) = sheet.frame(level, 0, s.step);
+            let (_, own) = first(level);
+            let (pixels, texels) = scale(self.focal, own, ONE, ONE, size);
+            Stamp { sheet: s.sheet, frame, over, foot: [width * 8, height * 8], pixels, texels, near: (1 << 30) - 1, fall: 0, colour: s.colour, fog: false }
+        } else {
+            let from = metres(s.at);
+            let from: [Fx; 3] = core::array::from_fn(|i| from[i].saturating_sub(self.eye[i]));
+            let away = dot(self.axes[2], from);
+            let radius = mul(fixed(sheet.radius, 16), size);
+            if away < self.near || away.saturating_sub(radius) > self.far {
+                self.work.outside += 1;
+                return;
+            }
+            // The view from the most similar height, counted in the thing's own metres.
+            let above = ((-(from[1] as i64)) << 16) / size as i64;
+            let Some(view) = sheet.views.iter().min_by_key(|v| (above - fixed(v.height, 16) as i64).abs()) else { return };
+            let Some(level) = view.levels.first() else { return };
+            // The level in which it is about as large as it has to be: below and above the root of two neighbours' product.
+            let (_, own) = first(level);
+            let wanted = (away as i64 * own[1] as i64 / self.focal[1] as i64) << 16;
+            let wanted = (wanted / size as i64).min(i32::MAX as i64);
+            let further = view.levels.windows(2).take_while(|w| wanted * wanted > fixed(w[0].away, 16) as i64 * fixed(w[1].away, 16) as i64).count();
+            let level = &view.levels[further];
+            let (made, own) = first(level);
+            let (pixels, texels) = scale(self.focal, own, made, away, size);
+            // Its foot on the screen.
+            let one = over(1 << 46, away as u32) as i64;
+            let (right, up) = (dot(self.axes[0], from) as i64, dot(self.axes[1], from) as i64);
+            let (width, height) = self.fill.size();
+            // Metres by 1/metres (2.30) by pixels (16.16), to sixteenths.
+            let on = |v: i64, focal: Fx| ((v * one >> 24) * focal as i64 >> 34).clamp(-(1 << 24), 1 << 24) as i32;
+            let foot = [width * 8 + on(right, self.focal[0]), height * 8 - on(up, self.focal[1])];
+            let radius = (radius as i64 * one >> 24) * self.focal[0] as i64 >> 34;
+            if foot[0] as i64 + radius < 0 || foot[0] as i64 - radius > width as i64 * 16 {
+                self.work.outside += 1;
+                return;
+            }
+            // From the way one looks at it to the way it looks.
+            let (x, z) = (from[0] as i64 >> 8, from[2] as i64 >> 8);
+            let [ahead_x, ahead_z] = s.ahead.map(|v| fixed(v, 12) as i64);
+            let short = |v: i64| (v >> 4).clamp(-(i32::MAX as i64), i32::MAX as i64) as i32;
+            let turned = angle(short(z * ahead_x - x * ahead_z), short(x * ahead_x + z * ahead_z));
+            let turn = (turned as u32 * sheet.turns as u32 + 32768 >> 16) as u16;
+            let (frame, over) = sheet.frame(level, turn, s.step);
+            // A little nearer than it is, so that the ground under it does not come through.
+            let near = over_near(self.near, away);
+            let near = near.saturating_add(near >> 6).min((1 << 30) - 1);
+            let below = foot[1] as i64 - self.horizon;
+            let fall = if below > 16 { (near as i64 * 16 / below).min(1 << 26) as i32 } else { 0 };
+            Stamp { sheet: s.sheet, frame, over, foot, pixels, texels, near, fall, colour: s.colour, fog: s.fog }
+        };
+        self.work.sprites += 1;
+        self.fill.stamp(&stamp);
+    }
+
     fn flat(&mut self, id: u16, x: i32, y: i32, pixels: Option<&[u16]>) {
         self.fill.flat(id, x, y, pixels);
     }
@@ -272,6 +395,7 @@ impl<F: Fill> Gl for Turn<F> {
             ("faces_cut", w.cut),
             ("faces_tiny", w.tiny),
             ("polygons", w.polygons),
+            ("sprites", w.sprites),
         ];
         all.extend(self.fill.told());
         all

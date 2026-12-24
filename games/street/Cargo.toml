@@ -1,0 +1,9 @@
+[package]
+name = "street"
+description = "A street with cars, people and trees, as full 3D or as pictures drawn beforehand: a trial of Sprite3d"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bevy = { package = "bevy-retro", path = "../../crates/bevy-retro" }

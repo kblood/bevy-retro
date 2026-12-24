@@ -3,6 +3,7 @@ use crate::{
     convert,
     pbr::{AlphaMode, DistanceFog, MeshMaterial3d, SkyAbove, StandardMaterial},
     run::{RetroPlugin, Told, Trial},
+    sprite::{Sheet, Sprite3d, Sprites},
     ui::{self, Boxes, NewBox, Ui},
 };
 use bevy::{
@@ -13,7 +14,7 @@ use bevy::{
     window::PrimaryWindow,
 };
 use retro_draw::{
-    gl::{Camera as Eye, Fog, Gl, Lamp, Lights, Paint, Place, Sky},
+    gl::{Camera as Eye, Fog, Gl, Lamp, Lights, Paint, Place, Sky, Sprite},
     panel::Panel,
     soft::Soft,
     tape::Tape,
@@ -66,6 +67,11 @@ impl View {
         beyond(self.near - ahead) || beyond(ahead - self.far) || self.sides.iter().any(|s| beyond(-s.dot(to)))
     }
 }
+/// What is to be drawn, sorted by how far it is.
+enum Thing {
+    Mesh(u16, Place, Paint),
+    Sprite(Sprite),
+}
 #[derive(Clone, Copy, PartialEq)]
 struct Lain {
     mesh: u16,
@@ -86,9 +92,11 @@ pub(crate) struct Screen {
     /// A look has gone, so all things are asked for theirs again, seen or not: the palette is better made once than twice.
     asks: bool,
     textures: HashMap<(AssetId<Image>, Option<u8>), u16>,
-    /// Numbers that are free again.
-    free: [Vec<u16>; 2],
-    last: [u16; 2],
+    /// Number and radius. `None`: this renderer does not draw sprites.
+    sheets: HashMap<AssetId<Sheet>, Option<(u16, f32)>>,
+    /// Numbers of meshes, textures and sheets that are free again.
+    free: [Vec<u16>; 3],
+    last: [u16; 3],
     /// Only for cards: what lay where in the last picture, and the number it has if it has lain there before.
     lain: HashMap<(Entity, u16), (Lain, u32)>,
     stills: u32,
@@ -108,8 +116,9 @@ impl Screen {
             looks: default(),
             asks: true,
             textures: default(),
+            sheets: default(),
             free: default(),
-            last: [0; 2],
+            last: [0; 3],
             lain: default(),
             stills: 0,
         }
@@ -204,7 +213,13 @@ type Cameras<'w, 's> = Query<
     With<Camera3d>,
 >;
 type Things<'w, 's> =
-    Query<'w, 's, (Entity, &'static Mesh3d, Ref<'static, MeshMaterial3d<StandardMaterial>>, &'static GlobalTransform, &'static InheritedVisibility)>;
+    Query<'w, 's, (Entity, &'static Mesh3d, Ref<'static, MeshMaterial3d<StandardMaterial>>, &'static GlobalTransform, &'static InheritedVisibility, Has<Sprite3d>)>;
+type Pictures<'w, 's> = (
+    Res<'w, Sprites>,
+    Res<'w, Assets<Sheet>>,
+    MessageReader<'w, 's, AssetEvent<Sheet>>,
+    Query<'w, 's, (Entity, &'static Sprite3d, &'static GlobalTransform, &'static InheritedVisibility)>,
+);
 
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn draw(
@@ -214,6 +229,7 @@ pub(crate) fn draw(
     window: Query<&Window, With<PrimaryWindow>>,
     cameras: Cameras,
     things: Things,
+    (sprites, sheets, mut sheeted, sprited): Pictures,
     (suns, lamps): (Query<(&DirectionalLight, &GlobalTransform, &InheritedVisibility)>, Query<(&PointLight, &GlobalTransform, &InheritedVisibility)>),
     (boxes, new_boxes, mut gone_boxes): (Boxes, Query<(), NewBox>, RemovedComponents<ui::Node>),
     (meshes, materials, images): (Res<Assets<Mesh>>, Res<Assets<StandardMaterial>>, Res<Assets<Image>>),
@@ -239,6 +255,14 @@ pub(crate) fn draw(
             }
         }
     }
+    for event in sheeted.read() {
+        if let AssetEvent::Modified { id } | AssetEvent::Removed { id } = event
+            && let Some(Some((number, _))) = screen.sheets.remove(id)
+        {
+            gl.sheet(number, None);
+            screen.free[2].push(number);
+        }
+    }
     for event in painted.read() {
         if let AssetEvent::Modified { id } | AssetEvent::Removed { id } = event {
             screen.looks.remove(id);
@@ -260,7 +284,7 @@ pub(crate) fn draw(
     }
 
     let camera = cameras.iter().filter(|c| c.0.is_active).max_by_key(|c| c.0.order);
-    let mut order: Vec<(f32, Entity, u16, Place, Paint)> = Vec::new();
+    let mut order: Vec<(f32, Entity, Thing)> = Vec::new();
     let mut late = Vec::new();
     if let Some((camera, projection, at, fog, above, own_ambient, exposure)) = camera {
         let level = match (fog, camera.clear_color) {
@@ -292,9 +316,38 @@ pub(crate) fn draw(
         gl.begin(&eye, &lights, &sky, fog.as_ref());
 
         let view = View::new(&eye);
-        let asks = std::mem::take(&mut screen.asks);
-        for (id, mesh, material, at, visible) in &things {
+        // Whether pictures take the place of meshes shows with the first sheet that is there.
+        let mut pictures = false;
+        for (id, sprite, at, visible) in sprited.iter().filter(|_| sprites.0) {
+            let key = sprite.sheet.id();
+            if !screen.sheets.contains_key(&key) {
+                let Some(sheet) = sheets.get(key) else { continue };
+                let number = screen.number(2);
+                let known = gl.sheet(number, Some(&sheet.0)).then_some((number, sheet.0.radius));
+                if known.is_none() {
+                    screen.free[2].push(number);
+                }
+                screen.sheets.insert(key, known);
+            }
+            let Some((number, radius)) = screen.sheets[&key] else { break };
+            pictures = true;
             if !visible.get() {
+                continue;
+            }
+            told.things += 1;
+            let at = at.affine();
+            let (size, middle) = (at.y_axis.length(), Vec3::from(at.translation));
+            if !sprite.fixed && view.misses(middle, (radius * size).powi(2)) {
+                continue;
+            }
+            let ahead = [-at.z_axis.x, -at.z_axis.z];
+            let away = if sprite.fixed { -1.0 } else { middle.distance_squared(view.from) };
+            let sprite = Sprite { sheet: number, at: middle.into(), ahead, size, step: sprite.step, colour: bytes(sprite.paint), fog: true, fixed: sprite.fixed };
+            order.push((away, id, Thing::Sprite(sprite)));
+        }
+        let asks = std::mem::take(&mut screen.asks);
+        for (id, mesh, material, at, visible, sprited) in &things {
+            if !visible.get() || pictures && sprited {
                 continue;
             }
             let at = at.affine();
@@ -342,7 +395,7 @@ pub(crate) fn draw(
                 let &(number, middle, radius) = part;
                 // Large things, such as the ground, count from their middle too: whatever stands on them is nearer.
                 let away = place_of(middle).distance_squared(view.from) + if radius > 50.0 { 1e9 } else { 0.0 };
-                if look.clear { &mut late } else { &mut order }.push((away, id, number, there, look.paint));
+                if look.clear { &mut late } else { &mut order }.push((away, id, Thing::Mesh(number, there, look.paint)));
             }
         }
     } else {
@@ -354,7 +407,14 @@ pub(crate) fn draw(
     order.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
     late.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
     let mut lain = HashMap::new();
-    for (_, id, mesh, place, paint) in order.into_iter().chain(late) {
+    for (_, id, thing) in order.into_iter().chain(late) {
+        let (mesh, place, paint) = match thing {
+            Thing::Mesh(mesh, place, paint) => (mesh, place, paint),
+            Thing::Sprite(sprite) => {
+                gl.sprite(&sprite);
+                continue;
+            }
+        };
         let mut still = 0;
         if keeps {
             let now = Lain { mesh, place, paint };

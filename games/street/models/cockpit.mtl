@@ -1,0 +1,12 @@
+newmtl dash
+Kd 0.17 0.17 0.19
+newmtl dash2
+Kd 0.27 0.27 0.3
+newmtl dial
+Kd 0.86 0.89 0.85
+newmtl frame
+Kd 0.21 0.21 0.23
+newmtl paint
+Kd 1 1 1
+newmtl wheel
+Kd 0.1 0.1 0.11

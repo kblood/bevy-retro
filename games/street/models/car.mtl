@@ -1,0 +1,18 @@
+newmtl brake
+Kd 0.8 0.1 0.08
+newmtl glass
+Kd 0.2 0.27 0.34
+newmtl grille
+Kd 0.24 0.25 0.28
+newmtl hub
+Kd 0.62 0.64 0.67
+newmtl lamp
+Kd 1 0.97 0.82
+newmtl paint
+Kd 1 1 1
+newmtl plate
+Kd 0.92 0.92 0.86
+newmtl trim
+Kd 0.16 0.16 0.18
+newmtl tyre
+Kd 0.09 0.09 0.1

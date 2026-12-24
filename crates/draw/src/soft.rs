@@ -8,16 +8,17 @@ use crate::{
     light,
     num::*,
     palette::{Palette, Wanted},
-    turn::{Fill, Haze, Point, Style},
+    sprite::Sheet,
+    turn::{Fill, Haze, Point, Stamp, Style},
 };
-use alloc::{boxed::Box, collections::BTreeMap, vec, vec::Vec};
+use alloc::{boxed::Box, collections::BTreeMap, sync::Arc, vec, vec::Vec};
 
 /// Strengths of fog, the first of them none.
 const FOGS: usize = 16;
 /// Lights: 0 to 255 in steps of 8.
 const LIGHTS: usize = 32;
 /// Most colours a texture keeps.
-const INKS: usize = 64;
+const INKS: usize = crate::sprite::INKS;
 /// Pixels from one place where a texture is right to the next; twice as many where the distance hardly changes along a row.
 const PIECE: i32 = 16;
 
@@ -40,6 +41,15 @@ struct Dye {
     rows: Vec<u8>,
     /// One bit for each row that has been made.
     made: [u32; LIGHTS * FOGS / 32],
+}
+
+/// A sheet's colours with one paint, under every strength of fog.
+struct Tint {
+    sheet: u16,
+    colour: [u8; 3],
+    rows: Box<[[u8; INKS]; FOGS]>,
+    /// One bit for each that has been made.
+    made: u16,
 }
 
 /// Pixels of a row in a tile that lie next to each other: solid, or all of one see-through ink.
@@ -90,6 +100,10 @@ pub struct Soft {
     fogs: [i32; FOGS],
     tiles: BTreeMap<u16, Tile>,
     through: BTreeMap<u16, Box<[u16; 256]>>,
+    /// With how much of it has each ink, in 256ths.
+    sheets: Vec<Option<(Arc<Sheet>, Vec<u32>)>>,
+    tints: Vec<Tint>,
+    tinted: BTreeMap<([u8; 3], u16), u16>,
     /// Polygons and pixels written.
     pub count: [u32; 2],
 }
@@ -116,8 +130,15 @@ impl Soft {
             fogs: [0; FOGS],
             tiles: BTreeMap::new(),
             through: BTreeMap::new(),
+            sheets: Vec::new(),
+            tints: Vec::new(),
+            tinted: BTreeMap::new(),
             count: [0; 2],
         }
+    }
+    /// How near each pixel is; 0 where nothing was drawn.
+    pub fn depths(&self) -> &[u16] {
+        &self.depth
     }
     pub fn colours(&self) -> &[[u8; 3]; 256] {
         &self.palette.colours
@@ -144,6 +165,17 @@ impl Soft {
                     for part in fog.iter().flat_map(|_| [64, 128, 192]) {
                         wanted.add(mix(lit, fog.unwrap_or_default(), part), share);
                     }
+                }
+            }
+        }
+        for tint in &mut self.tints {
+            tint.made = 0;
+            let Some(Some((sheet, shares))) = self.sheets.get(tint.sheet as usize) else { continue };
+            for (i, (ink, share)) in sheet.inks.iter().zip(shares).enumerate() {
+                let colour = if i >= sheet.paint as usize { light::times(tint.colour, *ink) } else { *ink };
+                wanted.add(colour, share * 16);
+                for part in fog.iter().flat_map(|_| [64, 128, 192]) {
+                    wanted.add(mix(colour, fog.unwrap_or_default(), part), share * 4);
                 }
             }
         }
@@ -193,6 +225,29 @@ impl Soft {
                 *out = self.palette.nearest(mix(colour, haze, (fog * 256 / (FOGS - 1)) as u32));
             }
         }
+    }
+
+    /// The numbers of the palette for a sheet's inks.
+    fn tint(&mut self, id: u16, colour: [u8; 3], fog: usize) -> Option<[u8; INKS]> {
+        let (sheet, _) = self.sheets.get(id as usize)?.as_ref()?;
+        // Without paint all are the same.
+        let colour = if sheet.paint as usize >= sheet.inks.len() { [255; 3] } else { colour };
+        let next = self.tints.len();
+        let i = *self.tinted.entry((colour, id)).or_insert(next.min(u16::MAX as usize - 1) as u16) as usize;
+        if i == next {
+            self.tints.push(Tint { sheet: id, colour, rows: Box::new([[0; INKS]; FOGS]), made: 0 });
+            self.dirty = true;
+        }
+        let t = self.tints.get_mut(i)?;
+        if t.made >> fog & 1 == 0 {
+            t.made |= 1 << fog;
+            let haze = self.haze.map_or([0; 3], |h| h.colour);
+            for (i, (out, ink)) in t.rows[fog].iter_mut().zip(&sheet.inks).enumerate() {
+                let own = if i >= sheet.paint as usize { light::times(colour, *ink) } else { *ink };
+                *out = self.palette.nearest(mix(own, haze, (fog * 256 / (FOGS - 1)) as u32));
+            }
+        }
+        Some(t.rows[fog])
     }
 
     /// Which strength of fog there is at a distance.
@@ -467,6 +522,39 @@ fn plain<const DOOR: bool>(out: &mut [u8], depth: &mut [u16], ink: u8, mut z: i3
         }
     }
     count
+}
+
+/// Up to 32 pixels of a run of texels, whose depth is settled. `at` is 16.16 and stays inside the run.
+#[inline(never)]
+fn copy(out: &mut [u8], texels: &[u8], ink: &[u8; INKS], mut at: u32, step: u32, hidden: u32) {
+    let read = |at: u32| -> u8 {
+        debug_assert!(((at >> 16) as usize) < texels.len());
+        // SAFETY: `Soft::stamp` has checked the first and the last place, and the others lie between them.
+        let texel = unsafe { *texels.get_unchecked((at >> 16) as usize) };
+        debug_assert!((texel as usize) < INKS);
+        // SAFETY: `Soft::sheet` takes only sheets whose texels are numbers of inks.
+        unsafe { *ink.get_unchecked(texel as usize) }
+    };
+    if hidden == 0 {
+        let (fours, rest) = out.as_chunks_mut::<4>();
+        for four in fours {
+            for o in four {
+                *o = read(at);
+                at = apart(at.wrapping_add(step));
+            }
+        }
+        for o in rest {
+            *o = read(at);
+            at = at.wrapping_add(step);
+        }
+    } else {
+        for (i, o) in out.iter_mut().enumerate() {
+            if hidden >> i & 1 == 0 {
+                *o = read(at);
+            }
+            at = at.wrapping_add(step);
+        }
+    }
 }
 
 impl Fill for Soft {
@@ -778,6 +866,77 @@ impl Fill for Soft {
                 };
                 (z, uz, known) = (next_z, next_uz, Some(next));
                 mask = mask.rotate_right(long as u32 & 31);
+            }
+        }
+        self.count[1] += count;
+    }
+
+    fn sheet(&mut self, id: u16, sheet: Option<&Arc<Sheet>>) -> bool {
+        let i = id as usize;
+        if self.sheets.len() <= i {
+            self.sheets.resize_with(i + 1, || None);
+        }
+        let right = |s: &&Arc<Sheet>| s.inks.len() <= INKS && s.texels.iter().all(|&t| (t as usize) < s.inks.len());
+        self.sheets[i] = sheet.filter(right).map(|s| {
+            let mut shares = vec![0u32; s.inks.len()];
+            s.texels.iter().for_each(|&t| shares[t as usize] += 1);
+            let all = s.texels.len().max(1) as u64;
+            (s.clone(), shares.iter().map(|&n| (n as u64 * 256 / all).max(1) as u32).collect())
+        });
+        self.dirty = true;
+        true
+    }
+
+    fn stamp(&mut self, s: &Stamp) {
+        let fog = if s.fog && self.haze.is_some() { self.fog_at(s.near) } else { 0 };
+        let Some(ink) = self.tint(s.sheet, s.colour, fog) else { return };
+        let Some(Some((sheet, _))) = self.sheets.get(s.sheet as usize) else { return };
+        let Some(f) = sheet.frames.get(s.frame as usize) else { return };
+        let foot = f.foot.map(i64::from);
+        // From texels to sixteenths of a pixel, and the first pixel whose middle is not before that.
+        let place = |texel: i64, k: usize| (texel - foot[k]) * s.pixels[k] as i64 >> 12;
+        let pixel = |sixteenths: i64| (sixteenths + 7 >> 4) as i32;
+        // The texel under the middle of a pixel, 16.16.
+        let under = |pixel: i32, k: usize| (pixel as i64 * 16 + 8 - s.foot[k] as i64) * s.texels[k] as i64 >> 4;
+        let top = pixel(s.foot[1] as i64 + place(0, 1)).max(0);
+        let bottom = pixel(s.foot[1] as i64 + place(f.high as i64, 1)).min(self.height);
+        let mut count = 0;
+        for y in top..bottom {
+            let row = ((under(y, 1) >> 16) + foot[1]).clamp(0, f.high as i64 - 1) as usize;
+            let below = (y * 16 + 8 - s.foot[1]).max(0) as i64;
+            let near = (s.near as i64 + (s.fall as i64 * below >> 4)).min((1 << 30) - 1) as i32;
+            let start = (y * self.width) as usize;
+            let bounds = &sheet.rows[f.rows as usize + row..][..2];
+            for run in &sheet.runs[bounds[0] as usize..bounds[1] as usize] {
+                let (from, to) = (run.from as i64, run.to as i64);
+                let (x0, x1) = if s.over {
+                    (s.foot[0] as i64 - place(to, 0), s.foot[0] as i64 - place(from, 0))
+                } else {
+                    (s.foot[0] as i64 + place(from, 0), s.foot[0] as i64 + place(to, 0))
+                };
+                let (x0, mut x1) = (pixel(x0).max(0), pixel(x1).min(self.width));
+                if x0 >= x1 {
+                    continue;
+                }
+                // Within the run, whatever the rounding says.
+                let last = (to - from << 16) - 1;
+                let (mut at, step) = if s.over { (-under(x0, 0) - 1, -(s.texels[0] as i64)) } else { (under(x0, 0), s.texels[0] as i64) };
+                at = (at + (foot[0] - from << 16)).clamp(0, last);
+                while x1 > x0 + 1 && !(0..=last).contains(&(at + step * (x1 - 1 - x0) as i64)) {
+                    x1 -= 1;
+                }
+                let texels = &sheet.texels[run.at as usize..][..(to - from) as usize];
+                let out = &mut self.pixels[start + x0 as usize..start + x1 as usize];
+                let depth = &mut self.depth[start + x0 as usize..start + x1 as usize];
+                for (out, depth) in out.chunks_mut(32).zip(depth.chunks_mut(32)) {
+                    let long = out.len() as u32;
+                    let behind = hidden(depth, near, 0);
+                    if behind != u32::MAX >> (32 - long) {
+                        copy(out, texels, &ink, at as u32, step as u32, behind);
+                        count += long - behind.count_ones();
+                    }
+                    at += step * long as i64;
+                }
             }
         }
         self.count[1] += count;

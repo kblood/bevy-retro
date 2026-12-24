@@ -6,4 +6,7 @@ edition = "2024"
 license = "MIT OR Apache-2.0"
 publish = false
 
+[dependencies]
+retro-draw = { path = "../../crates/draw" }
+
 [workspace]
