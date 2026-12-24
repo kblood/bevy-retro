@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from math import sin, tau
-from PIL import Image, ImageDraw, ImageEnhance, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 from models import car, sheet, walker
 
 HERE = Path(__file__).resolve().parent
@@ -12,6 +12,8 @@ SCALES = (32, 26, 22)
 CAR_SIDES = (36, 30, 26)
 TRAFFIC_SIDES = (32, 26, 22)
 PERSON_SIDES = (14, 12, 10)
+TREE_SIDES = (18, 14, 12)
+LAMP_SIDES = (12, 10, 8)
 
 # Index zero is transparent in sprites. Keep the model and UI colours fixed.
 FIXED = [
@@ -60,8 +62,7 @@ def cross(asphalt, quadrant):
     side = image.width
     pen = ImageDraw.Draw(image)
     for k in range(side//5, side-2, max(4, side//5)):
-        pen.line((k, 2, k, 4), (168, 156, 125))
-        pen.line((2, k, 4, k), (168, 156, 125))
+        pen.polygon([(k, 4), (k+2, 4), (k+1, 1)], fill=(210, 197, 165))
     if quadrant & 1:
         image = image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
     if quadrant & 2:
@@ -69,17 +70,50 @@ def cross(asphalt, quadrant):
     return image
 
 
-def garden(grass):
-    image = grass.copy()
-    s = image.width
+def zebra(road_tile, half):
+    image = road_tile.copy()
+    side = image.width
     pen = ImageDraw.Draw(image)
-    for x, y, radius, colour in [
-        (.61, .65, .24, (49, 66, 49)), (.49, .48, .25, (60, 83, 53)),
-        (.39, .44, .15, (83, 109, 66)), (.57, .41, .15, (99, 125, 70)),
-        (.43, .30, .13, (112, 137, 77)), (.39, .27, .07, (144, 151, 88)),
-    ]:
-        pen.ellipse(tuple(round(t*s) for t in (x-radius, y-radius, x+radius, y+radius)), fill=colour)
+    rows = range(side//6, side, side//5)
+    for y in rows:
+        start = y if half == 0 else side-1-y
+        pen.rectangle((side*3//8, start, side*5//8, min(start+1, side-1)), fill=(238, 223, 186))
     return image
+
+
+def parking(paving, asphalt):
+    image = paving.copy()
+    s = image.width
+    box = (s//6, 0, s-s//6, s)
+    image.paste(asphalt.crop(box), box[:2])
+    pen = ImageDraw.Draw(image)
+    pen.rectangle((box[0], 1, box[2]-1, s-2), outline=(222, 207, 165))
+    return image
+
+
+def tree(side):
+    image = Image.new("P", (side, side))
+    pen = ImageDraw.Draw(image)
+    def oval(box, ink):
+        pen.ellipse(tuple(round(t * (side - 1)) for t in box), fill=ink)
+    oval((.19, .23, .98, .97), 6)
+    oval((.04, .03, .86, .86), 252)
+    oval((.09, .04, .78, .74), 253)
+    oval((.15, .12, .60, .59), 254)
+    oval((.32, .07, .58, .36), 255)
+    oval((.59, .25, .79, .53), 254)
+    return image.tobytes()
+
+
+def lamp(side):
+    image = Image.new("P", (side, side))
+    pen = ImageDraw.Draw(image)
+    mid = side//2
+    pen.line((mid, mid, side-2, side-2), fill=6)
+    pen.line((mid, mid+1, mid, 2), fill=2)
+    pen.rectangle((mid-1, 1, mid+1, 3), fill=2)
+    pen.point((mid, 2), fill=1)
+    return image.tobytes()
 
 
 def water(side):
@@ -108,7 +142,9 @@ def tiles(side):
     paving = resized(source("ground"), (side, side))
     asphalt = resized(source("asphalt"), (side, side))
     grass = resized(source("grass"), (side, side))
-    roof = resized(source("roof"), (side, side))
+    roof_source = source("roof").filter(ImageFilter.GaussianBlur(1.7))
+    roof = resized(roof_source, (side, side))
+    roof = Image.blend(roof, Image.new("RGB", roof.size, (170, 94, 65)), .48)
     wall = resized(source("wall"), (side, side))
     # Bright cornices and recessed windows repeat at facade scale.
     pen = ImageDraw.Draw(wall)
@@ -121,12 +157,20 @@ def tiles(side):
     cream = ImageEnhance.Color(roof).enhance(.27)
     cream = ImageEnhance.Brightness(cream).enhance(1.40)
     teal = ImageOps.colorize(ImageOps.grayscale(roof), (28, 54, 57), (131, 167, 146))
+    vent = roof.copy()
+    pen = ImageDraw.Draw(vent)
+    x, y = side//3, side//3
+    pen.rectangle((x+1, y+1, x+side//5, y+side//5), fill=(107, 67, 55))
+    pen.rectangle((x, y, x+side//6, y+side//6), fill=(224, 172, 115))
+    pen.line((x+1, y+1, x+side//6-1, y+1), (117, 92, 75))
+    north = road(asphalt, paving, "h", 0)
+    south = road(asphalt, paving, "h", 1)
     return {
-        "PAVING": paving, "ASPHALT": asphalt, "GRASS": grass, "GARDEN": garden(grass),
+        "PAVING": paving, "GRASS": grass, "PARKING": parking(paving, asphalt),
         "WATER": water(side), "QUAY": quay(paving), "ROOF": roof, "ROOF_CREAM": cream,
-        "ROOF_TEAL": teal, "WALL_X": wall_x, "WALL_Y": wall_y,
+        "ROOF_TEAL": teal, "ROOF_VENT": vent, "WALL_X": wall_x, "WALL_Y": wall_y,
         "ROAD_W": road(asphalt, paving, "v", 0), "ROAD_E": road(asphalt, paving, "v", 1),
-        "ROAD_N": road(asphalt, paving, "h", 0), "ROAD_S": road(asphalt, paving, "h", 1),
+        "ROAD_N": north, "ROAD_S": south, "ZEBRA_N": zebra(north, 0), "ZEBRA_S": zebra(south, 1),
         **{f"CROSS_{i}": cross(asphalt, i) for i in range(4)},
     }
 
@@ -142,7 +186,8 @@ def make_palette(images):
     mapper = Image.new("P", (1, 1))
     mapper.putpalette(list(colours + colours[-3:]*33))
     ramps = bytes(channel for ramp in PAINT for colour in ramp for channel in colour)
-    return mapper, b"\0\0\0" + colours + ramps + b"\0"*12
+    leaves = bytes((33, 73, 52, 48, 113, 62, 92, 152, 72, 152, 179, 87))
+    return mapper, b"\0\0\0" + colours + ramps + leaves
 
 
 def indexed(image, mapper, dither=False):
@@ -164,6 +209,8 @@ def main():
     (BAKED / "car.bin").write_bytes(sheet([car()], 64, CAR_SIDES, SCALES))
     (BAKED / "traffic.bin").write_bytes(sheet([car(compact=True)], 32, TRAFFIC_SIDES, SCALES))
     (BAKED / "walker.bin").write_bytes(sheet([walker(pose) for pose in range(5)], 16, PERSON_SIDES, SCALES))
+    (BAKED / "tree.bin").write_bytes(b"".join(tree(side) for side in TREE_SIDES))
+    (BAKED / "lamp.bin").write_bytes(b"".join(lamp(side) for side in LAMP_SIDES))
     index = "\n".join(f"pub const {key}: Tile = tile({n});" for n, key in enumerate(tile_sets[0]))
     (HERE.parent / "src" / "tile_index.rs").write_text("// Generated by art/bake.py.\n" + index + "\n", encoding="utf-8", newline="\n")
 

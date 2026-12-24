@@ -37,12 +37,17 @@ pub fn pictures(dir: &Path) -> io::Result<()> {
 
     let mut game = Game::new();
     game.near_quay();
-    for _ in 0..32 {
+    for _ in 0..20 {
         game.tick(Control { y: -1, ..Control::default() });
     }
     game.draw(&mut screen, true, Some(Zoom::Fast));
     ui::hud(screen.pixels_mut(), &game);
-    png::save(&dir.join("above-quay.png"), screen.pixels(), art::PALETTE)
+    png::save(&dir.join("above-quay.png"), screen.pixels(), art::PALETTE)?;
+
+    let mut game = Game::new();
+    game.crossing_view();
+    picture(&game, &mut screen);
+    png::save(&dir.join("above-crossing.png"), screen.pixels(), art::PALETTE)
 }
 
 fn input(frame: u32) -> Control {

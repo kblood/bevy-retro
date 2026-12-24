@@ -4,6 +4,7 @@ mod motion;
 mod play;
 mod png;
 mod town;
+mod traffic;
 mod trial;
 mod ui;
 

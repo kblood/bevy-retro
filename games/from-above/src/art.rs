@@ -39,9 +39,13 @@ const fn sheet(bytes: &'static [u8], sides: [usize; 3], directions: u8, poses: u
 const CAR_BYTES: &[u8] = include_bytes!("../art/baked/car.bin");
 const TRAFFIC_BYTES: &[u8] = include_bytes!("../art/baked/traffic.bin");
 const WALK_BYTES: &[u8] = include_bytes!("../art/baked/walker.bin");
+const TREE_BYTES: &[u8] = include_bytes!("../art/baked/tree.bin");
+const LAMP_BYTES: &[u8] = include_bytes!("../art/baked/lamp.bin");
 pub static CAR: Sheet = sheet(CAR_BYTES, [36, 30, 26], 64, 1);
 pub static TRAFFIC: Sheet = sheet(TRAFFIC_BYTES, [32, 26, 22], 32, 1);
 pub static WALKER: Sheet = sheet(WALK_BYTES, [14, 12, 10], 16, 5);
+pub static TREE: Sheet = sheet(TREE_BYTES, [18, 14, 12], 1, 1);
+pub static LAMP: Sheet = sheet(LAMP_BYTES, [12, 10, 8], 1, 1);
 
 const PORTRAIT: usize = 48 * 48;
 const SCREENS: &[u8] = include_bytes!("../art/baked/screens.bin");
@@ -54,5 +58,13 @@ pub static PALETTE: &[[u8; 3]; 256] = include_bytes!("../art/baked/palette.bin")
     .first_chunk::<256>()
     .unwrap();
 
-pub const BYTES: usize =
-    768 + TILES[0].len() + TILES[1].len() + TILES[2].len() + CAR_BYTES.len() + TRAFFIC_BYTES.len() + WALK_BYTES.len() + SCREENS.len();
+pub const BYTES: usize = 768
+    + TILES[0].len()
+    + TILES[1].len()
+    + TILES[2].len()
+    + CAR_BYTES.len()
+    + TRAFFIC_BYTES.len()
+    + WALK_BYTES.len()
+    + TREE_BYTES.len()
+    + LAMP_BYTES.len()
+    + SCREENS.len();

@@ -52,7 +52,7 @@ def car(compact=False):
 
 def walker(pose):
     # Idle plus four gait phases, with opposing arm and leg motion.
-    stride = (0, -.10, -.04, .10, .04)[pose]
+    stride = (0, -.16, -.06, .16, .06)[pose]
     model = []
     for side in (-1, 1):
         foot_y = stride * side
@@ -61,7 +61,7 @@ def walker(pose):
         model += box(side*.122, -foot_y*.77, .12, .060, .11, .13, PAINT)
         model += box(side*.122, -foot_y*.94-.039, .10, .052, .05, .06, SKIN)
     model += loft(chamfer(.18, .135, .12, .035),
-                  chamfer(.224, .155, .27, .036), PAINT)
+                  chamfer(.244, .175, .27, .036), PAINT[3], [PAINT] * 8)
     model += loft(chamfer(.126, .125, .266, .036, -.024),
                   chamfer(.142, .14, .337, .041, -.029), SKIN)
     model += loft(chamfer(.14, .135, .327, .039, -.012),
@@ -103,10 +103,12 @@ def raster(model, angle, pixels_per_tile, side):
         x, y, z = p
         return x*cos(angle) - y*sin(angle), x*sin(angle) + y*cos(angle), z
 
+    person = side < pixels_per_tile / 2
     for face, material in model:
         points = list(map(rotate, face))
         ink = shaded(material, points)
-        projected = [(half + x*pixels_per_tile, half + (y + z*.32)*pixels_per_tile, z - y*.32) for x, y, z in points]
+        scale = pixels_per_tile * (1.10 if person else 1)
+        projected = [(half + x*scale, half + (y + z*.32)*scale, z - y*.32) for x, y, z in points]
         a = projected[0]
         for b, c in zip(projected[1:], projected[2:]):
             area = edge(a, b, c[0], c[1])
@@ -123,6 +125,16 @@ def raster(model, angle, pixels_per_tile, side):
                     index = y*side+x
                     if depth > depths[index]:
                         pixels[index], depths[index] = ink, depth
+    if person:
+        # A one-pixel silhouette follows the actual projected mesh.
+        for i, depth in enumerate(depths):
+            if depth == float("-inf"):
+                continue
+            x, y = i % side, i // side
+            for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                a, b = x + dx, y + dy
+                if 0 <= a < side and 0 <= b < side and pixels[b*side+a] == 0:
+                    pixels[b*side+a] = INK
     return pixels
 
 

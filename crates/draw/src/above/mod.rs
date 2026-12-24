@@ -164,6 +164,17 @@ impl Renderer {
         self.pixels.capacity() + self.layers.capacity() * core::mem::size_of::<Layer>()
     }
 
+    /// Paint elevated props such as tree crowns over a finished scene.
+    pub fn overlay<'a>(&mut self, camera: Camera, sprites: impl IntoIterator<Item = Sprite<'a>>) {
+        let mut screen = Screen(&mut self.pixels);
+        for sprite in sprites {
+            let bounds = sprite.bounds(camera);
+            if bounds.visible() {
+                screen.sprite(bounds, sprite.sheet.frame(camera.zoom, sprite.heading, sprite.pose), sprite.paint);
+            }
+        }
+    }
+
     /// The ground callback receives signed tile coordinates, including outside the town.
     pub fn draw(&mut self, camera: Camera, ground: impl Fn(i32, i32) -> Tile, buildings: &[Building], sprites: &[Sprite<'_>], walls: bool) {
         let mut screen = Screen(&mut self.pixels);
@@ -184,13 +195,11 @@ impl Renderer {
             }
         }
         for (index, sprite) in sprites.iter().enumerate() {
-            let position = camera.project(sprite.at);
-            let side = sprite.sheet.sides[camera.zoom as usize] as i32;
-            let bounds = Rect::new(Point::new(position.x - side / 2, position.y - side / 2), side, side);
+            let bounds = sprite.bounds(camera);
             if bounds.visible() {
                 self.layers.push(Layer {
                     bounds,
-                    distance: distance(position),
+                    distance: distance(bounds.center()),
                     order: buildings.len() + index,
                 });
             }
@@ -206,6 +215,14 @@ impl Renderer {
                 screen.sprite(layer.bounds, frame, sprite.paint);
             }
         }
+    }
+}
+
+impl Sprite<'_> {
+    fn bounds(self, camera: Camera) -> Rect {
+        let at = camera.project(self.at);
+        let side = self.sheet.sides[camera.zoom as usize] as i32;
+        Rect::new(Point::new(at.x - side / 2, at.y - side / 2), side, side)
     }
 }
 

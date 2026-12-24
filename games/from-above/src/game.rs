@@ -1,8 +1,8 @@
-use crate::{art, motion::*, town};
+use crate::{art, motion::*, town, traffic};
 use retro_draw::above::{Camera, PAINTS, Point, Renderer, Sprite, TILE, Zoom};
 
-const TRAFFIC_COUNT: usize = 6;
-const WALKER_COUNT: usize = 8;
+const TRAFFIC_COUNT: usize = 7;
+const WALKER_COUNT: usize = 9;
 const EXIT_DISTANCE: i32 = 151;
 
 const fn at(x: i32, dx: i32, y: i32, dy: i32) -> Point {
@@ -11,8 +11,9 @@ const fn at(x: i32, dx: i32, y: i32, dy: i32) -> Point {
 
 static INNER: [Point; 4] = [at(6, 82, 6, 82), at(21, 174, 6, 82), at(21, 174, 13, 174), at(6, 82, 13, 174)];
 static OUTER: [Point; 4] = [at(22, 82, 5, 174), at(5, 174, 5, 174), at(5, 174, 14, 82), at(22, 82, 14, 82)];
+static MIDDLE: [Point; 4] = [at(6, 82, 6, 82), at(13, 174, 6, 82), at(13, 174, 13, 174), at(6, 82, 13, 174)];
 static PARK: [Point; 4] = [at(7, 126, 7, 116), at(12, 118, 7, 116), at(12, 118, 12, 117), at(7, 126, 12, 117)];
-static NORTH: [Point; 4] = [at(7, 119, 4, 188), at(12, 121, 4, 188), at(12, 121, 4, 78), at(7, 119, 4, 78)];
+static CROSSING: [Point; 4] = [at(7, 128, 4, 164), at(12, 128, 4, 164), at(12, 128, 7, 59), at(7, 128, 7, 59)];
 static EAST: [Point; 4] = [at(15, 127, 7, 119), at(20, 118, 7, 119), at(20, 118, 12, 115), at(15, 127, 12, 115)];
 static QUAY: [Point; 4] = [at(25, 68, 7, 108), at(25, 188, 7, 108), at(25, 188, 12, 116), at(25, 68, 12, 116)];
 
@@ -59,12 +60,14 @@ impl Game {
                 Follower::new(&OUTER, 0, 2140, 14, 2),
                 Follower::new(&OUTER, 1, 980, 14, 5),
                 Follower::new(&OUTER, 2, 2440, 14, 6),
+                Follower::new(&MIDDLE, 1, 565, 11, 5),
             ],
             walkers: [
                 Follower::new(&PARK, 0, 215, 4, 2),
                 Follower::new(&PARK, 0, 853, 5, 5),
                 Follower::new(&PARK, 3, 495, 4, 3),
-                Follower::new(&NORTH, 0, 680, 4, 3),
+                Follower::new(&CROSSING, 0, 630, 6, 3),
+                Follower::new(&CROSSING, 3, 224, 6, 1),
                 Follower::new(&EAST, 0, 530, 5, 1),
                 Follower::new(&EAST, 2, 720, 4, 4),
                 Follower::new(&QUAY, 1, 560, 5, 2),
@@ -150,7 +153,7 @@ impl Game {
         let mut next = self.car;
         next.heading = next.heading.wrapping_add(turn as u8);
         next.at = advance(next.at, next.heading, self.speed);
-        if self.car_free(next, None) {
+        if !self.zebra_yield(self.car, next) && self.car_free(next, None) {
             self.car = next;
         } else {
             self.speed = 0;
@@ -170,7 +173,7 @@ impl Game {
             } else {
                 disc.at.y = next.y;
             }
-            if disc.at != self.driver.at && self.person_free(disc, None) {
+            if disc.at != self.driver.at && !self.crossing_blocked(self.driver.at, disc.at) && self.person_free(disc, None) {
                 self.driver.at = disc.at;
                 self.walking = true;
             }
@@ -182,20 +185,46 @@ impl Game {
 
     fn move_town(&mut self) {
         for i in 0..self.traffic.len() {
-            let next = self.traffic[i].forward();
-            if self.car_free(next.body, Some(i)) {
+            let current = self.traffic[i];
+            let next = current.forward();
+            let others = self
+                .traffic
+                .iter()
+                .enumerate()
+                .filter(move |&(j, _)| i != j)
+                .map(|(_, car)| car.body)
+                .chain(core::iter::once(self.car));
+            if !self.zebra_yield(current.body, next.body)
+                && !traffic::junction_yield(current.body, next.body, others)
+                && self.car_free(next.body, Some(i))
+            {
                 self.traffic[i] = next;
             }
         }
         for i in 0..self.walkers.len() {
             let next = self.walkers[i].forward();
             let disc = next.body.person();
-            if (self.driving || !disc.meets(self.driver.person())) && self.person_free(disc, Some(i)) {
+            if (self.driving || !disc.meets(self.driver.person()))
+                && !self.crossing_blocked(self.walkers[i].body.at, disc.at)
+                && self.person_free(disc, Some(i))
+            {
                 self.walkers[i] = next;
             } else {
                 self.walkers[i].steps = 0;
             }
         }
+    }
+
+    fn zebra_yield(&self, from: Body, to: Body) -> bool {
+        traffic::zebras().any(|zebra| {
+            zebra.car(to)
+                && !zebra.car(from)
+                && ((!self.driving && zebra.pedestrian(self.driver.at)) || self.walkers.iter().any(|person| zebra.pedestrian(person.body.at)))
+        })
+    }
+
+    fn crossing_blocked(&self, from: Point, to: Point) -> bool {
+        traffic::zebras().any(|zebra| zebra.entering(from, to) && (zebra.car(self.car) || self.traffic.iter().any(|car| zebra.car(car.body))))
     }
 
     fn car_free(&self, body: Body, except: Option<usize>) -> bool {
@@ -206,6 +235,7 @@ impl Game {
                 || (!self.driving && disc.meets(self.driver.person()))
                 || self.walkers.iter().any(|walker| disc.meets(walker.body.person()))
         }) && (except.is_none() || !meets_car(self.car))
+            && !town::PARKED.iter().any(|&(car, _)| meets_car(car))
             && !self.traffic.iter().enumerate().any(|(i, car)| Some(i) != except && meets_car(car.body))
     }
 
@@ -213,6 +243,7 @@ impl Game {
         let meets_car = |body: Body| body.car().iter().any(|&tyre| disc.meets(tyre));
         !disc.hits_town()
             && !meets_car(self.car)
+            && !town::PARKED.iter().any(|&(car, _)| meets_car(car))
             && !self.traffic.iter().any(|car| meets_car(car.body))
             && !self
                 .walkers
@@ -229,8 +260,18 @@ impl Game {
             pose: 0,
             paint: self.paint,
         };
-        let mut sprites = [car; 2 + TRAFFIC_COUNT + WALKER_COUNT];
+        let mut sprites = [car; 2 + TRAFFIC_COUNT + WALKER_COUNT + town::PARKED.len()];
         let mut len = 1;
+        for (body, paint) in town::PARKED {
+            sprites[len] = Sprite {
+                at: body.at,
+                sheet: &art::TRAFFIC,
+                heading: body.heading,
+                pose: 0,
+                paint,
+            };
+            len += 1;
+        }
         for actor in &self.traffic {
             sprites[len] = Sprite {
                 at: actor.body.at,
@@ -268,6 +309,7 @@ impl Game {
             zoom: lens.unwrap_or(self.camera.zoom),
         };
         screen.draw(camera, town::ground, town::HOUSES, &sprites[..len], walls);
+        screen.overlay(camera, town::props());
     }
 
     /// Place the demo at another street along the same lane for repeatable comparison shots.
@@ -280,6 +322,16 @@ impl Game {
         self.car.at = at(10, 106, 6, 210);
         self.camera.at = self.car.at;
     }
+
+    pub fn crossing_view(&mut self) {
+        self.near_park();
+        self.traffic[0] = Follower::new(&INNER, 0, 1438, 11, 1);
+        self.walkers[3] = Follower::new(&CROSSING, 1, 400, 6, 3);
+        for _ in 0..5 {
+            self.move_town();
+        }
+        self.camera.at = at(12, 30, 6, 7);
+    }
 }
 
 fn gait(steps: u8, moving: bool) -> u8 {
@@ -289,6 +341,28 @@ fn gait(steps: u8, moving: bool) -> u8 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn occupied_zebra_stops_traffic_until_the_walker_reaches_the_pavement() {
+        let mut game = Game::new();
+        game.crossing_view();
+        let nose = game.traffic[0].body.at;
+        game.move_town();
+        assert_eq!(game.traffic[0].body.at, nose);
+        for _ in 0..45 {
+            game.move_town();
+        }
+        assert_ne!(game.traffic[0].body.at, nose);
+    }
+
+    #[test]
+    fn painted_parking_bays_have_solid_cars() {
+        let game = Game::new();
+        for (parked, _) in town::PARKED {
+            assert!(!game.car_free(parked, None));
+            assert!(!game.person_free(parked.person(), None));
+        }
+    }
 
     #[test]
     fn car_can_stop_exit_walk_and_reenter() {

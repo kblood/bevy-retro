@@ -39,12 +39,9 @@ pub fn hud(pixels: &mut [u8], game: &Game) {
         rect(pixels, 59 + 5 * i, 192, 3, 4, if lit { MINT } else { 6 });
     }
 
-    // North and an unobtrusive centre marker below the followed actor.
+    // The camera already centres the followed actor.
     rect(pixels, 300, 5, 14, 16, INK);
     text(pixels, 304, 9, "N", CREAM, 1);
-    let y = if game.driving() { 117 } else { 108 };
-    rect(pixels, 158, y, 5, 1, INK);
-    rect(pixels, 159, y, 3, 1, MINT);
 }
 
 fn picture(pixels: &mut [u8], x: usize, y: usize, from: &[u8]) {
