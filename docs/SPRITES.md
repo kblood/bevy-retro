@@ -93,16 +93,19 @@ when the game starts, for a machine with less memory.
 ### Time
 
 Pictures a second, measured on 2026-12-24 on real MiSTer hardware at 320x200, with the software renderer and each core at its normal speed. One
-run of 200 pictures for each figure; the first picture, which carries the loading, is not counted.
+run of 200 pictures for each figure; the first picture, which carries the loading, is not counted. The three cores on the right were timed with a clock that also counted the closing of the screen,
+so their figures are up to 2 % too low.
 
 | the same `STREET.EXE`, built for a 486 without FPU | ao486 (no FPU) | z486 | TetriumDX | z486fast23 |
 |---|---|---|---|---|
 | full 3D, behind the car | 2.9 | 5.2 | 6.4 | 6.9 |
-| **pictures**, behind the car | **4.7** | **9.1** | **10.4** | **11.5** |
+| **pictures**, behind the car | **4.8** | **9.1** | **10.4** | **11.5** |
 | pictures, as the driver | 5.1 | 9.8 | 11.3 | 12.5 |
-| pictures, `--coarse 2x1` | 5.9 | 11.2 | 13.0 | 14.2 |
+| pictures, `--coarse 2x1` | 6.0 | 11.2 | 13.0 | 14.2 |
 | pictures, `--weak` | 6.7 | 12.5 | 14.7 | 16.1 |
-| pictures, `--weak --coarse 2x2` | 9.1 | 16.2 | 19.4 | 21.2 |
+| pictures, `--weak --coarse 2x2` | 9.2 | 16.2 | 19.4 | 21.2 |
+| pictures, `--weak --plain` | 7.8 | | | |
+| pictures, `--weak --plain --coarse 2x2` | **10.3** | | | |
 
 So pictures make this street 1.6 to 1.8 times as fast. 16, 32 and 64 directions are equally fast (measured on ao486, with an earlier renderer);
 they differ in size and in how smoothly a car turns. We suggest 32.
@@ -112,21 +115,20 @@ and the game, hardly in the drawing.
 
 Where the milliseconds of one picture go, on ao486, behind the car:
 
-| | full 3D | pictures | `--weak` | `--weak --coarse 2x2` |
-|---|---|---|---|---|
-| begin the picture, fill the sky | 6 | 6 | 7 | 5 |
-| find what is in view | 20 | 15 | 14 | 14 |
-| ground and houses with a texture | 136 | 134 | 47 | 28 |
-| meshes of one colour | 154 | 0 | 26 | 17 |
-| pictures | 0 | 30 | 24 | 15 |
-| make the coarse pixels wide | 0 | 0 | 7 | 5 |
-| texts, copying to the screen | 3 | 3 | 3 | 3 |
-| Bevy and the game | 23 | 23 | 23 | 23 |
-| **together** | **342** | **211** | **150** | **110** |
+| | full 3D | pictures | `--weak` | `--weak --coarse 2x2` | the same with `--plain` |
+|---|---|---|---|---|---|
+| begin the picture, fill the sky | 6 | 6 | 7 | 5 | 5 |
+| find what is in view | 20 | 15 | 14 | 14 | 13 |
+| ground and houses with a texture | 136 | 134 | 47 | 28 | 0 |
+| meshes of one colour | 154 | 0 | 26 | 17 | 33 |
+| pictures | 0 | 30 | 24 | 15 | 16 |
+| make the coarse pixels wide | 0 | 0 | 7 | 5 | 5 |
+| texts, copying to the screen | 3 | 3 | 3 | 3 | 3 |
+| Bevy and the game | 22 | 22 | 22 | 22 | 22 |
+| **together** | **342** | **210** | **149** | **109** | **97** |
 
 Each number is rounded by itself.
 
 **10 pictures a second:** TetriumDX and z486fast23 reach them at full quality, z486 just misses them from behind the car and reaches them with any of the cheaper
-looks. **A plain ao486 does not reach them**, not even with pixels of 2x2 dots: it misses by about 10 ms. Next to go would be the textures of the
-houses, the largest part left. Walls of one colour would probably save about that much, but this is an estimate, not a measurement. After that
-only less Bevy and fewer things in the street are left.
+looks. **A plain ao486 reaches them only with everything as cheap as it goes**: pixels of 2x2 dots, a flat road, houses without windows and near fog.
+Then it has 10.3, on average over this one drive, so a fuller street can fall below. With windows it is 9.2.

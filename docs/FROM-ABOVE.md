@@ -54,4 +54,4 @@ cargo retro build amiga games/from-above --cpu 68020
 
 On DOS, from the output directory, run `ABOVE.EXE --bench 1200` for the renderer figure. Run `ABOVE.EXE` for keyboard play. On Amiga, run the emitted program with `--bench 1200` from the Shell. AGA can show the full indexed palette. The kit's Amiga backend maps colours to the display depth on older chipsets.
 
-The goal is at least 10 pictures per second on a 486-class machine. The first version reached 67 pictures/s on a MiSTer ao486 in the DOS lane's run. Hardware timing for this revision and an Amiga run are pending.
+The goal is at least 10 pictures per second on a 486-class machine. On a MiSTer ao486 this version reaches 62 pictures/s over `--bench 1200`: 16.1 ms for each, 14.6 of them drawing. The first version had 67. Copying the picture to the screen is not in these figures; [Street](SPRITES.md#time) needs 2.3 ms for it there, which would leave about 54. An Amiga run is pending.
