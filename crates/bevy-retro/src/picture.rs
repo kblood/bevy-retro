@@ -13,7 +13,7 @@ use bevy::{
     prelude::*,
     window::PrimaryWindow,
 };
-use bevy::math::Affine3A;
+use bevy::{ecs::entity::EntityHashMap, math::Affine3A};
 use retro_draw::{
     num::{dot, fixed, longest, metres},
     gl::{Camera as Eye, Fog, Gl, Lamp, Lights, Paint, Place, Sky, Sprite},
@@ -38,9 +38,7 @@ enum Out {
 /// A mesh as the renderer has it. Large ones have several.
 struct Part {
     number: u16,
-    middle: Vec3,
-    radius: f32,
-    /// Both in 16.16 metres.
+    /// Middle and radius in 16.16 metres.
     whole: ([i32; 3], i32),
 }
 type Parts = Vec<Part>;
@@ -70,9 +68,16 @@ impl View {
         let sides = [right - back * x, -right - back * x, up - back * y, -up - back * y].map(|s| direction(s.normalize_or_zero()));
         View { from: metres(eye.place.middle), sides, ahead: direction(-back), near: fixed(eye.near, 16) as i64, far: fixed(eye.far, 16) as i64 }
     }
+    fn to(&self, middle: [i32; 3]) -> [i64; 3] {
+        std::array::from_fn(|i| middle[i] as i64 - self.from[i] as i64)
+    }
+    /// The square of the distance, with 24 bits after the point.
+    fn away(&self, middle: [i32; 3]) -> i64 {
+        self.to(middle).iter().map(|d| (d >> 4) * (d >> 4)).sum()
+    }
     /// Nothing of a ball is in the picture.
-    fn misses(&self, middle: [i32; 3], radius: i64) -> bool {
-        let to: [i64; 3] = std::array::from_fn(|i| middle[i] as i64 - self.from[i] as i64);
+    fn misses(&self, &(middle, radius): &Ball) -> bool {
+        let to = self.to(middle);
         let along = |d: &[i32; 3]| d[0] as i64 * to[0] + d[1] as i64 * to[1] + d[2] as i64 * to[2] >> 20;
         let (ahead, most) = (along(&self.ahead), radius + SPARE);
         self.near - ahead > most || ahead - self.far > most || self.sides.iter().any(|s| -along(s) > most)
@@ -81,6 +86,8 @@ impl View {
 fn direction(v: Vec3) -> [i32; 3] {
     v.to_array().map(|v| fixed(v, 20))
 }
+/// Middle and radius.
+type Ball = ([i32; 3], i64);
 /// Where a thing is and how it is turned, in the same numbers.
 struct Stand {
     axes: [[i32; 3]; 3],
@@ -96,11 +103,12 @@ impl Stand {
         let straight = square(0, 1) && square(0, 2) && square(1, 2);
         Stand { axes, middle: metres(at.translation.into()), stretch: if straight { longest } else { longest.saturating_mul(2) } }
     }
-    fn hides(&self, view: &View, part: &Part) -> bool {
+    /// The ball around a part of a mesh that stands there.
+    fn around(&self, part: &Part) -> Ball {
         let ([x, y, z], radius) = part.whole;
         let [a, b, c] = &self.axes;
         let middle = std::array::from_fn(|i| self.middle[i].saturating_add(dot([a[i], b[i], c[i]], [x, y, z])));
-        view.misses(middle, radius as i64 * self.stretch as i64 >> 20)
+        (middle, radius as i64 * self.stretch as i64 >> 20)
     }
 }
 /// What is to be drawn, sorted by how far it is.
@@ -148,12 +156,14 @@ pub(crate) struct Screen {
     panel: Panel,
     ui: Ui,
     meshes: HashMap<AssetId<Mesh>, Parts>,
+    /// Of everything seen before with a mesh of one part: where it is in the world. Most things never move.
+    stands: EntityHashMap<(AssetId<Mesh>, Ball)>,
     looks: HashMap<AssetId<StandardMaterial>, Look>,
     /// A look has gone, so all things are asked for theirs again, seen or not: the palette is better made once than twice.
     asks: bool,
     textures: HashMap<(AssetId<Image>, Option<u8>), u16>,
-    /// Number and radius. `None`: this renderer does not draw sprites.
-    sheets: HashMap<AssetId<Sheet>, Option<(u16, f32)>>,
+    /// Number and radius in 16.16 metres. `None`: this renderer does not draw sprites.
+    sheets: HashMap<AssetId<Sheet>, Option<(u16, i64)>>,
     /// Numbers of meshes, textures and sheets that are free again.
     free: [Vec<u16>; 3],
     last: [u16; 3],
@@ -173,6 +183,7 @@ impl Screen {
             panel: Panel::new(1, 1),
             ui: Ui::default(),
             meshes: default(),
+            stands: default(),
             looks: default(),
             asks: true,
             textures: default(),
@@ -274,7 +285,7 @@ type Cameras<'w, 's> = Query<
     With<Camera3d>,
 >;
 type Things<'w, 's> =
-    Query<'w, 's, (Entity, &'static Mesh3d, Ref<'static, MeshMaterial3d<StandardMaterial>>, &'static GlobalTransform, &'static InheritedVisibility, Has<Sprite3d>)>;
+    Query<'w, 's, (Entity, &'static Mesh3d, Ref<'static, MeshMaterial3d<StandardMaterial>>, Ref<'static, GlobalTransform>, &'static InheritedVisibility, Has<Sprite3d>)>;
 type Pictures<'w, 's> = (
     Res<'w, Sprites>,
     Res<'w, Assets<Sheet>>,
@@ -311,6 +322,7 @@ pub(crate) fn draw(
     // What has changed is made anew when it is next seen.
     for event in meshed.read() {
         if let AssetEvent::Modified { id } | AssetEvent::Removed { id } = event {
+            screen.stands.clear();
             for part in screen.meshes.remove(id).into_iter().flatten() {
                 gl.mesh(part.number, None);
                 screen.free[0].push(part.number);
@@ -346,7 +358,7 @@ pub(crate) fn draw(
     }
 
     let camera = cameras.iter().filter(|c| c.0.is_active).max_by_key(|c| c.0.order);
-    let mut order: Vec<(f32, Entity, Thing)> = Vec::new();
+    let mut order: Vec<(i64, Entity, Thing)> = Vec::new();
     let mut late = Vec::new();
     if let Some((camera, projection, at, fog, above, own_ambient, exposure)) = camera {
         let level = match (fog, camera.clear_color) {
@@ -379,48 +391,64 @@ pub(crate) fn draw(
         gl.begin(&eye, &lights, &sky, fog.as_ref());
         clock.now(FIND);
 
-        let (view, from) = (View::new(&eye), Vec3::from(eye.place.middle));
+        let view = View::new(&eye);
         // Whether pictures take the place of meshes shows with the first sheet that is there.
         let mut pictures = false;
         for (id, sprite, at, visible) in sprited.iter().filter(|_| sprites.0) {
             let key = sprite.sheet.id();
-            if !screen.sheets.contains_key(&key) {
-                let Some(sheet) = sheets.get(key) else { continue };
-                let number = screen.number(2);
-                let known = gl.sheet(number, Some(&sheet.0)).then_some((number, sheet.0.radius));
-                if known.is_none() {
-                    screen.free[2].push(number);
+            let known = match screen.sheets.get(&key) {
+                Some(known) => *known,
+                None => {
+                    let Some(sheet) = sheets.get(key) else { continue };
+                    let number = screen.number(2);
+                    let known = gl.sheet(number, Some(&sheet.0)).then_some((number, fixed(sheet.0.radius, 16) as i64));
+                    if known.is_none() {
+                        screen.free[2].push(number);
+                    }
+                    screen.sheets.insert(key, known);
+                    known
                 }
-                screen.sheets.insert(key, known);
-            }
-            let Some((number, radius)) = screen.sheets[&key] else { break };
+            };
+            let Some((number, radius)) = known else { break };
             pictures = true;
             if !visible.get() {
                 continue;
             }
             told.things += 1;
             let at = at.affine();
-            if !sprite.fixed {
-                // Its height is what counts for its size.
-                let up = direction(at.y_axis.into());
-                if view.misses(metres(at.translation.into()), fixed(radius, 16) as i64 * longest([up; 3]) as i64 >> 20) {
-                    continue;
-                }
+            let middle = metres(at.translation.into());
+            // Its height is what counts for its size. The sum of the parts is never less than the length, and the same if it stands upright.
+            let high: i64 = direction(at.y_axis.into()).iter().map(|v| v.unsigned_abs() as i64).sum();
+            if !sprite.fixed && view.misses(&(middle, radius * high >> 20)) {
+                continue;
             }
-            let (size, middle) = (at.y_axis.length(), Vec3::from(at.translation));
+            let size = at.y_axis.length();
             let ahead = [-at.z_axis.x, -at.z_axis.z];
-            let away = if sprite.fixed { -1.0 } else { middle.distance_squared(from) };
-            let sprite = Sprite { sheet: number, at: middle.into(), ahead, size, step: sprite.step, colour: bytes(sprite.paint), fog: true, fixed: sprite.fixed };
+            let away = if sprite.fixed { -1 } else { view.away(middle) };
+            let sprite = Sprite { sheet: number, at: at.translation.into(), ahead, size, step: sprite.step, colour: bytes(sprite.paint), fog: true, fixed: sprite.fixed };
             order.push((away, id, Thing::Sprite(sprite)));
         }
         let asks = std::mem::take(&mut screen.asks);
+        let mut looked = 0;
         for (id, mesh, material, at, visible, sprited) in &things {
+            if at.is_changed() {
+                screen.stands.remove(&id);
+            }
             if !visible.get() || pictures && sprited {
+                continue;
+            }
+            looked += 1;
+            if let Some((known, ball)) = screen.stands.get(&id)
+                && *known == mesh.id()
+                && view.misses(ball)
+                && !asks
+                && !material.is_changed()
+            {
+                told.things += 1;
                 continue;
             }
             let at = at.affine();
             let stand = Stand::new(&at);
-            let misses = |part: &Part| stand.hides(&view, part);
             let mut parts = screen.meshes.get(&mesh.id());
             if parts.is_none() {
                 let Some(m) = meshes.get(mesh.id()) else {
@@ -436,13 +464,16 @@ pub(crate) fn draw(
                     let middle = (low + high) / 2.0;
                     let radius = all().map(|p| p.distance_squared(middle)).fold(0.0, f32::max).sqrt();
                     gl.mesh(number, Some(&shape));
-                    new.push(Part { number, middle, radius, whole: (metres(middle.to_array()), fixed(radius, 16).saturating_add(1)) });
+                    new.push(Part { number, whole: (metres(middle.to_array()), fixed(radius, 16).saturating_add(1)) });
                 }
                 screen.meshes.insert(mesh.id(), new);
                 parts = screen.meshes.get(&mesh.id());
             }
             told.things += 1;
-            if parts.is_none_or(|p| p.iter().all(misses)) && !asks && !material.is_changed() {
+            if let Some([part]) = parts.map(|p| &p[..]) {
+                screen.stands.insert(id, (mesh.id(), stand.around(part)));
+            }
+            if parts.is_none_or(|p| p.iter().all(|p| view.misses(&stand.around(p)))) && !asks && !material.is_changed() {
                 continue;
             }
             let look = match screen.looks.get(&material.id()) {
@@ -458,12 +489,19 @@ pub(crate) fn draw(
                 }
             };
             let there = Place { axes: [at.x_axis.into(), at.y_axis.into(), at.z_axis.into()], middle: at.translation.into() };
-            for part in screen.meshes.get(&mesh.id()).into_iter().flatten().filter(|p| !misses(p)) {
-                let &Part { number, middle, radius, .. } = part;
+            for part in screen.meshes.get(&mesh.id()).into_iter().flatten() {
+                let ball = stand.around(part);
+                if view.misses(&ball) {
+                    continue;
+                }
                 // Large things, such as the ground, count from their middle too: whatever stands on them is nearer.
-                let away = at.transform_point3(middle).distance_squared(from) + if radius > 50.0 { 1e9 } else { 0.0 };
-                if look.clear { &mut late } else { &mut order }.push((away, id, Thing::Mesh(number, there, look.paint)));
+                let away = view.away(ball.0) + if part.whole.1 > 50 << 16 { 1 << 54 } else { 0 };
+                if look.clear { &mut late } else { &mut order }.push((away, id, Thing::Mesh(part.number, there, look.paint)));
             }
+        }
+        // Those that have gone are forgotten now and then.
+        if screen.stands.len() > 2 * looked + 64 {
+            screen.stands.clear();
         }
     } else {
         // No camera: nothing but the texts.
@@ -471,8 +509,8 @@ pub(crate) fn draw(
         let plain = bytes(clear.0);
         gl.begin(&Eye { place: still, half: [1.0; 2], near: 0.2, far: 1.0 }, &Lights::default(), &Sky { level: plain, above: plain }, None);
     }
-    order.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
-    late.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+    order.sort_by(|a, b| a.0.cmp(&b.0).then(a.1.cmp(&b.1)));
+    late.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
     let mut lain = HashMap::new();
     for (_, id, thing) in order.into_iter().chain(late) {
         clock.now(match &thing {
