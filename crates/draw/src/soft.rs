@@ -78,8 +78,14 @@ struct Slopes {
 pub struct Soft {
     width: i32,
     height: i32,
-    /// The picture: numbers of the palette.
+    /// The picture: numbers of the palette. Of a coarse one see [`Soft::shown`].
     pub pixels: Vec<u8>,
+    /// The screen in dots, and how many of them a pixel has, across and down, 1 or 2.
+    screen: (i32, i32),
+    dots: [i32; 2],
+    /// A coarse picture on the screen's own dots, and whether this one lies there already.
+    wide: Vec<u8>,
+    spread: bool,
     depth: Vec<u16>,
     palette: Palette,
     /// Counts up with every new palette.
@@ -110,10 +116,22 @@ pub struct Soft {
 
 impl Soft {
     pub fn new(width: i32, height: i32) -> Soft {
+        Soft::coarse(width, height, [1; 2])
+    }
+    /// For weak machines: a pixel is 2 dots wide, or 2 high, or both. Only texts and what else is laid flat on the picture keep the
+    /// screen's own dots.
+    pub fn coarse(width: i32, height: i32, dots: [i32; 2]) -> Soft {
+        let (screen, dots) = ((width, height), dots.map(|d| d.clamp(1, 2)));
+        let wide = if dots == [1; 2] { Vec::new() } else { vec![0; (width * height) as usize] };
+        let (width, height) = ((width + dots[0] - 1) / dots[0], (height + dots[1] - 1) / dots[1]);
         let all = (width * height) as usize;
         Soft {
             width,
             height,
+            screen,
+            dots,
+            wide,
+            spread: false,
             pixels: vec![0; all],
             depth: vec![0; all],
             palette: Palette::default(),
@@ -139,6 +157,39 @@ impl Soft {
     /// How near each pixel is; 0 where nothing was drawn.
     pub fn depths(&self) -> &[u16] {
         &self.depth
+    }
+    /// The picture as it is meant for the screen, after `end`.
+    pub fn shown(&self) -> &[u8] {
+        if self.dots == [1; 2] { &self.pixels } else { &self.wide }
+    }
+    /// A coarse picture goes to the screen's own dots before anything is laid on it.
+    fn spread(&mut self) {
+        if self.dots == [1; 2] || core::mem::replace(&mut self.spread, true) {
+            return;
+        }
+        let (small, wide) = (self.width as usize, self.screen.0 as usize);
+        for (from, to) in self.pixels.chunks_exact(small).zip(self.wide.chunks_mut(wide * self.dots[1] as usize)) {
+            let (first, second) = to.split_at_mut(wide);
+            if self.dots[0] == 2 {
+                // Eight at a time: the counting would cost as much as the doubling.
+                let (wides, last) = first.as_chunks_mut::<16>();
+                let (eights, rest) = from.as_chunks::<8>();
+                for (w, e) in wides.iter_mut().zip(eights) {
+                    for (two, p) in w.as_chunks_mut::<2>().0.iter_mut().zip(e) {
+                        *two = twice(*p);
+                    }
+                }
+                let rest = if rest.is_empty() { eights.last().map_or(rest, |e| e) } else { rest };
+                for (two, p) in last.chunks_mut(2).zip(rest) {
+                    two.fill(*p);
+                }
+            } else {
+                first.copy_from_slice(from);
+            }
+            if !second.is_empty() {
+                second.copy_from_slice(first);
+            }
+        }
     }
     pub fn colours(&self) -> &[[u8; 3]; 256] {
         &self.palette.colours
@@ -256,6 +307,19 @@ impl Soft {
     }
 }
 
+#[inline(always)]
+fn twice(p: u8) -> [u8; 2] {
+    #[cfg(target_arch = "x86")]
+    {
+        let mut both = p as u32;
+        // SAFETY: only this register, which has a name for its second byte.
+        unsafe { core::arch::asm!("mov {0:h}, {0:l}", inout(reg_abcd) both, options(pure, nomem, nostack, preserves_flags)) };
+        (both as u16).to_le_bytes()
+    }
+    #[cfg(not(target_arch = "x86"))]
+    [p; 2]
+}
+
 /// `part` of 256 is `b`.
 fn mix(a: [u8; 3], b: [u8; 3], part: u32) -> [u8; 3] {
     core::array::from_fn(|i| ((a[i] as u32 * (256 - part) + b[i] as u32 * part) >> 8) as u8)
@@ -360,6 +424,190 @@ struct Job<'a> {
     write_depth: bool,
 }
 
+/// The largest u/z and v/z.
+const LIMIT: i32 = (1 << 30) - 1;
+
+/// A solid polygon whose values all fit in 32 bits, which is nearly every one.
+struct Woven<'a> {
+    /// As in [`Slopes`], but at the first pixel of the picture's first row only what is left in 32 bits.
+    at: [i32; 3],
+    x: [i32; 3],
+    y: [i32; 3],
+    /// The least and the most 1/z, how much further it is shifted than the depth buffer's, and u and v than 16.16.
+    ends: [i32; 2],
+    lift: i32,
+    fine: i32,
+    /// The rows of the light in the dye, and between which strengths of fog.
+    inks: &'a [[u8; INKS]],
+    /// Of one colour: only one ink for each strength of fog.
+    ink: &'a [u8],
+    fog: [usize; 2],
+    fogs: &'a [i32; FOGS],
+    sizes: &'a [(&'a [u8], u32); 9],
+    turns: &'a [i32; 9],
+    levels: [usize; 2],
+}
+impl Woven<'_> {
+    /// Draws the rows from `y` on and says at which it had to stop, because rounding brings its values out of bounds there.
+    #[inline(never)]
+    fn rows<const TEXTURE: bool>(&self, mut y: i32, bottom: i32, ends: &[(i32, i32)], pixels: &mut [u8], depth: &mut [u16], width: i32, count: &mut u32) -> i32 {
+        let mut line: [i32; 3] = core::array::from_fn(|k| self.at[k].wrapping_add(self.y[k].wrapping_mul(y)));
+        let (mut fog, mut level) = (self.fog[0], self.levels[0]);
+        let dz = self.x[0];
+        let foggy = self.fog[0] != self.fog[1];
+        let piece = if TEXTURE { piece(dz, self.ends[0]) } else if foggy && dz != 0 { PIECE } else { 32 };
+        while y < bottom {
+            let (from, to) = ends[y as usize];
+            let (x0, x1) = (edge(from, width), edge(to, width));
+            if from > to || x0 >= x1 {
+                (y, line) = (y + 1, core::array::from_fn(|k| line[k].wrapping_add(self.y[k])));
+                continue;
+            }
+            let wide = x1 - x0;
+            let start = |k: usize| line[k].wrapping_add(self.x[k].wrapping_mul(x0));
+            let mut z = start(0);
+            let last = z.wrapping_add(dz.wrapping_mul(wide - 1));
+            let (u, v) = if TEXTURE { (start(1), start(2)) } else { (0, 0) };
+            let past = |k: usize, v: i32| v.wrapping_add(self.x[k].wrapping_mul(wide));
+            // The limit is a row of ones.
+            if z.min(last) < self.ends[0] || z.max(last) > self.ends[1] || TEXTURE && (u | v | past(1, u) | past(2, v)) as u32 > LIMIT as u32 {
+                return y;
+            }
+            let row = (y * width + x0) as usize;
+            let out = &mut pixels[row..row + wide as usize];
+            let depth = &mut depth[row..row + wide as usize];
+            let mut x = 0;
+            if !TEXTURE {
+                let (mut own, down) = (z >> self.lift, dz >> self.lift);
+                while x < wide {
+                    let long = piece.min(wide - x);
+                    let part = x as usize..(x + long) as usize;
+                    if foggy {
+                        own = z >> self.lift;
+                    }
+                    let behind = hidden(&mut depth[part.clone()], own, down);
+                    if behind != u32::MAX >> (32 - long) {
+                        if foggy {
+                            settle(self.fogs, self.fog, &mut fog, z.wrapping_add(dz.wrapping_mul(long / 2)) >> self.lift);
+                        }
+                        *count += lay(&mut out[part], self.ink[fog], behind);
+                    }
+                    (x, z, own) = (x + long, z.wrapping_add(dz.wrapping_mul(long)), own.wrapping_add(down.wrapping_mul(long)));
+                }
+                (y, line) = (y + 1, core::array::from_fn(|k| line[k].wrapping_add(self.y[k])));
+                continue;
+            }
+            // u and v at the beginning of the piece, if the one before it has worked them out.
+            let (mut known, mut uv) = (false, [0; 2]);
+            while x < wide {
+                let long = piece.min(wide - x);
+                let part = x as usize..(x + long) as usize;
+                let behind = hidden(&mut depth[part.clone()], z >> self.lift, dz >> self.lift);
+                // Where all is hidden nothing else is worked out.
+                if behind == u32::MAX >> (32 - long) {
+                    z = z.wrapping_add(dz.wrapping_mul(piece));
+                    (x, known) = (x + piece, false);
+                    continue;
+                }
+                *count += if behind == 0 { long as u32 } else { long as u32 - behind.count_ones() };
+                let whole = |x: i32, z: i32| {
+                    let on = |k: usize, v: i32| over((v.wrapping_add(self.x[k].wrapping_mul(x)) as u64) << 31, z.max(1) as u32) >> self.fine;
+                    [on(1, u), on(2, v)]
+                };
+                if !known {
+                    uv = whole(x, z);
+                }
+                let next_z = z.wrapping_add(dz.wrapping_mul(long));
+                // One past the end may lie outside the polygon.
+                let (next, step) = if next_z >= self.ends[0] && next_z <= self.ends[1] {
+                    let next = whole(x + long, next_z);
+                    (next, steps(uv, next, long))
+                } else if long > 1 {
+                    let last = whole(x + long - 1, next_z.wrapping_sub(dz));
+                    (last, steps(uv, last, long - 1))
+                } else {
+                    (uv, [0; 2])
+                };
+                if foggy {
+                    settle(self.fogs, self.fog, &mut fog, z.wrapping_add(dz.wrapping_mul(long / 2)) >> self.lift);
+                }
+                while level < self.levels[1] && z < self.turns[level] {
+                    level += 1;
+                }
+                while level > self.levels[0] && z >= self.turns[level - 1] {
+                    level -= 1;
+                }
+                let (texels, bits) = self.sizes[level];
+                let (at, step) = packed(uv, step);
+                match WEAVES.get(bits.wrapping_sub(1) as usize) {
+                    Some(weave) => weave(&mut out[part], texels, &self.inks[fog], at, step, behind),
+                    None => sole(&mut out[part], texels, bits, &self.inks[fog], at, step, behind),
+                }
+                (x, z, uv, known) = (x + long, next_z, next, true);
+            }
+            (y, line) = (y + 1, core::array::from_fn(|k| line[k].wrapping_add(self.y[k])));
+        }
+        y
+    }
+}
+
+/// Up to 32 pixels of one colour, and how many were written.
+#[inline(always)]
+fn lay(out: &mut [u8], ink: u8, hidden: u32) -> u32 {
+    if hidden == 0 {
+        let (fours, rest) = out.as_chunks_mut::<4>();
+        let four = ink as u32 * 0x0101_0101;
+        for f in fours {
+            *f = four.to_ne_bytes();
+        }
+        for o in rest {
+            *o = ink;
+        }
+        return out.len() as u32;
+    }
+    let (mut count, mut left) = (0, hidden);
+    for o in out {
+        if left & 1 == 0 {
+            *o = ink;
+            count += 1;
+        }
+        left >>= 1;
+    }
+    count
+}
+
+/// The first pixel whose middle is not left of an edge.
+#[inline(always)]
+fn edge(x: i32, width: i32) -> i32 {
+    (x.wrapping_add((7 << 16) + 0xFFFF) >> 20).clamp(0, width)
+}
+/// Over 32 pixels a straight line is less than half a texel off if 1/z changes so little.
+fn piece(dz: i32, least: i32) -> i32 {
+    if dz.unsigned_abs() <= least as u32 >> 10 { 2 * PIECE } else { PIECE }
+}
+/// Each pixel's step from one place to another.
+#[inline(always)]
+fn steps(from: [u32; 2], to: [u32; 2], long: i32) -> [u32; 2] {
+    let way = |k: usize| to[k].wrapping_sub(from[k]) as i32;
+    // Nearly all are full, and a number known here needs no division.
+    let step = match long {
+        PIECE => [way(0) / PIECE, way(1) / PIECE],
+        32 => [way(0) / 32, way(1) / 32],
+        _ => [way(0) / long, way(1) / long],
+    };
+    step.map(|v| v as u32)
+}
+/// The strength of fog between the two `ends` for a distance, from the one before.
+#[inline(always)]
+fn settle(fogs: &[i32; FOGS], [from, to]: [usize; 2], fog: &mut usize, near: i32) {
+    while *fog < to && near <= fogs[*fog + 1] {
+        *fog += 1;
+    }
+    while *fog > from && near > fogs[*fog] {
+        *fog -= 1;
+    }
+}
+
 /// Up to 32 pixels of a texture. `u` and `v` are 16.16 in texels.
 #[inline(always)]
 #[allow(clippy::too_many_arguments)]
@@ -399,51 +647,64 @@ fn strip<const HOLES: bool, const DOOR: bool>(
 /// Writes the depth of up to 32 pixels that are not behind what is there. The others are the bits that come back, the first pixel's lowest.
 #[inline(never)]
 fn hidden(depth: &mut [u16], mut z: i32, dz: i32) -> u32 {
-    // Where nothing has been drawn yet there is nothing to compare with. That is found out for two pixels at a time.
-    let (eights, rest) = depth.as_chunks::<8>();
-    let mut any = rest.iter().fold(0, |any, d| any | *d as u32);
+    if dz == 0 {
+        return hidden_level(depth, (z >> 14) as u32 as u16);
+    }
+    let (mut hidden, mut done) = (0, 0);
+    let (eights, rest) = depth.as_chunks_mut::<8>();
     for e in eights {
+        // Eight known places need no counter and no bit that wanders along.
+        let mut here = 0;
+        for (i, d) in e.iter_mut().enumerate() {
+            let near = (z >> 14) as u32 as u16;
+            if near >= *d { *d = near } else { here |= 1 << i }
+            z = apart(z.wrapping_add(dz) as u32) as i32;
+        }
+        hidden |= here << done;
+        done += 8;
+    }
+    for d in rest {
+        let near = (z >> 14) as u32 as u16;
+        if near >= *d { *d = near } else { hidden |= 1 << done }
+        z = z.wrapping_add(dz);
+        done += 1;
+    }
+    hidden
+}
+/// The same where all are equally far away.
+#[inline(never)]
+fn hidden_level(depth: &mut [u16], near: u16) -> u32 {
+    // Where nothing has been drawn yet there is nothing to compare with. That is found out for two pixels at a time.
+    let (eights, rest) = depth.as_chunks_mut::<8>();
+    let mut any = rest.iter().fold(0, |any, d| any | *d as u32);
+    for e in &mut *eights {
         for p in e.as_chunks::<2>().0 {
             // SAFETY: two numbers of 16 bits are one of 32, wherever they lie.
             any |= unsafe { p.as_ptr().cast::<u32>().read_unaligned() };
         }
     }
     if any == 0 {
-        if dz == 0 {
-            let near = (z >> 14) as u32 as u16;
-            let (eights, rest) = depth.as_chunks_mut::<8>();
-            for e in eights {
-                for p in e.as_chunks_mut::<2>().0 {
-                    // SAFETY: as above.
-                    unsafe { p.as_mut_ptr().cast::<u32>().write_unaligned(near as u32 * 0x1_0001) };
-                }
-            }
-            rest.fill(near);
-            return 0;
-        }
-        let (fours, rest) = depth.as_chunks_mut::<4>();
-        for four in fours {
-            for d in four {
-                *d = (z >> 14) as u32 as u16;
-                z = z.wrapping_add(dz);
+        for e in eights {
+            for p in e.as_chunks_mut::<2>().0 {
+                // SAFETY: as above.
+                unsafe { p.as_mut_ptr().cast::<u32>().write_unaligned(near as u32 * 0x1_0001) };
             }
         }
-        for d in rest {
-            *d = (z >> 14) as u32 as u16;
-            z = z.wrapping_add(dz);
-        }
+        rest.fill(near);
         return 0;
     }
-    let (mut hidden, mut bit) = (0, 1);
-    for d in depth {
-        let near = (z >> 14) as u32 as u16;
-        if near >= *d {
-            *d = near;
-        } else {
-            hidden |= bit;
+    let (mut hidden, mut done) = (0, 0);
+    for e in eights {
+        let mut here = 0;
+        for (i, d) in e.iter_mut().enumerate() {
+            if near >= *d { *d = near } else { here |= 1 << i }
         }
-        z = z.wrapping_add(dz);
-        bit <<= 1;
+        hidden |= here << done;
+        done += 8;
+    }
+    for d in rest {
+        if near >= *d { *d = near } else { hidden |= 1 << done }
+        done += 1;
     }
     hidden
 }
@@ -464,14 +725,10 @@ fn apart(v: u32) -> u32 {
 
 /// Up to 32 pixels of a texture of 2^BITS x 2^BITS, 1 to 8, without holes, whose depth is settled.
 ///
-/// One register holds the place in the texture: v in its upper half, u in its lower, each with its whole part at the top. The
-/// rest, 8 bits or more, is enough for so few pixels.
+/// One register holds the place in the texture: v in its upper half, u in its lower, each with its whole part at the top; see [`packed`].
+/// The rest, 8 bits or more, is enough for so few pixels.
 #[inline(never)]
-fn weave<const BITS: u32>(out: &mut [u8], texels: &[u8], ink: &[u8; INKS], uv: [u32; 2], step: [u32; 2], hidden: u32) {
-    let up = |v: u32| v << (16 - BITS);
-    let mut at = up(uv[1]) & 0xFFFF_0000 | up(uv[0]) >> 16;
-    let half = |v: u32| (up(v).wrapping_add(0x8000) as i32 >> 16) as u32;
-    let step = (half(step[1]) << 16).wrapping_add(half(step[0]));
+fn weave<const BITS: u32>(out: &mut [u8], texels: &[u8], ink: &[u8; INKS], mut at: u32, step: u32, hidden: u32) {
     let read = |at: u32| -> u8 {
         let i = at >> (32 - 2 * BITS) & ((1 << BITS) - 1) << BITS | (at & 0xFFFF) >> (16 - BITS);
         debug_assert!((i as usize) < texels.len());
@@ -502,7 +759,21 @@ fn weave<const BITS: u32>(out: &mut [u8], texels: &[u8], ink: &[u8; INKS], uv: [
         }
     }
 }
-type Weave = fn(&mut [u8], &[u8], &[u8; INKS], [u32; 2], [u32; 2], u32);
+/// The place and the step for `weave` from 16.16 of the whole texture, of which only what is behind the point counts.
+#[inline(always)]
+fn packed(uv: [u32; 2], step: [u32; 2]) -> (u32, u32) {
+    (uv[1] << 16 | uv[0] & 0xFFFF, (step[1] << 16).wrapping_add(step[0] as i16 as u32))
+}
+type Weave = fn(&mut [u8], &[u8], &[u8; INKS], u32, u32, u32);
+/// The same for sizes that hardly ever occur: one texel, or more than 256 across.
+#[cold]
+fn sole(out: &mut [u8], texels: &[u8], bits: u32, ink: &[u8; INKS], at: u32, step: u32, hidden: u32) {
+    for (i, o) in out.iter_mut().enumerate().filter(|(i, _)| hidden >> i & 1 == 0) {
+        let at = at.wrapping_add(step.wrapping_mul(i as u32));
+        let place = |v: u32| ((v & 0xFFFF) << bits >> 16) as usize;
+        *o = ink[texels[place(at >> 16) << bits | place(at)] as usize & (INKS - 1)];
+    }
+}
 const WEAVES: [Weave; 8] = [weave::<1>, weave::<2>, weave::<3>, weave::<4>, weave::<5>, weave::<6>, weave::<7>, weave::<8>];
 
 fn plain<const DOOR: bool>(out: &mut [u8], depth: &mut [u16], ink: u8, mut z: i32, dz: i32, mut mask: u32, write: bool) -> u32 {
@@ -576,6 +847,7 @@ impl Fill for Soft {
 
     fn begin(&mut self, near: Fx, sky: &mut dyn FnMut(i32) -> [u8; 3], haze: Option<&Haze>) {
         self.count = [0; 2];
+        self.spread = false;
         let mut change = self.dirty;
         for (y, kept) in self.sky.iter_mut().enumerate() {
             *kept = sky(y as i32);
@@ -678,6 +950,9 @@ impl Fill for Soft {
             slopes.y[k] = slope((dq * px - dp * qx) * sign, r, s, 4);
             slopes.at[k] = vo[k] + (slopes.x[k] as i64 * (8 - o.x) as i64 + slopes.y[k] as i64 * (8 - o.y) as i64 >> 4);
         }
+        // Inside the polygon no value is beyond the corners' by more than its rounding, and one pixel beside it by no more than one step
+        // besides. So 32 bits hold all of them, if no step is too large.
+        let calm = slopes.x.iter().chain(&slopes.y).all(|s| s.unsigned_abs() < 1 << 28);
         let light = style.light as usize * (LIGHTS - 1) / 255;
         let (from, to) = if style.fog && self.haze.is_some() { (self.fog_at(high), self.fog_at(low)) } else { (0, 0) };
         let dye = self.dye(style.colour, texture);
@@ -726,25 +1001,42 @@ impl Fill for Soft {
         let (zlow, zhigh) = ((low as i64) << lift, (high as i64) << lift);
         let fogs = &self.fogs;
         // z back to 16 bits: `lift` more than the depth buffer's.
-        const LIMIT: i32 = (1 << 30) - 1;
         let mut count = 0;
-        let mut line: [i64; 3] = core::array::from_fn(|k| slopes.at[k] + slopes.y[k] as i64 * top as i64);
-        for y in top..bottom {
-            let begin = line;
-            for (l, down) in line.iter_mut().zip(slopes.y) {
-                *l += down as i64;
+        let woven = (calm && !holes && job.write_depth).then(|| Woven {
+            at: slopes.at.map(|v| v as i32),
+            x: slopes.x,
+            y: slopes.y,
+            ends: [zlow as i32, zhigh as i32],
+            lift,
+            fine,
+            inks: job.rows[job.row..].as_chunks().0,
+            ink: &job.rows[job.row..],
+            fog: [from, to],
+            fogs,
+            sizes: &sizes,
+            turns: &turns,
+            levels: [first, last],
+        });
+        let mut next = top;
+        while next < bottom {
+            if let Some(w) = &woven {
+                let rows = if cloth.is_some() { Woven::rows::<true> } else { Woven::rows::<false> };
+                next = rows(w, next, bottom, &self.ends, &mut self.pixels, &mut self.depth, self.width, &mut count);
+                if next == bottom {
+                    break;
+                }
             }
+            let y = next;
+            next += 1;
             let (from_x, to_x) = self.ends[y as usize];
-            // The first pixel whose middle is not left of the edge.
-            let edge = |x: i32| (x.wrapping_add((7 << 16) + 0xFFFF) >> 20).clamp(0, self.width);
             if from_x > to_x {
                 continue;
             }
-            let (x0, x1) = (edge(from_x), edge(to_x));
+            let (x0, x1) = (edge(from_x, self.width), edge(to_x, self.width));
             if x0 >= x1 {
                 continue;
             }
-            let start = |k: usize| begin[k] + slopes.x[k] as i64 * x0 as i64;
+            let start = |k: usize| slopes.at[k] + slopes.y[k] as i64 * y as i64 + slopes.x[k] as i64 * x0 as i64;
             let z0 = start(0);
             let z1 = z0 + slopes.x[0] as i64 * (x1 - 1 - x0) as i64;
             let (mut z, mut dz) = (z0, slopes.x[0]);
@@ -761,14 +1053,6 @@ impl Fill for Soft {
             let (own, down) = (z >> lift, dz >> lift);
             let mut mask = if style.cover == 255 { !0 } else { door(style.cover, y).rotate_right(x0 as u32 & 31) };
             let mut fog = if from == to { from } else { fogs[1..].partition_point(|&f| own <= f).clamp(from, to) };
-            let settle = |fog: &mut usize, near: i32| {
-                while *fog < to && near <= fogs[*fog + 1] {
-                    *fog += 1;
-                }
-                while *fog > from && near > fogs[*fog] {
-                    *fog -= 1;
-                }
-            };
             if cloth.is_none() {
                 if from == to {
                     let ink = job.rows[job.row + fog];
@@ -781,7 +1065,7 @@ impl Fill for Soft {
                 }
                 for (out, depth) in out.chunks_mut(PIECE as usize).zip(depth.chunks_mut(PIECE as usize)) {
                     let long = out.len() as i32;
-                    settle(&mut fog, z.wrapping_add(dz.wrapping_mul(long / 2)) >> lift);
+                    settle(fogs, [from, to], &mut fog, z.wrapping_add(dz.wrapping_mul(long / 2)) >> lift);
                     let ink = job.rows[job.row + fog];
                     count += if style.cover == 255 {
                         plain::<false>(out, depth, ink, z >> lift, down, mask, true)
@@ -796,8 +1080,7 @@ impl Fill for Soft {
             let mut uz = [start(1), start(2)].map(|v| v.clamp(0, LIMIT as i64) as i32);
             // u = uz / z * 2^31 / 2^fine, 16.16 of the whole texture.
             let whole = |uz: [i32; 2], z: i32| uz.map(|v| over((v as u64) << 31, z.max(1) as u32) >> fine);
-            // Over 32 pixels a straight line is then less than half a texel off.
-            let piece = if (dz.unsigned_abs() as i64) << 10 <= zlow { 2 * PIECE } else { PIECE };
+            let piece = piece(dz, zlow as i32);
             let mut level = first;
             // At the beginning of the piece, if the one before it has worked it out.
             let mut known = None;
@@ -815,24 +1098,17 @@ impl Fill for Soft {
                     continue;
                 }
                 if from != to {
-                    settle(&mut fog, z.wrapping_add(dz.wrapping_mul(long / 2)) >> lift);
+                    settle(fogs, [from, to], &mut fog, z.wrapping_add(dz.wrapping_mul(long / 2)) >> lift);
                 }
                 let uv = known.unwrap_or_else(|| whole(uz, z));
                 // One past the end may lie outside the polygon, where 1/z can be anything but is still above 0 for a full piece.
                 let (next, step) = if next_z >= zlow as i32 && next_z <= zhigh as i32 {
                     let next = whole(next_uz, next_z);
-                    let way = |k: usize| next[k].wrapping_sub(uv[k]) as i32;
-                    // Nearly all are full, and a number known here needs no division.
-                    let step = match long {
-                        PIECE => [way(0) / PIECE, way(1) / PIECE],
-                        32 => [way(0) / 32, way(1) / 32],
-                        _ => [way(0) / long, way(1) / long],
-                    };
-                    (next, step.map(|v| v as u32))
+                    (next, steps(uv, next, long))
                 } else if long > 1 {
                     let last_z = z.wrapping_add(dz.wrapping_mul(long - 1));
                     let last = whole([on(0, long - 1), on(1, long - 1)], last_z);
-                    (last, core::array::from_fn(|k| (last[k].wrapping_sub(uv[k]) as i32 / (long - 1)) as u32))
+                    (last, steps(uv, last, long - 1))
                 } else {
                     (uv, [0; 2])
                 };
@@ -843,6 +1119,7 @@ impl Fill for Soft {
                     level -= 1;
                 }
                 let (texels, bits) = sizes[level];
+                let (place, by) = packed(uv, step);
                 let (at, step) = (uv.map(|v| v << bits), step.map(|v: u32| v << bits));
                 let texels = (texels, bits);
                 let ink = &job.rows[job.row + fog * job.wide..][..INKS];
@@ -850,13 +1127,9 @@ impl Fill for Soft {
                 count += match (holes, job.write_depth) {
                     (false, true) => {
                         match (WEAVES.get(bits.wrapping_sub(1) as usize), <&[u8; INKS]>::try_from(ink)) {
-                            (Some(weave), Ok(ink)) => weave(out, texels.0, ink, at, step, behind),
-                            _ => {
-                                for (i, o) in out.iter_mut().enumerate().filter(|(i, _)| behind >> i & 1 == 0) {
-                                    let place = |k: usize| at[k].wrapping_add(step[k].wrapping_mul(i as u32)) as usize >> 16 & ((1 << bits) - 1);
-                                    *o = ink[texels.0[place(1) << bits | place(0)] as usize & (INKS - 1)];
-                                }
-                            }
+                            (Some(weave), Ok(ink)) => weave(out, texels.0, ink, place, by, behind),
+                            (None, Ok(ink)) => sole(out, texels.0, bits, ink, place, by, behind),
+                            _ => {}
                         }
                         long as u32 - behind.count_ones()
                     }
@@ -946,17 +1219,20 @@ impl Fill for Soft {
         if let Some(p) = pixels {
             self.tiles.insert(id, Tile::new(p, &mut self.palette));
         }
+        self.spread();
+        let (width, height) = self.screen;
+        let to = if self.dots == [1; 2] { &mut self.pixels } else { &mut self.wide };
         let Some(tile) = self.tiles.get(&id) else { return };
         for run in &tile.runs {
             let row = y + run.y as i32;
-            let (from, to) = ((x + run.from as i32).max(0), (x + run.to as i32).min(self.width));
-            if row < 0 || row >= self.height || from >= to {
+            let (first, last) = ((x + run.from as i32).max(0), (x + run.to as i32).min(width));
+            if row < 0 || row >= height || first >= last {
                 continue;
             }
-            let at = (row * self.width) as usize;
-            let out = &mut self.pixels[at + from as usize..at + to as usize];
+            let at = (row * width) as usize;
+            let out = &mut to[at + first as usize..at + last as usize];
             let Some(ink) = run.through else {
-                let own = run.y as usize * 64 + (from - x) as usize;
+                let own = run.y as usize * 64 + (first - x) as usize;
                 out.copy_from_slice(&tile.known[own..own + out.len()]);
                 continue;
             };
@@ -972,11 +1248,14 @@ impl Fill for Soft {
         }
     }
 
-    fn end(&mut self) {}
+    fn end(&mut self) {
+        self.spread();
+    }
 
     fn read(&mut self) -> Option<Vec<u16>> {
+        self.spread();
         let colours = self.palette.colours.map(|[r, g, b]| (r as u16 >> 3) << 11 | (g as u16 >> 2) << 5 | b as u16 >> 3);
-        Some(self.pixels.iter().map(|&p| colours[p as usize]).collect())
+        Some(self.shown().iter().map(|&p| colours[p as usize]).collect())
     }
     fn told(&self) -> Vec<(&'static str, u32)> {
         vec![("pixels", self.count[1]), ("palettes", self.palettes)]

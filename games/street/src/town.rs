@@ -73,11 +73,13 @@ fn streets(
     mut meshes: ResMut<Assets<Mesh>>,
     mut paints: ResMut<Assets<StandardMaterial>>,
     mut images: ResMut<Assets<Image>>,
+    way: Res<Way>,
 ) {
+    let (start, end) = if way.weak { (15.0, 45.0) } else { (30.0, 80.0) };
     commands.spawn((
         Camera3d::default(),
         Projection::Perspective(PerspectiveProjection { fov: FOV, near: 0.2, ..default() }),
-        DistanceFog { color: HAZE, falloff: FogFalloff::Linear { start: 30.0, end: 80.0 }, ..default() },
+        DistanceFog { color: HAZE, falloff: FogFalloff::Linear { start, end }, ..default() },
         SkyAbove(Color::srgb(0.30, 0.48, 0.78)),
         Transform::default(),
     ));
@@ -107,18 +109,35 @@ fn streets(
     let tile = meshes.add(faces(&[(flat([-4.0, 4.0], [-4.0, 4.0], 0.0), Vec2::ONE)]));
     // Along the right side; the others are the same, turned.
     let (inner, outer) = (meshes.add(faces(&[(flat([-1.5, 1.5], [-8.0, 8.0], 0.0), Vec2::new(1.0, 5.0))])), meshes.add(faces(&[(flat([-1.5, 1.5], [-11.0, 11.0], 0.0), Vec2::new(1.0, 7.0))])));
+    let mut strip = |x: f32, z: f32| meshes.add(faces(&[(flat([-x, x], [-z, z], 0.0), Vec2::ONE)]));
+    let (half, dash, inside, outside) = (strip(1.925, 32.0), strip(0.15, 2.0), strip(1.5, 32.0), strip(1.5, 44.0));
+    let [tar, white, stone] = [[89, 89, 89], [205, 205, 205], [175, 168, 159]].map(|[r, g, b]| paints.add(Color::srgb_u8(r, g, b)));
     for side in 0..4 {
         let turn = Transform::from_rotation(Quat::from_rotation_y(side as f32 * FRAC_PI_2));
         let mut lay = |mesh: &Handle<Mesh>, paint: &Handle<StandardMaterial>, x: f32, z: f32| {
             commands.spawn((Mesh3d(mesh.clone()), MeshMaterial3d(paint.clone()), turn * Transform::from_xyz(x, 0.0, z)));
         };
-        for i in 0..8 {
-            lay(&tile, &road, RING, i as f32 * 8.0 - 28.0);
-        }
-        lay(&tile, &bare, RING, -RING);
-        for i in 0..4 {
-            lay(&inner, &slabs, low - 1.5, i as f32 * 16.0 - 24.0);
-            lay(&outer, &slabs, high + 1.5, i as f32 * 22.0 - 33.0);
+        if way.weak {
+            // Few large faces of one colour, side by side: what lies on something else would have to win against it.
+            for x in [RING - 2.075, RING + 2.075] {
+                lay(&half, &tar, x, 0.0);
+            }
+            for i in 0..8 {
+                lay(&dash, &tar, RING, i as f32 * 8.0 - 28.0);
+                lay(&dash, &white, RING, i as f32 * 8.0 - 32.0);
+            }
+            lay(&tile, &tar, RING, -RING);
+            lay(&inside, &stone, low - 1.5, 0.0);
+            lay(&outside, &stone, high + 1.5, 0.0);
+        } else {
+            for i in 0..8 {
+                lay(&tile, &road, RING, i as f32 * 8.0 - 28.0);
+            }
+            lay(&tile, &bare, RING, -RING);
+            for i in 0..4 {
+                lay(&inner, &slabs, low - 1.5, i as f32 * 16.0 - 24.0);
+                lay(&outer, &slabs, high + 1.5, i as f32 * 22.0 - 33.0);
+            }
         }
         // Rows of houses without a gap: 10 to 14 m wide, 2 to 4 floors. Only what can be seen of them: the front, and the sides of those that
         // are higher than their neighbours.

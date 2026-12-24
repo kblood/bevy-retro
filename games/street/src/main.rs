@@ -2,7 +2,8 @@
 //!
 //! Arrow keys drive, Q and E or the mouse turn the camera, V changes between the view from behind the car and that of the driver, M between
 //! pictures and full 3D, 1, 2 and 3 choose 16, 32 or 64 directions for the cars. On the command line `--first`, `--solid`, `--dirs 64` and
-//! `--look 90` do the same, and `--orbit 3` turns the camera by so many degrees with each picture.
+//! `--look 90` do the same, and `--orbit 3` turns the camera by so many degrees with each picture. `--weak` is for slow machines: pixels twice
+//! as wide, a road and pavements of one colour, and fog from 15 m on.
 use bevy::prelude::*;
 
 mod drive;
@@ -24,10 +25,12 @@ pub struct Way {
     pub look: f32,
     /// Added to it with each picture.
     pub orbit: f32,
+    /// Everything as cheap as it still looks like a street.
+    pub weak: bool,
 }
 
 fn main() -> AppExit {
-    let mut way = Way { first: false, dirs: 32, look: 0.0, orbit: 0.0 };
+    let mut way = Way { first: false, dirs: 32, look: 0.0, orbit: 0.0, weak: false };
     let mut sprites = true;
     let mut words = std::env::args().skip(1);
     while let Some(word) = words.next() {
@@ -35,6 +38,7 @@ fn main() -> AppExit {
         match word.to_ascii_lowercase().as_str() {
             "--first" => way.first = true,
             "--solid" => sprites = false,
+            "--weak" => way.weak = true,
             "--dirs" => way.dirs = number() as u16,
             "--look" => way.look = number().to_radians(),
             "--orbit" => way.orbit = number().to_radians(),
@@ -42,8 +46,9 @@ fn main() -> AppExit {
         }
     }
     let window = Window { title: "Street".into(), resolution: (320, 200).into(), ..default() };
+    let coarse = if way.weak { (2, 1) } else { (1, 1) };
     App::new()
-        .add_plugins(DefaultPlugins.set(WindowPlugin { primary_window: Some(window), ..default() }))
+        .add_plugins(DefaultPlugins.set(WindowPlugin { primary_window: Some(window), ..default() }).set(RetroPlugin { coarse, ..default() }))
         .insert_resource(way)
         .insert_resource(Sprites(sprites))
         .add_plugins((town::plugin, drive::plugin))

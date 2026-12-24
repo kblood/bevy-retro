@@ -34,6 +34,7 @@ impl PluginGroup for DefaultPlugins {
 /// |---|---|
 /// | `--size 640x480` | another size of screen |
 /// | `--soft` | no 3D card, even if there is one |
+/// | `--coarse 2x1` | for a weak machine without a card: pixels of 2 dots across and 1 down, or `2x2`; texts stay fine |
 /// | `--bench 200` | end after so many pictures, in steps of 1/20 second, and say how long they took |
 /// | `--frames 30 --check` | the same without screen, keyboard and sound, and say the checksum of the last one |
 /// | `--picture FILE.BMP` | with one of the last two: keep the last picture |
@@ -45,12 +46,14 @@ pub struct RetroPlugin {
     pub size: Option<(u16, u16)>,
     /// Use a 3D card if there is one.
     pub card: bool,
+    /// Dots of the screen to a pixel, across and down, 1 or 2, where there is no 3D card. Texts keep the screen's dots.
+    pub coarse: (u8, u8),
     /// Wait for the monitor before a picture is shown.
     pub wait: bool,
 }
 impl Default for RetroPlugin {
     fn default() -> Self {
-        RetroPlugin { size: None, card: true, wait: false }
+        RetroPlugin { size: None, card: true, coarse: (1, 1), wait: false }
     }
 }
 
@@ -81,6 +84,10 @@ impl Trial {
     }
 }
 
+/// What drawing consists of: the sky and the lights, finding what the camera may see, meshes with and without a texture, sprites, and
+/// the texts and boxes on top.
+pub const PARTS: [&str; 6] = ["clear", "find", "textured", "plain", "sprites", "texts"];
+
 /// How long things took, and how many pictures there were.
 #[derive(Resource, Clone, Debug, Default)]
 pub struct Told {
@@ -88,12 +95,21 @@ pub struct Told {
     /// Of the last picture asked for.
     pub checksum: Option<u32>,
     pub draw: Duration,
+    /// `draw` taken apart, in the order of [`PARTS`].
+    pub parts: [Duration; PARTS.len()],
     pub show: Duration,
     pub counts: Vec<(&'static str, u32)>,
     /// Meshes in the world that are not hidden; in the last picture.
     pub things: u32,
     pub(crate) begun: Option<Instant>,
     pub(crate) screen: String,
+}
+
+/// Two numbers with an x between them.
+fn pair<T: std::str::FromStr>(word: Option<String>) -> Option<(T, T)> {
+    let word = word?.to_ascii_lowercase();
+    let (a, b) = word.split_once('x')?;
+    Some((a.parse().ok()?, b.parse().ok()?))
 }
 
 impl Plugin for RetroPlugin {
@@ -103,11 +119,11 @@ impl Plugin for RetroPlugin {
         while let Some(word) = words.next() {
             match word.to_ascii_lowercase().as_str() {
                 "--size" => {
-                    let size = words.next().and_then(|s| s.to_ascii_lowercase().split_once('x').map(|(w, h)| (w.parse().ok(), h.parse().ok())));
-                    if let Some((Some(w), Some(h))) = size {
-                        plugin.size = Some((w, h));
+                    if let Some(size) = pair(words.next()) {
+                        plugin.size = Some(size);
                     }
                 }
+                "--coarse" => plugin.coarse = pair(words.next()).unwrap_or((2, 1)),
                 "--soft" => plugin.card = false,
                 "--bench" | "--frames" => trial.frames = words.next().and_then(|n| n.parse().ok()),
                 "--check" => trial.blind = true,
@@ -199,6 +215,9 @@ fn run(mut app: App) -> AppExit {
             let each = |d: Duration| d.as_secs_f32() * 1000.0 / told.frames.saturating_sub(1).max(1) as f32;
             say(format!("fps={:.2}", told.frames.saturating_sub(1) as f32 / all));
             say(format!("ms_draw={:.1}", each(told.draw)));
+            for (name, part) in PARTS.iter().zip(told.parts) {
+                say(format!("ms_draw_{name}={:.1}", each(part)));
+            }
             say(format!("ms_show={:.1}", each(told.show)));
         }
         if let Some(sum) = told.checksum {
