@@ -195,6 +195,8 @@ fn run(mut app: App) -> AppExit {
             break exit;
         }
     };
+    // Now, and not when it is told: writing the log takes time too.
+    let ran = app.world().resource::<Told>().begun.map(|begun| begun.elapsed());
     if let Some(screen) = app.world_mut().remove_non_send::<picture::Screen>() {
         screen.close();
     }
@@ -209,9 +211,9 @@ fn run(mut app: App) -> AppExit {
         for (name, count) in &told.counts {
             say(format!("last_{name}={count}"));
         }
-        if let (false, Some(begun)) = (trial.blind, told.begun) {
+        if let (false, Some(ran)) = (trial.blind, ran) {
             // The first picture is not counted: it carries all the loading.
-            let all = begun.elapsed().as_secs_f32().max(0.001);
+            let all = ran.as_secs_f32().max(0.001);
             let each = |d: Duration| d.as_secs_f32() * 1000.0 / told.frames.saturating_sub(1).max(1) as f32;
             say(format!("fps={:.2}", told.frames.saturating_sub(1) as f32 / all));
             say(format!("ms_draw={:.1}", each(told.draw)));

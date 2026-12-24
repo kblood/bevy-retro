@@ -141,6 +141,7 @@ Every game knows these words, after its name:
 |---|---|
 | `--size 640x480` | another size of screen |
 | `--soft` | draw without the 3D card, even if there is one |
+| `--coarse 2x1` | for a weak machine without a 3D card: each pixel 2 dots wide; `2x2` also 2 high. Texts stay fine |
 | `--bench 200` | end after 200 pictures, silently, and say how fast they were |
 | `--frames 30 --check` | end after 30, without screen, keyboard and sound; prints a checksum, which stays the same from run to run on one machine; between machines single pixels can differ |
 | `--picture FILE.BMP` | with one of the last two: keep the last picture |

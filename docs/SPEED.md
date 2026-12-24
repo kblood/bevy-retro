@@ -26,9 +26,24 @@ nothing about any of them.
   polygons drawn. More meshes behind the player cost little; more triangles in view cost more.
 - 320x200 is the size for these machines. 640x480 is for a 3D card or a faster processor.
 
+## If it is too slow
+
+In this order; each keeps more of the look than the next.
+
+- **`Sprite3d`** instead of meshes with many faces: [SPRITES.md](SPRITES.md).
+- **Coarse pixels**: `RetroPlugin { coarse: (2, 1), .. }` or `--coarse 2x1` draws half as many pixels, each two dots wide. `2x2` draws a quarter. Texts keep
+  the screen's own dots.
+- **A flat ground**: a few large faces of one colour, side by side. A texture costs about twice as much for each pixel, and many small tiles cost
+  more than one large one.
+- **Fog nearer by**: nothing behind its end is drawn.
+
+`games/street --weak` does the last three together. What each of them brings, on four cores, one of them without an FPU, stands in
+[SPRITES.md](SPRITES.md#time).
+
 ## Measure your own
 
     GAME.EXE --soft --bench 400 --log BENCH.LOG
 
-ends by itself and says `fps`, `ms_draw` and `ms_show`. A game plays by itself if it looks at `Trial`, as Skiff does; otherwise you see how fast
+ends by itself and says `fps`, `ms_draw` and `ms_show`. `ms_draw` is split into parts: `clear` (begin the picture, fill the sky), `find` (what is in
+view), `textured` and `plain` (meshes with and without a texture), `sprites` and `texts`; with coarse pixels, what is missing is the time that makes them wide. A game plays by itself if it looks at `Trial`, as Skiff does; otherwise you see how fast
 its first scene is. The `last_…` figures count the work in the last picture and are nearly the same on every machine.

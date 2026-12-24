@@ -16,6 +16,7 @@ were written with the help of AI. What has been tried and what has not stands [b
 - [docs/START.md](docs/START.md): from a new project to an `.EXE` on a DOS disk
 - [docs/BEVY.md](docs/BEVY.md): what of Bevy works, what does not, and how to move a game over
 - [docs/SPEED.md](docs/SPEED.md): how much an old machine can draw
+- [docs/SPRITES.md](docs/SPRITES.md): pictures made beforehand instead of meshes, for cars, people and trees
 - [PLATFORM.md](PLATFORM.md): what another machine would have to bring
 
 ## Try it
@@ -52,7 +53,7 @@ Arrow keys or WASD steer, Space boosts, Enter starts, Esc ends. With the mouse: 
 | | |
 |---|---|
 | The same picture everywhere | Skiff's 40th picture at 320x200 has the same checksum, `ca6cd820`, on Windows, on DOS and on the Amiga. Others can differ in single pixels: the renderer is exact, but the game around it calculates with each machine's own FPU |
-| DOS | plays on FreeDOS in an emulator with keyboard and mouse; runs by itself on 486 cores of the MiSTer: 13.5 pictures a second on TetriumDX, 11 on z486 |
+| DOS | plays on FreeDOS in an emulator with keyboard and mouse; runs by itself on 486 cores of the MiSTer: 13.5 pictures a second on TetriumDX, 11 on z486. The street with its cars as pictures: 4.7 on ao486, which has no FPU, and 9.1 there with the coarsest look |
 | Amiga | runs on BigMig, an Amiga core of the MiSTer: 19.6 pictures a second; the controls were tried with simulated keys |
 | A stranger's way | [docs/START.md](docs/START.md), followed word for word from a fresh clone on Windows, gives a DOS program and a disk that starts |
 
@@ -75,6 +76,7 @@ This repository holds source only: no finished `.EXE` and no disk images.
 | `crates/platform`, `crates/pc` | what a machine has to bring, and the PC's window |
 | `crates/async-io` | a stand-in for a crate Bevy names but does not need here |
 | `games/skiff` | the example game |
+| `games/street` | a street with cars, people and trees, as pictures or in full 3D |
 | `games/parenting` | an official example of Bevy, source unchanged |
 | `tools/retro` | `cargo retro` |
 
