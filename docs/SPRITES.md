@@ -72,7 +72,8 @@ several distances, each a third smaller than the one before, because from nearby
 | Esc | ends it |
 
 These words can follow its name: `--first` begins as the driver, `--solid` in full 3D, `--dirs 16` with another number of directions. `--weak` is
-the same street for a machine without FPU: pixels two dots wide, road and pavement in one colour, fog from 15 to 45 m instead of 30 to 80 m.
+the same street for a machine without FPU: pixels two dots wide, road and pavement in one colour, fog from 15 to 45 m instead of 30 to 80 m. `--plain` leaves out the windows: houses of
+one colour. How many directions the cars have without `--dirs` is `DIRS` in [`main.rs`](../games/street/src/main.rs).
 
 ![The street with --weak, from behind the car and as the driver](pictures/street-weak.png)
 

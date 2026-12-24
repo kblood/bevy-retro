@@ -3,7 +3,7 @@
 //! Arrow keys drive, Q and E or the mouse turn the camera, V changes between the view from behind the car and that of the driver, M between
 //! pictures and full 3D, 1, 2 and 3 choose 16, 32 or 64 directions for the cars. On the command line `--first`, `--solid`, `--dirs 64` and
 //! `--look 90` do the same, and `--orbit 3` turns the camera by so many degrees with each picture. `--weak` is for slow machines: pixels twice
-//! as wide, a road and pavements of one colour, and fog from 15 m on.
+//! as wide, a road and pavements of one colour, and fog from 15 m on. `--plain` leaves out the windows: houses of one colour.
 use bevy::prelude::*;
 
 mod drive;
@@ -16,6 +16,9 @@ pub const BEHIND: (f32, f32, f32) = (2.6, 12.0, 7.0);
 /// The driver's eye in the car's own metres.
 pub const DRIVER: Vec3 = Vec3::new(-0.34, 1.16, 0.12);
 
+/// How many directions the cars have if nobody says otherwise: 16, 32 or 64.
+const DIRS: u16 = 32;
+
 #[derive(Resource, Clone, Copy, PartialEq)]
 pub struct Way {
     pub first: bool,
@@ -27,10 +30,12 @@ pub struct Way {
     pub orbit: f32,
     /// Everything as cheap as it still looks like a street.
     pub weak: bool,
+    /// Houses of one colour, without windows.
+    pub plain: bool,
 }
 
 fn main() -> AppExit {
-    let mut way = Way { first: false, dirs: 32, look: 0.0, orbit: 0.0, weak: false };
+    let mut way = Way { first: false, dirs: DIRS, look: 0.0, orbit: 0.0, weak: false, plain: false };
     let mut sprites = true;
     let mut words = std::env::args().skip(1);
     while let Some(word) = words.next() {
@@ -39,6 +44,7 @@ fn main() -> AppExit {
             "--first" => way.first = true,
             "--solid" => sprites = false,
             "--weak" => way.weak = true,
+            "--plain" => way.plain = true,
             "--dirs" => way.dirs = number() as u16,
             "--look" => way.look = number().to_radians(),
             "--orbit" => way.orbit = number().to_radians(),

@@ -17,6 +17,7 @@ were written with the help of AI. What has been tried and what has not stands [b
 - [docs/BEVY.md](docs/BEVY.md): what of Bevy works, what does not, and how to move a game over
 - [docs/SPEED.md](docs/SPEED.md): how much an old machine can draw
 - [docs/SPRITES.md](docs/SPRITES.md): pictures made beforehand instead of meshes, for cars, people and trees
+- [docs/FROM-ABOVE.md](docs/FROM-ABOVE.md): a town seen from above, all in whole numbers
 - [PLATFORM.md](PLATFORM.md): what another machine would have to bring
 
 ## Try it
@@ -77,6 +78,7 @@ This repository holds source only: no finished `.EXE` and no disk images.
 | `crates/async-io` | a stand-in for a crate Bevy names but does not need here |
 | `games/skiff` | the example game |
 | `games/street` | a street with cars, people and trees, as pictures or in full 3D |
+| `games/from-above` | a town seen from above, without Bevy |
 | `games/parenting` | an official example of Bevy, source unchanged |
 | `tools/retro` | `cargo retro` |
 

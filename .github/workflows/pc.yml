@@ -29,7 +29,7 @@ jobs:
       - name: Tests of the build tool
         run: cargo test --release --locked --manifest-path tools/retro/Cargo.toml
       - name: Tests of the kit and the game
-        run: cargo test --release --locked -p retro-platform -p retro-draw -p bevy-retro -p skiff
+        run: cargo test --release --locked -p retro-platform -p retro-draw -p bevy-retro -p skiff -p from-above
       - name: Skiff as a player gets it
         run: cargo retro build pc games/skiff
       - name: Its fortieth picture is the one every machine draws

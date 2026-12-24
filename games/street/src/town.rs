@@ -103,7 +103,13 @@ fn streets(
     });
     let wall = images.add(wall);
     let colours = [(0.86, 0.62, 0.48), (0.93, 0.84, 0.62), (0.66, 0.74, 0.80), (0.80, 0.45, 0.38), (0.90, 0.88, 0.84), (0.62, 0.72, 0.58)];
-    let walls = colours.map(|(r, g, b)| paints.add(StandardMaterial { base_color: Color::srgb(r, g, b), base_color_texture: Some(wall.clone()), ..default() }));
+    let walls = colours.map(|(r, g, b)| {
+        paints.add(match way.plain {
+            // As bright as the texture's plaster.
+            true => StandardMaterial { base_color: Color::srgb(r * 0.87, g * 0.87, b * 0.87), ..default() },
+            false => StandardMaterial { base_color: Color::srgb(r, g, b), base_color_texture: Some(wall.clone()), ..default() },
+        })
+    });
 
     let (low, high) = (RING - ROAD, RING + ROAD);
     let tile = meshes.add(faces(&[(flat([-4.0, 4.0], [-4.0, 4.0], 0.0), Vec2::ONE)]));
