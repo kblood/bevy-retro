@@ -126,7 +126,7 @@ fn build(args: &[String]) -> Res<()> {
     println!("{}: {} bytes", out.display(), crt.len());
     if let Some(to) = args.path("--orders") {
         let walk = args.path("--walk").unwrap_or_else(|| folder.join("walkthrough.txt"));
-        let more = args.path("--more").unwrap_or_else(|| home().join("c64/test/whole.txt"));
+        let more = args.path("--more").unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../test/whole.txt"));
         let (steps, chosen) = c64_pack::walk::steps(&story, &std::fs::read_to_string(&walk)?)?;
         let more = c64_pack::walk::start(&story, chosen.as_deref()) + &std::fs::read_to_string(&more)?;
         let names = ami_pack::story::Names::new(&story);

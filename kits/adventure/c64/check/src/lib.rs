@@ -73,7 +73,7 @@ pub fn shipped() -> Both {
 
 /// What the shipped story does not use: see `amiga/rules/check`.
 pub fn odd() -> Both {
-    let text = std::fs::read_to_string(home().join("amiga/rules/check/odd.adv")).unwrap();
+    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../amiga/rules/check/odd.adv")).unwrap();
     let pc = adv_script::parse(&[("odd.adv".into(), text)]).unwrap_or_else(|f| panic!("{f:#?}"));
     let told = pc.actors.keys().map(|a| (a.clone(), Told { wide: 24.0, tall: 52.0, clips: Default::default() })).collect();
     let packed = ami_pack::story::pack(&pc, &told).unwrap();

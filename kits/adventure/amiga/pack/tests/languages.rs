@@ -85,7 +85,7 @@ fn both_walkthroughs_hold_on_the_pc() {
         ("walkthrough.en.txt", "whole-xmas-en.txt", "lang 1"),
     ] {
         let steps = std::fs::read_to_string(home.join("story/xmas").join(file)).expect("a walkthrough");
-        let more = std::fs::read_to_string(home.join("amiga/test").join(more)).expect("the orders of the walkthrough");
+        let more = std::fs::read_to_string(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../test").join(more)).expect("the orders of the walkthrough");
         let text = orders::orders(&story, &packed.names, &steps, &more).unwrap_or_else(|e| panic!("{file}: {e}"));
         assert!(text.contains("# set language"), "{file}: the language is not set");
         assert!(text.lines().any(|l| l == lang), "{file}: no `{lang}` after the language is set");

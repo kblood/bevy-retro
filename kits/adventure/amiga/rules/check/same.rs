@@ -498,7 +498,7 @@ fn wild_players_see_the_same() {
 
 /// What the shipped story does not use: everybody at once, wandering, another hero, chance, held clips, doors with a mind.
 fn odd() -> Both {
-    let text = std::fs::read_to_string(home().join("amiga/rules/check/odd.adv")).unwrap();
+    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/check/odd.adv")).unwrap();
     let story = adv_script::parse(&[("odd.adv".into(), text)]).unwrap_or_else(|f| panic!("{f:#?}"));
     let one = || Told { wide: 24.0, tall: 52.0, clips: BTreeMap::new() };
     let told = story.actors.keys().map(|a| (a.clone(), one())).collect();
