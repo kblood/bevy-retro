@@ -18,7 +18,7 @@
 ; the dot. TRACE.BIN: the hero's x and y after each counted frame (1024 frames at most). TIMING.BIN at the end: frames, ticks of the
 ; walk (pictures not counted), 1 when a mouse driver answered, the number of pictures.
 ;
-;   build:  nasm -f bin -i dos/lib/ dos/walk/walk.asm -o WALK.COM      (the files are read from the folder it runs in)
+;   build:  nasm -f bin -i <make.py --bare>/lib/ dos/walk/walk.asm -o WALK.COM      (the files are read from the folder it runs in)
 
         bits 16
         org 0x100

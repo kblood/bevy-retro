@@ -22,7 +22,7 @@
 ; D done (the exit code is the status), W a file could not be written, A block
 ; allocation failed, L a file did not load, F 16-bit code failed, Z a request the loader does not know.
 ;
-;   build:   nasm -f bin -l PLAY.LST -i dos/lib/ -i <folder with PLAYER.INC> dos/play/play.asm -o PLAY.COM
+;   build:   nasm -f bin -l PLAY.LST -i <folder with PLAYER.INC> dos/play/play.asm -o PLAY.COM
 ;   run:     CWSDPMI.EXE -p -s-, then PLAY.COM, in a folder with PLAYER.BIN, STORY.BIN, WORDS.BIN and ORDERS.TXT
 
 %macro SETDESC 5

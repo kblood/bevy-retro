@@ -11,7 +11,7 @@ the PC and its editor. A game of another kind needs nothing from here, and nothi
 | `crates/adv-script` | reads `.adv` files |
 | `crates/adv-art` | rooms, people, letters and flags as dots, tunes and sound files; no Bevy |
 | `amiga` | disks for the A500 and the A1200. `amiga/{contract,rules}` are what all three machines share. The machine itself comes from `bare` of [rust-amiga](https://github.com/kblood/rust-amiga) |
-| `dos` | a folder for a 486 with VGA |
+| `dos` | a folder for a 486 with VGA. Mode X for the small programs and the DPMI host come from `bare` of [rust-dos](https://github.com/kblood/rust-dos) |
 | `c64` | an EasyFlash cartridge |
 | `build` | makes disks, a folder or a cartridge from a story: the command `adv-build`, and the library that AdventureBevy's editor uses |
 | `test` | two small stories of the kit's own, with pictures that `test/draw.py` draws |
@@ -53,4 +53,4 @@ emulators; AdventureBevy's automatic tests do it with its large stories.
 
 ## Licences
 
-MIT or Apache-2.0, as the rest. `dos/vendor/cwsdpmi` is the DPMI host CWSDPMI, unmodified, with its own terms beside it.
+MIT or Apache-2.0, as the rest. A DOS game gets the DPMI host CWSDPMI beside it, unmodified, with its own terms; it comes from `bare/cwsdpmi` of rust-dos.

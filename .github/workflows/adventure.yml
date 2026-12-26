@@ -225,7 +225,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with: { shared-key: kit-dos, workspaces: "kits/adventure/dos\nkits/adventure" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq nasm dosbox
-      - run: (cd $KIT/dos/vendor/cwsdpmi && sha256sum -c SHA256SUMS)
+      - run: BARE=$(python3 $KIT/dos/make.py --bare) && echo "BARE=$BARE" >> "$GITHUB_ENV" && cd $BARE/cwsdpmi && sha256sum -c SHA256SUMS
       - name: The test card, dot by dot, in real mode and through the DPMI host
         run: |
           export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
@@ -236,8 +236,8 @@ jobs:
           # CWSDPMI refuses a CPU below a 386 and needs XMS. Redirects in the batch file stop DOSBox, and it does not quit after it: the
           # timeout ends it, and the files are the verdict.
           printf '[cpu]\ncore=normal\ncputype=486_slow\ncycles=max\n[dos]\nxms=true\nems=true\numb=true\n' > dosbox.conf
-          nasm -f bin -i $KIT/dos/lib/ $KIT/dos/start/start.asm -o start/START.COM
-          cp $KIT/dos/vendor/cwsdpmi/CWSDPMI.EXE start
+          nasm -f bin -i $BARE/lib/ $BARE/start/start.asm -o start/START.COM
+          cp $BARE/cwsdpmi/CWSDPMI.EXE start
           printf '@ECHO OFF\r\nCWSDPMI.EXE -p -s-\r\nSTART.COM\r\n' > start/RUN.BAT
           timeout 60 dosbox -conf dosbox.conf -c "mount c $PWD/start" -c "c:" -c "RUN.BAT" || true
           test "$(cat start/STAGE.TXT)" = D

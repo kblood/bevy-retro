@@ -78,9 +78,15 @@ dependencies = [
  "adv-contract",
  "adv-core",
  "adv-script",
+ "dos-ship",
  "png",
  "serde_json",
 ]
+
+[[package]]
+name = "dos-ship"
+version = "0.1.0"
+source = "git+https://github.com/kblood/rust-dos?rev=94bc251a9fd4f2121fe41ebbb2b40f504619729b#94bc251a9fd4f2121fe41ebbb2b40f504619729b"
 
 [[package]]
 name = "fdeflate"

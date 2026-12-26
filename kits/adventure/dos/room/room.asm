@@ -3,7 +3,7 @@
 ; palette) is read row by row into rows 180 to 239, so the whole 64 KB screen never has to sit in one .COM file.
 ; CI compares SHOT.RAW with ROOM.BIN and PANEL.BIN.
 ;
-;   build:  nasm -f bin -i dos/lib/ dos/room/room.asm -o ROOM.COM      (ROOM.BIN and PANEL.BIN are read from the folder it runs in)
+;   build:  nasm -f bin -i <make.py --bare>/lib/ dos/room/room.asm -o ROOM.COM      (ROOM.BIN and PANEL.BIN are read from the folder it runs in)
 
         bits 16
         org 0x100

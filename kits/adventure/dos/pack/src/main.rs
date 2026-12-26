@@ -128,7 +128,7 @@ fn main() -> ExitCode {
         }),
         "ship" => match rest {
             [folder, host, licence] => {
-                Some(dos_pack::dpmi::ship(Path::new(folder), Path::new(host), Path::new(licence), dos_pack::dpmi::HOST_NAME, "PLAY.COM"))
+                Some(dos_ship::ship(Path::new(folder), Path::new(host), Path::new(licence), dos_ship::HOST_NAME, "PLAY.COM"))
             }
             _ => None,
         },

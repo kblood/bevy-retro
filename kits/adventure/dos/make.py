@@ -6,10 +6,14 @@
     python dos/make.py --tools <folder>                          only what makes such folders without this one: dos-tools (the packer) and
                                                                  dos-player (the player and its DPMI host), for the editor and adv-build
 
+    python dos/make.py --bare                                    where the folder `bare` of rust-dos is, which cargo fetches: lib/modex.inc
+                                                                 for the small programs in card, room and walk, and cwsdpmi
+
 Needed: Rust with `rustup target add i686-unknown-linux-gnu`, NASM (on the PATH, or its program in DOS_NASM), and a linker for ELF: GNU
 binutils (ld, objcopy, nm), or the LLVM tools of any toolchain of rustup (`rustup component add llvm-tools`), which are what Windows has.
 The folder is not tested here; DOSBox plays it."""
 import argparse
+import json
 import os
 import shutil
 import subprocess
@@ -21,7 +25,6 @@ HOME = Path(__file__).resolve().parent
 STORIES = Path(os.environ.get("ADVENTURE_HOME", HOME.parent))
 TARGET = Path(os.environ.get("CARGO_TARGET_DIR", HOME / "target")).resolve()
 ENV = dict(os.environ, CARGO_TARGET_DIR=str(TARGET))
-HOST = HOME / "vendor/cwsdpmi"
 X86 = "i686-unknown-linux-gnu"
 KEEP = ["rules_far", "rules_unwind", "rules_panic", "rules_line", "rules_esp", "player_run"]
 # The place of the player in the loader's block, see dos/play/play.asm.
@@ -31,6 +34,12 @@ MOST = 122880
 def run(*command, **more):
     print("+", *(str(c) for c in command), flush=True)
     return subprocess.run([str(c) for c in command], check=True, **more)
+
+
+def bare():
+    """The folder `bare` of rust-dos, at the commit that pack/Cargo.toml names: Mode X for NASM, and the DPMI host."""
+    told = subprocess.run(["cargo", "metadata", "--locked", "--format-version", "1"], cwd=HOME, check=True, stdout=subprocess.PIPE).stdout
+    return next(Path(p["manifest_path"]).parents[1] for p in json.loads(told)["packages"] if p["name"] == "dos-ship")
 
 
 def llvm():
@@ -71,7 +80,7 @@ def player(out):
     said = run(nm, elf, stdout=subprocess.PIPE, text=True).stdout
     rows = [line.split() for line in said.splitlines()]
     (work / "PLAYER.INC").write_text("".join(f"{r[2]} equ 0x{r[0]}\n" for r in rows if len(r) == 3 and r[2].startswith("rules_")), newline="\n")
-    run(nasm, "-f", "bin", "-i", f"{HOME / 'lib'}{os.sep}", "-i", f"{work}{os.sep}", HOME / "play/play.asm", "-o", out / "PLAY.COM")
+    run(nasm, "-f", "bin", "-i", f"{work}{os.sep}", HOME / "play/play.asm", "-o", out / "PLAY.COM")
 
 
 def programs(to):
@@ -84,8 +93,9 @@ def programs(to):
     run("cargo", "build", "--release", "--locked", "-q", "-p", "dos-pack", cwd=HOME, env=ENV)
     shutil.copy(TARGET / f"release/dos-packstory{exe}", to / f"dos-tools/packstory{exe}")
     shutil.copy(TARGET / f"release/dos-pack{exe}", to / "dos-tools")
+    host = bare() / "cwsdpmi"
     for name in ("CWSDPMI.EXE", "CWSDPMI.DOC"):
-        shutil.copy(HOST / name, to / "dos-player")
+        shutil.copy(host / name, to / "dos-player")
 
 
 def main():
@@ -95,7 +105,10 @@ def main():
     args.add_argument("--out", type=Path, default=HOME.parent / "dist/dos")
     args.add_argument("--orders", action="store_true")
     args.add_argument("--tools", type=Path)
+    args.add_argument("--bare", action="store_true")
     a = args.parse_args()
+    if a.bare:
+        return print(bare())
     if a.tools:
         return programs(a.tools.resolve())
     story, assets, out = a.story.resolve(), a.assets.resolve(), a.out.resolve()
@@ -107,7 +120,8 @@ def main():
     # The story, and what a DOS machine needs to run it.
     walk = [story / "walkthrough.txt"] if a.orders else []
     run("cargo", "run", "--release", "-q", "--", story, assets, out, *walk, cwd=HOME / "packstory", env=ENV)
-    run("cargo", "run", "--release", "--locked", "-q", "-p", "dos-pack", "--", "ship", out, HOST / "CWSDPMI.EXE", HOST / "CWSDPMI.DOC", cwd=HOME, env=ENV)
+    host = bare() / "cwsdpmi"
+    run("cargo", "run", "--release", "--locked", "-q", "-p", "dos-pack", "--", "ship", out, host / "CWSDPMI.EXE", host / "CWSDPMI.DOC", cwd=HOME, env=ENV)
     print(f"{out}: {sum(f.stat().st_size for f in out.iterdir()) // 1024} KB, RUN.BAT starts it")
 
 

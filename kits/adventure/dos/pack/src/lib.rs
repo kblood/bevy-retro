@@ -4,7 +4,6 @@
 //!
 //! Each room has a palette of its own, 256 colours by median cut (`palette`). The test card uses the 3-3-2 palette (`dac`).
 
-pub mod dpmi;
 pub mod palette;
 pub mod panel;
 pub mod survey;
