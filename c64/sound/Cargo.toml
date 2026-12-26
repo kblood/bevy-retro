@@ -1,0 +1,10 @@
+[package]
+name = "retro-c64-sound"
+description = "Runs on the PC: turns sounds into orders for the three voices of a Commodore 64, and back into samples to listen to"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# Reads .ogg. MIT or Apache-2.0.
+lewton = "0.10"

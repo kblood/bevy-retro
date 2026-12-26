@@ -1,0 +1,8 @@
+[package]
+name = "retro-c64-cart"
+description = "An EasyFlash cartridge for the Commodore 64: banks, what lies in them, and the .crt file"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
