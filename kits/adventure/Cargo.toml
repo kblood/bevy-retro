@@ -15,8 +15,8 @@ repository = "https://github.com/kblood/bevy-retro"
 [workspace.dependencies]
 retro-pixels = { path = "../../crates/pixels" }
 # Numbers, letters and packing that the Amiga's own layer has too. The same commit as in amiga/Cargo.toml.
-amiga-bare-format = { git = "https://github.com/kblood/rust-amiga", rev = "d48b73b013753569078a27a3cba823ff41a412da" }
-amiga-bare-pack = { git = "https://github.com/kblood/rust-amiga", rev = "d48b73b013753569078a27a3cba823ff41a412da" }
+amiga-bare-format = { git = "https://github.com/kblood/rust-amiga", rev = "13a695432b8cf5f49112e799e702ee8b05653335" }
+amiga-bare-pack = { git = "https://github.com/kblood/rust-amiga", rev = "13a695432b8cf5f49112e799e702ee8b05653335" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 adv-art = { path = "crates/adv-art" }

@@ -5,19 +5,22 @@
 //!     amiga-pack look --out x                  the pictures as each machine shows them, as PNG
 //!     amiga-pack orders --more test/whole.txt --out x    the walkthrough for `test/look.cpp` (`--steps FILE`: another walkthrough)
 //!     amiga-pack disk ... --report disks.json --disks auto --place rooms.txt
-//!     amiga-pack disk ... --out gannet.adf --hdf game.hdf    the same disk as a hard disk image (one disk only; D6)
+//!     amiga-pack disk --a500 game.elf --aga game.elf --launch launch.o --hdf game.hdf    a hard disk that starts by itself, and no floppy
 //!
 //! `--story` and `--assets` name other folders than those of this repository. `--report` writes what lies on which disk
-//! (see `report.rs`); with `--out` alone the one-disk ADF is written. A story that needs more than one disk is reported, but
-//! its disks are not written yet.
+//! (see `report.rs`). For `--hdf` the programs must be those with the feature `hdf`; the disks are files there, see
+//! `amiga_bare_pack::hdf`.
 
 use adv_contract::Story;
 use adv_parts::{
     Machine,
     disk::{Kind, SECTOR},
 };
-use {adv_pack::orders, amiga_pack::{Made, Res, adf, elf, hdf, ofs, pictures, preview, report, split}};
+use {adv_pack::orders, amiga_pack::{Made, Res, adf, elf, hdf, pictures, preview, report, split}};
 use std::path::PathBuf;
+
+/// What `make.py` calls the game: its program looks for its disks under this name on a hard disk.
+const NAME: &str = "gannet";
 
 struct Args {
     what: String,
@@ -31,8 +34,9 @@ struct Args {
     more: Option<PathBuf>,
     report: Option<PathBuf>,
     place: Option<PathBuf>,
-    /// The hard disk image of the one disk (see `hdf.rs`).
+    /// The hard disk image to write, and the program that starts the game there.
     hdf: Option<PathBuf>,
+    launch: Option<PathBuf>,
     /// `auto`, or the number of disks.
     disks: Option<String>,
     /// The walkthrough for `orders`: by default `walkthrough.txt` of the story, `walkthrough.en.txt` for the English one.
@@ -54,6 +58,7 @@ fn args() -> Res<Args> {
         report: None,
         place: None,
         hdf: None,
+        launch: None,
         disks: None,
         steps: None,
     };
@@ -77,6 +82,7 @@ fn args() -> Res<Args> {
             "--report" => a.report = Some(v.into()),
             "--place" => a.place = Some(v.into()),
             "--hdf" => a.hdf = Some(v.into()),
+            "--launch" => a.launch = Some(v.into()),
             "--disks" => a.disks = Some(v),
             "--steps" => a.steps = Some(v.into()),
             _ => return Err(format!("{k} {v}: what is that?").into()),
@@ -114,8 +120,8 @@ fn numbers(a: &Args) -> Res<()> {
 /// The disk, or the report of where things lie on the disks. Both machines share the disks.
 fn disk(a: &Args) -> Res<()> {
     let (Some(a500), Some(aga)) = (&a.a500, &a.aga) else { return Err("--a500 and --aga are needed".into()) };
-    if a.out.is_none() && a.report.is_none() {
-        return Err("--out FILE or --report FILE is needed".into());
+    if a.out.is_none() && a.report.is_none() && a.hdf.is_none() {
+        return Err("--out FILE, --hdf FILE or --report FILE is needed".into());
     }
     let disks = match a.disks.as_deref() {
         None | Some("auto") => None,
@@ -127,10 +133,10 @@ fn disk(a: &Args) -> Res<()> {
         let program = elf::program(&std::fs::read(program)?)?;
         Ok(adf::Side { machine, program, parts: amiga_pack::of(&parts, machine) })
     };
-    let sides = [side(Machine::A500, a500)?, side(Machine::Aga, aga)?];
+    let sides = vec![side(Machine::A500, a500)?, side(Machine::Aga, aga)?];
 
     let code_lens = sides.iter().map(|s| s.program.bytes().map(|c| c.len())).collect::<Res<Vec<_>>>()?;
-    // With `--hdf` the parts have the hard disk image's disk to themselves: the program is on the floppy only (D6).
+    // On a hard disk the programs are files of their own, and the parts have the disks to themselves.
     let no_program = [0usize; 2];
     let space = report::space(if a.hdf.is_some() { &no_program[..] } else { &code_lens[..] });
     // The walkthrough is what the story is played by; a story without one (the editor's staged copy) has no walk, so nothing is
@@ -165,6 +171,7 @@ fn disk(a: &Args) -> Res<()> {
     }
     let names: Vec<PathBuf> = (0..count).map(|d| disk_name(a.out.as_deref(), d, count)).collect();
     let files: Vec<String> = match &a.out {
+        _ if a.hdf.is_some() => (1..=count).map(|d| format!("{NAME}-{d}.adf")).collect(),
         Some(_) => names.iter().map(|n| n.file_name().unwrap_or_default().to_string_lossy().into_owned()).collect(),
         None => vec![],
     };
@@ -176,26 +183,16 @@ fn disk(a: &Args) -> Res<()> {
         let text: Vec<String> = faults.iter().map(|f| f.text.clone()).collect();
         return Err(text.join("\n").into());
     }
+    if let Some(path) = &a.hdf {
+        let launch = a.launch.as_ref().ok_or("--launch is needed to write a hard disk")?;
+        let launch = elf::section(&std::fs::read(launch)?, ".text")?.1;
+        std::fs::write(path, hdf::game(NAME, &launch, sides, &lies, count)?)?;
+        println!("{count} disks on the hard disk {}", path.display());
+        return Ok(());
+    }
     let Some(out) = &a.out else { return Ok(()) };
     let boot = a.boot.as_ref().ok_or("--boot is needed to write the disk")?;
     let boot = elf::section(&std::fs::read(boot)?, ".text")?.1;
-    if let Some(path) = &a.hdf {
-        // D6: the floppy has the program and nothing else; the hard disk image holds the story on its one disk, which has no
-        // program. The image is one file of an OFS partition, so a story on more disks has none.
-        if count != 1 {
-            return Err("--hdf needs a story that fits on one disk".into());
-        }
-        let bare: Vec<adf::Side<Kind>> = sides
-            .iter()
-            .map(|s| adf::Side { machine: s.machine, program: elf::Program { image: vec![], bss: 0, addresses: vec![] }, parts: s.parts.clone() })
-            .collect();
-        let story = adf::disks(&boot, &bare, &lies, 1)?.remove(0);
-        let floppy_sides: Vec<adf::Side<Kind>> = sides.into_iter().map(|s| adf::Side { parts: vec![], ..s }).collect();
-        let floppy = adf::disks(&boot, &floppy_sides, &vec![vec![]; 2], 1)?.remove(0);
-        std::fs::write(&names[0], floppy)?;
-        std::fs::write(path, hdf::image(&ofs::volume("GANNET", "gannet.adf", &story)?, "GANNET")?)?;
-        return Ok(());
-    }
     let disks = adf::disks(&boot, &sides, &lies, count)?;
     for (path, bytes) in names.iter().zip(&disks) {
         std::fs::write(path, bytes)?;

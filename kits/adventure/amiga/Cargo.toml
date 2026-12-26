@@ -14,10 +14,10 @@ repository = "https://github.com/kblood/bevy-retro"
 
 [workspace.dependencies]
 # The machine itself, without its operating system: see bare/README.md there. A new commit changes the stamp of made/.
-amiga-bare = { git = "https://github.com/kblood/rust-amiga", rev = "d48b73b013753569078a27a3cba823ff41a412da" }
-amiga-bare-pack = { git = "https://github.com/kblood/rust-amiga", rev = "d48b73b013753569078a27a3cba823ff41a412da" }
-amiga-bare-screen = { git = "https://github.com/kblood/rust-amiga", rev = "d48b73b013753569078a27a3cba823ff41a412da" }
-amiga-bare-sound = { git = "https://github.com/kblood/rust-amiga", rev = "d48b73b013753569078a27a3cba823ff41a412da" }
+amiga-bare = { git = "https://github.com/kblood/rust-amiga", rev = "13a695432b8cf5f49112e799e702ee8b05653335" }
+amiga-bare-pack = { git = "https://github.com/kblood/rust-amiga", rev = "13a695432b8cf5f49112e799e702ee8b05653335" }
+amiga-bare-screen = { git = "https://github.com/kblood/rust-amiga", rev = "13a695432b8cf5f49112e799e702ee8b05653335" }
+amiga-bare-sound = { git = "https://github.com/kblood/rust-amiga", rev = "13a695432b8cf5f49112e799e702ee8b05653335" }
 adv-pack = { path = "../crates/adv-pack" }
 adv-parts = { path = "../crates/adv-parts" }
 adv-rules = { path = "../crates/adv-rules" }

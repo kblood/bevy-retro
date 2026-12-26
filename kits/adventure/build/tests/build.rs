@@ -24,7 +24,7 @@ fn a_story_is_read_with_its_translations_and_nothing_else() {
 #[test]
 fn without_its_packer_nothing_is_written() {
     let (game, out) = (Game::read(&own().join("story/first"), &own().join("assets")).unwrap(), folder("none"));
-    for (machine, why) in [(Machine::Amiga, AMIGA_NOT_READY), (Machine::Dos, DOS_NOT_READY), (Machine::C64, C64_NOT_READY)] {
+    for (machine, why) in [(Machine::Amiga, AMIGA_NOT_READY), (Machine::AmigaHdf, AMIGA_NOT_READY), (Machine::Dos, DOS_NOT_READY), (Machine::C64, C64_NOT_READY)] {
         let done = game.build(machine, &Tools::default(), &out);
         assert!(done.made.is_none() && !out.exists());
         assert_eq!((done.said.len(), done.said[0].weight, done.said[0].text.as_str()), (1, Weight::Fault, why));

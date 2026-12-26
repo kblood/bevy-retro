@@ -1,4 +1,4 @@
-| Made by make.py from sources with this stamp: 8b0a6bdffe3cb2e35b960588bd2a8b35cb89b0eeac0b1c9e8ba9c97bdf50f621
+| Made by make.py from sources with this stamp: 76493d6e54abb0663976627939c070eb42793af4ca10c09646ae20436a6a55fb
 	.text
 	.section	.text.unlikely.f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt,"ax",@progbits
 	.align	2
@@ -30,26 +30,26 @@ f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt:
 	jne .L4
 	jra .L3
 	.size	f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt, .-f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt
-	.section	.text.f__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5press,"ax",@progbits
+	.section	.text.f__RNvNtCsiFtEXcKcduk_10amiga_bare5input5press,"ax",@progbits
 	.align	2
-	.type	f__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5press, @function
-f__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5press:
+	.type	f__RNvNtCsiFtEXcKcduk_10amiga_bare5input5press, @function
+f__RNvNtCsiFtEXcKcduk_10amiga_bare5input5press:
 	subq.l #8,%sp
 	move.l %a2,-(%sp)
 	move.l %d2,-(%sp)
 	move.l 20(%sp),%a0
 .L12:
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4READ_0,%a1
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4READ_0,%a1
 	move.b (%a1),%d0
-	move.b g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4FULL_0,%d1
+	move.b g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4FULL_0,%d1
 	cmp.b %d0,%d1
 	jeq .L20
 	moveq #15,%d1
 	and.l %d0,%d1
 	move.l %d1,%a2
-	add.l #g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5KINDS,%a2
+	add.l #g__RNvNtCsiFtEXcKcduk_10amiga_bare5input5KINDS,%a2
 	move.b (%a2),10(%sp)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input6PLACES(%d1.l*4),%a2
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input6PLACES(%d1.l*4),%a2
 	move.l (%a2),%d1
 	addq.b #1,%d0
 	and.b #15,%d0
@@ -102,11 +102,11 @@ f__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5press:
 	move.w %a1,2(%a0)
 	move.w %d1,4(%a0)
 	jra .L11
-	.size	f__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5press, .-f__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5press
-	.section	.text.f__RNvMNtCs6zfc5cxDHcF_9adv_rules4walkNtB2_4Spot3far,"ax",@progbits
+	.size	f__RNvNtCsiFtEXcKcduk_10amiga_bare5input5press, .-f__RNvNtCsiFtEXcKcduk_10amiga_bare5input5press
+	.section	.text.f__RNvMNtCslauh3eQPaR0_9adv_rules4walkNtB2_4Spot3far,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs6zfc5cxDHcF_9adv_rules4walkNtB2_4Spot3far, @function
-f__RNvMNtCs6zfc5cxDHcF_9adv_rules4walkNtB2_4Spot3far:
+	.type	f__RNvMNtCslauh3eQPaR0_9adv_rules4walkNtB2_4Spot3far, @function
+f__RNvMNtCslauh3eQPaR0_9adv_rules4walkNtB2_4Spot3far:
 	move.l %d2,-(%sp)
 .L22:
 	move.w 10(%sp),%a0
@@ -143,11 +143,11 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4walkNtB2_4Spot3far:
 .L21:
 	move.l (%sp)+,%d2
 	rts
-	.size	f__RNvMNtCs6zfc5cxDHcF_9adv_rules4walkNtB2_4Spot3far, .-f__RNvMNtCs6zfc5cxDHcF_9adv_rules4walkNtB2_4Spot3far
-	.section	.text.f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk4near,"ax",@progbits
+	.size	f__RNvMNtCslauh3eQPaR0_9adv_rules4walkNtB2_4Spot3far, .-f__RNvMNtCslauh3eQPaR0_9adv_rules4walkNtB2_4Spot3far
+	.section	.text.f__RNvNtCslauh3eQPaR0_9adv_rules4walk4near,"ax",@progbits
 	.align	2
-	.type	f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk4near, @function
-f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk4near:
+	.type	f__RNvNtCslauh3eQPaR0_9adv_rules4walk4near, @function
+f__RNvNtCslauh3eQPaR0_9adv_rules4walk4near:
 	lea (-20,%sp),%sp
 	move.l %a2,-(%sp)
 	move.l %d2,-(%sp)
@@ -268,11 +268,11 @@ f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk4near:
 	tst.l 24(%sp)
 	jge .L42
 	jra .L55
-	.size	f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk4near, .-f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk4near
-	.section	.text.f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk5along,"ax",@progbits
+	.size	f__RNvNtCslauh3eQPaR0_9adv_rules4walk4near, .-f__RNvNtCslauh3eQPaR0_9adv_rules4walk4near
+	.section	.text.f__RNvNtCslauh3eQPaR0_9adv_rules4walk5along,"ax",@progbits
 	.align	2
-	.type	f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk5along, @function
-f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk5along:
+	.type	f__RNvNtCslauh3eQPaR0_9adv_rules4walk5along, @function
+f__RNvNtCslauh3eQPaR0_9adv_rules4walk5along:
 	movem.l #12336,-(%sp)
 .L60:
 	move.w 30(%sp),%a3
@@ -335,13 +335,13 @@ f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk5along:
 	clr.l %d1
 	jra .L62
 .L61:
-	pea g_anon_a6f0ec85fab619ea064c81a81b224aab_35
+	pea g_anon_a6538311fcf8287a8aeaa6ae56e662c2_35
 	jsr f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt
-	.size	f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk5along, .-f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk5along
-	.section	.text.f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor,"ax",@progbits
+	.size	f__RNvNtCslauh3eQPaR0_9adv_rules4walk5along, .-f__RNvNtCslauh3eQPaR0_9adv_rules4walk5along
+	.section	.text.f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor, @function
-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor:
+	.type	f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor, @function
+f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor:
 	subq.l #8,%sp
 	move.l %a6,-(%sp)
 	move.l %a5,-(%sp)
@@ -376,11 +376,11 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor:
 	move.l (%sp)+,%a6
 	addq.l #8,%sp
 	rts
-	.size	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor, .-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
-	.section	.text.f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk6forget,"ax",@progbits
+	.size	f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor, .-f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
+	.section	.text.f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk6forget,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk6forget, @function
-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk6forget:
+	.type	f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk6forget, @function
+f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk6forget:
 	subq.l #8,%sp
 	move.l %a6,-(%sp)
 	move.l %a5,-(%sp)
@@ -415,11 +415,11 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk6forget:
 	move.l (%sp)+,%a6
 	addq.l #8,%sp
 	rts
-	.size	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk6forget, .-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk6forget
-	.section	.text.f__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well,"ax",@progbits
+	.size	f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk6forget, .-f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk6forget
+	.section	.text.f__RNvNtCsiFtEXcKcduk_10amiga_bare5parts9read_well,"ax",@progbits
 	.align	2
-	.type	f__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well, @function
-f__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well:
+	.type	f__RNvNtCsiFtEXcKcduk_10amiga_bare5parts9read_well, @function
+f__RNvNtCsiFtEXcKcduk_10amiga_bare5parts9read_well:
 	subq.l #8,%sp
 	movem.l #15366,-(%sp)
 	move.l 36(%sp),%a5
@@ -493,7 +493,7 @@ f__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well:
 	cmp.b #29,%d0
 	jhi .L102
 	and.l #31,%d0
-	move.b g_switch_table__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well(%d0.l),%d0
+	move.b g_switch_table__RNvNtCsiFtEXcKcduk_10amiga_bare5parts9read_well(%d0.l),%d0
 	movem.l (%sp)+,#24636
 	addq.l #8,%sp
 	rts
@@ -513,11 +513,11 @@ f__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well:
 	movem.l (%sp)+,#24636
 	addq.l #8,%sp
 	rts
-	.size	f__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well, .-f__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well
-	.section	.text.f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk7changes,"ax",@progbits
+	.size	f__RNvNtCsiFtEXcKcduk_10amiga_bare5parts9read_well, .-f__RNvNtCsiFtEXcKcduk_10amiga_bare5parts9read_well
+	.section	.text.f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk7changes,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk7changes, @function
-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk7changes:
+	.type	f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk7changes, @function
+f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk7changes:
 	subq.l #8,%sp
 	move.l %a6,-(%sp)
 	move.l %a5,-(%sp)
@@ -560,11 +560,11 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk7changes:
 	move.l (%sp)+,%a6
 	addq.l #8,%sp
 	rts
-	.size	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk7changes, .-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk7changes
-	.section	.text.f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait,"ax",@progbits
+	.size	f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk7changes, .-f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk7changes
+	.section	.text.f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait,"ax",@progbits
 	.align	2
-	.type	f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait, @function
-f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait:
+	.type	f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait, @function
+f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait:
 .L116:
 	move.l #14675970,%a0
 	move.w (%a0),%d0
@@ -580,11 +580,11 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait:
 .L117:
 .L115:
 	rts
-	.size	f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait, .-f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
-	.section	.text.f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw,"ax",@progbits
+	.size	f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait, .-f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
+	.section	.text.f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4draw,"ax",@progbits
 	.align	2
-	.type	f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw, @function
-f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw:
+	.type	f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4draw, @function
+f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4draw:
 	lea (-44,%sp),%sp
 	movem.l #16176,-(%sp)
 	move.w 90(%sp),%d5
@@ -665,7 +665,7 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw:
 	move.l %d7,64(%sp)
 	sub.l %d4,%d7
 	move.l %d7,52(%sp)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.w %d5,%d0
 	or.w #4042,%d0
 	move.w %d0,14676032
@@ -704,7 +704,7 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw:
 	move.w %d0,56(%sp)
 	move.l (%a3),44(%sp)
 	move.l 4(%a3),52(%sp)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.w %d6,%d0
 	ext.l %d0
 	muls.l 64(%sp),%d0
@@ -764,7 +764,7 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw:
 	add.l %d2,%a2
 	add.l 60(%sp),%d0
 	move.l %d0,36(%sp)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.l #14676040,%a0
 	move.l %a2,(%a0)
 	move.l #14676044,%a3
@@ -782,7 +782,7 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw:
 	move.l 60(%sp),%d7
 	add.l 36(%sp),%d7
 	move.l %d7,36(%sp)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.l #14676040,%a0
 	move.l %a2,(%a0)
 	move.l #14676044,%a3
@@ -800,7 +800,7 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw:
 	move.l 60(%sp),%d1
 	add.l %d7,%d1
 	move.l %d1,36(%sp)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.l #14676040,%a0
 	move.l %a2,(%a0)
 	move.l #14676044,%a3
@@ -818,7 +818,7 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw:
 	move.l %a2,44(%sp)
 	move.l 36(%sp),%a2
 	add.l 60(%sp),%a2
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.l #14676040,%a0
 	move.l 44(%sp),(%a0)
 	move.l #14676044,%a3
@@ -844,7 +844,7 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw:
 	move.l %d3,36(%sp)
 	move.l 44(%sp),%d3
 	add.l %d2,%d3
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.l #14676066,%a0
 	move.w 38(%sp),(%a0)
 	move.l #14676040,%a3
@@ -863,7 +863,7 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw:
 	moveq #6,%d4
 	move.l 32(%sp),%d6
 .L134:
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	addq.l #1,%d4
 	add.l %d2,%d3
 	add.l 60(%sp),%a2
@@ -874,7 +874,7 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw:
 	move.w 56(%sp),14676056
 	cmp.l %d6,%d4
 	jeq .L125
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	addq.l #1,%d4
 	add.l %d2,%d3
 	add.l 60(%sp),%a2
@@ -886,11 +886,11 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw:
 	cmp.l %d6,%d4
 	jne .L134
 	jra .L125
-	.size	f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw, .-f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw
-	.section	.text.f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip,"ax",@progbits
+	.size	f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4draw, .-f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4draw
+	.section	.text.f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip,"ax",@progbits
 	.align	2
-	.type	f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip, @function
-f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip:
+	.type	f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip, @function
+f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip:
 	lea (-28,%sp),%sp
 	movem.l #16160,-(%sp)
 	move.l 60(%sp),%a0
@@ -962,7 +962,7 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip:
 	move.l %d6,%d0
 	sub.l %d5,%d0
 	move.l %d0,40(%sp)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	clr.w 14676034
 	move.l 48(%sp),14676036
 	move.l 68(%sp),%d0
@@ -999,7 +999,7 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip:
 	move.w %d2,%d6
 	move.w %d0,%d2
 .L175:
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	moveq #7,%d1
 	and.l %d5,%d1
 	moveq #1,%d0
@@ -1058,11 +1058,11 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip:
 	cmp.l 32(%sp),%d5
 	jne .L175
 	jra .L166
-	.size	f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip, .-f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip
-	.section	.text.f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready5place,"ax",@progbits
+	.size	f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip, .-f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip
+	.section	.text.f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready5place,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready5place, @function
-f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready5place:
+	.type	f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready5place, @function
+f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready5place:
 	movem.l #12336,-(%sp)
 	move.l %a0,%a3
 	move.l 20(%sp),%a2
@@ -1286,7 +1286,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready5place:
 	move.l %d0,8(%a0,%d1.l)
 	move.l %d0,12(%a2)
 	addq.l #1,24(%a2)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	add.l 4(%a2),%d2
 	moveq #1,%d0
 .L191:
@@ -1302,19 +1302,19 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready5place:
 	move.l %a3,%d0
 	movem.l (%sp)+,#3084
 	rts
-	.size	f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready5place, .-f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready5place
+	.size	f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready5place, .-f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready5place
 	.section	.text.unlikely.f__RNvNtNtCsjCkq0JRU0h2_4core9panicking11panic_const23panic_const_div_by_zero,"ax",@progbits
 	.align	2
 	.type	f__RNvNtNtCsjCkq0JRU0h2_4core9panicking11panic_const23panic_const_div_by_zero, @function
 f__RNvNtNtCsjCkq0JRU0h2_4core9panicking11panic_const23panic_const_div_by_zero:
 .L229:
-	pea g_anon_69aa987a586c8938dda8e395568dc341_3
+	pea g_anon_7d3f0fbe7044d731b25062aafe032350_3
 	jsr f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt
 	.size	f__RNvNtNtCsjCkq0JRU0h2_4core9panicking11panic_const23panic_const_div_by_zero, .-f__RNvNtNtCsjCkq0JRU0h2_4core9panicking11panic_const23panic_const_div_by_zero
-	.section	.text.f__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine5allow,"ax",@progbits
+	.section	.text.f__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5allow,"ax",@progbits
 	.align	2
-	.type	f__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine5allow, @function
-f__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine5allow:
+	.type	f__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5allow, @function
+f__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5allow:
 	subq.l #8,%sp
 	movem.l #12290,-(%sp)
 	move.b 27(%sp),%d3
@@ -1329,11 +1329,11 @@ f__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine5allow:
 	move.l 16(%sp),%a0
 	move.l (%a0),%a6
 	jsr -120(%a6)
-	move.w %d2,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+202
+	move.w %d2,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+202
 	tst.b %d3
 	jne .L232
-	move.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+28,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+24
-	move.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+42,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+38
+	move.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+28,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+24
+	move.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+42,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+38
 .L232:
 	moveq #4,%d0
 	move.l %d0,12(%sp)
@@ -1345,11 +1345,11 @@ f__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine5allow:
 	movem.l (%sp)+,#16396
 	addq.l #8,%sp
 	rts
-	.size	f__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine5allow, .-f__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine5allow
-	.section	.text.f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape3yes,"ax",@progbits
+	.size	f__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5allow, .-f__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5allow
+	.section	.text.f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape3yes,"ax",@progbits
 	.align	2
-	.type	f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape3yes, @function
-f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape3yes:
+	.type	f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape3yes, @function
+f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape3yes:
 	movem.l #12320,-(%sp)
 	move.l 16(%sp),%a0
 .L236:
@@ -1400,11 +1400,11 @@ f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape3yes:
 	lea (14,%a0),%a2
 	move.b 14(%a0),%d2
 	jra .L242
-	.size	f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape3yes, .-f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape3yes
-	.section	.text.f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half,"ax",@progbits
+	.size	f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape3yes, .-f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape3yes
+	.section	.text.f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4half,"ax",@progbits
 	.align	2
-	.type	f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half, @function
-f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half:
+	.type	f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4half, @function
+f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4half:
 	subq.l #8,%sp
 	movem.l #12340,-(%sp)
 	move.l 32(%sp),%a0
@@ -1477,11 +1477,11 @@ f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half:
 	lea (27,%sp),%a3
 	move.l %a3,22(%sp)
 	jra .L248
-	.size	f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half, .-f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half
-	.section	.text.f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4long,"ax",@progbits
+	.size	f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4half, .-f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4half
+	.section	.text.f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4long,"ax",@progbits
 	.align	2
-	.type	f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4long, @function
-f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4long:
+	.type	f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4long, @function
+f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4long:
 	subq.l #8,%sp
 	movem.l #12324,-(%sp)
 	move.l 28(%sp),%a1
@@ -1547,11 +1547,11 @@ f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4long:
 	movem.l (%sp)+,#9228
 	addq.l #8,%sp
 	rts
-	.size	f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4long, .-f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4long
-	.section	.text.f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape5count,"ax",@progbits
+	.size	f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4long, .-f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4long
+	.section	.text.f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape5count,"ax",@progbits
 	.align	2
-	.type	f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape5count, @function
-f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape5count:
+	.type	f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape5count, @function
+f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape5count:
 	move.l %a2,-(%sp)
 	move.l %d2,-(%sp)
 	move.l 12(%sp),%a0
@@ -1598,28 +1598,28 @@ f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape5count:
 	lea (14,%a0),%a2
 	move.b 14(%a0),%d2
 	jra .L293
-	.size	f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape5count, .-f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape5count
+	.size	f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape5count, .-f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape5count
 	.section	.text.unlikely.f__RNvNvNtCsjCkq0JRU0h2_4core6result13unwrap_failed19unwrap_failed_inner,"ax",@progbits
 	.align	2
 	.type	f__RNvNvNtCsjCkq0JRU0h2_4core6result13unwrap_failed19unwrap_failed_inner, @function
 f__RNvNvNtCsjCkq0JRU0h2_4core6result13unwrap_failed19unwrap_failed_inner:
 .L298:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_24
+	pea g_anon_7abd16c3c83680a13fef7617e327c90e_3
 	jsr f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt
 	.size	f__RNvNvNtCsjCkq0JRU0h2_4core6result13unwrap_failed19unwrap_failed_inner, .-f__RNvNvNtCsjCkq0JRU0h2_4core6result13unwrap_failed19unwrap_failed_inner
-	.section	.text.f__RNvCs53zZe31DG2b_17amiga_bare_screen14vertical_blank,"ax",@progbits
+	.section	.text.f__RNvCsdwFWn1O1KA1_17amiga_bare_screen14vertical_blank,"ax",@progbits
 	.align	2
-	.type	f__RNvCs53zZe31DG2b_17amiga_bare_screen14vertical_blank, @function
-f__RNvCs53zZe31DG2b_17amiga_bare_screen14vertical_blank:
+	.type	f__RNvCsdwFWn1O1KA1_17amiga_bare_screen14vertical_blank, @function
+f__RNvCsdwFWn1O1KA1_17amiga_bare_screen14vertical_blank:
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
 .L300:
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1X_0,%a0
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1Y_0,%d1
-	move.b g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_0,%d0
-	move.b g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_1,%d2
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1X_0,%a0
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1Y_0,%d1
+	move.b g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_0,%d0
+	move.b g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_1,%d2
 	move.w %d2,%a1
-	move.b g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer5SHOWN_0,%d2
+	move.b g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer5SHOWN_0,%d2
 	tst.b %d2
 	jeq .L303
 	add.w #44,%d1
@@ -1651,15 +1651,15 @@ f__RNvCs53zZe31DG2b_17amiga_bare_screen14vertical_blank:
 	and.w #510,%d1
 	or.w %d1,%d0
 .L301:
-	move.l g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer6SPRITE_0,%a0
+	move.l g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer6SPRITE_0,%a0
 	move.w %d2,(%a0)
 	move.w %d0,2(%a0)
-	move.l g__RNvCs53zZe31DG2b_17amiga_bare_screen4NEXT_0,%d0
+	move.l g__RNvCsdwFWn1O1KA1_17amiga_bare_screen4NEXT_0,%d0
 	tst.l %d0
 	jeq .L299
 	move.l %d0,14676096
 	clr.w 14676104
-	clr.l g__RNvCs53zZe31DG2b_17amiga_bare_screen4NEXT_0
+	clr.l g__RNvCsdwFWn1O1KA1_17amiga_bare_screen4NEXT_0
 .L302:
 .L299:
 	move.l (%sp)+,%d2
@@ -1669,7 +1669,7 @@ f__RNvCs53zZe31DG2b_17amiga_bare_screen14vertical_blank:
 	clr.w %d0
 	clr.w %d2
 	jra .L301
-	.size	f__RNvCs53zZe31DG2b_17amiga_bare_screen14vertical_blank, .-f__RNvCs53zZe31DG2b_17amiga_bare_screen14vertical_blank
+	.size	f__RNvCsdwFWn1O1KA1_17amiga_bare_screen14vertical_blank, .-f__RNvCsdwFWn1O1KA1_17amiga_bare_screen14vertical_blank
 	.section	.text.f__RNvNtNtCsc2Qookm5sRt_17compiler_builtins3int19specialized_div_rem11u64_div_rem,"ax",@progbits
 	.align	2
 	.type	f__RNvNtNtCsc2Qookm5sRt_17compiler_builtins3int19specialized_div_rem11u64_div_rem, @function
@@ -1990,16 +1990,16 @@ f__RNvNtNtCsc2Qookm5sRt_17compiler_builtins3int19specialized_div_rem11u64_div_re
 	lea (12,%sp),%sp
 	rts
 	.size	f__RNvNtNtCsc2Qookm5sRt_17compiler_builtins3int19specialized_div_rem11u64_div_rem, .-f__RNvNtNtCsc2Qookm5sRt_17compiler_builtins3int19specialized_div_rem11u64_div_rem
-	.section	.text.f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready7smaller,"ax",@progbits
+	.section	.text.f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready7smaller,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready7smaller, @function
-f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready7smaller:
+	.type	f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready7smaller, @function
+f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready7smaller:
 	lea (-16,%sp),%sp
 	movem.l #16190,-(%sp)
 	move.l 80(%sp),%d4
 	move.l 84(%sp),%a3
 .L361:
-	lea f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait,%a6
+	lea f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait,%a6
 	jsr (%a6)
 	move.l 76(%sp),%d6
 	add.l %d6,%d6
@@ -2289,11 +2289,11 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready7smaller:
 	add.l 68(%sp),%d0
 	move.l %d1,%d2
 	jra .L375
-	.size	f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready7smaller, .-f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready7smaller
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5spawn,"ax",@progbits
+	.size	f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready7smaller, .-f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready7smaller
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5spawn,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5spawn, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5spawn:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5spawn, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5spawn:
 	subq.l #4,%sp
 	move.l 8(%sp),%a1
 	move.b 15(%sp),2(%sp)
@@ -2330,11 +2330,11 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5spawn:
 	move.l 20(%sp),-96(%a0)
 	addq.l #4,%sp
 	rts
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5spawn, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5spawn
-	.section	.text.f__RNvXsj_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5spawn, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5spawn
+	.section	.text.f__RNvXsj_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq,"ax",@progbits
 	.align	2
-	.type	f__RNvXsj_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq, @function
-f__RNvXsj_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq:
+	.type	f__RNvXsj_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq, @function
+f__RNvXsj_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq:
 	subq.l #4,%sp
 	move.l %d2,-(%sp)
 	move.l 12(%sp),%a1
@@ -2423,12 +2423,12 @@ f__RNvXsj_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core
 	jne .L430
 	clr.b %d0
 	jra .L425
-	.size	f__RNvXsj_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq, .-f__RNvXsj_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq
+	.size	f__RNvXsj_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq, .-f__RNvXsj_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq
 	.section	.text.unlikely.f__RNvNvNtCsjCkq0JRU0h2_4core5slice20copy_from_slice_impl17len_mismatch_fail.isra.0,"ax",@progbits
 	.align	2
 	.type	f__RNvNvNtCsjCkq0JRU0h2_4core5slice20copy_from_slice_impl17len_mismatch_fail.isra.0, @function
 f__RNvNvNtCsjCkq0JRU0h2_4core5slice20copy_from_slice_impl17len_mismatch_fail.isra.0:
-	pea g_anon_482f88e65a1f9db5bbd85989297df27c_12
+	pea g_anon_038fc4855dce64a4b191f0f6824a2b84_13
 	jsr f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt
 	.size	f__RNvNvNtCsjCkq0JRU0h2_4core5slice20copy_from_slice_impl17len_mismatch_fail.isra.0, .-f__RNvNvNtCsjCkq0JRU0h2_4core5slice20copy_from_slice_impl17len_mismatch_fail.isra.0
 	.section	.text.unlikely.f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0,"ax",@progbits
@@ -2438,10 +2438,10 @@ f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0:
 	move.l 4(%sp),-(%sp)
 	jsr f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt
 	.size	f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0, .-f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0
-	.section	.text.f__RNvMNtCs6nRK4HFfLfd_17amiga_bare_format3lz4NtB2_6Unpack4feed,"ax",@progbits
+	.section	.text.f__RNvMNtCsiQ2zKCX8XbF_17amiga_bare_format3lz4NtB2_6Unpack4feed,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs6nRK4HFfLfd_17amiga_bare_format3lz4NtB2_6Unpack4feed, @function
-f__RNvMNtCs6nRK4HFfLfd_17amiga_bare_format3lz4NtB2_6Unpack4feed:
+	.type	f__RNvMNtCsiQ2zKCX8XbF_17amiga_bare_format3lz4NtB2_6Unpack4feed, @function
+f__RNvMNtCsiQ2zKCX8XbF_17amiga_bare_format3lz4NtB2_6Unpack4feed:
 	subq.l #8,%sp
 	movem.l #16190,-(%sp)
 	move.l %a0,48(%sp)
@@ -2652,21 +2652,21 @@ f__RNvMNtCs6nRK4HFfLfd_17amiga_bare_format3lz4NtB2_6Unpack4feed:
 	addq.l #8,%sp
 	rts
 .L452:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_2
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_2
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs6nRK4HFfLfd_17amiga_bare_format3lz4NtB2_6Unpack4feed, .-f__RNvMNtCs6nRK4HFfLfd_17amiga_bare_format3lz4NtB2_6Unpack4feed
+	.size	f__RNvMNtCsiQ2zKCX8XbF_17amiga_bare_format3lz4NtB2_6Unpack4feed, .-f__RNvMNtCsiQ2zKCX8XbF_17amiga_bare_format3lz4NtB2_6Unpack4feed
 	.section	.text.unlikely.f__RNvMsc_NtNtCsjCkq0JRU0h2_4core5slice5indexNtB5_10RangeError6report,"ax",@progbits
 	.align	2
 	.type	f__RNvMsc_NtNtCsjCkq0JRU0h2_4core5slice5indexNtB5_10RangeError6report, @function
 f__RNvMsc_NtNtCsjCkq0JRU0h2_4core5slice5indexNtB5_10RangeError6report:
 .L490:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_44_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_41_llvm_11170963209481967747
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 	.size	f__RNvMsc_NtNtCsjCkq0JRU0h2_4core5slice5indexNtB5_10RangeError6report, .-f__RNvMsc_NtNtCsjCkq0JRU0h2_4core5slice5indexNtB5_10RangeError6report
-	.section	.text.f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread3cut,"ax",@progbits
+	.section	.text.f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread3cut,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread3cut, @function
-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread3cut:
+	.type	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread3cut, @function
+f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread3cut:
 	subq.l #4,%sp
 	move.l %a2,-(%sp)
 	move.l %a0,%a2
@@ -2706,13 +2706,13 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread3cut:
 	addq.l #4,%sp
 	rts
 .L493:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_3_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_9_llvm_10776094822545513896
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread3cut, .-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread3cut
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5point,"ax",@progbits
+	.size	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread3cut, .-f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread3cut
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5point,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5point, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5point:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5point, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5point:
 	movem.l #12336,-(%sp)
 	move.l 20(%sp),%a0
 	move.l 24(%sp),%d0
@@ -2744,10 +2744,10 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5point:
 	jcc .L508
 	add.l 36(%a1),%a0
 	move.b (%a0),%d0
-	move.b %d0,g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_0
+	move.b %d0,g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_0
 	move.b 1(%a0),%d0
-	move.b %d0,g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_1
-	move.l g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer6SPRITE_0,%a1
+	move.b %d0,g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_1
+	move.l g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer6SPRITE_0,%a1
 	addq.l #4,%a1
 	lea (64,%a0),%a3
 	tst.b %d2
@@ -2814,13 +2814,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5point:
 	jne .L512
 	jra .L504
 .L508:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_18
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_18
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5point, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5point
-	.section	.text.f__RINvNtCsa0g1SMA6vM1_10amiga_bare5parts5whichNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5point, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5point
+	.section	.text.f__RINvNtCsiFtEXcKcduk_10amiga_bare5parts5whichNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game,"ax",@progbits
 	.align	2
-	.type	f__RINvNtCsa0g1SMA6vM1_10amiga_bare5parts5whichNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game, @function
-f__RINvNtCsa0g1SMA6vM1_10amiga_bare5parts5whichNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game:
+	.type	f__RINvNtCsiFtEXcKcduk_10amiga_bare5parts5whichNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game, @function
+f__RINvNtCsiFtEXcKcduk_10amiga_bare5parts5whichNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game:
 	subq.l #8,%sp
 	movem.l #8230,-(%sp)
 	move.l 28(%sp),%a5
@@ -2862,14 +2862,14 @@ f__RINvNtCsa0g1SMA6vM1_10amiga_bare5parts5whichNtNtCsazcz32V61U9_9adv_parts4disk
 	move.l #66304,%d0
 	move.w #3,%a0
 .L520:
-	move.w %a0,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+6
+	move.w %a0,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+6
 	or.l %d1,%d0
 .L516:
 	movem.l (%sp)+,#25604
 	addq.l #8,%sp
 	rts
 .L530:
-	clr.w g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+6
+	clr.w g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+6
 	move.w 42(%sp),%a0
 	move.l 32(%sp),%a2
 	clr.l %d0
@@ -2889,9 +2889,9 @@ f__RINvNtCsa0g1SMA6vM1_10amiga_bare5parts5whichNtNtCsazcz32V61U9_9adv_parts4disk
 	cmp.l #1195462228,%d0
 	jeq .L531
 .L522:
-	move.w #-1,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+8
-	move.w #-1,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+10
-	move.w %a0,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+12
+	move.w #-1,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+8
+	move.w #-1,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+10
+	move.w %a0,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+12
 	clr.l %d0
 .L523:
 	movem.l (%sp)+,#25604
@@ -2902,14 +2902,14 @@ f__RINvNtCsa0g1SMA6vM1_10amiga_bare5parts5whichNtNtCsazcz32V61U9_9adv_parts4disk
 	moveq #1,%d0
 	swap %d0
 	move.w #1,%a0
-	move.w %a0,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+6
+	move.w %a0,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+6
 	or.l %d1,%d0
 	jra .L516
 .L525:
 	moveq #1,%d0
 	swap %d0
 	move.w #1,%a0
-	move.w %a0,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+6
+	move.w %a0,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+6
 	or.l %d1,%d0
 	jra .L516
 .L531:
@@ -2942,9 +2942,9 @@ f__RINvNtCsa0g1SMA6vM1_10amiga_bare5parts5whichNtNtCsazcz32V61U9_9adv_parts4disk
 	lsl.l #8,%d0
 	or.l %d2,%d0
 	or.b 15(%a2),%d0
-	move.w %d1,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+8
-	move.w %d0,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+10
-	move.w 42(%sp),g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+12
+	move.w %d1,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+8
+	move.w %d0,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+10
+	move.w 42(%sp),g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+12
 	cmp.l 40(%sp),%d0
 	seq %d0
 	extb.l %d0
@@ -2958,17 +2958,17 @@ f__RINvNtCsa0g1SMA6vM1_10amiga_bare5parts5whichNtNtCsazcz32V61U9_9adv_parts4disk
 .L524:
 	move.l #65792,%d0
 	move.w #2,%a0
-	move.w %a0,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+6
+	move.w %a0,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+6
 	or.l %d1,%d0
 	jra .L516
 .L518:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_37_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_7_llvm_11170963209481967747
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RINvNtCsa0g1SMA6vM1_10amiga_bare5parts5whichNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game, .-f__RINvNtCsa0g1SMA6vM1_10amiga_bare5parts5whichNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8end_talk,"ax",@progbits
+	.size	f__RINvNtCsiFtEXcKcduk_10amiga_bare5parts5whichNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game, .-f__RINvNtCsiFtEXcKcduk_10amiga_bare5parts5whichNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8end_talk,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8end_talk, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8end_talk:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8end_talk, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8end_talk:
 	lea (-16,%sp),%sp
 	movem.l #12320,-(%sp)
 .L533:
@@ -3042,13 +3042,13 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8end_talk:
 	lea (16,%sp),%sp
 	rts
 .L534:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_3_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_9_llvm_10776094822545513896
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8end_talk, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8end_talk
-	.section	.text.f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State5holds,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8end_talk, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8end_talk
+	.section	.text.f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State5holds,"ax",@progbits
 	.align	2
-	.type	f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State5holds, @function
-f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State5holds:
+	.type	f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State5holds, @function
+f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State5holds:
 	movem.l #15904,-(%sp)
 	move.b 35(%sp),%d5
 .L555:
@@ -3142,13 +3142,13 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State5holds:
 	movem.l (%sp)+,#1148
 	rts
 .L556:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_19_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_19_llvm_10776094822545513896
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State5holds, .-f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State5holds
-	.section	.text.f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds,"ax",@progbits
+	.size	f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State5holds, .-f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State5holds
+	.section	.text.f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds, @function
-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds:
+	.type	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds, @function
+f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds:
 	move.l 4(%sp),%a0
 .L582:
 	move.b 107(%a0),%d0
@@ -3176,13 +3176,13 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds:
 .L584:
 	rts
 .L583:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_3_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_9_llvm_10776094822545513896
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds, .-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8choosing,"ax",@progbits
+	.size	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds, .-f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8choosing,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8choosing, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8choosing:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8choosing, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8choosing:
 	move.l %d2,-(%sp)
 .L595:
 	move.l 12(%sp),%a0
@@ -3238,13 +3238,13 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8choosing:
 	move.l (%sp)+,%d2
 	rts
 .L600:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_3_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_9_llvm_10776094822545513896
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8choosing, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8choosing
-	.section	.text.f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4findCs92oD5pWR7ag_10amiga_game,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8choosing, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8choosing
+	.section	.text.f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4findCsiXKLB58cYu7_10amiga_game,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4findCs92oD5pWR7ag_10amiga_game, @function
-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4findCs92oD5pWR7ag_10amiga_game:
+	.type	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4findCsiXKLB58cYu7_10amiga_game, @function
+f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4findCsiXKLB58cYu7_10amiga_game:
 	subq.l #4,%sp
 	movem.l #15360,-(%sp)
 	move.l 24(%sp),%a1
@@ -3307,13 +3307,13 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_part
 	addq.l #4,%sp
 	rts
 .L620:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_21
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_21
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4findCs92oD5pWR7ag_10amiga_game, .-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4findCs92oD5pWR7ag_10amiga_game
-	.section	.text.f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part,"ax",@progbits
+	.size	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4findCsiXKLB58cYu7_10amiga_game, .-f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4findCsiXKLB58cYu7_10amiga_game
+	.section	.text.f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part, @function
-f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part:
+	.type	f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part, @function
+f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part:
 	movem.l #16128,-(%sp)
 	move.l 28(%sp),%a1
 	move.l 36(%sp),%d1
@@ -3377,9 +3377,9 @@ f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part:
 	movem.l (%sp)+,#252
 	rts
 .L626:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_7
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_7
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part, .-f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part
+	.size	f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part, .-f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part
 	.section	.text.unlikely.f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0,"ax",@progbits
 	.align	2
 	.type	f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0, @function
@@ -3387,10 +3387,10 @@ f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0:
 	move.l 4(%sp),-(%sp)
 	jsr f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt
 	.size	f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0, .-f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4lineNtB2_4Line6number.isra.0,"ax",@progbits
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4lineNtB2_4Line6number.isra.0,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4lineNtB2_4Line6number.isra.0, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4lineNtB2_4Line6number.isra.0:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4lineNtB2_4Line6number.isra.0, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4lineNtB2_4Line6number.isra.0:
 	lea (-12,%sp),%sp
 	movem.l #12324,-(%sp)
 	move.l 32(%sp),%a5
@@ -3422,7 +3422,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4lineNtB2_4Line6number.isra.0:
 	jcc .L641
 	cmp.l %a2,%a0
 	jne .L631
-	pea g_anon_69aa987a586c8938dda8e395568dc341_6
+	pea g_anon_7d3f0fbe7044d731b25062aafe032350_6
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L641:
 	move.l 80(%a5),%d0
@@ -3442,11 +3442,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4lineNtB2_4Line6number.isra.0:
 	movem.l (%sp)+,#9228
 	lea (12,%sp),%sp
 	rts
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4lineNtB2_4Line6number.isra.0, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4lineNtB2_4Line6number.isra.0
-	.section	.text.f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4lineNtB2_4Line6number.isra.0, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4lineNtB2_4Line6number.isra.0
+	.section	.text.f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0,"ax",@progbits
 	.align	2
-	.type	f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0, @function
-f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0:
+	.type	f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0, @function
+f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0:
 	movem.l #16184,-(%sp)
 	move.l 44(%sp),%a4
 	move.l 48(%sp),%d1
@@ -3547,22 +3547,22 @@ f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0:
 	jne .L650
 	jra .L648
 .L643:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_12
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_12
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L669:
-	pea g_anon_69aa987a586c8938dda8e395568dc341_4
+	pea g_anon_7d3f0fbe7044d731b25062aafe032350_4
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L647:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_13
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_13
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L668:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_14
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_14
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0, .-f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0
-	.section	.text.f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons,"ax",@progbits
+	.size	f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0, .-f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0
+	.section	.text.f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen7buttons,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons, @function
-f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
+	.type	f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen7buttons, @function
+f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen7buttons:
 	lea (-28,%sp),%sp
 	movem.l #15920,-(%sp)
 	move.l 60(%sp),%a3
@@ -3577,7 +3577,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	bset #31,%d4
 	cmp.l 168(%a3),%d4
 	jeq .L673
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 .L674:
 	move.l (%a0),%d0
 	move.l 14675972,%d5
@@ -3599,7 +3599,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	move.l %d4,168(%a3)
 	cmp.b #4,%d2
 	jeq .L867
-	lea f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait,%a2
+	lea f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait,%a2
 	jsr (%a2)
 	clr.w 14676034
 	move.w #-1,14676084
@@ -3669,7 +3669,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 .L702:
 	cmp.l #-2147483648,172(%a3)
 	jeq .L709
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 .L707:
 	move.l (%a0),%d0
 	move.l 14675972,%d4
@@ -3699,7 +3699,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	or.l #-2147483646,%d4
 	cmp.l %d4,%d0
 	jeq .L671
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 .L720:
 	move.l (%a0),%d0
 	move.l 14675972,%d3
@@ -3718,7 +3718,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	cmp.l 72(%sp),%d3
 	jhi .L671
 	move.l %d4,176(%a3)
-	lea f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait,%a2
+	lea f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait,%a2
 	cmp.b #6,%d2
 	jeq .L873
 	jsr (%a2)
@@ -3772,14 +3772,14 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	move.l %d4,-(%sp)
 	jsr memset
 	pea 1.w
-	pea g_anon_af231dabc174eabb9da3c4be01f615f5_7
+	pea g_anon_470e4c1d6f97e8bb193c1dd5005c508c_7
 	pea 16.w
 	pea 3.w
 	clr.l -(%sp)
 	move.l 4(%a3),-(%sp)
 	move.l (%a3),-(%sp)
 	move.l %d4,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	move.l 28(%a3),%d3
 	lea (44,%sp),%sp
 	bftst %d0{#28:#4}
@@ -3820,7 +3820,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 .L703:
 	cmp.l 172(%a3),%d6
 	jeq .L709
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 .L713:
 	move.l (%a0),%d0
 	move.l 14675972,%d4
@@ -3841,7 +3841,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	move.l %d6,172(%a3)
 	tst.b %d5
 	jeq .L875
-	lea f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait,%a2
+	lea f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait,%a2
 	jsr (%a2)
 	clr.w 14676034
 	move.w #-1,14676084
@@ -3864,14 +3864,14 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	move.l 44(%sp),-(%sp)
 	jsr memset
 	pea 1.w
-	pea g_anon_af231dabc174eabb9da3c4be01f615f5_6
+	pea g_anon_470e4c1d6f97e8bb193c1dd5005c508c_6
 	pea 16.w
 	pea 3.w
 	clr.l -(%sp)
 	move.l 4(%a3),-(%sp)
 	move.l (%a3),-(%sp)
 	move.l 76(%sp),-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	move.l 28(%a3),%d4
 	lea (44,%sp),%sp
 	bftst %d0{#28:#4}
@@ -3968,7 +3968,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 .L718:
 	cmp.l #-2147483648,%d0
 	jeq .L671
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 .L721:
 	move.l (%a0),%d0
 	move.l 14675972,%d2
@@ -3987,7 +3987,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	cmp.l 72(%sp),%d2
 	jhi .L671
 	move.l #-2147483648,176(%a3)
-	lea f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait,%a2
+	lea f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait,%a2
 	jsr (%a2)
 	clr.w 14676034
 	move.w #-1,14676084
@@ -4032,7 +4032,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	jra .L671
 .L872:
 	move.l #-2147483648,172(%a3)
-	lea f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait,%a2
+	lea f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait,%a2
 	jsr (%a2)
 	clr.w 14676034
 	move.w #-1,14676084
@@ -4428,7 +4428,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	move.w #778,%d0
 	jra .L733
 .L867:
-	lea f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait,%a2
+	lea f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait,%a2
 	jsr (%a2)
 	clr.w 14676034
 	move.w #-1,14676084
@@ -4459,7 +4459,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	move.l 28(%sp),%d2
 	jra .L677
 .L875:
-	lea f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait,%a2
+	lea f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait,%a2
 	jsr (%a2)
 	clr.w 14676034
 	move.w #-1,14676084
@@ -4482,14 +4482,14 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	move.l 44(%sp),-(%sp)
 	jsr memset
 	pea 1.w
-	pea g_anon_af231dabc174eabb9da3c4be01f615f5_6
+	pea g_anon_470e4c1d6f97e8bb193c1dd5005c508c_6
 	pea 16.w
 	pea 3.w
 	clr.l -(%sp)
 	move.l 4(%a3),-(%sp)
 	move.l (%a3),-(%sp)
 	move.l 76(%sp),-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	move.l 28(%a3),%d5
 	lea (44,%sp),%sp
 	bftst %d0{#28:#4}
@@ -4604,14 +4604,14 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	move.l %d4,-(%sp)
 	jsr memset
 	pea 1.w
-	pea g_anon_af231dabc174eabb9da3c4be01f615f5_7
+	pea g_anon_470e4c1d6f97e8bb193c1dd5005c508c_7
 	pea 16.w
 	pea 3.w
 	clr.l -(%sp)
 	move.l 4(%a3),-(%sp)
 	move.l (%a3),-(%sp)
 	move.l %d4,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	move.l 28(%a3),%d3
 	lea (44,%sp),%sp
 	bftst %d0{#28:#4}
@@ -4750,14 +4750,14 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	move.l 44(%sp),-(%sp)
 	jsr memset
 	pea 1.w
-	pea g_anon_af231dabc174eabb9da3c4be01f615f5_6
+	pea g_anon_470e4c1d6f97e8bb193c1dd5005c508c_6
 	pea 16.w
 	pea 3.w
 	clr.l -(%sp)
 	move.l 4(%a3),-(%sp)
 	move.l (%a3),-(%sp)
 	move.l 76(%sp),-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	move.l 28(%a3),%d5
 	lea (44,%sp),%sp
 	bftst %d0{#28:#4}
@@ -4831,14 +4831,14 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	move.l 44(%sp),-(%sp)
 	jsr memset
 	pea 1.w
-	pea g_anon_af231dabc174eabb9da3c4be01f615f5_6
+	pea g_anon_470e4c1d6f97e8bb193c1dd5005c508c_6
 	pea 16.w
 	pea 3.w
 	clr.l -(%sp)
 	move.l 4(%a3),-(%sp)
 	move.l (%a3),-(%sp)
 	move.l 76(%sp),-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	move.l 28(%a3),%d4
 	lea (44,%sp),%sp
 	bftst %d0{#28:#4}
@@ -4964,14 +4964,14 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	move.l %d4,-(%sp)
 	jsr memset
 	pea 1.w
-	pea g_anon_af231dabc174eabb9da3c4be01f615f5_7
+	pea g_anon_470e4c1d6f97e8bb193c1dd5005c508c_7
 	pea 16.w
 	pea 3.w
 	clr.l -(%sp)
 	move.l 4(%a3),-(%sp)
 	move.l (%a3),-(%sp)
 	move.l %d4,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	move.l 28(%a3),%d3
 	lea (44,%sp),%sp
 	bftst %d0{#28:#4}
@@ -5026,11 +5026,11 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons:
 	cmp.l %d6,%d2
 	jne .L740
 	jra .L892
-	.size	f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons, .-f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons
-	.section	.text.f__RINvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_,"ax",@progbits
+	.size	f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen7buttons, .-f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen7buttons
+	.section	.text.f__RINvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_,"ax",@progbits
 	.align	2
-	.type	f__RINvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_, @function
-f__RINvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_:
+	.type	f__RINvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_, @function
+f__RINvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_:
 	movem.l #14392,-(%sp)
 	move.l 28(%sp),%a3
 .L894:
@@ -5066,20 +5066,20 @@ f__RINvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4
 	moveq #9,%d0
 	cmp.l %d2,%d0
 	jne .L896
-	pea g_anon_b85215ae8d6b7898386600af2b578148_1_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_1_llvm_10776094822545513896
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L895:
 	move.b %d3,2250(%a3)
 	movem.l (%sp)+,#7196
 	rts
 .L900:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_2_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_2_llvm_10776094822545513896
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RINvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_, .-f__RINvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill,"ax",@progbits
+	.size	f__RINvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_, .-f__RINvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4kill,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4kill, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4kill:
 	movem.l #15420,-(%sp)
 	move.l 36(%sp),%a3
 .L910:
@@ -5142,7 +5142,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill:
 	moveq #9,%d0
 	cmp.l %d2,%d0
 	jne .L915
-	pea g_anon_b85215ae8d6b7898386600af2b578148_1_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_1_llvm_10776094822545513896
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L914:
 	move.b %d3,2250(%a3)
@@ -5198,13 +5198,13 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill:
 	clr.w 2252(%a3)
 	jra .L912
 .L918:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_2_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_2_llvm_10776094822545513896
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4kill, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4kill
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push:
 	subq.l #4,%sp
 	move.l 8(%sp),%a0
 	move.l 12(%sp),(%sp)
@@ -5234,7 +5234,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push:
 	move.l (%sp),12(%sp)
 	move.l %a0,8(%sp)
 	addq.l #4,%sp
-	jra f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill
+	jra f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4kill
 .L942:
 	and.l #255,%d0
 	move.l %d1,(%a1,%d0.l*4)
@@ -5243,11 +5243,11 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push:
 .L939:
 	addq.l #4,%sp
 	rts
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push
-	.section	.text.f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE7coloursBX_,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push
+	.section	.text.f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE7coloursBX_,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE7coloursBX_, @function
-f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE7coloursBX_:
+	.type	f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE7coloursBX_, @function
+f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE7coloursBX_:
 	lea (-20,%sp),%sp
 	movem.l #16190,-(%sp)
 	move.l 68(%sp),%a4
@@ -5476,13 +5476,13 @@ f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12
 	and.w #255,%d3
 	jra .L960
 .L961:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_19
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_21
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE7coloursBX_, .-f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE7coloursBX_
-	.section	.text.f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4stepCs92oD5pWR7ag_10amiga_game,"ax",@progbits
+	.size	f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE7coloursBX_, .-f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE7coloursBX_
+	.section	.text.f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4stepCsiXKLB58cYu7_10amiga_game,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4stepCs92oD5pWR7ag_10amiga_game, @function
-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4stepCs92oD5pWR7ag_10amiga_game:
+	.type	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4stepCsiXKLB58cYu7_10amiga_game, @function
+f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4stepCsiXKLB58cYu7_10amiga_game:
 	lea (-40,%sp),%sp
 	movem.l #14342,-(%sp)
 	move.l 64(%sp),%a5
@@ -5541,7 +5541,7 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_part
 	sub.l %d3,%d0
 	move.l %d0,-(%sp)
 	move.l 80(%sp),-(%sp)
-	jsr f__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well
+	jsr f__RNvNtCsiFtEXcKcduk_10amiga_bare5parts9read_well
 	lea (16,%sp),%sp
 	tst.b %d0
 	jeq .L996
@@ -5705,7 +5705,7 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_part
 	move.l %a0,-(%sp)
 	move.l %a5,-(%sp)
 	lea (78,%sp),%a0
-	jsr f__RNvMNtCs6nRK4HFfLfd_17amiga_bare_format3lz4NtB2_6Unpack4feed
+	jsr f__RNvMNtCsiQ2zKCX8XbF_17amiga_bare_format3lz4NtB2_6Unpack4feed
 	lea (24,%sp),%sp
 	btst #0,55(%sp)
 	jne .L1003
@@ -5818,16 +5818,16 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_part
 	move.l 46(%a5),%d3
 	jra .L997
 .L985:
-	pea g_anon_cbafe343e60d9b1601f713e2f09d51ec_4
+	pea g_anon_1b642d10b30f146ce396de6f0dfa267d_4
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L992:
-	pea g_anon_cbafe343e60d9b1601f713e2f09d51ec_2
+	pea g_anon_1b642d10b30f146ce396de6f0dfa267d_2
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4stepCs92oD5pWR7ag_10amiga_game, .-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4stepCs92oD5pWR7ag_10amiga_game
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4step_llvm_16804301127332449475,"ax",@progbits
+	.size	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4stepCsiXKLB58cYu7_10amiga_game, .-f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4stepCsiXKLB58cYu7_10amiga_game
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4step_llvm_4292212406285071618,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4step_llvm_16804301127332449475, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4step_llvm_16804301127332449475:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4step_llvm_4292212406285071618, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4step_llvm_4292212406285071618:
 	subq.l #4,%sp
 	move.l %a2,-(%sp)
 	move.l %a0,%a2
@@ -5839,7 +5839,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4step_llvm_16804301127332449
 	move.l 24(%sp),-(%sp)
 	move.l 24(%sp),%a0
 	pea 6(%a0)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4stepCs92oD5pWR7ag_10amiga_game
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4stepCsiXKLB58cYu7_10amiga_game
 	move.w %d0,%d1
 	lsr.w #8,%d1
 	lea (16,%sp),%sp
@@ -5879,13 +5879,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4step_llvm_16804301127332449
 	addq.l #4,%sp
 	rts
 .L1050:
-	pea g_anon_482f88e65a1f9db5bbd85989297df27c_8_llvm_16804301127332449475
+	pea g_anon_038fc4855dce64a4b191f0f6824a2b84_9_llvm_4292212406285071618
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4step_llvm_16804301127332449475, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4step_llvm_16804301127332449475
-	.section	.text.f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE12colour_movesBX_,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4step_llvm_4292212406285071618, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4step_llvm_4292212406285071618
+	.section	.text.f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE12colour_movesBX_,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE12colour_movesBX_, @function
-f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE12colour_movesBX_:
+	.type	f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE12colour_movesBX_, @function
+f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE12colour_movesBX_:
 	movem.l #8248,-(%sp)
 	move.l 20(%sp),%a3
 	move.b 31(%sp),%d1
@@ -5939,13 +5939,13 @@ f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12
 	movem.l (%sp)+,#7172
 	rts
 .L1058:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_18
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_20
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE12colour_movesBX_, .-f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE12colour_movesBX_
-	.section	.text.f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE3newBX_,"ax",@progbits
+	.size	f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE12colour_movesBX_, .-f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE12colour_movesBX_
+	.section	.text.f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE3newBX_,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE3newBX_, @function
-f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE3newBX_:
+	.type	f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE3newBX_, @function
+f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE3newBX_:
 	link.w %a5,#-68
 	movem.l #15408,-(%sp)
 	move.l 12(%a5),%a0
@@ -6178,7 +6178,7 @@ f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12
 	clr.l -(%sp)
 	clr.l -(%sp)
 	pea -60(%a5)
-	lea f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE12colour_movesBX_,%a2
+	lea f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE12colour_movesBX_,%a2
 	jsr (%a2)
 	pea 1.w
 	clr.l -(%sp)
@@ -6802,13 +6802,13 @@ f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12
 	jne .L1074
 	jra .L1073
 .L1070:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_18
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_20
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE3newBX_, .-f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE3newBX_
-	.section	.text.f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format5soundNtB4_5Music4note,"ax",@progbits
+	.size	f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE3newBX_, .-f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE3newBX_
+	.section	.text.f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format5soundNtB4_5Music4note,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format5soundNtB4_5Music4note, @function
-f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format5soundNtB4_5Music4note:
+	.type	f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format5soundNtB4_5Music4note, @function
+f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format5soundNtB4_5Music4note:
 	movem.l #15360,-(%sp)
 	move.l 20(%sp),%a1
 	move.l 24(%sp),%a0
@@ -6858,16 +6858,16 @@ f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format5soundNtB4_5Music4note:
 	movem.l (%sp)+,#60
 	rts
 .L1191:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1194:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_8
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_8
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format5soundNtB4_5Music4note, .-f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format5soundNtB4_5Music4note
-	.section	.text.f__RNvMNtCscepNjNzshLi_16amiga_bare_sound6playerNtB2_5Voice5notes,"ax",@progbits
+	.size	f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format5soundNtB4_5Music4note, .-f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format5soundNtB4_5Music4note
+	.section	.text.f__RNvMNtCsiJveZ26Q5aA_16amiga_bare_sound6playerNtB2_5Voice5notes,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCscepNjNzshLi_16amiga_bare_sound6playerNtB2_5Voice5notes, @function
-f__RNvMNtCscepNjNzshLi_16amiga_bare_sound6playerNtB2_5Voice5notes:
+	.type	f__RNvMNtCsiJveZ26Q5aA_16amiga_bare_sound6playerNtB2_5Voice5notes, @function
+f__RNvMNtCsiJveZ26Q5aA_16amiga_bare_sound6playerNtB2_5Voice5notes:
 	lea (-20,%sp),%sp
 	movem.l #16190,-(%sp)
 	move.l 68(%sp),%a5
@@ -6885,7 +6885,7 @@ f__RNvMNtCscepNjNzshLi_16amiga_bare_sound6playerNtB2_5Voice5notes:
 	move.l %d3,%d6
 	subq.l #4,%d6
 	move.l %d6,52(%sp)
-	lea f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format5soundNtB4_5Music4note,%a3
+	lea f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format5soundNtB4_5Music4note,%a3
 	move.l %d4,44(%sp)
 .L1201:
 	clr.w %d4
@@ -7018,51 +7018,51 @@ f__RNvMNtCscepNjNzshLi_16amiga_bare_sound6playerNtB2_5Voice5notes:
 	lea (20,%sp),%sp
 	rts
 .L1208:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_9
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1220:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_10
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_10
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1206:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCscepNjNzshLi_16amiga_bare_sound6playerNtB2_5Voice5notes, .-f__RNvMNtCscepNjNzshLi_16amiga_bare_sound6playerNtB2_5Voice5notes
-	.section	.text.f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_,"ax",@progbits
+	.size	f__RNvMNtCsiJveZ26Q5aA_16amiga_bare_sound6playerNtB2_5Voice5notes, .-f__RNvMNtCsiJveZ26Q5aA_16amiga_bare_sound6playerNtB2_5Voice5notes
+	.section	.text.f__RNvYNCNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_,"ax",@progbits
 	.align	2
-	.type	f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_, @function
-f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_:
+	.type	f__RNvYNCNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_, @function
+f__RNvYNCNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_:
 	lea (-40,%sp),%sp
 	movem.l #16190,-(%sp)
 .L1222:
-	move.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER,%a2
-	move.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+8,%d1
-	move.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+44,%d0
+	move.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER,%a2
+	move.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+8,%d1
+	move.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+44,%d0
 	cmp.l %d1,%a2
 	jeq .L1366
 	cmp.w #1,%d0
 	jls .L1367
 	subq.w #1,%d0
 .L1229:
-	move.w %d0,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+44
+	move.w %d0,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+44
 	clr.w %d2
 .L1225:
 	tst.l %a2
 	jeq .L1231
-	move.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+4,%d3
+	move.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+4,%d3
 	moveq #3,%d1
 	cmp.l %d3,%d1
 	jcc .L1232
 	move.b 3(%a2),%d7
 	clr.l %d0
 	move.b %d7,%d0
-	move.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+46,%d1
+	move.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+46,%d1
 	jne .L1368
 	clr.l %d6
 	move.b (%a2),%d6
 	lsl.l #8,%d6
 	or.b 1(%a2),%d6
 	move.w %d6,%d1
-	move.w %d6,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+46
+	move.w %d6,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+46
 	tst.b %d7
 	jeq .L1235
 	move.l %d0,%a3
@@ -7073,8 +7073,8 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 	move.w #3,%a3
 .L1248:
 	sub.l %a6,%a6
-	lea g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+50,%a5
-	lea f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format5soundNtB4_5Music4note,%a4
+	lea g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+50,%a5
+	lea f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format5soundNtB4_5Music4note,%a4
 .L1249:
 	move.l %a6,%d7
 	addq.l #1,%a6
@@ -7114,16 +7114,16 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 	cmp.l %d7,%a3
 	jne .L1249
 .L1361:
-	move.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+46,%d1
+	move.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+46,%d1
 .L1235:
 	subq.w #1,%d1
-	move.w %d1,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+46
+	move.w %d1,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+46
 .L1231:
 	move.l #3,68(%sp)
 	move.l #2,72(%sp)
 	clr.l 76(%sp)
 	clr.l 80(%sp)
-	lea g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+16,%a1
+	lea g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+16,%a1
 	clr.w %d4
 	sub.l %a6,%a6
 	clr.l %d6
@@ -7131,7 +7131,7 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 	lea (14,%a1),%a0
 	move.w 12(%a1),%d3
 	jne .L1262
-	cmp.l #g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+44,%a0
+	cmp.l #g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+44,%a0
 	jeq .L1261
 	subq.l #1,%d6
 	jeq .L1261
@@ -7161,19 +7161,19 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 	addq.w #1,%d0
 	move.w %d0,8(%a0)
 	or.w %d7,%d4
-	cmp.l #g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+44,%a1
+	cmp.l #g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+44,%a1
 	jeq .L1261
 .L1260:
 	moveq #2,%d1
 	cmp.l %d6,%d1
 	jne .L1259
 .L1261:
-	tst.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER
+	tst.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER
 	jeq .L1264
-	lea g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+50,%a0
+	lea g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+50,%a0
 	clr.l %d0
 .L1265:
-	move.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+48,%a4
+	move.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+48,%a4
 .L1267:
 	move.l %a0,%a1
 	lea (38,%a0),%a0
@@ -7200,7 +7200,7 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 	jeq .L1372
 	or.w %d3,%d2
 .L1268:
-	cmp.l #g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+202,%a0
+	cmp.l #g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+202,%a0
 	jne .L1267
 .L1264:
 	tst.w %d2
@@ -7215,68 +7215,68 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 	move.w %d0,14676118
 .L1280:
 	not.w %d2
-	and.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+48,%d2
+	and.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+48,%d2
 	move.w %a6,%d0
 	or.w %d2,%d0
-	move.w %d0,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+48
+	move.w %d0,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+48
 	movem.l (%sp)+,#31996
 	lea (40,%sp),%sp
 	rts
 .L1367:
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+44
-	move.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+48,%d2
-	tst.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+28
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+44
+	move.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+48,%d2
+	tst.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+28
 	jne .L1373
-	tst.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+42
+	tst.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+42
 	jne .L1374
 .L1230:
-	move.l %d1,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER
-	move.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+12,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+4
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+50
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+54
+	move.l %d1,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER
+	move.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+12,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+4
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+50
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+54
 	moveq #1,%d0
-	move.l %d0,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+58
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+62
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+66
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+70
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+74
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+78
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+82
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+86
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+88
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+92
+	move.l %d0,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+58
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+62
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+66
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+70
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+74
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+78
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+82
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+86
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+88
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+92
 	moveq #1,%d3
-	move.l %d3,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+96
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+100
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+104
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+108
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+112
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+116
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+120
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+124
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+126
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+130
+	move.l %d3,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+96
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+100
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+104
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+108
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+112
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+116
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+120
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+124
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+126
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+130
 	moveq #1,%d4
-	move.l %d4,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+134
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+138
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+142
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+146
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+150
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+154
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+158
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+162
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+164
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+168
+	move.l %d4,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+134
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+138
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+142
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+146
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+150
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+154
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+158
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+162
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+164
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+168
 	moveq #1,%d5
-	move.l %d5,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+172
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+176
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+180
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+184
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+188
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+192
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+196
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+200
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+46
+	move.l %d5,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+172
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+176
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+180
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+184
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+188
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+192
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+196
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+200
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+46
 	move.l %d1,%a2
 	jra .L1225
 .L1371:
@@ -7336,7 +7336,7 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 	add.l %d1,%d0
 	lsl.l #2,%d0
 	sub.l %d1,%d0
-	move.b #1,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+85(%d0.l*2)
+	move.b #1,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+85(%d0.l*2)
 	move.w 8(%a0),%d0
 	jeq .L1289
 	clr.w (%a2)
@@ -7404,9 +7404,9 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 	jcc .L1237
 	moveq #4,%d5
 .L1237:
-	lea g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+70,%a3
+	lea g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+70,%a3
 	clr.l %d4
-	lea f__RNvMNtCscepNjNzshLi_16amiga_bare_sound6playerNtB2_5Voice5notes,%a4
+	lea f__RNvMNtCsiJveZ26Q5aA_16amiga_bare_sound6playerNtB2_5Voice5notes,%a4
 .L1238:
 	move.l %d4,%d1
 	addq.l #1,%d4
@@ -7450,63 +7450,63 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 	cmp.w #64,%d0
 	jls .L1229
 	moveq #64,%d0
-	move.w %d0,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+44
+	move.w %d0,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+44
 	clr.w %d2
 	jra .L1225
 .L1374:
 	and.w #-5,%d2
-	move.l %d1,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER
-	move.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+12,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+4
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+50
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+54
+	move.l %d1,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER
+	move.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+12,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+4
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+50
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+54
 	moveq #1,%d0
-	move.l %d0,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+58
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+62
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+66
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+70
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+74
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+78
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+82
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+86
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+88
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+92
+	move.l %d0,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+58
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+62
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+66
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+70
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+74
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+78
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+82
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+86
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+88
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+92
 	moveq #1,%d3
-	move.l %d3,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+96
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+100
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+104
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+108
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+112
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+116
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+120
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+124
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+126
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+130
+	move.l %d3,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+96
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+100
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+104
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+108
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+112
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+116
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+120
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+124
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+126
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+130
 	moveq #1,%d4
-	move.l %d4,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+134
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+138
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+142
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+146
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+150
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+154
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+158
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+162
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+164
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+168
+	move.l %d4,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+134
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+138
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+142
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+146
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+150
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+154
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+158
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+162
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+164
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+168
 	moveq #1,%d5
-	move.l %d5,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+172
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+176
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+180
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+184
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+188
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+192
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+196
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+200
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+46
+	move.l %d5,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+172
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+176
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+180
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+184
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+188
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+192
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+196
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+200
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+46
 	move.l %d1,%a2
 	jra .L1225
 .L1373:
 	and.w #-9,%d2
-	tst.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+42
+	tst.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+42
 	jeq .L1230
 	jra .L1374
 .L1379:
@@ -7528,7 +7528,7 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 	move.l %d3,-(%sp)
 	move.l %a2,-(%sp)
 	move.l %a5,-(%sp)
-	jsr f__RNvMNtCscepNjNzshLi_16amiga_bare_sound6playerNtB2_5Voice5notes
+	jsr f__RNvMNtCsiJveZ26Q5aA_16amiga_bare_sound6playerNtB2_5Voice5notes
 	move.w 20(%a5),%d1
 	lea (16,%sp),%sp
 	subq.w #1,%d1
@@ -7588,11 +7588,11 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 	move.w 22(%a1),(%a5)
 	clr.b (%a4)
 	move.w #-1,30(%a1)
-	btst #0,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+203
+	btst #0,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+203
 	jeq .L1275
 	clr.w %d1
 	move.b 24(%a1),%d1
-	muls.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+44,%d1
+	muls.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+44,%d1
 	lsr.w #6,%d1
 .L1275:
 	move.w %d1,30(%a1)
@@ -7607,9 +7607,9 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 	or.w %d3,%d1
 	move.w %d1,%a6
 .L1279:
-	cmp.l #g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+202,%a0
+	cmp.l #g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+202,%a0
 	jeq .L1264
-	move.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+48,%a4
+	move.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+48,%a4
 	jra .L1267
 .L1372:
 	lea (35,%a1),%a3
@@ -7618,7 +7618,7 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 .L1383:
 .L1273:
 	move.w 30(%a1),%d7
-	btst #0,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+203
+	btst #0,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+203
 	jne .L1384
 .L1277:
 	cmp.w %d1,%d7
@@ -7646,34 +7646,34 @@ f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2
 .L1384:
 	clr.w %d1
 	move.b 24(%a1),%d1
-	muls.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+44,%d1
+	muls.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+44,%d1
 	lsr.w #6,%d1
 	cmp.w %d1,%d7
 	jeq .L1278
 	jra .L1387
 .L1377:
-	pea g_anon_dcd458289bf0fe888fd650d8f442e55d_5
+	pea g_anon_7abd16c3c83680a13fef7617e327c90e_5
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1378:
-	pea g_anon_dcd458289bf0fe888fd650d8f442e55d_3
+	pea g_anon_7abd16c3c83680a13fef7617e327c90e_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1232:
-	pea g_anon_dcd458289bf0fe888fd650d8f442e55d_7
+	pea g_anon_7abd16c3c83680a13fef7617e327c90e_7
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1375:
-	pea g_anon_dcd458289bf0fe888fd650d8f442e55d_4
+	pea g_anon_7abd16c3c83680a13fef7617e327c90e_4
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1362:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1296:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_4
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_4
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_, .-f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play11choose_verb,"ax",@progbits
+	.size	f__RNvYNCNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_, .-f__RNvYNCNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play11choose_verb,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play11choose_verb, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play11choose_verb:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play11choose_verb, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play11choose_verb:
 	move.l %d2,-(%sp)
 	move.l 8(%sp),%a0
 	move.l 12(%sp),%d0
@@ -7706,13 +7706,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play11choose_verb:
 	move.l (%sp)+,%d2
 	rts
 .L1390:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_30
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_30
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play11choose_verb, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play11choose_verb
-	.section	.text.f__RNvMs_NtCsazcz32V61U9_9adv_parts5panelNtB4_8Pictures8language,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play11choose_verb, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play11choose_verb
+	.section	.text.f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts5panelNtB4_8Pictures8language,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCsazcz32V61U9_9adv_parts5panelNtB4_8Pictures8language, @function
-f__RNvMs_NtCsazcz32V61U9_9adv_parts5panelNtB4_8Pictures8language:
+	.type	f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts5panelNtB4_8Pictures8language, @function
+f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts5panelNtB4_8Pictures8language:
 	movem.l #12320,-(%sp)
 	move.l 16(%sp),%a0
 	move.l 20(%sp),%d3
@@ -7768,22 +7768,22 @@ f__RNvMs_NtCsazcz32V61U9_9adv_parts5panelNtB4_8Pictures8language:
 	movem.l (%sp)+,#1036
 	rts
 .L1399:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_15
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_15
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1415:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_19
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_19
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1406:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_19
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_19
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1405:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_20
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_20
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCsazcz32V61U9_9adv_parts5panelNtB4_8Pictures8language, .-f__RNvMs_NtCsazcz32V61U9_9adv_parts5panelNtB4_8Pictures8language
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5count,"ax",@progbits
+	.size	f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts5panelNtB4_8Pictures8language, .-f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts5panelNtB4_8Pictures8language
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5count,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5count, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5count:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5count, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5count:
 	movem.l #14336,-(%sp)
 	move.l 16(%sp),%d0
 .L1417:
@@ -7856,16 +7856,16 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5count:
 	jne .L1422
 	jra .L1435
 .L1418:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_12
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_12
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1433:
-	pea g_anon_482f88e65a1f9db5bbd85989297df27c_3_llvm_16804301127332449475
+	pea g_anon_038fc4855dce64a4b191f0f6824a2b84_4_llvm_4292212406285071618
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5count, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5count
-	.section	.text.f__RNvMs_NtCsazcz32V61U9_9adv_parts6figureNtB4_6Figure4find,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5count, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5count
+	.section	.text.f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts6figureNtB4_6Figure4find,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCsazcz32V61U9_9adv_parts6figureNtB4_6Figure4find, @function
-f__RNvMs_NtCsazcz32V61U9_9adv_parts6figureNtB4_6Figure4find:
+	.type	f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts6figureNtB4_6Figure4find, @function
+f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts6figureNtB4_6Figure4find:
 	subq.l #8,%sp
 	movem.l #15392,-(%sp)
 	move.l 36(%sp),%a0
@@ -7949,13 +7949,13 @@ f__RNvMs_NtCsazcz32V61U9_9adv_parts6figureNtB4_6Figure4find:
 	addq.l #8,%sp
 	rts
 .L1441:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_21
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_21
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs_NtCsazcz32V61U9_9adv_parts6figureNtB4_6Figure4find, .-f__RNvMs_NtCsazcz32V61U9_9adv_parts6figureNtB4_6Figure4find
-	.section	.text.f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person,"ax",@progbits
+	.size	f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts6figureNtB4_6Figure4find, .-f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts6figureNtB4_6Figure4find
+	.section	.text.f__RNvMs1_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5Stage6person,"ax",@progbits
 	.align	2
-	.type	f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person, @function
-f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person:
+	.type	f__RNvMs1_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5Stage6person, @function
+f__RNvMs1_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5Stage6person:
 	link.w %a5,#-40
 	movem.l #16176,-(%sp)
 	move.l 12(%a5),%a1
@@ -8104,7 +8104,7 @@ f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person:
 	move.l %d2,-(%sp)
 	move.l %a3,-(%sp)
 	pea -10(%a5)
-	jsr f__RNvMs_NtCsazcz32V61U9_9adv_parts6figureNtB4_6Figure4find
+	jsr f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts6figureNtB4_6Figure4find
 	lea (20,%sp),%sp
 	btst #0,-9(%a5)
 	jeq .L1502
@@ -8397,7 +8397,7 @@ f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person:
 	move.l %d2,-(%sp)
 	move.l %a3,-(%sp)
 	pea -10(%a5)
-	jsr f__RNvMs_NtCsazcz32V61U9_9adv_parts6figureNtB4_6Figure4find
+	jsr f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts6figureNtB4_6Figure4find
 	lea (20,%sp),%sp
 	btst #0,-9(%a5)
 	jne .L1462
@@ -8406,7 +8406,7 @@ f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person:
 	move.l %d2,-(%sp)
 	move.l %a3,-(%sp)
 	pea -10(%a5)
-	jsr f__RNvMs_NtCsazcz32V61U9_9adv_parts6figureNtB4_6Figure4find
+	jsr f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts6figureNtB4_6Figure4find
 	lea (20,%sp),%sp
 	btst #0,-9(%a5)
 	jne .L1462
@@ -8415,7 +8415,7 @@ f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person:
 	move.l %d2,-(%sp)
 	move.l %a3,-(%sp)
 	pea -10(%a5)
-	jsr f__RNvMs_NtCsazcz32V61U9_9adv_parts6figureNtB4_6Figure4find
+	jsr f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts6figureNtB4_6Figure4find
 	lea (20,%sp),%sp
 	btst #0,-9(%a5)
 	jne .L1462
@@ -8473,43 +8473,43 @@ f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person:
 	and.l #65535,%d0
 	jra .L1471
 .L1481:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_4
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_4
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1505:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_23
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_23
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1507:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_21
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_21
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1483:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_3
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_3
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1450:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_15
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_15
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1500:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_36
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_36
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1497:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_9
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1504:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_1
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_1
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1477:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_22
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_22
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1473:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_21
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_19
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1475:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person, .-f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person
-	.section	.text.f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format7lettersNtB4_7Letters5width,"ax",@progbits
+	.size	f__RNvMs1_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5Stage6person, .-f__RNvMs1_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5Stage6person
+	.section	.text.f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format7lettersNtB4_7Letters5width,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format7lettersNtB4_7Letters5width, @function
-f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format7lettersNtB4_7Letters5width:
+	.type	f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format7lettersNtB4_7Letters5width, @function
+f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format7lettersNtB4_7Letters5width:
 	movem.l #12336,-(%sp)
 	move.l 20(%sp),%a2
 	move.l 24(%sp),%a1
@@ -8589,22 +8589,22 @@ f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format7lettersNtB4_7Letters5width:
 	subq.l #1,%d0
 	jra .L1516
 .L1530:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_11
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_11
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1515:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_13
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_13
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1529:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_14
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_14
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1511:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_12
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_12
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format7lettersNtB4_7Letters5width, .-f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format7lettersNtB4_7Letters5width
-	.section	.text.f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board,"ax",@progbits
+	.size	f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format7lettersNtB4_7Letters5width, .-f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format7lettersNtB4_7Letters5width
+	.section	.text.f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen5board,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board, @function
-f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
+	.type	f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen5board, @function
+f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen5board:
 	lea (-116,%sp),%sp
 	movem.l #16190,-(%sp)
 	move.l 164(%sp),%a4
@@ -8633,10 +8633,10 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	seq %d0
 	neg.b %d0
 	move.b %d0,265(%a4)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a0
 	move.l (%a0),%a6
 	jsr -456(%a6)
-	lea f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait,%a6
+	lea f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait,%a6
 	jsr (%a6)
 	move.w %a2,%d0
 	cmp.b 264(%a4),%d0
@@ -8676,7 +8676,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	jsr memset
 	lea (12,%sp),%sp
 .L1536:
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a2
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a2
 .L1540:
 	move.l (%a2),%d0
 	move.l 14675972,%d2
@@ -8720,7 +8720,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	move.w 2(%a5),%d0
 	move.l %d0,-(%sp)
 	move.l %a4,-(%sp)
-	jsr f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons
+	jsr f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen7buttons
 	lea (16,%sp),%sp
 	tst.l %d7
 	jne .L1878
@@ -8877,7 +8877,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	move.l 4(%a4),-(%sp)
 	move.l (%a4),-(%sp)
 	move.l %d6,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	move.l 28(%a4),%d5
 	lea (44,%sp),%sp
 	bftst %d0{#28:#4}
@@ -9056,7 +9056,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	move.l 4(%a4),-(%sp)
 	move.l (%a4),-(%sp)
 	move.l %d6,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	move.l 28(%a4),%d5
 	lea (44,%sp),%sp
 	bftst %d0{#28:#4}
@@ -9237,7 +9237,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	move.l 4(%a4),-(%sp)
 	move.l (%a4),-(%sp)
 	move.l %d6,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	move.l 28(%a4),%d5
 	lea (44,%sp),%sp
 	bftst %d0{#28:#4}
@@ -9417,7 +9417,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	move.l 4(%a4),-(%sp)
 	move.l (%a4),-(%sp)
 	move.l %d5,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	move.l 28(%a4),%d4
 	lea (44,%sp),%sp
 	bftst %d0{#28:#4}
@@ -9549,7 +9549,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	jne .L1573
 .L1542:
 	jsr (%a6)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a0
 	move.l (%a0),%a6
 	jsr -462(%a6)
 	movem.l (%sp)+,#31996
@@ -9601,7 +9601,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	and.b 54(%sp),%d2
 	move.l %a5,-(%sp)
 	pea 36(%a4)
-	jsr f__RNvMs_NtCsazcz32V61U9_9adv_parts5panelNtB4_8Pictures8language
+	jsr f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts5panelNtB4_8Pictures8language
 	addq.l #8,%sp
 	move.l %d0,46(%sp)
 	move.l %d1,%d6
@@ -9774,7 +9774,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	pea 6.w
 	pea 140(%sp)
 	pea 12(%a4)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4draw
 	jsr (%a6)
 	move.l 32(%a4),%d3
 	pea 528.w
@@ -9790,7 +9790,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	move.l 4(%a4),-(%sp)
 	move.l (%a4),-(%sp)
 	move.l %d3,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	lea (32,%sp),%sp
 	addq.b #4,%d2
 	and.l #255,%d2
@@ -9807,7 +9807,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	pea 44.w
 	move.l %d3,-(%sp)
 	pea 12(%a4)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip
 	lea (32,%sp),%sp
 	jra .L1714
 .L1543:
@@ -9820,7 +9820,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	move.w 2(%a5),%d0
 	move.l %d0,-(%sp)
 	move.l %a4,-(%sp)
-	jsr f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen7buttons
+	jsr f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen7buttons
 	move.l %d6,70(%sp)
 	lea (16,%sp),%sp
 	moveq #6,%d0
@@ -9937,7 +9937,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	move.l 4(%a4),-(%sp)
 	move.l (%a4),-(%sp)
 	move.l %d3,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	lea (44,%sp),%sp
 	move.l 70(%sp),-(%sp)
 	move.l 50(%sp),-(%sp)
@@ -9952,7 +9952,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	pea 44.w
 	move.l %d3,-(%sp)
 	pea 12(%a4)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip
 	lea (32,%sp),%sp
 .L1898:
 	moveq #11,%d3
@@ -10108,7 +10108,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	move.l 4(%a4),-(%sp)
 	move.l (%a4),-(%sp)
 	move.l %d3,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	move.l 28(%a4),%d5
 	lea (44,%sp),%sp
 	bftst %d0{#28:#4}
@@ -10220,7 +10220,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	move.l 4(%a4),-(%sp)
 	move.l (%a4),-(%sp)
 	move.l %d3,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	lea (44,%sp),%sp
 	move.l 70(%sp),-(%sp)
 	move.l 50(%sp),-(%sp)
@@ -10235,7 +10235,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	pea 44.w
 	move.l %d3,-(%sp)
 	pea 12(%a4)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip
 	lea (32,%sp),%sp
 	jra .L1898
 .L1893:
@@ -10444,7 +10444,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	pea 160(%sp)
 	move.l 78(%sp),%a0
 	pea 12(%a0)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4draw
 	lea (28,%sp),%sp
 	addq.l #1,%d2
 	addq.l #4,%a3
@@ -10590,7 +10590,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	clr.l -(%sp)
 	move.l 4(%a4),-(%sp)
 	move.l (%a4),-(%sp)
-	jsr f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format7lettersNtB4_7Letters5width
+	jsr f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format7lettersNtB4_7Letters5width
 	lea (20,%sp),%sp
 	cmp.l #319,%d0
 	jhi .L1902
@@ -10618,7 +10618,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	move.l 4(%a4),-(%sp)
 	move.l (%a4),-(%sp)
 	move.l %d2,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	lea (44,%sp),%sp
 	pea 5.w
 	clr.l -(%sp)
@@ -10633,7 +10633,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	pea 44.w
 	move.l %d2,-(%sp)
 	pea 12(%a4)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip
 	lea (32,%sp),%sp
 .L1914:
 	move.l 14(%a5),%a3
@@ -11103,7 +11103,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	move.l 4(%a4),-(%sp)
 	move.l (%a4),-(%sp)
 	move.l %d2,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	lea (44,%sp),%sp
 	pea 5.w
 	clr.l -(%sp)
@@ -11118,7 +11118,7 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	pea 44.w
 	move.l %d2,-(%sp)
 	pea 12(%a4)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip
 	lea (32,%sp),%sp
 	jra .L1914
 .L1555:
@@ -11240,22 +11240,22 @@ f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board:
 	jne .L1718
 	jra .L1714
 .L1598:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_16
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_16
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1597:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_15
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_15
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1716:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_14
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_14
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1712:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_13
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_13
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board, .-f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board
-	.section	.text.f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE4darkBX_,"ax",@progbits
+	.size	f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen5board, .-f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen5board
+	.section	.text.f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE4darkBX_,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE4darkBX_, @function
-f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE4darkBX_:
+	.type	f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE4darkBX_, @function
+f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE4darkBX_:
 	movem.l #12350,-(%sp)
 	move.l 32(%sp),%a4
 	move.l 36(%sp),%d3
@@ -11386,17 +11386,17 @@ f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12
 	movem.l (%sp)+,#31756
 	rts
 .L1917:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_19
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_21
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE4darkBX_, .-f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE4darkBX_
-	.section	.text.f__RNvMs0_CsfdoddNT4Thu_12amiga_screenNtB5_6Screen4dark,"ax",@progbits
+	.size	f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE4darkBX_, .-f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE4darkBX_
+	.section	.text.f__RNvMs0_CsjlB20s98qPL_12amiga_screenNtB5_6Screen4dark,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_CsfdoddNT4Thu_12amiga_screenNtB5_6Screen4dark, @function
-f__RNvMs0_CsfdoddNT4Thu_12amiga_screenNtB5_6Screen4dark:
+	.type	f__RNvMs0_CsjlB20s98qPL_12amiga_screenNtB5_6Screen4dark, @function
+f__RNvMs0_CsjlB20s98qPL_12amiga_screenNtB5_6Screen4dark:
 	lea (-20,%sp),%sp
 	movem.l #60,-(%sp)
 	move.l 40(%sp),%a5
-	lea g__RNvCs53zZe31DG2b_17amiga_bare_screen4NEXT_0,%a0
+	lea g__RNvCsdwFWn1O1KA1_17amiga_bare_screen4NEXT_0,%a0
 .L1925:
 .L1926:
 	move.l (%a0),%d0
@@ -11406,7 +11406,7 @@ f__RNvMs0_CsfdoddNT4Thu_12amiga_screenNtB5_6Screen4dark:
 	add.l #528,%d0
 	move.l %d0,-(%sp)
 	pea 48(%a5)
-	lea f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE4darkBX_,%a4
+	lea f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE4darkBX_,%a4
 	jsr (%a4)
 	move.l 44(%a5),%d0
 	move.l %d0,%d1
@@ -11429,7 +11429,7 @@ f__RNvMs0_CsfdoddNT4Thu_12amiga_screenNtB5_6Screen4dark:
 	move.l %a3,-(%sp)
 	clr.l -(%sp)
 	pea 48(%a5)
-	lea f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE7coloursBX_,%a2
+	lea f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE7coloursBX_,%a2
 	jsr (%a2)
 	move.l 32(%a5),%d0
 	add.l #528,%d0
@@ -11462,13 +11462,13 @@ f__RNvMs0_CsfdoddNT4Thu_12amiga_screenNtB5_6Screen4dark:
 	lea (20,%sp),%sp
 	rts
 .L1929:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_17
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_17
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs0_CsfdoddNT4Thu_12amiga_screenNtB5_6Screen4dark, .-f__RNvMs0_CsfdoddNT4Thu_12amiga_screenNtB5_6Screen4dark
-	.section	.text.f__RINvMs0_NtCsazcz32V61U9_9adv_parts4roomNtB6_4Room6groundNCNvMNtCs92oD5pWR7ag_10amiga_game4playNtBX_4Play4show0EBZ_,"ax",@progbits
+	.size	f__RNvMs0_CsjlB20s98qPL_12amiga_screenNtB5_6Screen4dark, .-f__RNvMs0_CsjlB20s98qPL_12amiga_screenNtB5_6Screen4dark
+	.section	.text.f__RINvMs0_NtCs1s9qtl0SGuZ_9adv_parts4roomNtB6_4Room6groundNCNvMNtCsiXKLB58cYu7_10amiga_game4playNtBX_4Play4show0EBZ_,"ax",@progbits
 	.align	2
-	.type	f__RINvMs0_NtCsazcz32V61U9_9adv_parts4roomNtB6_4Room6groundNCNvMNtCs92oD5pWR7ag_10amiga_game4playNtBX_4Play4show0EBZ_, @function
-f__RINvMs0_NtCsazcz32V61U9_9adv_parts4roomNtB6_4Room6groundNCNvMNtCs92oD5pWR7ag_10amiga_game4playNtBX_4Play4show0EBZ_:
+	.type	f__RINvMs0_NtCs1s9qtl0SGuZ_9adv_parts4roomNtB6_4Room6groundNCNvMNtCsiXKLB58cYu7_10amiga_game4playNtBX_4Play4show0EBZ_, @function
+f__RINvMs0_NtCs1s9qtl0SGuZ_9adv_parts4roomNtB6_4Room6groundNCNvMNtCsiXKLB58cYu7_10amiga_game4playNtBX_4Play4show0EBZ_:
 	movem.l #12344,-(%sp)
 	move.l 24(%sp),%a1
 	move.l 28(%sp),%a3
@@ -11522,22 +11522,22 @@ f__RINvMs0_NtCsazcz32V61U9_9adv_parts4roomNtB6_4Room6groundNCNvMNtCs92oD5pWR7ag_
 	moveq #2,%d1
 	cmp.l %a2,%d1
 	jcs .L1933
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_3
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1940:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_13
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_13
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1960:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_4
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_4
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1935:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_1
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_1
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RINvMs0_NtCsazcz32V61U9_9adv_parts4roomNtB6_4Room6groundNCNvMNtCs92oD5pWR7ag_10amiga_game4playNtBX_4Play4show0EBZ_, .-f__RINvMs0_NtCsazcz32V61U9_9adv_parts4roomNtB6_4Room6groundNCNvMNtCs92oD5pWR7ag_10amiga_game4playNtBX_4Play4show0EBZ_
-	.section	.text.f__RINvNtCs6nRK4HFfLfd_17amiga_bare_format4disk4openNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game,"ax",@progbits
+	.size	f__RINvMs0_NtCs1s9qtl0SGuZ_9adv_parts4roomNtB6_4Room6groundNCNvMNtCsiXKLB58cYu7_10amiga_game4playNtBX_4Play4show0EBZ_, .-f__RINvMs0_NtCs1s9qtl0SGuZ_9adv_parts4roomNtB6_4Room6groundNCNvMNtCsiXKLB58cYu7_10amiga_game4playNtBX_4Play4show0EBZ_
+	.section	.text.f__RINvNtCsiQ2zKCX8XbF_17amiga_bare_format4disk4openNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game,"ax",@progbits
 	.align	2
-	.type	f__RINvNtCs6nRK4HFfLfd_17amiga_bare_format4disk4openNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game, @function
-f__RINvNtCs6nRK4HFfLfd_17amiga_bare_format4disk4openNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game:
+	.type	f__RINvNtCsiQ2zKCX8XbF_17amiga_bare_format4disk4openNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game, @function
+f__RINvNtCsiQ2zKCX8XbF_17amiga_bare_format4disk4openNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game:
 	subq.l #8,%sp
 	move.l %a2,-(%sp)
 	move.l %d2,-(%sp)
@@ -11682,19 +11682,19 @@ f__RINvNtCs6nRK4HFfLfd_17amiga_bare_format4disk4openNtNtCsazcz32V61U9_9adv_parts
 	move.l #-2128831035,%d0
 	jra .L1970
 .L1979:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_1
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_1
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L1963:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_7
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_8
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L1978:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RINvNtCs6nRK4HFfLfd_17amiga_bare_format4disk4openNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game, .-f__RINvNtCs6nRK4HFfLfd_17amiga_bare_format4disk4openNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6serves,"ax",@progbits
+	.size	f__RINvNtCsiQ2zKCX8XbF_17amiga_bare_format4disk4openNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game, .-f__RINvNtCsiQ2zKCX8XbF_17amiga_bare_format4disk4openNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6serves,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6serves, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6serves:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6serves, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6serves:
 	movem.l #14336,-(%sp)
 	move.l 16(%sp),%a1
 .L1981:
@@ -11755,11 +11755,11 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6serves:
 .L1982:
 	movem.l (%sp)+,#28
 	rts
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6serves, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6serves
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6barred,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6serves, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6serves
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6barred,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6barred, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6barred:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6barred, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6barred:
 	subq.l #4,%sp
 	movem.l #14384,-(%sp)
 	move.l 32(%sp),%d4
@@ -11776,7 +11776,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6barred:
 	move.l 896(%a0,%d0.l),20(%sp)
 	lea (896,%a0),%a2
 	clr.l %d2
-	lea f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds,%a3
+	lea f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds,%a3
 .L1995:
 	cmp.l %d2,%d4
 	jeq .L1998
@@ -11805,7 +11805,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6barred:
 	move.l 20(%sp),-(%sp)
 	move.l %d2,-(%sp)
 	move.l 36(%sp),-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6serves
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6serves
 	lea (12,%sp),%sp
 	tst.b %d0
 	jeq .L1993
@@ -11815,11 +11815,11 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6barred:
 	cmp.l %d2,%d0
 	jne .L1995
 	jra .L2007
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6barred, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6barred
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6hushed,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6barred, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6barred
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6hushed,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6hushed, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6hushed:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6hushed, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6hushed:
 	subq.l #4,%sp
 	movem.l #15420,-(%sp)
 	move.l 40(%sp),%a3
@@ -11855,8 +11855,8 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6hushed:
 	move.b 2245(%a3),35(%sp)
 	lea (896,%a3),%a2
 	clr.l %d2
-	lea f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6serves,%a4
-	lea f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds,%a5
+	lea f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6serves,%a4
+	lea f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds,%a5
 .L2017:
 	cmp.l %d2,%d4
 	jeq .L2019
@@ -11882,7 +11882,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6hushed:
 .L2021:
 	move.l %d2,-(%sp)
 	move.l %a3,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5ready
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5ready
 	addq.l #8,%sp
 	tst.b %d0
 	jne .L2008
@@ -11915,13 +11915,13 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6hushed:
 	moveq #1,%d0
 	jra .L2041
 .L2010:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_20_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_20_llvm_10776094822545513896
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6hushed, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6hushed
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5ready,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6hushed, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6hushed
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5ready,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5ready, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5ready:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5ready, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5ready:
 	subq.l #4,%sp
 	move.l %a2,-(%sp)
 	move.l %d2,-(%sp)
@@ -12009,7 +12009,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5ready:
 .L2047:
 	move.l 20(%sp),-(%sp)
 	move.l 20(%sp),-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6barred
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6barred
 	addq.l #8,%sp
 	eor.b #1,%d0
 	move.l (%sp)+,%d2
@@ -12031,7 +12031,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5ready:
 	move.l %d2,-(%sp)
 	move.l 24(%sp),-(%sp)
 	move.l 24(%sp),-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6hushed
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6hushed
 	lea (12,%sp),%sp
 	eor.b #1,%d0
 	move.l (%sp)+,%d2
@@ -12103,7 +12103,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5ready:
 	lea 800(%a2,%d0.l),%a2
 	move.l %a2,8(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds
 	addq.l #4,%sp
 	tst.b %d0
 	jne .L2090
@@ -12134,13 +12134,13 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5ready:
 	move.b %d2,%d0
 	jra .L2091
 .L2089:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_20_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_20_llvm_10776094822545513896
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5ready, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5ready
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game11kill_action,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5ready, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5ready
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game11kill_action,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game11kill_action, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game11kill_action:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game11kill_action, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game11kill_action:
 	subq.l #8,%sp
 	movem.l #52,-(%sp)
 	move.l 24(%sp),%a2
@@ -12202,7 +12202,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game11kill_action:
 	move.l %d1,-(%sp)
 	move.l %a5,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6serves
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6serves
 	lea (12,%sp),%sp
 	tst.b %d0
 	jne .L2105
@@ -12233,7 +12233,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game11kill_action:
 .L2103:
 	move.l 14(%sp),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4kill
 	clr.l (%a3)
 	addq.l #8,%sp
 	addq.l #1,14(%sp)
@@ -12243,13 +12243,13 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game11kill_action:
 	jne .L2098
 	jra .L2096
 .L2099:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_32
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_32
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game11kill_action, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game11kill_action
-	.section	.text.f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4item,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game11kill_action, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game11kill_action
+	.section	.text.f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4item,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4item, @function
-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4item:
+	.type	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4item, @function
+f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4item:
 	move.l %d2,-(%sp)
 	move.l 8(%sp),%a0
 	move.l 12(%sp),%d1
@@ -12286,16 +12286,16 @@ f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4item:
 	move.l (%sp)+,%d2
 	rts
 .L2123:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2120:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_9
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4item, .-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4item
-	.section	.text.f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb,"ax",@progbits
+	.size	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4item, .-f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4item
+	.section	.text.f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb, @function
-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb:
+	.type	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb, @function
+f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb:
 	movem.l #12320,-(%sp)
 	move.l 16(%sp),%a2
 	move.l 20(%sp),%a0
@@ -12341,16 +12341,16 @@ f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb:
 	movem.l (%sp)+,#1036
 	rts
 .L2131:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2128:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_9
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb, .-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb
-	.section	.text.f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7joining,"ax",@progbits
+	.size	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb, .-f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb
+	.section	.text.f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7joining,"ax",@progbits
 	.align	2
-	.type	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7joining, @function
-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7joining:
+	.type	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7joining, @function
+f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7joining:
 	subq.l #8,%sp
 	movem.l #15924,-(%sp)
 	move.l %a0,%a3
@@ -12376,7 +12376,7 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7joining:
 	clr.l %d2
 	moveq #34,%d5
 	add.l %sp,%d5
-	lea f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb,%a2
+	lea f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb,%a2
 .L2137:
 	move.b %d2,%d3
 	move.l %d2,-(%sp)
@@ -12407,13 +12407,13 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7joining:
 	addq.l #8,%sp
 	rts
 .L2134:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_30
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_30
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7joining, .-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7joining
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7joining,"ax",@progbits
+	.size	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7joining, .-f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7joining
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7joining,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7joining, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7joining:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7joining, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7joining:
 	link.w %a5,#-12
 	movem.l #12320,-(%sp)
 	move.l %a0,%a2
@@ -12429,7 +12429,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7joining:
 	move.l 562(%a0),-(%sp)
 	move.l 558(%a0),-(%sp)
 	pea -6(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb
 	move.w -4(%a5),-12(%a5)
 	lea (16,%sp),%sp
 	cmp.w #-1,-12(%a5)
@@ -12440,7 +12440,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7joining:
 	move.l 2328(%a0),-(%sp)
 	move.l 2324(%a0),-(%sp)
 	lea (-8,%a5),%a0
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7joining
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7joining
 	addq.l #8,%sp
 	cmp.w #-1,-12(%a5)
 	jeq .L2154
@@ -12459,7 +12459,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7joining:
 	move.l 2328(%a0),-(%sp)
 	move.l 2324(%a0),-(%sp)
 	lea (-10,%a5),%a0
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7joining
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7joining
 	move.b -9(%a5),%d3
 	move.b -10(%a5),%d0
 	addq.l #8,%sp
@@ -12474,11 +12474,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7joining:
 	move.b -7(%a5),%d3
 	move.b -8(%a5),%d0
 	jra .L2150
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7joining, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7joining
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7joining, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7joining
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up:
 	movem.l #15872,-(%sp)
 	move.l 28(%sp),%a1
 	move.b 39(%sp),%d4
@@ -12515,7 +12515,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up:
 	cmp.l %a1,%d0
 	jls .L2158
 .L2157:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_5
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_5
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L2171:
 	clr.l %d2
@@ -12543,16 +12543,16 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up:
 	movem.l (%sp)+,#124
 	rts
 .L2163:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2169:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_3
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up
-	.section	.text.f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6script,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up
+	.section	.text.f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6script,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6script, @function
-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6script:
+	.type	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6script, @function
+f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6script:
 	move.l %d2,-(%sp)
 	move.l 8(%sp),%a0
 	move.l 12(%sp),%d0
@@ -12581,16 +12581,16 @@ f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6script:
 	move.l (%sp)+,%d2
 	rts
 .L2179:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2176:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_9
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6script, .-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6script
-	.section	.text.f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word,"ax",@progbits
+	.size	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6script, .-f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6script
+	.section	.text.f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word, @function
-f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word:
+	.type	f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word, @function
+f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word:
 	move.l 4(%sp),%a0
 .L2181:
 	move.l 8(%a0),%d0
@@ -12612,18 +12612,18 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word:
 	or.w %d1,%d0
 	rts
 .L2182:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word, .-f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word
-	.section	.text.f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4dots,"ax",@progbits
+	.size	f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word, .-f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word
+	.section	.text.f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4dots,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4dots, @function
-f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4dots:
+	.type	f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4dots, @function
+f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4dots:
 	move.l %a2,-(%sp)
 	move.l %d2,-(%sp)
 .L2187:
 	move.l 12(%sp),-(%sp)
-	lea f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word,%a2
+	lea f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word,%a2
 	jsr (%a2)
 	move.w %d0,%d2
 	move.l 16(%sp),-(%sp)
@@ -12666,11 +12666,11 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4dots:
 .L2188:
 	lsl.w #4,%d2
 	jra .L2189
-	.size	f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4dots, .-f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4dots
-	.section	.text.f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell,"ax",@progbits
+	.size	f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4dots, .-f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4dots
+	.section	.text.f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell,"ax",@progbits
 	.align	2
-	.type	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell, @function
-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell:
+	.type	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell, @function
+f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell:
 	move.l %d2,-(%sp)
 	move.l 8(%sp),%a0
 	move.w 14(%sp),%a1
@@ -12703,13 +12703,13 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell:
 	move.l (%sp)+,%d2
 	rts
 .L2204:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_13
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_13
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell, .-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell
-	.section	.text.f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object,"ax",@progbits
+	.size	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell, .-f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell
+	.section	.text.f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object, @function
-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object:
+	.type	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object, @function
+f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object:
 	lea (-16,%sp),%sp
 	movem.l #16128,-(%sp)
 	move.l 44(%sp),%a1
@@ -12809,16 +12809,16 @@ f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object:
 	lea (16,%sp),%sp
 	rts
 .L2212:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2209:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_9
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object, .-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object
-	.section	.text.f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4talk,"ax",@progbits
+	.size	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object, .-f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object
+	.section	.text.f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4talk,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4talk, @function
-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4talk:
+	.type	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4talk, @function
+f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4talk:
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
 	move.l 12(%sp),%a0
@@ -12862,16 +12862,16 @@ f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4talk:
 	move.l (%sp)+,%d3
 	rts
 .L2220:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2217:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_9
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4talk, .-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4talk
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5heard,"ax",@progbits
+	.size	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4talk, .-f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4talk
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5heard,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5heard, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5heard:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5heard, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5heard:
 	move.l 4(%sp),%a0
 	move.l 8(%sp),%a1
 	move.b 15(%sp),%d1
@@ -12899,15 +12899,15 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5heard:
 	rts
 .L2230:
 	move.l %a1,4(%sp)
-	jra f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds
+	jra f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds
 .L2223:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_42
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_42
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5heard, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5heard
-	.section	.text.f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pose,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5heard, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5heard
+	.section	.text.f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pose,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pose, @function
-f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pose:
+	.type	f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pose, @function
+f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pose:
 	movem.l #16184,-(%sp)
 	move.l 40(%sp),%a2
 .L2232:
@@ -12919,7 +12919,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pose:
 	moveq #1,%d3
 	move.l %a2,%d5
 	add.l #896,%d5
-	lea f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5heard,%a4
+	lea f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5heard,%a4
 .L2236:
 	move.l (%a3),%d1
 	sne %d6
@@ -12947,7 +12947,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pose:
 	moveq #9,%d0
 	cmp.l %d3,%d0
 	jne .L2236
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_22
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_22
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2273:
 	clr.l %d1
@@ -13030,16 +13030,16 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pose:
 	moveq #2,%d1
 	jra .L2242
 .L2275:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_21
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_21
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2238:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_6
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_5
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pose, .-f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pose
-	.section	.text.f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793,"ax",@progbits
+	.size	f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pose, .-f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pose
+	.section	.text.f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793, @function
-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793:
+	.type	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689, @function
+f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689:
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
 	move.l 12(%sp),%a1
@@ -13080,13 +13080,13 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793
 	move.l (%sp)+,%d3
 	rts
 .L2280:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793, .-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793
-	.section	.text.f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map2on,"ax",@progbits
+	.size	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689, .-f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689
+	.section	.text.f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map2on,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map2on, @function
-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map2on:
+	.type	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map2on, @function
+f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map2on:
 	lea (-32,%sp),%sp
 	movem.l #16190,-(%sp)
 	move.w 86(%sp),72(%sp)
@@ -13122,7 +13122,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map2on:
 	clr.b 66(%sp)
 	move.w #4,%a0
 	sub.l %a6,%a6
-	lea f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793,%a5
+	lea f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689,%a5
 .L2289:
 	move.b 66(%sp),%d3
 	addq.b #1,66(%sp)
@@ -13251,8 +13251,8 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map2on:
 	move.l 80(%sp),%a1
 	move.l 24(%a1),%a3
 	clr.l %d2
-	lea f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793,%a4
-	lea f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk4near,%a5
+	lea f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689,%a4
+	lea f__RNvNtCslauh3eQPaR0_9adv_rules4walk4near,%a5
 	move.w 72(%sp),%d7
 	move.w 74(%sp),%a6
 .L2301:
@@ -13327,16 +13327,16 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map2on:
 	lea (32,%sp),%sp
 	rts
 .L2290:
-	pea g_anon_a6f0ec85fab619ea064c81a81b224aab_1
+	pea g_anon_a6538311fcf8287a8aeaa6ae56e662c2_1
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2314:
-	pea g_anon_a6f0ec85fab619ea064c81a81b224aab_16
+	pea g_anon_a6538311fcf8287a8aeaa6ae56e662c2_23
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map2on, .-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map2on
-	.section	.text.f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map7nearest,"ax",@progbits
+	.size	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map2on, .-f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map2on
+	.section	.text.f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map7nearest,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map7nearest, @function
-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map7nearest:
+	.type	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map7nearest, @function
+f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map7nearest:
 	lea (-32,%sp),%sp
 	movem.l #16190,-(%sp)
 	move.l 84(%sp),%a0
@@ -13362,7 +13362,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map7nearest:
 	move.l 4(%a0),%d7
 	clr.l %d6
 	clr.w 44(%sp)
-	lea f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793,%a3
+	lea f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689,%a3
 .L2321:
 	move.l %a2,-(%sp)
 	move.l %d7,-(%sp)
@@ -13390,7 +13390,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map7nearest:
 	clr.w -(%sp)
 	move.w 76(%sp),-(%sp)
 	clr.w -(%sp)
-	jsr f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk5along
+	jsr f__RNvNtCslauh3eQPaR0_9adv_rules4walk5along
 	lea (24,%sp),%sp
 	move.w %d3,%a0
 	sub.w %d5,%a0
@@ -13474,11 +13474,11 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map7nearest:
 	movem.l (%sp)+,#31996
 	lea (32,%sp),%sp
 	rts
-	.size	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map7nearest, .-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map7nearest
-	.section	.text.f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4free,"ax",@progbits
+	.size	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map7nearest, .-f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map7nearest
+	.section	.text.f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4free,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4free, @function
-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4free:
+	.type	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4free, @function
+f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4free:
 	lea (-212,%sp),%sp
 	movem.l #16190,-(%sp)
 	move.w 266(%sp),82(%sp)
@@ -13572,7 +13572,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4free:
 	move.w #4,%a0
 	moveq #2,%d1
 	move.l %d1,96(%sp)
-	lea f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793,%a3
+	lea f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689,%a3
 	move.l %d7,124(%sp)
 	move.l %a6,%a5
 	move.l %a2,%a6
@@ -13640,7 +13640,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4free:
 	move.w 98(%sp),%d3
 	lsl.l #2,%d3
 	add.l %a4,%d3
-	lea f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map2on,%a3
+	lea f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map2on,%a3
 	move.l 66(%sp),%a6
 	move.l 70(%sp),%d5
 	move.l 260(%sp),%d6
@@ -13804,7 +13804,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4free:
 	clr.w -(%sp)
 	move.w %d3,-(%sp)
 	clr.w -(%sp)
-	jsr f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk4near
+	jsr f__RNvNtCslauh3eQPaR0_9adv_rules4walk4near
 	lea (24,%sp),%sp
 	tst.b %d0
 	jne .L2421
@@ -13826,7 +13826,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4free:
 	clr.w -(%sp)
 	move.w %d3,-(%sp)
 	clr.w -(%sp)
-	jsr f__RNvNtCs6zfc5cxDHcF_9adv_rules4walk5along
+	jsr f__RNvNtCslauh3eQPaR0_9adv_rules4walk5along
 	lea (24,%sp),%sp
 	moveq #31,%d1
 	cmp.l 96(%sp),%d1
@@ -13899,13 +13899,13 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4free:
 	move.l %d0,%a1
 	jra .L2374
 .L2359:
-	pea g_anon_a6f0ec85fab619ea064c81a81b224aab_1
+	pea g_anon_a6538311fcf8287a8aeaa6ae56e662c2_1
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4free, .-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4free
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules4walkNtB4_3Way4next,"ax",@progbits
+	.size	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4free, .-f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4free
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules4walkNtB4_3Way4next,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules4walkNtB4_3Way4next, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules4walkNtB4_3Way4next:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules4walkNtB4_3Way4next, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules4walkNtB4_3Way4next:
 	subq.l #8,%sp
 	move.l %a3,-(%sp)
 	move.l %a2,-(%sp)
@@ -13935,7 +13935,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules4walkNtB4_3Way4next:
 	move.l %d1,-(%sp)
 	move.l 4(%a1),-(%sp)
 	move.l (%a1),-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689
 	lea (12,%sp),%sp
 	bfextu %d0{#0:#16},%d1
 	move.w %d1,2(%a2)
@@ -13978,7 +13978,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules4walkNtB4_3Way4next:
 	move.l %d1,-(%sp)
 	move.l 4(%a1),-(%sp)
 	move.l (%a1),-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689
 	lea (12,%sp),%sp
 	bfextu %d0{#0:#16},%d1
 	move.w %d1,2(%a2)
@@ -13994,13 +13994,13 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules4walkNtB4_3Way4next:
 	addq.l #8,%sp
 	rts
 .L2432:
-	pea g_anon_a6f0ec85fab619ea064c81a81b224aab_14_llvm_3635832419543966793
+	pea g_anon_a6538311fcf8287a8aeaa6ae56e662c2_21_llvm_11849516039640794689
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules4walkNtB4_3Way4next, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules4walkNtB4_3Way4next
-	.section	.text.f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map3new,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules4walkNtB4_3Way4next, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules4walkNtB4_3Way4next
+	.section	.text.f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map3new,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map3new, @function
-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map3new:
+	.type	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map3new, @function
+f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map3new:
 	movem.l #16160,-(%sp)
 	move.l 32(%sp),%a2
 	move.l 36(%sp),%a1
@@ -14086,16 +14086,16 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map3new:
 	movem.l (%sp)+,#1276
 	rts
 .L2449:
-	pea g_anon_a6f0ec85fab619ea064c81a81b224aab_12_llvm_3635832419543966793
+	pea g_anon_a6538311fcf8287a8aeaa6ae56e662c2_19_llvm_11849516039640794689
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2447:
-	pea g_anon_a6f0ec85fab619ea064c81a81b224aab_13_llvm_3635832419543966793
+	pea g_anon_a6538311fcf8287a8aeaa6ae56e662c2_20_llvm_11849516039640794689
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map3new, .-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map3new
-	.section	.text.f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor,"ax",@progbits
+	.size	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map3new, .-f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map3new
+	.section	.text.f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor, @function
-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor:
+	.type	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor, @function
+f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor:
 	movem.l #15872,-(%sp)
 	move.l 24(%sp),%a1
 	move.l 28(%sp),%a0
@@ -14164,16 +14164,16 @@ f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor:
 	movem.l (%sp)+,#124
 	rts
 .L2459:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2456:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_9
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor, .-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7answers,"ax",@progbits
+	.size	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor, .-f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7answers,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7answers, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7answers:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7answers, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7answers:
 	link.w %a5,#-44
 	move.w 18(%a5),%d0
 .L2461:
@@ -14189,7 +14189,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7answers:
 	move.l %d1,-(%sp)
 	move.l 12(%a5),-(%sp)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4item
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4item
 	lea (12,%sp),%sp
 	move.w %d0,%d1
 	move.w #-1,%a0
@@ -14205,7 +14205,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7answers:
 	move.l 12(%a5),-(%sp)
 	move.l 8(%a5),-(%sp)
 	pea -42(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor
 	move.w -34(%a5),%d1
 	move.b -30(%a5),%d0
 	move.w %d0,%a0
@@ -14221,7 +14221,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7answers:
 	move.l 12(%a5),-(%sp)
 	move.l 8(%a5),-(%sp)
 	pea -26(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object
 	move.w -8(%a5),%d1
 	move.b -3(%a5),%d0
 	move.w %d0,%a0
@@ -14232,11 +14232,11 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7answers:
 	bfins %d1,%d0{#16:#8}
 	unlk %a5
 	rts
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7answers, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7answers
-	.section	.text.f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6choice,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7answers, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7answers
+	.section	.text.f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6choice,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6choice, @function
-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6choice:
+	.type	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6choice, @function
+f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6choice:
 	move.l %a2,-(%sp)
 	move.l %d2,-(%sp)
 	move.l 12(%sp),%a2
@@ -14302,19 +14302,19 @@ f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6choice:
 	move.l (%sp)+,%a2
 	rts
 .L2478:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2475:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_11
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_11
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L2473:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_9
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6choice, .-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6choice
-	.section	.text.f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room,"ax",@progbits
+	.size	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6choice, .-f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6choice
+	.section	.text.f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room, @function
-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room:
+	.type	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room, @function
+f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room:
 	movem.l #15872,-(%sp)
 	move.l 24(%sp),%a1
 	move.l 28(%sp),%a0
@@ -14379,16 +14379,16 @@ f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room:
 	movem.l (%sp)+,#124
 	rts
 .L2486:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2483:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_9
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room, .-f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
-	.section	.text.f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7size_at,"ax",@progbits
+	.size	f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room, .-f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
+	.section	.text.f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7size_at,"ax",@progbits
 	.align	2
-	.type	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7size_at, @function
-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7size_at:
+	.type	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7size_at, @function
+f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7size_at:
 	link.w %a5,#-20
 	movem.l #14384,-(%sp)
 	move.l 12(%a5),%d2
@@ -14400,7 +14400,7 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7size_at:
 	move.l %d2,-(%sp)
 	move.l 8(%a5),-(%sp)
 	pea -14(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	clr.l %d0
 	move.w -4(%a5),%d0
 	lea (16,%sp),%sp
@@ -14529,16 +14529,16 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7size_at:
 	unlk %a5
 	rts
 .L2493:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2489:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_17
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_17
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7size_at, .-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7size_at
-	.section	.text.f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game6covers,"ax",@progbits
+	.size	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7size_at, .-f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7size_at
+	.section	.text.f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game6covers,"ax",@progbits
 	.align	2
-	.type	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game6covers, @function
-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game6covers:
+	.type	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game6covers, @function
+f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game6covers:
 	link.w %a5,#-44
 	move.l %a2,-(%sp)
 	move.l %d2,-(%sp)
@@ -14583,7 +14583,7 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game6covers:
 	move.l -40(%a5),-(%sp)
 	move.l -22(%a5),-(%sp)
 	pea -16(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor
 	move.l -36(%a5),%a2
 	move.w 62(%a2),-18(%a5)
 	move.w -18(%a5),-(%sp)
@@ -14593,7 +14593,7 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game6covers:
 	move.l %d0,-(%sp)
 	move.l -40(%a5),-(%sp)
 	move.l -22(%a5),-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7size_at
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7size_at
 	clr.l %d1
 	move.b -3(%a5),%d1
 	muls.l %d0,%d1
@@ -14720,11 +14720,11 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game6covers:
 	move.l #32767,%d1
 	sub.l -36(%a5),%d1
 	jra .L2516
-	.size	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game6covers, .-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game6covers
-	.section	.text.f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene,"ax",@progbits
+	.size	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game6covers, .-f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game6covers
+	.section	.text.f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5scene,"ax",@progbits
 	.align	2
-	.type	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene, @function
-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene:
+	.type	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5scene, @function
+f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5scene:
 	link.w %a5,#-52
 	movem.l #16186,-(%sp)
 	move.l 8(%a5),%a4
@@ -14770,7 +14770,7 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene:
 	move.l %a4,-(%sp)
 	move.l %a6,-(%sp)
 	move.l %d7,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7size_at
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7size_at
 	lea (16,%sp),%sp
 	cmp.b #3,%d6
 	jls .L2602
@@ -14838,7 +14838,7 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene:
 	clr.b 182(%a3)
 	move.l %a4,-(%sp)
 	pea -22(%a5)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8choosing
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8choosing
 	addq.l #8,%sp
 	btst #0,-21(%a5)
 	jeq .L2608
@@ -14907,7 +14907,7 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene:
 	move.l %a6,-(%sp)
 	move.l %d7,-(%sp)
 	pea -14(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	move.b -1(%a5),%d1
 	lea (16,%sp),%sp
 	jeq .L2539
@@ -14982,7 +14982,7 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene:
 	jra .L2561
 .L2616:
 	pea -96(%a2)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds
 	addq.l #4,%sp
 	tst.b %d0
 	jne .L2573
@@ -15008,7 +15008,7 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene:
 	move.l %a6,-(%sp)
 	move.l %d7,-(%sp)
 	move.l %d4,-(%sp)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6choice
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6choice
 	lea (20,%sp),%sp
 	cmp.b #15,%d2
 	jhi .L2565
@@ -15051,22 +15051,22 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene:
 	sub.l %a4,%d2
 	jra .L2543
 .L2604:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_14
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_14
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L2613:
-	pea g_anon_a6f0ec85fab619ea064c81a81b224aab_13_llvm_3635832419543966793
+	pea g_anon_a6538311fcf8287a8aeaa6ae56e662c2_20_llvm_11849516039640794689
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2609:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_15
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_15
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L2605:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_20_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_20_llvm_10776094822545513896
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene, .-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene
-	.section	.text.f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find,"ax",@progbits
+	.size	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5scene, .-f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5scene
+	.section	.text.f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4find,"ax",@progbits
 	.align	2
-	.type	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find, @function
-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find:
+	.type	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4find, @function
+f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4find:
 	link.w %a5,#-20
 	move.l %d2,-(%sp)
 	move.l 8(%a5),-18(%a5)
@@ -15119,7 +15119,7 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find:
 	move.l %d0,12(%a5)
 	move.l -24(%a5),%d2
 	unlk %a5
-	jra f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State5holds
+	jra f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State5holds
 .L2636:
 	and.l #255,%d0
 	move.l %d0,-(%sp)
@@ -15127,7 +15127,7 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find:
 	move.l 2328(%a0),-(%sp)
 	move.l 2324(%a0),-(%sp)
 	pea -14(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	move.b -2(%a5),%d0
 	lea (16,%sp),%sp
 	cmp.b %d2,%d0
@@ -15148,13 +15148,13 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find:
 	unlk %a5
 	rts
 .L2637:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_11
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_11
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find, .-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under,"ax",@progbits
+	.size	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4find, .-f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4find
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5under,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5under, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5under:
 	link.w %a5,#-124
 	move.l %a2,-(%sp)
 	move.l %d2,-(%sp)
@@ -15239,7 +15239,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under:
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
 	lea (-72,%a5),%a0
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game6covers
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game6covers
 	lea (16,%sp),%sp
 	btst #0,-71(%a5)
 	jeq .L2832
@@ -15353,7 +15353,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under:
 	move.l -106(%a5),-(%sp)
 	move.l -114(%a5),-(%sp)
 	pea -66(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	move.b -54(%a5),%d1
 	move.b %d1,%d2
 	add.b -53(%a5),%d2
@@ -15401,7 +15401,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under:
 	move.l 2328(%a2),-(%sp)
 	move.l 2324(%a2),-(%sp)
 	pea -52(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object
 	move.w -38(%a5),%d0
 	muls.w -36(%a5),%d0
 	lea (16,%sp),%sp
@@ -15478,7 +15478,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under:
 	move.l -106(%a5),-(%sp)
 	move.l -114(%a5),-(%sp)
 	pea -26(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object
 	move.w -12(%a5),%d1
 	move.w -16(%a5),%d0
 	move.w %d1,%a0
@@ -15559,7 +15559,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under:
 	move.l %a0,-(%sp)
 	move.l -110(%a5),-(%sp)
 	lea (-78,%a5),%a0
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game6covers
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game6covers
 	lea (16,%sp),%sp
 	tst.w -78(%a5)
 	jeq .L2693
@@ -15834,22 +15834,22 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under:
 	unlk %a5
 	rts
 .L2684:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_6
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_5
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2840:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_10
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_10
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2689:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_9
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_9
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2645:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_9
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5bytes_llvm_16804301127332449475,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5under, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5under
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5bytes_llvm_4292212406285071618,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5bytes_llvm_16804301127332449475, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5bytes_llvm_16804301127332449475:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5bytes_llvm_4292212406285071618, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5bytes_llvm_4292212406285071618:
 	link.w %a5,#-20
 	move.l %a2,-(%sp)
 	move.l 8(%a5),%a2
@@ -15858,7 +15858,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5bytes_llvm_1680430112733244
 	move.l 88(%a2),-(%sp)
 	move.l 84(%a2),-(%sp)
 	pea -16(%a5)
-	jsr f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part
+	jsr f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part
 	move.l -12(%a5),%d1
 	move.b -6(%a5),%d0
 	lea (16,%sp),%sp
@@ -15892,13 +15892,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5bytes_llvm_1680430112733244
 	unlk %a5
 	rts
 .L2849:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_38
+	pea g_anon_038fc4855dce64a4b191f0f6824a2b84_5_llvm_4292212406285071618
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5bytes_llvm_16804301127332449475, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5bytes_llvm_16804301127332449475
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4find_llvm_16804301127332449475,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5bytes_llvm_4292212406285071618, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5bytes_llvm_4292212406285071618
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4find_llvm_4292212406285071618,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4find_llvm_16804301127332449475, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4find_llvm_16804301127332449475:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4find_llvm_4292212406285071618, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4find_llvm_4292212406285071618:
 	link.w %a5,#-52
 	movem.l #15416,-(%sp)
 	move.l %a0,%a3
@@ -15919,7 +15919,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4find_llvm_16804301127332449
 	move.l %d2,-(%sp)
 	move.l %a2,-(%sp)
 	lea (-38,%a5),%a0
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4findCs92oD5pWR7ag_10amiga_game
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4findCsiXKLB58cYu7_10amiga_game
 	lea (20,%sp),%sp
 	btst #0,-37(%a5)
 	jne .L2874
@@ -15939,7 +15939,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4find_llvm_16804301127332449
 	move.l %d2,-(%sp)
 	move.l %a2,-(%sp)
 	pea -16(%a5)
-	lea f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part,%a4
+	lea f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part,%a4
 	jsr (%a4)
 	lea (16,%sp),%sp
 	move.b -39(%a5),%d0
@@ -16003,16 +16003,16 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4find_llvm_16804301127332449
 	move.l -52(%a5),-44(%a5)
 	jra .L2866
 .L2869:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_28
+	pea g_anon_038fc4855dce64a4b191f0f6824a2b84_6
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2864:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_12
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_12
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4find_llvm_16804301127332449475, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4find_llvm_16804301127332449475
-	.section	.text.f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4find_llvm_4292212406285071618, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4find_llvm_4292212406285071618
+	.section	.text.f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text,"ax",@progbits
 	.align	2
-	.type	f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text, @function
-f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text:
+	.type	f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text, @function
+f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text:
 	subq.l #4,%sp
 	movem.l #15408,-(%sp)
 	move.l 32(%sp),%a2
@@ -16075,16 +16075,16 @@ f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text:
 	addq.l #4,%sp
 	rts
 .L2879:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L2883:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_12
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_12
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text, .-f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
-	.section	.text.f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game9next_part,"ax",@progbits
+	.size	f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text, .-f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
+	.section	.text.f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game9next_part,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game9next_part, @function
-f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game9next_part:
+	.type	f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game9next_part, @function
+f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game9next_part:
 	movem.l #14368,-(%sp)
 	move.l 20(%sp),%a0
 .L2887:
@@ -16098,7 +16098,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game9next_part:
 	move.l %d0,-(%sp)
 	move.l 2336(%a0),-(%sp)
 	move.l 2332(%a0),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (12,%sp),%sp
 	move.l %d0,%d2
 	tst.b %d3
@@ -16179,11 +16179,11 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game9next_part:
 	jne .L2900
 	movem.l (%sp)+,#1052
 	rts
-	.size	f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game9next_part, .-f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game9next_part
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5label,"ax",@progbits
+	.size	f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game9next_part, .-f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game9next_part
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5label,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5label, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5label:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5label, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5label:
 	link.w %a5,#-44
 	move.w 14(%a5),%d1
 .L2931:
@@ -16201,7 +16201,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5label:
 	move.l 562(%a0),-(%sp)
 	move.l 558(%a0),-(%sp)
 	pea -26(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object
 	move.w -18(%a5),%d0
 	lea (16,%sp),%sp
 .L2935:
@@ -16210,7 +16210,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5label:
 	move.l 8(%a5),%a0
 	move.l 570(%a0),-(%sp)
 	move.l 566(%a0),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (12,%sp),%sp
 .L2934:
 	unlk %a5
@@ -16224,7 +16224,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5label:
 	move.l 562(%a0),-(%sp)
 	move.l 558(%a0),-(%sp)
 	pea -42(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor
 	move.w -38(%a5),%d0
 	lea (16,%sp),%sp
 	move.w %d0,-(%sp)
@@ -16232,7 +16232,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5label:
 	move.l 8(%a5),%a0
 	move.l 570(%a0),-(%sp)
 	move.l 566(%a0),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (12,%sp),%sp
 	jra .L2934
 .L2936:
@@ -16248,7 +16248,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5label:
 	move.l 8(%a5),%a0
 	move.l 562(%a0),-(%sp)
 	move.l 558(%a0),-(%sp)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4item
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4item
 	lea (12,%sp),%sp
 	clr.w %d0
 	swap %d0
@@ -16257,14 +16257,14 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5label:
 	move.l 8(%a5),%a0
 	move.l 570(%a0),-(%sp)
 	move.l 566(%a0),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (12,%sp),%sp
 	jra .L2934
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5label, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5label
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5label, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5label
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5order,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5order, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5order:
 	link.w %a5,#-192
 	movem.l #12344,-(%sp)
 	move.l 12(%a5),%a2
@@ -16277,7 +16277,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	move.w %d3,-(%sp)
 	clr.w -(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5label
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5label
 	addq.l #8,%sp
 	move.l %d0,-186(%a5)
 	move.l %d1,-178(%a5)
@@ -16287,7 +16287,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	move.b 503(%a2),-182(%a5)
 	move.l %a2,-(%sp)
 	lea (-154,%a5),%a0
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7joining
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7joining
 	lea (16,%sp),%sp
 	tst.b %d2
 	jeq .L2941
@@ -16314,7 +16314,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	move.l -182(%a5),-(%sp)
 	move.l %a4,-(%sp)
 	pea -110(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object
 	move.b -87(%a5),%d2
 	lea (16,%sp),%sp
 	btst #1,-88(%a5)
@@ -16328,13 +16328,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	move.l 562(%a2),-(%sp)
 	move.l 558(%a2),-(%sp)
 	pea -150(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb
 	clr.l %d0
 	move.w -150(%a5),%d0
 	move.l %d0,-(%sp)
 	move.l 570(%a2),-(%sp)
 	move.l 566(%a2),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (28,%sp),%sp
 	tst.l %d1
 	jeq .L2990
@@ -16398,13 +16398,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	move.l 562(%a2),-(%sp)
 	move.l 558(%a2),-(%sp)
 	pea -144(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb
 	clr.l %d0
 	move.w -144(%a5),%d0
 	move.l %d0,-(%sp)
 	move.l 570(%a2),-(%sp)
 	move.l 566(%a2),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (28,%sp),%sp
 	tst.l %d1
 	jne .L3039
@@ -16454,7 +16454,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	move.l -166(%a5),-(%sp)
 	move.l -170(%a5),-(%sp)
 	pea -138(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb
 	move.l 566(%a2),-162(%a5)
 	move.l 570(%a2),-158(%a5)
 	clr.l %d0
@@ -16462,7 +16462,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	move.l %d0,-(%sp)
 	move.l -158(%a5),-(%sp)
 	move.l -162(%a5),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (28,%sp),%sp
 	tst.l %d1
 	jne .L3040
@@ -16477,7 +16477,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	and.l #511,%d1
 	move.l %d1,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5label
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5label
 	addq.l #8,%sp
 	tst.l %d1
 	jeq .L2951
@@ -16510,13 +16510,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	move.l -166(%a5),-(%sp)
 	move.l -170(%a5),-(%sp)
 	pea -132(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb
 	clr.l %d0
 	move.w -130(%a5),%d0
 	move.l %d0,-(%sp)
 	move.l -158(%a5),-(%sp)
 	move.l -162(%a5),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (28,%sp),%sp
 	tst.l %d1
 	jne .L3033
@@ -16588,7 +16588,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	move.l -182(%a5),-(%sp)
 	move.l %a4,-(%sp)
 	pea -126(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor
 	move.b -114(%a5),%d2
 	lea (16,%sp),%sp
 	jra .L2972
@@ -16597,13 +16597,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	move.l -166(%a5),-(%sp)
 	move.l -170(%a5),-(%sp)
 	pea -132(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb
 	clr.l %d0
 	move.w -130(%a5),%d0
 	move.l %d0,-(%sp)
 	move.l -158(%a5),-(%sp)
 	move.l -162(%a5),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (28,%sp),%sp
 	tst.l %d1
 	jeq .L2960
@@ -16634,7 +16634,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	move.l -182(%a5),-(%sp)
 	move.l %a4,-(%sp)
 	lea (-152,%a5),%a0
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7joining
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7joining
 	addq.l #8,%sp
 	tst.b -152(%a5)
 	jeq .L2979
@@ -16654,15 +16654,15 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	move.l %d0,-(%sp)
 	move.l -182(%a5),-(%sp)
 	move.l %a4,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up
 	lea (20,%sp),%sp
 	clr.w %d0
 	swap %d0
 	tst.w %d0
 	jne .L2975
 .L2971:
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_24,%a0
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_24+5,%d0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_24,%a0
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_24+5,%d0
 	clr.l %d1
 	jra .L2981
 .L3040:
@@ -16691,11 +16691,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order:
 	addq.l #1,%d2
 	move.l %d2,-4(%a5)
 	jra .L2950
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3say,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5order, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5order
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3say,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3say, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3say:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3say, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3say:
 	subq.l #4,%sp
 	movem.l #16190,-(%sp)
 	move.l 52(%sp),%a2
@@ -16716,7 +16716,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3say:
 	move.l %d0,-(%sp)
 	move.l %a5,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5heard
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5heard
 	lea (12,%sp),%sp
 	move.b %d0,47(%sp)
 	move.l 2212(%a2),%d7
@@ -16754,14 +16754,14 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3say:
 	moveq #9,%d1
 	cmp.l %d2,%d1
 	jne .L3044
-	pea g_anon_b85215ae8d6b7898386600af2b578148_1_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_1_llvm_10776094822545513896
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3043:
 	move.w %a6,-(%sp)
 	clr.w -(%sp)
 	move.l 2336(%a2),-(%sp)
 	move.l 2332(%a2),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (12,%sp),%sp
 	tst.l %d1
 	jne .L3061
@@ -16790,7 +16790,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3say:
 	clr.w -(%sp)
 	move.l 2336(%a2),-(%sp)
 	move.l 2332(%a2),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (12,%sp),%sp
 	move.l %d1,%d2
 	jeq .L3048
@@ -16841,16 +16841,16 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3say:
 	addq.l #4,%sp
 	rts
 .L3050:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_34
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_34
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3047:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_2_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_2_llvm_10776094822545513896
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3say, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3say
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3say, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3say
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7picture,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7picture, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7picture:
 	link.w %a5,#-1244
 	movem.l #16186,-(%sp)
 	move.l 8(%a5),%a4
@@ -16882,7 +16882,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d0,-(%sp)
 	move.l 570(%a4),-(%sp)
 	move.l 566(%a4),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (12,%sp),%sp
 	moveq #1,%d3
 	move.l %d3,-1170(%a5)
@@ -16965,7 +16965,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l 538(%a4),-1174(%a5)
 	lea (12,%sp),%sp
 .L3110:
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a1
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a1
 	move.l (%a1),%d0
 	move.l 14675972,%a0
 	move.l (%a1),%d1
@@ -16988,7 +16988,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 .L3111:
 	move.l -1202(%a5),%a2
 	clr.l 4088(%a2)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a3
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a3
 	move.l (%a3),-1150(%a5)
 	clr.l -964(%a5)
 	moveq #1,%d7
@@ -17046,7 +17046,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l 4732(%a2),-1178(%a5)
 	jne .L3131
 .L3130:
-	lea f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person,%a2
+	lea f__RNvMs1_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5Stage6person,%a2
 	move.l -1202(%a5),%d2
 .L3136:
 	addq.l #4,%a3
@@ -17113,7 +17113,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d0,-(%sp)
 	move.l -1198(%a5),-(%sp)
 	move.l -1182(%a5),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (12,%sp),%sp
 	move.l %d0,-1222(%a5)
 	tst.b %d2
@@ -17312,13 +17312,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	moveq #1,%d0
 	cmp.l 4732(%a4),%d2
 	jcs .L3134
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_13
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_13
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3223:
 	move.l %d0,-(%sp)
 	pea -770(%a5)
 	move.l %a4,-(%sp)
-	jsr f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person
+	jsr f__RNvMs1_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5Stage6person
 	lea (12,%sp),%sp
 	cmp.l %d5,%a3
 	jeq .L3408
@@ -17488,7 +17488,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d5,-1226(%a5)
 	tst.l %a6
 	jeq .L3137
-	lea f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person,%a2
+	lea f__RNvMs1_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5Stage6person,%a2
 	move.l -1202(%a5),%d2
 .L3141:
 	move.l (%a6),-(%sp)
@@ -17600,7 +17600,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d5,-(%sp)
 	move.l -1138(%a5),-(%sp)
 	lea (-1044,%a5),%a0
-	jsr f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready5place
+	jsr f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready5place
 	move.b -1043(%a5),%d4
 	and.b #1,%d4
 	move.b %d4,-1146(%a5)
@@ -17630,8 +17630,8 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l -1060(%a5),%d7
 	move.l -1222(%a5),%a4
 .L3282:
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a0
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a0
 	move.l (%a0),%a6
 	jsr -462(%a6)
 	move.l -1202(%a5),%a2
@@ -17834,15 +17834,15 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	pea -916(%a5)
 	pea 1.w
 	move.l %a6,-(%sp)
-	jsr f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE7coloursBX_
+	jsr f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE7coloursBX_
 	move.l 36(%a6),%d0
-	lea g__RNvCs53zZe31DG2b_17amiga_bare_screen4NEXT_0,%a0
+	lea g__RNvCsdwFWn1O1KA1_17amiga_bare_screen4NEXT_0,%a0
 	move.l %d0,(%a0)
 	moveq #1,%d0
 	eor.l %d0,8(%a3)
 	lea (12,%sp),%sp
 .L3373:
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 	move.l (%a0),%d0
 	move.l 14675972,%d2
 	move.l (%a0),%d1
@@ -17889,7 +17889,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d1,-(%sp)
 	pea -770(%a5)
 	move.l %a4,-(%sp)
-	jsr f__RNvMs1_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5Stage6person
+	jsr f__RNvMs1_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5Stage6person
 	lea (12,%sp),%sp
 	cmp.l %d5,%a3
 	jne .L3222
@@ -17898,7 +17898,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	clr.l %d4
 	jra .L3228
 .L3068:
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_36,-336(%a5)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_36,-336(%a5)
 	moveq #7,%d2
 	move.l %d2,-332(%a5)
 	move.w 598(%a4),%d4
@@ -17917,7 +17917,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d0,-(%sp)
 	move.l 570(%a4),-(%sp)
 	move.l 566(%a4),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (12,%sp),%sp
 	moveq #2,%d2
 	move.l %d2,-1170(%a5)
@@ -18099,27 +18099,27 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	jne .L3202
 	move.l -1182(%a5),%a4
 .L3244:
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 	move.l (%a0),%d0
 	move.l 14675972,%a0
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a1
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a1
 	move.l (%a1),%d1
 	cmp.l %d0,%d1
 	jne .L3244
 	move.l %d0,-1086(%a5)
 	move.l %a0,-1082(%a5)
 .L3245:
-	lea g__RNvCs53zZe31DG2b_17amiga_bare_screen4NEXT_0,%a2
+	lea g__RNvCsdwFWn1O1KA1_17amiga_bare_screen4NEXT_0,%a2
 	move.l (%a2),%d7
 	tst.l %d7
 	jne .L3245
 	move.l -1174(%a5),%a3
 	move.l 8(%a3),%d5
 .L3246:
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 	move.l (%a0),%d0
 	move.l 14675972,%a0
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a1
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a1
 	move.l (%a1),%d1
 	cmp.l %d0,%d1
 	jne .L3246
@@ -18184,7 +18184,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l -1142(%a5),-(%sp)
 	move.l -1138(%a5),-(%sp)
 	pea -996(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor
 	move.l -996(%a5),%d4
 	clr.l %d0
 	lea (16,%sp),%sp
@@ -18198,7 +18198,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l -1142(%a5),-(%sp)
 	move.l -1138(%a5),-(%sp)
 	pea -996(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor
 	move.l -996(%a5),%d0
 	lea (16,%sp),%sp
 .L3262:
@@ -18223,11 +18223,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	sub.l %d2,%d0
 	lsl.l #2,%d0
 	pea (%a2,%d0.l)
-	jsr f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE7coloursBX_
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a3
+	jsr f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE7coloursBX_
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a3
 	move.l (%a3),%a6
 	jsr -456(%a6)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	lea (278,%a4),%a2
 	move.l %a2,-1110(%a5)
 	move.l %d2,%d0
@@ -18293,7 +18293,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	jls .L3271
 	move.l -1222(%a5),%d3
 .L3271:
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.w #2544,14676032
 	clr.w 14676034
 	moveq #-1,%d1
@@ -18357,7 +18357,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 .L3682:
 	move.l %a6,-(%sp)
 	move.l -1226(%a5),-(%sp)
-	jsr f__RNvXsj_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq
+	jsr f__RNvXsj_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq
 	addq.l #8,%sp
 	tst.b %d0
 	jne .L3299
@@ -18488,7 +18488,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	pea (%a0,%d5.l)
 	move.l -1138(%a5),-(%sp)
 	lea (-1056,%a5),%a0
-	jsr f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready5place
+	jsr f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready5place
 	addq.l #8,%sp
 	btst #0,-1055(%a5)
 	jeq .L3320
@@ -18524,7 +18524,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	pea 5.w
 	move.l %d2,-(%sp)
 	move.l %d3,-(%sp)
-	lea f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready7smaller,%a3
+	lea f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready7smaller,%a3
 	jsr (%a3)
 	move.l -1242(%a5),%d0
 	move.l -1238(%a5),%d1
@@ -18546,7 +18546,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l -1150(%a5),-1198(%a5)
 .L3321:
 	lsl.w #3,%d3
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.w #4094,14676032
 	clr.w 14676034
 	moveq #-1,%d0
@@ -18571,7 +18571,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %a1,-1190(%a5)
 	move.l -1170(%a5),%a4
 .L3322:
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.l %d3,%d0
 	muls.l %d6,%d0
 	move.l %d4,%d1
@@ -18588,7 +18588,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.w %a3,14676056
 	moveq #1,%d5
 	moveq #3,%d3
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.l %d3,%d0
 	muls.l %d6,%d0
 	move.l %d4,%d1
@@ -18641,7 +18641,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d0,-(%sp)
 	pea -880(%a5)
 	move.l -1178(%a5),-(%sp)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4draw
 	lea (16,%sp),%sp
 	jra .L3320
 .L3659:
@@ -18784,7 +18784,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d0,-(%sp)
 	pea -880(%a5)
 	move.l -1178(%a5),-(%sp)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4draw
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4draw
 	lea (16,%sp),%sp
 	jra .L3320
 .L3402:
@@ -18920,7 +18920,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	tst.w %d4
 	jle .L3690
 	move.l -1210(%a5),%a3
-	move.b g_anon_169c6523e32fd1fa74320e23b9e97b03_16(%a3),25(%a1)
+	move.b g_anon_e88ab6c1fa23489cbf3181033bf07f90_16(%a3),25(%a1)
 	move.w %d0,%d2
 	asr.w #4,%d2
 	move.w %d2,(%a1)
@@ -19029,7 +19029,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 .L3690:
 	moveq #1,%d4
 	move.l -1210(%a5),%a3
-	move.b g_anon_169c6523e32fd1fa74320e23b9e97b03_16(%a3),25(%a1)
+	move.b g_anon_e88ab6c1fa23489cbf3181033bf07f90_16(%a3),25(%a1)
 	move.w %d0,%d2
 	asr.w #4,%d2
 	move.w %d2,(%a1)
@@ -19090,7 +19090,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l -1194(%a5),-(%sp)
 	move.l %d3,-(%sp)
 	move.l -1178(%a5),-(%sp)
-	lea f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip,%a4
+	lea f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip,%a4
 	jsr (%a4)
 	lea (32,%sp),%sp
 	clr.l %d0
@@ -19136,7 +19136,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %a1,%d0
 	add.l #1280,%d0
 .L3309:
-	cmp.l #g_anon_af231dabc174eabb9da3c4be01f615f5_9,(%a1)
+	cmp.l #g_anon_470e4c1d6f97e8bb193c1dd5005c508c_9,(%a1)
 	jeq .L3697
 .L3326:
 	lea (40,%a1),%a1
@@ -19145,7 +19145,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	pea 20.w
 	move.l -1138(%a5),-(%sp)
 	lea (-1050,%a5),%a0
-	jsr f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready5place
+	jsr f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready5place
 	addq.l #8,%sp
 	btst #0,-1049(%a5)
 	jeq .L3320
@@ -19220,7 +19220,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	lsl.l #3,%d0
 	move.l 246(%a3),%a1
 	add.l %d0,%a1
-	move.l #g_anon_af231dabc174eabb9da3c4be01f615f5_9,(%a1)
+	move.l #g_anon_470e4c1d6f97e8bb193c1dd5005c508c_9,(%a1)
 	moveq #16,%d0
 	swap %d0
 	or.w %d3,%d0
@@ -19248,7 +19248,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d1,-(%sp)
 	move.l %a0,-(%sp)
 	move.l -1178(%a5),-(%sp)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip
 	lea (32,%sp),%sp
 	jra .L3320
 .L3697:
@@ -19276,7 +19276,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d1,-(%sp)
 	move.l %a0,-(%sp)
 	move.l -1178(%a5),-(%sp)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip
 	lea (32,%sp),%sp
 	jra .L3320
 .L3686:
@@ -19402,7 +19402,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d5,-(%sp)
 	move.l -1138(%a5),-(%sp)
 	lea (-1044,%a5),%a0
-	jsr f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready5place
+	jsr f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready5place
 	move.b -1043(%a5),%d4
 	and.b #1,%d4
 	move.b %d4,-1146(%a5)
@@ -19462,7 +19462,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	jls .L3272
 	move.l %a2,-(%sp)
 	move.l -1122(%a5),-(%sp)
-	jsr f__RNvXsj_NtCsfdoddNT4Thu_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq
+	jsr f__RNvXsj_NtCsjlB20s98qPL_12amiga_screen5stageNtB5_5PieceNtNtCsjCkq0JRU0h2_4core3cmp9PartialEq2eq
 	addq.l #8,%sp
 	tst.b %d0
 	jeq .L3273
@@ -19493,13 +19493,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d5,-(%sp)
 	move.l -1138(%a5),-(%sp)
 	lea (-1056,%a5),%a0
-	jsr f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready5place
+	jsr f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready5place
 	addq.l #8,%sp
 	btst #0,-1055(%a5)
 	jeq .L3320
 	move.l -1054(%a5),-1218(%a5)
 	lsl.w #3,%d3
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.w #4094,14676032
 	clr.w 14676034
 	moveq #-1,%d0
@@ -19620,7 +19620,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d0,-(%sp)
 	move.l -1218(%a5),-(%sp)
 	move.l -1170(%a5),-(%sp)
-	jsr f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format7lettersNtB4_7Letters5width
+	jsr f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format7lettersNtB4_7Letters5width
 	lea (20,%sp),%sp
 	move.l %d0,-1134(%a5)
 .L3336:
@@ -19748,7 +19748,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	cmp.l %a6,%d0
 	jls .L3119
 .L3121:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_7
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_7
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3272:
 	tst.l %d2
@@ -19852,7 +19852,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	jcc .L3291
 	move.l %d5,%d3
 .L3291:
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.w #2544,14676032
 	clr.w 14676034
 	moveq #-1,%d1
@@ -20164,7 +20164,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l -1094(%a5),%d2
 	move.l -1130(%a5),%d3
 	add.l -1122(%a5),%d3
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.w #8190,14676032
 	move.w #8192,14676034
 	moveq #-1,%d0
@@ -20173,7 +20173,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	clr.w 14676066
 	clr.w 14676064
 	clr.w 14676070
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.l #14676048,%a3
 	move.l -1122(%a5),(%a3)
 	move.l #14676044,%a4
@@ -20188,10 +20188,10 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	or.l %d5,%d0
 	move.l #14676056,%a0
 	move.w %d0,(%a0)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.w #4094,14676032
 	clr.w 14676034
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.l %d3,(%a3)
 	move.l -1194(%a5),%d0
 	add.l %d3,%d0
@@ -20208,7 +20208,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	or.l -1166(%a5),%d0
 	move.l #14676056,%a0
 	move.w %d0,(%a0)
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.w #4094,14676032
 	clr.w 14676034
 	move.l -1222(%a5),%a3
@@ -20254,7 +20254,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l -1194(%a5),-(%sp)
 	move.l %d3,-(%sp)
 	move.l -1178(%a5),-(%sp)
-	lea f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit5strip,%a4
+	lea f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit5strip,%a4
 	jsr (%a4)
 	lea (32,%sp),%sp
 	clr.l %d0
@@ -20304,7 +20304,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l 562(%a4),-(%sp)
 	move.l 558(%a4),-(%sp)
 	pea -1010(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	move.b -998(%a5),%d6
 	move.b %d6,%d2
 	add.b -997(%a5),%d2
@@ -20383,14 +20383,14 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d5,-(%sp)
 	move.l %d4,-(%sp)
 	pea -932(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor
 	move.b -918(%a5),-1202(%a5)
 	move.w 8(%a2),-1218(%a5)
 	move.l %d2,-(%sp)
 	move.l %d5,-(%sp)
 	move.l %d4,-(%sp)
 	pea -948(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor
 	move.w 4(%a2),%d4
 	lea (32,%sp),%sp
 	cmp.w -1230(%a5),%d4
@@ -20417,7 +20417,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	clr.w -(%sp)
 	move.l 570(%a4),-(%sp)
 	move.l 566(%a4),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (12,%sp),%sp
 	move.l %d0,-1210(%a5)
 	move.l %d1,-1206(%a5)
@@ -20429,8 +20429,8 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	pea 1.w
 	move.l -1218(%a5),-(%sp)
 	move.l %d5,-(%sp)
-	move.l #f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format7lettersNtB4_7Letters5width,-1198(%a5)
-	jsr f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format7lettersNtB4_7Letters5width
+	move.l #f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format7lettersNtB4_7Letters5width,-1198(%a5)
+	jsr f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format7lettersNtB4_7Letters5width
 	lea (20,%sp),%sp
 	move.w %d0,%d1
 	moveq #15,%d3
@@ -20596,7 +20596,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l %d4,-(%sp)
 	move.l -1218(%a5),-(%sp)
 	move.l -1170(%a5),-(%sp)
-	lea f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format7lettersNtB4_7Letters5width,%a3
+	lea f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format7lettersNtB4_7Letters5width,%a3
 	jsr (%a3)
 	lea (20,%sp),%sp
 	move.l %d0,%a4
@@ -20657,7 +20657,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	move.l 562(%a4),-(%sp)
 	move.l 558(%a4),-(%sp)
 	pea -860(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object
 	move.w -850(%a5),%d0
 	move.w -1230(%a5),%d1
 	lea (16,%sp),%sp
@@ -20757,7 +20757,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	pea (%a3,%d5.l)
 	move.l -1138(%a5),-(%sp)
 	lea (-1056,%a5),%a0
-	jsr f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5readyNtB4_5Ready5place
+	jsr f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5readyNtB4_5Ready5place
 	addq.l #8,%sp
 	btst #0,-1055(%a5)
 	jeq .L3320
@@ -20798,7 +20798,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	jsr memcpy
 	lea (24,%sp),%sp
 	lsl.w #3,%d3
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.w #4094,14676032
 	clr.w 14676034
 	moveq #-1,%d0
@@ -20840,7 +20840,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	jsr (%a3)
 	lea (32,%sp),%sp
 	lsl.w #3,%d3
-	jsr f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait
+	jsr f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait
 	move.w #4094,14676032
 	clr.w 14676034
 	moveq #-1,%d0
@@ -20957,102 +20957,102 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture:
 	lea (14,%a3),%a3
 	jra .L3727
 .L3719:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_56
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_56
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3257:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_3
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3154:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_12
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_12
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3155:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_14
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_14
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3076:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3072:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_9
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3655:
-	pea g_anon_b68489f1eb82053639a5d33a549a0c8c_37
+	pea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_37
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3112:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_12
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_12
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3296:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_11
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_11
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3364:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_19
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_21
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3266:
 	jsr f__RNvNtNtCsjCkq0JRU0h2_4core9panicking11panic_const23panic_const_div_by_zero
 .L3126:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_6
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_6
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3688:
-	pea g_anon_cbafe343e60d9b1601f713e2f09d51ec_10
+	pea g_anon_1b642d10b30f146ce396de6f0dfa267d_10
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3194:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_14
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_14
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3258:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_6
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_6
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3263:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_23
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_23
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3324:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_19
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_19
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3175:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_36
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_36
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3368:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_17
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_17
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3241:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_3
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_3
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3665:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_5
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_5
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3666:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_1
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_1
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3667:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_6
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_6
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3236:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_4
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_4
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3232:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_5
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_5
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3220:
-	pea g_anon_cbafe343e60d9b1601f713e2f09d51ec_4
+	pea g_anon_1b642d10b30f146ce396de6f0dfa267d_4
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3254:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_13
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_13
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3158:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_13
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_13
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3207:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_11
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_11
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3247:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_1
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_1
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3675:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_4
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_4
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7picture, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7picture
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add:
 	subq.l #8,%sp
 	movem.l #16188,-(%sp)
 	move.l 52(%sp),%a1
@@ -21214,31 +21214,30 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add:
 	moveq #1,%d6
 	jra .L3747
 .L3744:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_42_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_39_llvm_11170963209481967747
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3770:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_11
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_11
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3745:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_13
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_13
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3737:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_14
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_14
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3736:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_12
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_12
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
-	.section	.text.f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
+	.section	.text.f__RINvNtCsiXKLB58cYu7_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_,"ax",@progbits
 	.align	2
-	.type	f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_, @function
-f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_:
+	.type	f__RINvNtCsiXKLB58cYu7_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_, @function
+f__RINvNtCsiXKLB58cYu7_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_:
 	subq.l #8,%sp
 	movem.l #14336,-(%sp)
 	move.l 36(%sp),%d2
 	move.l 40(%sp),%d3
 	move.l 44(%sp),%d4
-	move.b 31(%sp),18(%sp)
 	move.b 35(%sp),19(%sp)
 .L3774:
 	clr.l %d0
@@ -21265,89 +21264,72 @@ f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4
 .L3779:
 	pea 201.w
 	pea 45.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_32_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_31_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 	pea 201.w
 	pea 39.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_33_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_32_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 	lea (48,%sp),%sp
 	pea 201.w
 	pea 41.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_34_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_33_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 	lea (24,%sp),%sp
 	move.l #201,44(%sp)
 	moveq #20,%d0
 	move.l %d0,40(%sp)
-	move.l #g_anon_e847c71b292e5b16c2e889322bdbe9cd_35_llvm_12606109412637247621,36(%sp)
+	move.l #g_anon_bca8e6422aee9ad1b99020a3defb132c_34_llvm_11170963209481967747,36(%sp)
 	move.l %d4,32(%sp)
 	move.l %d3,28(%sp)
 	move.l %d2,24(%sp)
 	movem.l (%sp)+,#28
 	addq.l #8,%sp
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 .L3778:
 	pea 200.w
 	pea 11.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_36_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_35_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 	lea (24,%sp),%sp
 	move.l #207,44(%sp)
 	moveq #15,%d0
 	move.l %d0,40(%sp)
-	move.l #g_anon_e847c71b292e5b16c2e889322bdbe9cd_17_llvm_12606109412637247621,36(%sp)
+	move.l #g_anon_bca8e6422aee9ad1b99020a3defb132c_16_llvm_11170963209481967747,36(%sp)
 .L3795:
 	move.l %d4,32(%sp)
 	move.l %d3,28(%sp)
 	move.l %d2,24(%sp)
 	movem.l (%sp)+,#28
 	addq.l #8,%sp
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 .L3783:
-	pea 255.w
-	pea 29.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_11_llvm_12606109412637247621
-	move.l %d4,-(%sp)
-	move.l %d3,-(%sp)
-	move.l %d2,-(%sp)
-	move.l #f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add,38(%sp)
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add,%a0
-	jsr (%a0)
-	pea 255.w
-	pea 37.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_12_llvm_12606109412637247621
-	move.l %d4,-(%sp)
-	move.l %d3,-(%sp)
-	move.l %d2,-(%sp)
-	move.l 62(%sp),%a0
-	jsr (%a0)
-	lea (48,%sp),%sp
-	tst.b 18(%sp)
+	tst.b 31(%sp)
 	jeq .L3794
 	pea 203.w
 	pea 20.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_14_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_13_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	move.l 38(%sp),%a0
+	move.l #f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add,38(%sp)
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add,%a0
 	jsr (%a0)
 	pea 200.w
 	pea 10.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_15_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_14_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
@@ -21357,7 +21339,7 @@ f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4
 .L3787:
 	pea 206.w
 	pea 11.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_16_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_15_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
@@ -21368,21 +21350,21 @@ f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4
 	move.l #207,44(%sp)
 	moveq #15,%d0
 	move.l %d0,40(%sp)
-	move.l #g_anon_e847c71b292e5b16c2e889322bdbe9cd_17_llvm_12606109412637247621,36(%sp)
+	move.l #g_anon_bca8e6422aee9ad1b99020a3defb132c_16_llvm_11170963209481967747,36(%sp)
 	jra .L3795
 .L3782:
 	pea 201.w
 	pea 16.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_18_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_17_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	move.l #f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add,38(%sp)
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add,%a0
+	move.l #f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add,38(%sp)
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add,%a0
 	jsr (%a0)
 	pea 202.w
 	pea 4.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_19_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_18_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
@@ -21391,7 +21373,7 @@ f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4
 	lea (48,%sp),%sp
 	pea 203.w
 	pea 4.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_20_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_19_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
@@ -21400,7 +21382,7 @@ f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4
 	lea (24,%sp),%sp
 	tst.b 19(%sp)
 	jeq .L3788
-	move.l #g_anon_e847c71b292e5b16c2e889322bdbe9cd_22_llvm_12606109412637247621,%d0
+	move.l #g_anon_bca8e6422aee9ad1b99020a3defb132c_21_llvm_11170963209481967747,%d0
 	moveq #8,%d1
 	pea 204.w
 	move.l %d1,-(%sp)
@@ -21412,7 +21394,7 @@ f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4
 	jsr (%a0)
 	pea 206.w
 	pea 11.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_16_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_15_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
@@ -21422,102 +21404,103 @@ f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4
 	move.l #205,44(%sp)
 	moveq #10,%d1
 	move.l %d1,40(%sp)
-	move.l #g_anon_e847c71b292e5b16c2e889322bdbe9cd_15_llvm_12606109412637247621,36(%sp)
+	move.l #g_anon_bca8e6422aee9ad1b99020a3defb132c_14_llvm_11170963209481967747,36(%sp)
 .L3797:
 	move.l %d4,32(%sp)
 	move.l %d3,28(%sp)
 	move.l %d2,24(%sp)
 	movem.l (%sp)+,#28
 	addq.l #8,%sp
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 .L3781:
 	pea 255.w
 	pea 39.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_23_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_22_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 	pea 201.w
 	pea 9.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_24_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_23_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 	lea (48,%sp),%sp
 	move.l #200,44(%sp)
 	moveq #15,%d0
 	move.l %d0,40(%sp)
-	move.l #g_anon_e847c71b292e5b16c2e889322bdbe9cd_25_llvm_12606109412637247621,36(%sp)
+	move.l #g_anon_bca8e6422aee9ad1b99020a3defb132c_24_llvm_11170963209481967747,36(%sp)
 	move.l %d4,32(%sp)
 	move.l %d3,28(%sp)
 	move.l %d2,24(%sp)
 	movem.l (%sp)+,#28
 	addq.l #8,%sp
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 .L3780:
 	pea 201.w
 	pea 43.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_26_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_25_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 	pea 201.w
 	pea 45.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_27_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_26_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 	lea (48,%sp),%sp
 	pea 201.w
 	pea 48.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_28_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_27_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 	pea 201.w
 	pea 47.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_29_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_28_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 	lea (48,%sp),%sp
 	pea 201.w
 	pea 38.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_30_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_29_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 	lea (24,%sp),%sp
 	move.l #201,44(%sp)
 	moveq #48,%d1
 	move.l %d1,40(%sp)
-	move.l #g_anon_e847c71b292e5b16c2e889322bdbe9cd_31_llvm_12606109412637247621,36(%sp)
+	move.l #g_anon_bca8e6422aee9ad1b99020a3defb132c_30_llvm_11170963209481967747,36(%sp)
 	move.l %d4,32(%sp)
 	move.l %d3,28(%sp)
 	move.l %d2,24(%sp)
 	movem.l (%sp)+,#28
 	addq.l #8,%sp
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add
 .L3794:
 	pea 200.w
 	pea 5.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_13_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_12_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	move.l 38(%sp),%a0
+	move.l #f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add,38(%sp)
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add,%a0
 	jsr (%a0)
 	lea (24,%sp),%sp
 	pea 206.w
 	pea 11.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_16_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_15_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
@@ -21525,7 +21508,7 @@ f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4
 	jsr (%a0)
 	jra .L3796
 .L3788:
-	move.l #g_anon_e847c71b292e5b16c2e889322bdbe9cd_21_llvm_12606109412637247621,%d0
+	move.l #g_anon_bca8e6422aee9ad1b99020a3defb132c_20_llvm_11170963209481967747,%d0
 	moveq #9,%d1
 	pea 204.w
 	move.l %d1,-(%sp)
@@ -21537,7 +21520,7 @@ f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4
 	jsr (%a0)
 	pea 206.w
 	pea 11.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_16_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_15_llvm_11170963209481967747
 	move.l %d4,-(%sp)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
@@ -21547,13 +21530,13 @@ f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4
 	move.l #205,44(%sp)
 	moveq #10,%d1
 	move.l %d1,40(%sp)
-	move.l #g_anon_e847c71b292e5b16c2e889322bdbe9cd_15_llvm_12606109412637247621,36(%sp)
+	move.l #g_anon_bca8e6422aee9ad1b99020a3defb132c_14_llvm_11170963209481967747,36(%sp)
 	jra .L3797
-	.size	f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_, .-f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open,"ax",@progbits
+	.size	f__RINvNtCsiXKLB58cYu7_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_, .-f__RINvNtCsiXKLB58cYu7_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open:
 	link.w %a5,#-524
 	movem.l #16186,-(%sp)
 	move.b 15(%a5),%d2
@@ -21599,7 +21582,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	clr.l %d0
 	move.b %d2,%d0
 	move.l %d0,-(%sp)
-	jsr f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_
+	jsr f__RINvNtCsiXKLB58cYu7_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_
 	lea (24,%sp),%sp
 	cmp.b #6,%d2
 	jeq .L3802
@@ -21607,13 +21590,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	jne .L3801
 	pea 255.w
 	pea 18.w
-	pea g_anon_b68489f1eb82053639a5d33a549a0c8c_21
+	pea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_21
 	move.l -500(%a5),%a0
 	move.l (%a0),-(%sp)
 	move.l -504(%a5),%a1
 	move.l (%a1),-(%sp)
 	move.l -508(%a5),-(%sp)
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add,%a2
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add,%a2
 	jsr (%a2)
 	lea (24,%sp),%sp
 	moveq #2,%d0
@@ -21625,7 +21608,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	jeq .L3801
 	and.l #255,%d5
 	clr.l %d3
-	lea f__RNvMs_NtCsazcz32V61U9_9adv_parts5panelNtB4_8Pictures8language,%a3
+	lea f__RNvMs_NtCs1s9qtl0SGuZ_9adv_parts5panelNtB4_8Pictures8language,%a3
 	move.l -504(%a5),%a4
 .L3806:
 	move.l %d3,-(%sp)
@@ -21668,7 +21651,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	jne .L3806
 	jra .L3801
 .L3802:
-	lea g__RNvNtCs92oD5pWR7ag_10amiga_game5check5RIGHT,%a4
+	lea g__RNvNtCsiXKLB58cYu7_10amiga_game5check5RIGHT,%a4
 	sub.l %a3,%a3
 	clr.l -496(%a5)
 .L3807:
@@ -21676,7 +21659,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	lsr.l #1,%d1
 	mulu.l #2454267027,%d0:%d1
 	bfexts %d0{#14:#16},%d0
-	lea g__RNvNtCs92oD5pWR7ag_10amiga_game5check5ASKED(%d0.l*4),%a0
+	lea g__RNvNtCsiXKLB58cYu7_10amiga_game5check5ASKED(%d0.l*4),%a0
 	move.l (%a0),%d2
 	move.w %a3,%d1
 	clr.w %d0
@@ -21691,7 +21674,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	lsl.w #1,%d3
 	sub.w %d3,%d0
 	and.l #255,%d0
-	lea g__RNvNtCs92oD5pWR7ag_10amiga_game5check5ASKED(%d0.l*4),%a0
+	lea g__RNvNtCsiXKLB58cYu7_10amiga_game5check5ASKED(%d0.l*4),%a0
 	move.l (%a0),%d3
 	tst.l %d3
 	jeq .L3875
@@ -21974,7 +21957,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	jne .L3819
 	move.l -496(%a5),%d0
 	add.l %d5,%d0
-	move.w %d0,g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+220
+	move.w %d0,g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+220
 	lea stack,%a0
 	clr.l %d0
 .L3822:
@@ -21987,7 +21970,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	jne .L3822
 	move.w #10240,%d0
 .L3835:
-	move.w %d0,g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+222
+	move.w %d0,g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+222
 	move.l %a5,%d2
 	add.l #-340,%d2
 	pea 80.w
@@ -21997,13 +21980,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	move.l 8(%a5),%a0
 	move.l 530(%a0),%a4
 	move.l 4(%a4),%d0
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_25,-400(%a5)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_25,-400(%a5)
 	moveq #13,%d7
 	move.l %d7,-396(%a5)
 	move.l %d0,%d3
 	sub.l 8(%a4),%d3
 	move.l %d3,-392(%a5)
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_26,-388(%a5)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_26,-388(%a5)
 	moveq #9,%d1
 	move.l %d1,-384(%a5)
 	move.l %d0,-380(%a5)
@@ -22011,9 +21994,9 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	lea (12,%sp),%sp
 	moveq #2,%d3
 	moveq #13,%d0
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_25,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_25,%a0
 	clr.l %d1
-	lea (f__RNvMNtCs92oD5pWR7ag_10amiga_game4lineNtB2_4Line6number.isra.0),%a3
+	lea (f__RNvMNtCsiXKLB58cYu7_10amiga_game4lineNtB2_4Line6number.isra.0),%a3
 .L3836:
 	lea -400(%a5,%d1.l),%a1
 	tst.l %d0
@@ -22038,16 +22021,16 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	move.l -504(%a5),%a1
 	move.l (%a1),-(%sp)
 	move.l -508(%a5),-(%sp)
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add,%a2
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add,%a2
 	jsr (%a2)
 	move.l 16(%a4),%d0
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_27,-424(%a5)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_27,-424(%a5)
 	moveq #14,%d5
 	move.l %d5,-420(%a5)
 	move.l %d0,%d3
 	sub.l 20(%a4),%d3
 	move.l %d3,-416(%a5)
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_26,-412(%a5)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_26,-412(%a5)
 	moveq #9,%d6
 	move.l %d6,-408(%a5)
 	move.l %d0,-404(%a5)
@@ -22055,7 +22038,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	lea (24,%sp),%sp
 	moveq #2,%d3
 	moveq #14,%d0
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_27,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_27,%a0
 	clr.l %d1
 .L3844:
 	lea -424(%a5,%d1.l),%a1
@@ -22086,11 +22069,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	move.b 186(%a0),%d0
 	and.b #7,%d0
 	and.l #7,%d0
-	lea g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621(%d0.l*2),%a4
+	lea g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618(%d0.l*2),%a4
 	move.w 168(%a4),%d3
 	move.w 152(%a4),%d1
 	clr.l -260(%a5)
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_28,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_28,%a0
 	lea (24,%sp),%sp
 	clr.l %d0
 .L3852:
@@ -22103,7 +22086,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	move.l %d0,-260(%a5)
 .L3853:
 	addq.l #1,%a0
-	cmp.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_28+38,%a0
+	cmp.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_28+38,%a0
 	jne .L3852
 	and.l #65535,%d3
 	move.l %d3,%d0
@@ -22136,13 +22119,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	move.l -508(%a5),-(%sp)
 	jsr (%a2)
 	move.w 184(%a4),%d1
-	move.w g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+226,%d0
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_29,-448(%a5)
+	move.w g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+226,%d0
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_29,-448(%a5)
 	moveq #25,%d3
 	move.l %d3,-444(%a5)
 	and.l #65535,%d1
 	move.l %d1,-440(%a5)
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_30,-436(%a5)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_30,-436(%a5)
 	moveq #12,%d4
 	move.l %d4,-432(%a5)
 	and.l #65535,%d0
@@ -22151,7 +22134,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	lea (24,%sp),%sp
 	moveq #2,%d3
 	moveq #25,%d0
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_29,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_29,%a0
 	clr.l %d1
 .L3855:
 	lea -448(%a5,%d1.l),%a1
@@ -22180,17 +22163,17 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	jsr (%a2)
 	move.l 8(%a5),%a0
 	move.l 534(%a0),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5count
-	move.w g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+222,%a0
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_31,-376(%a5)
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5count
+	move.w g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+222,%a0
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_31,-376(%a5)
 	moveq #17,%d5
 	move.l %d5,-372(%a5)
 	move.l %d0,-368(%a5)
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_32,-364(%a5)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_32,-364(%a5)
 	moveq #4,%d6
 	move.l %d6,-360(%a5)
 	move.l %d1,-356(%a5)
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_33,-352(%a5)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_33,-352(%a5)
 	moveq #14,%d7
 	move.l %d7,-348(%a5)
 	clr.l %d0
@@ -22225,14 +22208,14 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	move.l (%a1),-(%sp)
 	move.l -508(%a5),-(%sp)
 	jsr (%a2)
-	move.w g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+220,%d1
-	move.w g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+224,%d0
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_34,-472(%a5)
+	move.w g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+220,%d1
+	move.w g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+224,%d0
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_34,-472(%a5)
 	moveq #12,%d3
 	move.l %d3,-468(%a5)
 	and.l #65535,%d1
 	move.l %d1,-464(%a5)
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_35,-460(%a5)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_35,-460(%a5)
 	moveq #22,%d4
 	move.l %d4,-456(%a5)
 	and.l #65535,%d0
@@ -22241,7 +22224,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	lea (24,%sp),%sp
 	moveq #2,%d3
 	moveq #12,%d0
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_34,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_34,%a0
 	clr.l %d1
 .L3868:
 	lea -472(%a5,%d1.l),%a1
@@ -22492,7 +22475,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	jra .L3828
 .L3916:
 	lsl.w #2,%d0
-	move.w %d0,g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+222
+	move.w %d0,g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+222
 	move.l %a5,%d2
 	add.l #-340,%d2
 	pea 80.w
@@ -22502,13 +22485,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	move.l 8(%a5),%a0
 	move.l 530(%a0),%a4
 	move.l 4(%a4),%d0
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_25,-400(%a5)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_25,-400(%a5)
 	moveq #13,%d7
 	move.l %d7,-396(%a5)
 	move.l %d0,%d3
 	sub.l 8(%a4),%d3
 	move.l %d3,-392(%a5)
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_26,-388(%a5)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_26,-388(%a5)
 	moveq #9,%d1
 	move.l %d1,-384(%a5)
 	move.l %d0,-380(%a5)
@@ -22516,9 +22499,9 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	lea (12,%sp),%sp
 	moveq #2,%d3
 	moveq #13,%d0
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_25,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_25,%a0
 	clr.l %d1
-	lea (f__RNvMNtCs92oD5pWR7ag_10amiga_game4lineNtB2_4Line6number.isra.0),%a3
+	lea (f__RNvMNtCsiXKLB58cYu7_10amiga_game4lineNtB2_4Line6number.isra.0),%a3
 	jra .L3836
 .L3837:
 	move.l %a0,%d1
@@ -22663,25 +22646,25 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open:
 	jeq .L3874
 	jra .L3869
 .L3914:
-	pea g_anon_482f88e65a1f9db5bbd85989297df27c_16
+	pea g_anon_038fc4855dce64a4b191f0f6824a2b84_17
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L3913:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_44_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_41_llvm_11170963209481967747
 	jsr f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt
 .L3823:
 	pea -340(%a5)
 	jsr f__RNvMsc_NtNtCsjCkq0JRU0h2_4core5slice5indexNtB5_10RangeError6report
 .L3803:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_14
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_14
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3851:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_40_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_37_llvm_11170963209481967747
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
-	.section	.text.f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4head,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
+	.section	.text.f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4head,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4head, @function
-f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4head:
+	.type	f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4head, @function
+f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4head:
 	movem.l #14336,-(%sp)
 	move.l 16(%sp),%a1
 	move.l 20(%sp),%a0
@@ -22722,38 +22705,38 @@ f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4head:
 	movem.l (%sp)+,#28
 	rts
 .L3928:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_6
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_6
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L3933:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_1
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_1
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4head, .-f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4head
-	.section	.text.f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4lookCs92oD5pWR7ag_10amiga_game,"ax",@progbits
+	.size	f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4head, .-f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4head
+	.section	.text.f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4lookCsiXKLB58cYu7_10amiga_game,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4lookCs92oD5pWR7ag_10amiga_game, @function
-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4lookCs92oD5pWR7ag_10amiga_game:
+	.type	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4lookCsiXKLB58cYu7_10amiga_game, @function
+f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4lookCsiXKLB58cYu7_10amiga_game:
 	link.w %a5,#-48
 	movem.l #15394,-(%sp)
 	move.l 8(%a5),%a2
 	move.b 19(%a5),%d4
 .L3935:
 	move.l 12(%a5),-48(%a5)
-	move.w g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+16,%d0
+	move.w g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+16,%d0
 	addq.w #1,%d0
-	move.w %d0,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+16
+	move.w %d0,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+16
 	clr.w %d3
 	move.b %d4,%d3
-	move.w %d3,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN
+	move.w %d3,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN
 	move.l -48(%a5),-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk7changes
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk7changes
 	move.l %d0,%d2
-	move.w %d0,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+2
+	move.w %d0,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+2
 	move.b 72(%a2),%d1
 	addq.l #4,%sp
 	cmp.b #2,%d1
 	jeq .L3954
 	move.l 74(%a2),%d0
-	move.w #2,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+4
+	move.w #2,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+4
 	cmp.l %d2,%d0
 	jne .L3937
 	move.b 73(%a2),%d0
@@ -22768,12 +22751,12 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_part
 	move.b 94(%a2),%d3
 	clr.b %d0
 .L3941:
-	move.w %d3,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+14
+	move.w %d3,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+14
 	movem.l -72(%a5),#17468
 	unlk %a5
 	rts
 .L3954:
-	move.w #2,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+4
+	move.w #2,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+4
 .L3937:
 	tst.l -48(%a5)
 	jeq .L3939
@@ -22804,7 +22787,7 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_part
 	seq %d0
 	ext.w %d0
 	neg.w %d0
-	move.w %d0,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+4
+	move.w %d0,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+4
 	tst.l %d1
 	jne .L3943
 	move.l -48(%a5),%a0
@@ -22831,7 +22814,7 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_part
 	sne %d0
 	ext.w %d0
 	neg.w %d0
-	move.w %d0,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+18
+	move.w %d0,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+18
 	move.l 86(%a2),-36(%a5)
 	move.l -48(%a5),%a0
 	move.w #2,28(%a0)
@@ -23014,12 +22997,12 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_part
 	move.l 82(%a2),-(%sp)
 	move.l 78(%a2),-(%sp)
 	pea -8(%a5)
-	jsr f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4head
+	jsr f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4head
 	move.l -8(%a5),-(%sp)
 	pea 512.w
 	move.l -36(%a5),-(%sp)
 	move.l -48(%a5),-(%sp)
-	jsr f__RINvNtCsa0g1SMA6vM1_10amiga_bare5parts5whichNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game
+	jsr f__RINvNtCsiFtEXcKcduk_10amiga_bare5parts5whichNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game
 	lea (28,%sp),%sp
 	cmp.l #65535,%d0
 	jhi .L3946
@@ -23030,10 +23013,10 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_part
 	jne .L3946
 	jra .L3956
 .L3939:
-	clr.w g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+4
+	clr.w g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+4
 .L3943:
 	move.l -48(%a5),-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 	addq.l #4,%sp
 	clr.w %d3
 	move.b 94(%a2),%d3
@@ -23042,15 +23025,15 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_part
 .L3955:
 	move.b %d0,94(%a2)
 	moveq #1,%d0
-	move.w %d3,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+14
+	move.w %d3,g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+14
 	movem.l -72(%a5),#17468
 	unlk %a5
 	rts
-	.size	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4lookCs92oD5pWR7ag_10amiga_game, .-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4lookCs92oD5pWR7ag_10amiga_game
-	.section	.text.f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE5beginCs92oD5pWR7ag_10amiga_game,"ax",@progbits
+	.size	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4lookCsiXKLB58cYu7_10amiga_game, .-f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4lookCsiXKLB58cYu7_10amiga_game
+	.section	.text.f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE5beginCsiXKLB58cYu7_10amiga_game,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE5beginCs92oD5pWR7ag_10amiga_game, @function
-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE5beginCs92oD5pWR7ag_10amiga_game:
+	.type	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE5beginCsiXKLB58cYu7_10amiga_game, @function
+f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE5beginCsiXKLB58cYu7_10amiga_game:
 	lea (-24,%sp),%sp
 	movem.l #15926,-(%sp)
 	move.l %a0,%a2
@@ -23063,14 +23046,14 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_part
 	move.l 78(%a5),-(%sp)
 	lea (56,%sp),%a3
 	move.l %a3,-(%sp)
-	jsr f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part
+	jsr f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part
 	move.b 73(%sp),%d3
 	clr.l %d0
 	move.b %d3,%d0
 	move.l %d0,-(%sp)
 	move.l %a6,-(%sp)
 	move.l %a5,-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4lookCs92oD5pWR7ag_10amiga_game
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4lookCsiXKLB58cYu7_10amiga_game
 	lea (28,%sp),%sp
 	tst.b %d0
 	jeq .L3964
@@ -23186,11 +23169,11 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_part
 	move.l %d5,36(%sp)
 	moveq #1,%d2
 	jra .L3960
-	.size	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE5beginCs92oD5pWR7ag_10amiga_game, .-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE5beginCs92oD5pWR7ag_10amiga_game
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5begin_llvm_16804301127332449475,"ax",@progbits
+	.size	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE5beginCsiXKLB58cYu7_10amiga_game, .-f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE5beginCsiXKLB58cYu7_10amiga_game
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5begin_llvm_4292212406285071618,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5begin_llvm_16804301127332449475, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5begin_llvm_16804301127332449475:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5begin_llvm_4292212406285071618, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5begin_llvm_4292212406285071618:
 	link.w %a5,#-28
 	movem.l #12336,-(%sp)
 	move.l %a0,%a2
@@ -23201,7 +23184,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5begin_llvm_1680430112733244
 	move.l 88(%a3),-(%sp)
 	move.l 84(%a3),-(%sp)
 	pea -16(%a5)
-	jsr f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part
+	jsr f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part
 	move.l -12(%a5),%d1
 	move.b -6(%a5),%d0
 	lea (16,%sp),%sp
@@ -23232,7 +23215,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5begin_llvm_1680430112733244
 	move.l 8(%a5),%a3
 	pea 6(%a3)
 	lea (-18,%a5),%a0
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE5beginCs92oD5pWR7ag_10amiga_game
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE5beginCsiXKLB58cYu7_10amiga_game
 	move.b -18(%a5),%d0
 	lea (20,%sp),%sp
 	cmp.b #-1,%d0
@@ -23290,7 +23273,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5begin_llvm_1680430112733244
 	move.l 8(%a5),%a3
 	pea 6(%a3)
 	lea (-18,%a5),%a0
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE5beginCs92oD5pWR7ag_10amiga_game
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE5beginCsiXKLB58cYu7_10amiga_game
 	move.b -18(%a5),%d0
 	lea (20,%sp),%sp
 	cmp.b #-1,%d0
@@ -23360,13 +23343,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5begin_llvm_1680430112733244
 	move.l %d0,(%a0)
 	jra .L4021
 .L3976:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_13
+	pea g_anon_038fc4855dce64a4b191f0f6824a2b84_10
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5begin_llvm_16804301127332449475, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5begin_llvm_16804301127332449475
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5begin_llvm_4292212406285071618, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5begin_llvm_4292212406285071618
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4idle,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4idle, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4idle:
 	link.w %a5,#-64
 	move.l %a2,-(%sp)
 	move.l %d2,-(%sp)
@@ -23418,7 +23401,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle:
 	cmp.l -64(%a5),%d0
 	jne .L4028
 .L4035:
-	pea g_anon_482f88e65a1f9db5bbd85989297df27c_3_llvm_16804301127332449475
+	pea g_anon_038fc4855dce64a4b191f0f6824a2b84_4_llvm_4292212406285071618
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4074:
 	tst.b -64(%a0)
@@ -23427,7 +23410,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle:
 	move.l -52(%a5),-(%sp)
 	move.l -56(%a5),-(%sp)
 	pea -16(%a5)
-	jsr f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part
+	jsr f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part
 	move.b -6(%a5),%d0
 	lea (16,%sp),%sp
 	cmp.b #8,%d0
@@ -23468,7 +23451,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle:
 	cmp.l -64(%a5),%d0
 	jne .L4034
 .L4033:
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 	move.l (%a0),%d0
 	cmp.l 356(%a2),%d0
 	jcs .L4022
@@ -23476,7 +23459,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle:
 	move.l -60(%a5),-(%sp)
 	move.l %a2,-(%sp)
 	lea (-34,%a5),%a0
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5begin_llvm_16804301127332449475
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5begin_llvm_4292212406285071618
 	lea (12,%sp),%sp
 	cmp.b #-1,-34(%a5)
 	jeq .L4022
@@ -23485,7 +23468,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle:
 	jcs .L4045
 	tst.b 361(%a2,%d2.l)
 	jne .L4022
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 	move.l (%a0),%d0
 	add.l #150,%d0
 	move.l %d0,356(%a2)
@@ -23501,11 +23484,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle:
 	move.l 24(%a0),-(%sp)
 	move.l %a2,-(%sp)
 	lea (-16,%a5),%a0
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4step_llvm_16804301127332449475
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4step_llvm_4292212406285071618
 	lea (16,%sp),%sp
 	cmp.b #-1,-16(%a5)
 	jeq .L4022
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%d0
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%d0
 	add.l #150,%d0
 	move.l %d0,356(%a2)
 	move.l -72(%a5),%d2
@@ -23518,7 +23501,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle:
 	move.l -72(%a5),%d2
 	move.l -68(%a5),%a2
 	unlk %a5
-	jra f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jra f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 .L4075:
 	moveq #2,%d0
 	move.l %d0,-40(%a5)
@@ -23531,7 +23514,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle:
 	move.l -52(%a5),-(%sp)
 	move.l -56(%a5),-(%sp)
 	pea -32(%a5)
-	jsr f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part
+	jsr f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part
 	move.b -22(%a5),%d0
 	move.l -40(%a5),%d1
 	lea (16,%sp),%sp
@@ -23577,16 +23560,16 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle:
 	moveq #1,%d0
 	jra .L4037
 .L4045:
-	pea g_anon_482f88e65a1f9db5bbd85989297df27c_6
+	pea g_anon_038fc4855dce64a4b191f0f6824a2b84_7
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4025:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_12
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_12
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4idle, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4idle
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4need,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4need, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4need:
 	lea (-16,%sp),%sp
 	move.l %a5,-(%sp)
 .L4079:
@@ -23599,7 +23582,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need:
 	move.l %d0,-(%sp)
 	move.l 40(%sp),-(%sp)
 	lea (30,%sp),%a0
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4find_llvm_16804301127332449475
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4find_llvm_4292212406285071618
 	lea (16,%sp),%sp
 	btst #0,15(%sp)
 	jeq .L4080
@@ -23624,7 +23607,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need:
 	move.l 36(%sp),-(%sp)
 	move.l 36(%sp),-(%sp)
 	lea (24,%sp),%a0
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5begin_llvm_16804301127332449475
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5begin_llvm_4292212406285071618
 	lea (12,%sp),%sp
 	cmp.b #-1,12(%sp)
 	jeq .L4084
@@ -23645,7 +23628,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need:
 .L4085:
 	move.l %a5,-(%sp)
 	move.l 32(%sp),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5bytes_llvm_16804301127332449475
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5bytes_llvm_4292212406285071618
 	addq.l #8,%sp
 	tst.l %d0
 	jeq .L4104
@@ -23668,7 +23651,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need:
 	move.l 24(%a0),-(%sp)
 	move.l 40(%sp),-(%sp)
 	lea (26,%sp),%a0
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4step_llvm_16804301127332449475
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4step_llvm_4292212406285071618
 	lea (16,%sp),%sp
 	cmp.b #-1,10(%sp)
 	jeq .L4084
@@ -23682,13 +23665,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need:
 	clr.l %d0
 	jra .L4094
 .L4102:
-	pea g_anon_482f88e65a1f9db5bbd85989297df27c_7_llvm_16804301127332449475
+	pea g_anon_038fc4855dce64a4b191f0f6824a2b84_8_llvm_4292212406285071618
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4both,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4need, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4need
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4both,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4both, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4both:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4both, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4both:
 	link.w %a5,#-20
 	movem.l #15392,-(%sp)
 	move.w 22(%a5),%d2
@@ -23704,7 +23687,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4both:
 	move.l 16(%a5),-(%sp)
 	move.l 12(%a5),-(%sp)
 	pea -8(%a5)
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need,%a2
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4need,%a2
 	jsr (%a2)
 	move.l -8(%a5),%d5
 	lea (24,%sp),%sp
@@ -23745,11 +23728,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4both:
 	movem.l -40(%a5),#1084
 	unlk %a5
 	rts
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4both, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4both
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_16804301127332449475,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4both, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4both
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store6unpack_llvm_4292212406285071618,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_16804301127332449475, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_16804301127332449475:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store6unpack_llvm_4292212406285071618, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store6unpack_llvm_4292212406285071618:
 	link.w %a5,#-68
 	movem.l #14336,-(%sp)
 	move.l %a0,-66(%a5)
@@ -23765,7 +23748,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_168043011273324
 	move.l %d2,-(%sp)
 	move.l 8(%a5),-(%sp)
 	lea (-48,%a5),%a0
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4find_llvm_16804301127332449475
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4find_llvm_4292212406285071618
 	lea (16,%sp),%sp
 	btst #0,-47(%a5)
 	jne .L4138
@@ -23786,7 +23769,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_168043011273324
 	move.l 88(%a0),-(%sp)
 	move.l 84(%a0),-(%sp)
 	pea -16(%a5)
-	jsr f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part
+	jsr f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part
 	move.l -12(%a5),-60(%a5)
 	lea (16,%sp),%sp
 	move.l -60(%a5),%a1
@@ -23808,7 +23791,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_168043011273324
 	move.l 12(%a5),-(%sp)
 	move.l 8(%a5),-(%sp)
 	pea -36(%a5)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4need
 	move.l -36(%a5),%d0
 	lea (24,%sp),%sp
 	jeq .L4140
@@ -23846,7 +23829,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_168043011273324
 	move.l %d2,-(%sp)
 	move.l 8(%a5),-(%sp)
 	lea (-52,%a5),%a0
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4step_llvm_16804301127332449475,%a1
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4step_llvm_4292212406285071618,%a1
 	jsr (%a1)
 	move.b -52(%a5),%d1
 	lea (16,%sp),%sp
@@ -23871,7 +23854,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_168043011273324
 	move.l %d0,-(%sp)
 	pea -28(%a5)
 	lea (-42,%a5),%a0
-	jsr f__RNvMNtCs6nRK4HFfLfd_17amiga_bare_format3lz4NtB2_6Unpack4feed
+	jsr f__RNvMNtCsiQ2zKCX8XbF_17amiga_bare_format3lz4NtB2_6Unpack4feed
 	lea (24,%sp),%sp
 	cmp.w #1,-42(%a5)
 	jeq .L4123
@@ -23894,7 +23877,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_168043011273324
 	move.l %d2,-(%sp)
 	pea 6(%a1)
 	lea (-50,%a5),%a0
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE5beginCs92oD5pWR7ag_10amiga_game
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE5beginCsiXKLB58cYu7_10amiga_game
 	move.b -50(%a5),%d1
 	lea (20,%sp),%sp
 	cmp.b #-1,%d1
@@ -23913,7 +23896,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_168043011273324
 	move.l %d2,-(%sp)
 	move.l 8(%a5),%a0
 	pea 6(%a0)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4stepCs92oD5pWR7ag_10amiga_game
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4stepCsiXKLB58cYu7_10amiga_game
 	move.w %d0,%d1
 	lsr.w #8,%d1
 	lea (16,%sp),%sp
@@ -23934,11 +23917,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_168043011273324
 	rts
 .L4124:
 	jsr (f__RNvNvNtCsjCkq0JRU0h2_4core5slice20copy_from_slice_impl17len_mismatch_fail.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_16804301127332449475, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_16804301127332449475
-	.section	.text.f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store6unpack_llvm_4292212406285071618, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store6unpack_llvm_4292212406285071618
+	.section	.text.f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4lead,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead, @function
-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead:
+	.type	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4lead, @function
+f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4lead:
 	lea (-692,%sp),%sp
 	movem.l #16190,-(%sp)
 	move.l 740(%sp),%a6
@@ -23963,7 +23946,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead:
 	move.l %d0,-(%sp)
 	move.l %d1,-(%sp)
 	move.l %a6,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4free
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4free
 	move.b %d0,%d3
 	lea (20,%sp),%sp
 	jeq .L4181
@@ -24010,7 +23993,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead:
 	clr.l %d6
 	move.l 88(%sp),%d7
 	sub.l %d2,%d7
-	lea f__RNvMNtCs6zfc5cxDHcF_9adv_rules4walkNtB2_4Spot3far,%a5
+	lea f__RNvMNtCslauh3eQPaR0_9adv_rules4walkNtB2_4Spot3far,%a5
 	move.l %a6,50(%sp)
 	move.l %d7,%a6
 	move.l 70(%sp),%d7
@@ -24019,7 +24002,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead:
 	pea (%a6,%a2.l)
 	move.l %d4,-(%sp)
 	move.l %a4,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689
 	lea (12,%sp),%sp
 	move.l %d0,%d2
 	move.l %d0,%d3
@@ -24139,7 +24122,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead:
 	move.l 74(%sp),-(%sp)
 	move.l %d4,-(%sp)
 	move.l %a4,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689
 	lea (12,%sp),%sp
 	move.w %d0,-(%sp)
 	clr.w -(%sp)
@@ -24149,7 +24132,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead:
 	move.l 78(%sp),-(%sp)
 	move.l 66(%sp),-(%sp)
 	move.l %a6,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4free
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4free
 	lea (20,%sp),%sp
 	tst.b %d0
 	jeq .L4161
@@ -24172,7 +24155,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead:
 	pea (%a0,%a2.l)
 	move.l %d4,-(%sp)
 	move.l %a4,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4spot_llvm_3635832419543966793
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4spot_llvm_11849516039640794689
 	lea (12,%sp),%sp
 	move.w 64(%sp),-(%sp)
 	clr.w -(%sp)
@@ -24184,7 +24167,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead:
 	swap %d0
 	move.l %d0,-(%sp)
 	move.l %a6,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4free
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4free
 	lea (20,%sp),%sp
 	tst.b %d0
 	jeq .L4184
@@ -24198,16 +24181,16 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead:
 	move.b #2,(%a3)
 	jra .L4158
 .L4153:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4157:
-	pea g_anon_a6f0ec85fab619ea064c81a81b224aab_14_llvm_3635832419543966793
+	pea g_anon_a6538311fcf8287a8aeaa6ae56e662c2_21_llvm_11849516039640794689
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead, .-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead
-	.section	.text.f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route,"ax",@progbits
+	.size	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4lead, .-f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4lead
+	.section	.text.f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map5route,"ax",@progbits
 	.align	2
-	.type	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route, @function
-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route:
+	.type	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map5route, @function
+f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map5route:
 	link.w %a5,#-96
 	movem.l #14368,-(%sp)
 	move.w 18(%a5),-92(%a5)
@@ -24248,7 +24231,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route:
 	move.w -92(%a5),-(%sp)
 	clr.w -(%sp)
 	move.l 12(%a5),-(%sp)
-	lea f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map2on,%a2
+	lea f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map2on,%a2
 	jsr (%a2)
 	lea (12,%sp),%sp
 	tst.b %d0
@@ -24277,7 +24260,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route:
 	clr.w -(%sp)
 	move.l 12(%a5),-(%sp)
 	pea -48(%a5)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map7nearest
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map7nearest
 	move.w -48(%a5),%d2
 	lea (20,%sp),%sp
 	btst #0,%d2
@@ -24307,7 +24290,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route:
 	move.l -88(%a5),-(%sp)
 	move.l -92(%a5),-(%sp)
 	move.l -96(%a5),-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4lead
 	lea (24,%sp),%sp
 	tst.b %d0
 	jne .L4189
@@ -24325,7 +24308,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route:
 	clr.w -(%sp)
 	move.l -96(%a5),-(%sp)
 	pea -48(%a5)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map7nearest
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map7nearest
 	move.w -48(%a5),%d2
 	lea (20,%sp),%sp
 	btst #0,%d2
@@ -24365,7 +24348,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route:
 	move.w -92(%a5),-(%sp)
 	clr.w -(%sp)
 	move.l 12(%a5),-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map4lead
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map4lead
 	lea (24,%sp),%sp
 	tst.b %d0
 	jne .L4189
@@ -24382,7 +24365,7 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route:
 	clr.w -(%sp)
 	move.l 12(%a5),-(%sp)
 	pea -34(%a5)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map7nearest
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map7nearest
 	lea (20,%sp),%sp
 	btst #0,-33(%a5)
 	jeq .L4191
@@ -24402,13 +24385,13 @@ f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route:
 	jeq .L4198
 	jra .L4208
 .L4206:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_10
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_10
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route, .-f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3end_llvm_12606109412637247621,"ax",@progbits
+	.size	f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map5route, .-f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map5route
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3end_llvm_11170963209481967747,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3end_llvm_12606109412637247621, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3end_llvm_12606109412637247621:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3end_llvm_11170963209481967747, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3end_llvm_11170963209481967747:
 	movem.l #15392,-(%sp)
 	move.l 24(%sp),%a2
 .L4210:
@@ -24460,19 +24443,19 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3end_llvm_12606109412637247621
 	movem.l (%sp)+,#1084
 	rts
 .L4215:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_44_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_41_llvm_11170963209481967747
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4231:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_43_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_40_llvm_11170963209481967747
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4216:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_45_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_42_llvm_11170963209481967747
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3end_llvm_12606109412637247621, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3end_llvm_12606109412637247621
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3end_llvm_11170963209481967747, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3end_llvm_11170963209481967747
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4hear,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4hear, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4hear:
 	lea (-16,%sp),%sp
 	movem.l #12294,-(%sp)
 .L4233:
@@ -24484,7 +24467,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear:
 	move.l 48(%sp),-(%sp)
 	lea (42,%sp),%a6
 	move.l %a6,%a0
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4find_llvm_16804301127332449475
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4find_llvm_4292212406285071618
 	lea (16,%sp),%sp
 	btst #0,27(%sp)
 	jne .L4255
@@ -24496,7 +24479,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear:
 .L4255:
 	move.l 28(%sp),-(%sp)
 	move.l 40(%sp),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5bytes_llvm_16804301127332449475
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5bytes_llvm_4292212406285071618
 	addq.l #8,%sp
 	move.l %d0,%a5
 	move.l %d1,18(%sp)
@@ -24507,7 +24490,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear:
 	move.l 26(%sp),%a0
 	move.l (%a0),%a6
 	jsr -120(%a6)
-	btst #0,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+202
+	btst #0,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+202
 	jeq .L4236
 	moveq #3,%d1
 	cmp.l 18(%sp),%d1
@@ -24534,15 +24517,15 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear:
 	move.w %d3,%a1
 	clr.l %d1
 	move.b %d3,%d1
-	move.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+28,%a0
+	move.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+28,%a0
 	clr.w %d2
 	cmp.w %a0,%d2
 	jeq .L4244
-	move.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+42,%a6
+	move.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+42,%a6
 	cmp.w %a6,%d2
 	jeq .L4245
-	sub.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+24,%a0
-	sub.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+38,%a6
+	sub.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+24,%a0
+	sub.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+38,%a6
 	move.w %a6,%d3
 	cmp.w %a0,%d3
 	jcs .L4258
@@ -24562,17 +24545,17 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear:
 	move.l %d2,%a1
 	addq.w #3,%a1
 .L4243:
-	move.l %a5,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER(%a0)
-	move.l 18(%sp),g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+4(%a0)
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+8(%a0)
-	move.w %a1,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+10(%a0)
+	move.l %a5,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER(%a0)
+	move.l 18(%sp),g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+4(%a0)
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+8(%a0)
+	move.w %a1,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+10(%a0)
 	addq.l #1,%d1
 	muls.l %d0,%d1
 	mulu.l #3968460647,%d0:%d1
 	moveq #12,%d1
 	lsr.l %d1,%d0
 	addq.w #3,%d0
-	move.w %d0,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+12(%a0)
+	move.w %d0,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+12(%a0)
 .L4236:
 	moveq #4,%d0
 	move.l %d0,22(%sp)
@@ -24590,17 +24573,17 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear:
 	jne .L4259
 .L4246:
 	move.w #2,%a1
-	move.l %a5,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER(%a0)
-	move.l 18(%sp),g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+4(%a0)
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+8(%a0)
-	move.w %a1,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+10(%a0)
+	move.l %a5,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER(%a0)
+	move.l 18(%sp),g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+4(%a0)
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+8(%a0)
+	move.w %a1,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+10(%a0)
 	addq.l #1,%d1
 	muls.l %d0,%d1
 	mulu.l #3968460647,%d0:%d1
 	moveq #12,%d1
 	lsr.l %d1,%d0
 	addq.w #3,%d0
-	move.w %d0,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+12(%a0)
+	move.w %d0,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+12(%a0)
 	jra .L4236
 .L4245:
 	move.w #30,%a0
@@ -24610,16 +24593,16 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear:
 	lea (16,%a0),%a0
 	jra .L4242
 .L4256:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4257:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_4
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_4
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4disk,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4hear, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4hear
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4disk,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4disk, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4disk:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4disk, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4disk:
 	subq.l #4,%sp
 	move.l %a6,-(%sp)
 	move.l %a5,-(%sp)
@@ -24628,8 +24611,8 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4disk:
 	clr.l -(%sp)
 	pea 1.w
 	move.l %a6,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5point
-	move.b #1,g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer5SHOWN_0
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5point
+	move.b #1,g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer5SHOWN_0
 	move.l 534(%a6),%a5
 	lea (12,%sp),%sp
 	cmp.w #2,6(%a5)
@@ -24658,7 +24641,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4disk:
 	jhi .L4264
 	moveq #31,%d1
 	and.l %d0,%d1
-	move.b g_switch_table__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk3end(%d1.l),%d1
+	move.b g_switch_table__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk3end(%d1.l),%d1
 .L4263:
 	move.b %d1,34(%a5)
 	move.b %d0,35(%a5)
@@ -24673,11 +24656,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4disk:
 	move.b %d1,34(%a5)
 	move.b %d0,35(%a5)
 	jra .L4268
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4disk, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4disk
-	.section	.text.f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4readCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4disk, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4disk
+	.section	.text.f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4readCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4readCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475, @function
-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4readCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475:
+	.type	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4readCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618, @function
+f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4readCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618:
 	lea (-24,%sp),%sp
 	movem.l #8230,-(%sp)
 	move.l 52(%sp),%a2
@@ -24731,7 +24714,7 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_part
 	move.l 24(%sp),-(%sp)
 	move.l 24(%sp),-(%sp)
 	move.l %a5,-(%sp)
-	jsr f__RINvNtCs6nRK4HFfLfd_17amiga_bare_format4disk4openNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game
+	jsr f__RINvNtCsiQ2zKCX8XbF_17amiga_bare_format4disk4openNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game
 	move.l 48(%sp),%d1
 	lea (16,%sp),%sp
 	sne %d0
@@ -24788,22 +24771,22 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_part
 	move.w %d1,2(%a0)
 	move.w #2,(%a0)
 	jra .L4284
-	.size	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4readCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475, .-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4readCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475
-	.section	.text.f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE6newestCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475,"ax",@progbits
+	.size	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4readCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618, .-f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4readCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618
+	.section	.text.f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE6newestCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE6newestCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475, @function
-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE6newestCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475:
+	.type	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE6newestCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618, @function
+f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE6newestCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618:
 	link.w %a5,#-20
 	move.l %d2,-(%sp)
 .L4286:
 	move.l 16(%a5),-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk6forget
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk6forget
 	move.l 12(%a5),%a0
 	move.l 8(%a0),-(%sp)
 	move.l 4(%a0),-(%sp)
 	move.l (%a0),-(%sp)
 	move.l 16(%a5),-(%sp)
-	jsr f__RINvNtCsa0g1SMA6vM1_10amiga_bare5parts5whichNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game
+	jsr f__RINvNtCsiFtEXcKcduk_10amiga_bare5parts5whichNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game
 	move.l %d0,%d1
 	lsr.l #8,%d1
 	lea (20,%sp),%sp
@@ -24827,7 +24810,7 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_part
 	move.l 16(%a5),-(%sp)
 	move.l 12(%a5),-(%sp)
 	pea -6(%a5)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4readCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4readCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618
 	move.w -6(%a5),-18(%a5)
 	lea (16,%sp),%sp
 	cmp.w #2,-18(%a5)
@@ -24847,7 +24830,7 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_part
 	move.l 16(%a5),-(%sp)
 	move.l 12(%a5),-(%sp)
 	pea -12(%a5)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4readCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4readCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618
 	move.w -12(%a5),%d0
 	lea (16,%sp),%sp
 	cmp.w #2,%d0
@@ -24897,11 +24880,11 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_part
 	move.l %d0,2(%a0)
 	move.l -16(%a5),6(%a0)
 	jra .L4308
-	.size	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE6newestCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475, .-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE6newestCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475
-	.section	.text.f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4loadCs92oD5pWR7ag_10amiga_game,"ax",@progbits
+	.size	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE6newestCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618, .-f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE6newestCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618
+	.section	.text.f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4loadCsiXKLB58cYu7_10amiga_game,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4loadCs92oD5pWR7ag_10amiga_game, @function
-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4loadCs92oD5pWR7ag_10amiga_game:
+	.type	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4loadCsiXKLB58cYu7_10amiga_game, @function
+f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4loadCsiXKLB58cYu7_10amiga_game:
 	link.w %a5,#-40
 	move.l %a2,-(%sp)
 	move.l %d2,-(%sp)
@@ -24910,7 +24893,7 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_part
 	move.l 16(%a5),-(%sp)
 	move.l 12(%a5),-(%sp)
 	pea -22(%a5)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE6newestCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE6newestCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618
 	move.w -22(%a5),%d2
 	move.b -20(%a5),-33(%a5)
 	move.b -19(%a5),-29(%a5)
@@ -24927,7 +24910,7 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_part
 	jeq .L4317
 .L4319:
 	move.l 16(%a5),-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 	addq.l #4,%sp
 	cmp.w #1,%d2
 	jeq .L4318
@@ -24945,7 +24928,7 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_part
 	rts
 .L4328:
 	move.l 16(%a5),-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 	addq.l #4,%sp
 	cmp.b #-1,-33(%a5)
 	jne .L4314
@@ -24958,7 +24941,7 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_part
 	move.l 4(%a0),-(%sp)
 	move.l (%a0),-(%sp)
 	pea -12(%a5)
-	jsr f__RINvNtCs6nRK4HFfLfd_17amiga_bare_format4disk4openNtNtCsazcz32V61U9_9adv_parts4disk4KindECs92oD5pWR7ag_10amiga_game
+	jsr f__RINvNtCsiQ2zKCX8XbF_17amiga_bare_format4disk4openNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindECsiXKLB58cYu7_10amiga_game
 	move.l -8(%a5),%d0
 	lea (16,%sp),%sp
 	jeq .L4322
@@ -24969,7 +24952,7 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_part
 	jra .L4320
 .L4329:
 	move.l 16(%a5),-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 	addq.l #4,%sp
 	clr.l %d0
 	jra .L4321
@@ -24978,14 +24961,14 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_part
 	move.l 16(%a5),-(%sp)
 	move.l 12(%a5),-(%sp)
 	pea -28(%a5)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4readCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4readCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618
 	lea (16,%sp),%sp
 	cmp.w #2,-28(%a5)
 	jne .L4319
 	move.b -26(%a5),-33(%a5)
 	move.b -25(%a5),-29(%a5)
 	move.l 16(%a5),-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 	addq.l #4,%sp
 .L4314:
 	move.b -33(%a5),1(%a2)
@@ -25002,11 +24985,11 @@ f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_part
 	move.l -38(%a5),6(%a2)
 	clr.b %d0
 	jra .L4320
-	.size	f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4loadCs92oD5pWR7ag_10amiga_game, .-f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4loadCs92oD5pWR7ag_10amiga_game
-	.section	.text.f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_,"ax",@progbits
+	.size	f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4loadCsiXKLB58cYu7_10amiga_game, .-f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4loadCsiXKLB58cYu7_10amiga_game
+	.section	.text.f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_,"ax",@progbits
 	.align	2
-	.type	f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_, @function
-f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_:
+	.type	f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_, @function
+f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_:
 	link.w %a5,#-8
 	movem.l #12336,-(%sp)
 	move.l 12(%a5),%a2
@@ -25062,13 +25045,13 @@ f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2
 	move.w 2(%a2),-2(%a5)
 	pea -2(%a5)
 	move.l 8(%a5),-(%sp)
-	lea f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half,%a0
+	lea f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4half,%a0
 	jsr (%a0)
 	move.w -2(%a5),-6(%a5)
 	move.w -8(%a5),-4(%a5)
 	pea -4(%a5)
 	move.l 8(%a5),-(%sp)
-	lea f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half,%a1
+	lea f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4half,%a1
 	jsr (%a1)
 	move.w -6(%a5),2(%a2)
 	move.w -4(%a5),4(%a2)
@@ -25092,23 +25075,23 @@ f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2
 	move.w 2(%a2),-2(%a5)
 	pea -2(%a5)
 	move.l 8(%a5),-(%sp)
-	lea f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half,%a0
+	lea f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4half,%a0
 	jsr (%a0)
 	move.w -2(%a5),-6(%a5)
 	move.w -8(%a5),-4(%a5)
 	pea -4(%a5)
 	move.l 8(%a5),-(%sp)
-	lea f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half,%a1
+	lea f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4half,%a1
 	jsr (%a1)
 	move.w -6(%a5),2(%a2)
 	move.w -4(%a5),4(%a2)
 	lea (16,%sp),%sp
 	jra .L4345
-	.size	f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_, .-f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
-	.section	.text.f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to,"ax",@progbits
+	.size	f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_, .-f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
+	.section	.text.f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game7walk_to,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to, @function
-f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to:
+	.type	f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game7walk_to, @function
+f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game7walk_to:
 	lea (-84,%sp),%sp
 	movem.l #15422,-(%sp)
 	move.l %a0,%a5
@@ -25152,7 +25135,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to:
 	move.l %a3,-(%sp)
 	lea (98,%sp),%a2
 	move.l %a2,-(%sp)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	clr.l %d0
 	move.w 110(%sp),%d0
 	lea (16,%sp),%sp
@@ -25162,7 +25145,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to:
 	move.l %d3,-(%sp)
 	pea (%a3,%d0.l)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map3new
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map3new
 	move.w 60(%a4),%d3
 	move.w 62(%a4),%d4
 	move.w 48(%sp),-(%sp)
@@ -25175,7 +25158,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to:
 	clr.w -(%sp)
 	move.l %a2,-(%sp)
 	pea 98(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map5route
 	lea (36,%sp),%sp
 	tst.b %d5
 	jeq .L4351
@@ -25205,7 +25188,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to:
 	move.l 82(%sp),62(%sp)
 	moveq #40,%d5
 	add.l %sp,%d5
-	lea f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules4walkNtB4_3Way4next,%a6
+	lea f__RNvMs_NtCslauh3eQPaR0_9adv_rules4walkNtB4_3Way4next,%a6
 .L4354:
 	move.l %a2,-(%sp)
 	move.l %a3,-(%sp)
@@ -25255,13 +25238,13 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to:
 	move.w 74(%sp),%d0
 	jra .L4360
 .L4373:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_10
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_10
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to, .-f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait,"ax",@progbits
+	.size	f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game7walk_to, .-f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game7walk_to
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4wait,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4wait, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4wait:
 	lea (-148,%sp),%sp
 	movem.l #15932,-(%sp)
 	move.l 188(%sp),%a4
@@ -25271,7 +25254,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait:
 	cmp.b #2,%d5
 	jeq .L4403
 	move.l 538(%a4),%d2
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_16,46(%sp)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_16,46(%sp)
 	moveq #46,%d6
 	move.l %d6,50(%sp)
 	clr.b 54(%sp)
@@ -25284,7 +25267,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait:
 	move.b #2,100(%sp)
 	moveq #12,%d3
 	lea (100,%sp),%a3
-	lea f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board,%a2
+	lea f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen5board,%a2
 .L4379:
 	clr.l -(%sp)
 	clr.l -(%sp)
@@ -25299,13 +25282,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait:
 .L4380:
 	move.l 530(%a4),%a3
 	move.l 24(%a3),-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 	move.l 534(%a4),%d6
 	addq.l #6,%d6
 	addq.l #4,%sp
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a5
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a5
 	and.l #255,%d4
-	lea f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4lookCs92oD5pWR7ag_10amiga_game,%a4
+	lea f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4lookCsiXKLB58cYu7_10amiga_game,%a4
 .L4386:
 	move.w #50,%a0
 .L4388:
@@ -25323,21 +25306,21 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait:
 	move.l 24(%a3),-(%sp)
 	move.l %d6,-(%sp)
 	jsr (%a4)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN,%a0
-	lea g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621,%a1
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN,%a0
+	lea g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618,%a1
 	lea (12,%sp),%sp
 .L4390:
 	move.w (%a0),%d1
 	move.w %d1,228(%a1)
 	addq.l #2,%a0
 	addq.l #2,%a1
-	cmp.l #g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN+24,%a0
+	cmp.l #g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN+24,%a0
 	jne .L4390
 	tst.b %d0
 	jeq .L4386
 .L4389:
-	clr.w g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+254
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_17,36(%sp)
+	clr.w g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+254
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_17,36(%sp)
 	moveq #35,%d0
 	move.l %d0,40(%sp)
 	clr.b 44(%sp)
@@ -25367,7 +25350,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait:
 	clr.l -(%sp)
 	move.l %a3,-(%sp)
 	jsr memset
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_14,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_14,%a0
 	lea (12,%sp),%sp
 	clr.l %d0
 .L4378:
@@ -25380,16 +25363,16 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait:
 	move.l %d0,180(%sp)
 .L4381:
 	addq.l #1,%a0
-	cmp.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_14+12,%a0
+	cmp.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_14+12,%a0
 	jne .L4378
 	clr.l %d0
 	move.b %d4,%d0
 	move.l %d0,%a0
 	pea 1(%a0)
 	move.l %a3,-(%sp)
-	jsr (f__RNvMNtCs92oD5pWR7ag_10amiga_game4lineNtB2_4Line6number.isra.0)
+	jsr (f__RNvMNtCsiXKLB58cYu7_10amiga_game4lineNtB2_4Line6number.isra.0)
 	move.l 188(%sp),%d0
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_15,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_15,%a0
 	addq.l #8,%sp
 .L4382:
 	moveq #79,%d1
@@ -25401,7 +25384,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait:
 	move.l %d0,180(%sp)
 .L4383:
 	addq.l #1,%a0
-	cmp.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_15+16,%a0
+	cmp.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_15+16,%a0
 	jne .L4382
 	moveq #80,%d1
 	cmp.l %d0,%d1
@@ -25419,7 +25402,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait:
 	clr.w 48(%sp)
 	move.b #2,46(%sp)
 	moveq #12,%d6
-	lea f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board,%a2
+	lea f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen5board,%a2
 	moveq #46,%d3
 	add.l %sp,%d3
 .L4385:
@@ -25434,25 +25417,25 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait:
 	clr.w %d0
 	move.b %d4,%d0
 	addq.w #1,%d0
-	move.w %d0,g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+254
+	move.w %d0,g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+254
 	move.l 530(%a4),%a3
 	move.l 24(%a3),-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 	move.l 534(%a4),%d6
 	addq.l #6,%d6
 	addq.l #4,%sp
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a5
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a5
 	and.l #255,%d4
-	lea f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4lookCs92oD5pWR7ag_10amiga_game,%a4
+	lea f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4lookCsiXKLB58cYu7_10amiga_game,%a4
 	jra .L4386
 .L4404:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_40_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_37_llvm_11170963209481967747
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait
-	.section	.text.f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4wait, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4wait
+	.section	.text.f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game6beside,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside, @function
-f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside:
+	.type	f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game6beside, @function
+f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game6beside:
 	link.w %a5,#-176
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
@@ -25522,7 +25505,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside:
 	move.l -166(%a5),-(%sp)
 	move.l -162(%a5),-(%sp)
 	pea -114(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	move.b -102(%a5),%d0
 	lea (16,%sp),%sp
 	cmp.b -167(%a5),%d0
@@ -25537,7 +25520,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside:
 	move.l -166(%a5),-(%sp)
 	move.l -162(%a5),-(%sp)
 	pea -60(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object
 	move.w -60(%a5),%d1
 	move.w -58(%a5),%d0
 	move.w %d1,%a0
@@ -25614,7 +25597,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside:
 	move.l %d0,-(%sp)
 	move.l -154(%a5),-(%sp)
 	move.l -146(%a5),-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7size_at
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7size_at
 	lea (16,%sp),%sp
 	move.l %d0,%a1
 	lea (%a1,%d0.l*8),%a1
@@ -25695,7 +25678,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside:
 	move.l -154(%a5),-(%sp)
 	move.l -146(%a5),-(%sp)
 	pea -34(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	clr.l %d0
 	move.w -26(%a5),%d0
 	lea (16,%sp),%sp
@@ -25707,7 +25690,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside:
 	move.l -146(%a5),%a0
 	pea (%a0,%d0.l)
 	pea -34(%a5)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map3new
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map3new
 	lea (12,%sp),%sp
 	tst.l -142(%a5)
 	jlt .L4488
@@ -25730,7 +25713,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside:
 	move.l %d3,-(%sp)
 	pea -34(%a5)
 	pea -80(%a5)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map5route
 	lea (24,%sp),%sp
 	btst #0,-67(%a5)
 	jeq .L4437
@@ -25747,7 +25730,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside:
 	clr.w -(%sp)
 	move.l %d1,-(%sp)
 	move.l %d0,-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules4walkNtB2_4Spot3far
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules4walkNtB2_4Spot3far
 	lea (16,%sp),%sp
 	move.l %d0,-150(%a5)
 	move.l -138(%a5),%d0
@@ -25799,7 +25782,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside:
 	move.l -142(%a5),-(%sp)
 	pea -34(%a5)
 	pea -100(%a5)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map5route
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map5route
 	lea (24,%sp),%sp
 	btst #0,-87(%a5)
 	jeq .L4443
@@ -25818,7 +25801,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside:
 	clr.w -(%sp)
 	move.l -146(%a5),-(%sp)
 	move.l -142(%a5),-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules4walkNtB2_4Spot3far
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules4walkNtB2_4Spot3far
 	lea (16,%sp),%sp
 	add.l -138(%a5),%d0
 	cmp.l -150(%a5),%d0
@@ -25894,7 +25877,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside:
 	clr.w -(%sp)
 	move.l %d1,-(%sp)
 	move.l %d0,-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules4walkNtB2_4Spot3far
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules4walkNtB2_4Spot3far
 	lea (16,%sp),%sp
 	move.l %d0,-150(%a5)
 	move.l -138(%a5),%d0
@@ -25977,13 +25960,13 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside:
 	move.b -159(%a5),4(%a0)
 	jra .L4494
 .L4487:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_10
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_10
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside, .-f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4eval,"ax",@progbits
+	.size	f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game6beside, .-f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game6beside
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4eval,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4eval, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4eval:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4eval, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4eval:
 	lea (-48,%sp),%sp
 	movem.l #14396,-(%sp)
 	move.l 80(%sp),%a4
@@ -26067,7 +26050,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4eval:
 	cmp.l %d3,%d2
 	jhi .L4542
 .L4510:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_4
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_4
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4504:
 	move.l %d3,%d1
@@ -26097,10 +26080,10 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4eval:
 	jra .L4511
 .L4508:
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word
 	move.w %d0,36(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word
 	move.w %d0,%d3
 	move.w 40(%sp),%d0
 	swap %d0
@@ -26144,7 +26127,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4eval:
 	move.b (%a3,%a0.l),%d0
 	move.l %d0,-(%sp)
 	move.l %a4,-(%sp)
-	jsr f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State5holds
+	jsr f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State5holds
 	addq.l #8,%sp
 	and.l #255,%d0
 	jra .L4511
@@ -26333,28 +26316,28 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4eval:
 	subq.l #1,%a5
 	jra .L4564
 .L4554:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_38
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_38
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4533:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_39
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_39
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4563:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_28
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_28
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4562:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_35
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_35
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4561:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_37
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_37
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4560:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_36
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_36
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4eval, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4eval
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4eval, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4eval
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4news,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4news, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4news:
 	link.w %a5,#-928
 	movem.l #16186,-(%sp)
 	move.l 8(%a5),%a6
@@ -26434,7 +26417,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 .L4577:
 	move.l %a6,-(%sp)
 	move.l 554(%a6),-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5scene
 	move.b 220(%a6),%d0
 	addq.l #8,%sp
 	cmp.b #32,%d0
@@ -26462,7 +26445,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 .L4583:
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4hear
 	addq.l #8,%sp
 .L4747:
 	move.l 554(%a6),%a0
@@ -26481,7 +26464,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 .L4592:
 	move.l %a6,-(%sp)
 	move.l 554(%a6),-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5scene
 	addq.l #8,%sp
 	cmp.w #2,222(%a6)
 	jeq .L4582
@@ -26511,7 +26494,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 .L4674:
 	clr.l %d0
 	move.l %d0,594(%a6)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 	move.l (%a0),%d0
 	move.l %d0,822(%a6)
 	moveq #1,%d5
@@ -26522,7 +26505,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	jne .L4568
 	jra .L4570
 .L4574:
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 	move.l (%a0),%d0
 	move.l %d0,826(%a6)
 	clr.b 838(%a6)
@@ -26544,12 +26527,12 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	clr.l -(%sp)
 	pea 1.w
 	move.l %a6,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5point
-	move.b #1,g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer5SHOWN_0
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5point
+	move.b #1,g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer5SHOWN_0
 	move.l 538(%a6),-(%sp)
-	jsr f__RNvMs0_CsfdoddNT4Thu_12amiga_screenNtB5_6Screen4dark
+	jsr f__RNvMs0_CsjlB20s98qPL_12amiga_screenNtB5_6Screen4dark
 	move.w #2,222(%a6)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a1
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a1
 	move.l (%a1),-882(%a5)
 	move.w %d6,%d0
 	lsl.w #8,%d0
@@ -26569,7 +26552,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	move.l 530(%a6),-(%sp)
 	move.l 534(%a6),-(%sp)
 	pea -798(%a5)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4both
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4both
 	move.l -798(%a5),-924(%a5)
 	lea (24,%sp),%sp
 	jeq .L4738
@@ -26979,7 +26962,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	add.l %d2,%d7
 	moveq #88,%d6
 	add.l %d2,%d6
-	move.l #f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4findCs92oD5pWR7ag_10amiga_game,-928(%a5)
+	move.l #f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4findCsiXKLB58cYu7_10amiga_game,-928(%a5)
 .L4611:
 	pea 1.w
 	move.l -896(%a5),-(%sp)
@@ -27034,7 +27017,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	move.l %a6,-(%sp)
 	move.l -904(%a5),-(%sp)
 	move.l -924(%a5),-(%sp)
-	jsr f__RINvMs0_NtCsazcz32V61U9_9adv_parts4roomNtB6_4Room6groundNCNvMNtCs92oD5pWR7ag_10amiga_game4playNtBX_4Play4show0EBZ_
+	jsr f__RINvMs0_NtCs1s9qtl0SGuZ_9adv_parts4roomNtB6_4Room6groundNCNvMNtCsiXKLB58cYu7_10amiga_game4playNtBX_4Play4show0EBZ_
 	lea (12,%sp),%sp
 	move.b %d0,-920(%a5)
 	move.l -888(%a5),-770(%a5)
@@ -27119,7 +27102,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	move.l %a3,-(%sp)
 	move.l %a4,-(%sp)
 	lea (-852,%a5),%a0
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store6unpack_llvm_16804301127332449475,%a2
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store6unpack_llvm_4292212406285071618,%a2
 	jsr (%a2)
 	move.b -852(%a5),%d0
 	lea (28,%sp),%sp
@@ -27138,7 +27121,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	and.l #255,%d0
 	move.l %d0,-(%sp)
 	move.l %a6,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4wait
 	lea (12,%sp),%sp
 .L4760:
 	move.l 590(%a6),586(%a6)
@@ -27148,7 +27131,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	move.l 530(%a6),-(%sp)
 	move.l 534(%a6),-(%sp)
 	pea -798(%a5)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4both
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4both
 	move.l -798(%a5),-924(%a5)
 	lea (24,%sp),%sp
 	jne .L4596
@@ -27166,7 +27149,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	pea 8.w
 	move.l %d2,-(%sp)
 	lea (-836,%a5),%a0
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4find_llvm_16804301127332449475,%a2
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4find_llvm_4292212406285071618,%a2
 	jsr (%a2)
 	lea (16,%sp),%sp
 	btst #0,-835(%a5)
@@ -27186,7 +27169,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	or.b %d4,-884(%a5)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4hear
 	addq.l #8,%sp
 	jra .L4747
 .L4653:
@@ -27218,7 +27201,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	move.b #1,-891(%a5)
 	jra .L4749
 .L4736:
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture,%a2
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7picture,%a2
 .L4591:
 	cmp.b #56,%d0
 	jls .L4595
@@ -27272,7 +27255,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 .L4649:
 	lsl.l #8,%d0
 	move.l %d0,594(%a6)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 	move.l (%a0),%d0
 	move.l %d0,822(%a6)
 	moveq #1,%d5
@@ -27280,7 +27263,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 .L4733:
 	pea 255.w
 	move.l 534(%a6),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4hear
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4hear
 	addq.l #8,%sp
 	move.w %d2,%d0
 	movem.l -968(%a5),#23804
@@ -27531,11 +27514,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	move.l %d2,-(%sp)
 	pea 226(%a6)
 	jsr memcpy
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 	move.l (%a0),%d0
 	sub.l -882(%a5),%d0
 	and.l #7,%d6
-	lea g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621(%d6.l*2),%a0
+	lea g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618(%d6.l*2),%a0
 	move.w %d0,184(%a0)
 	lea (24,%sp),%sp
 	jra .L4593
@@ -27557,7 +27540,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	add.l %d2,%a3
 	move.w #88,%a2
 	add.l %d2,%a2
-	move.l #f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4findCs92oD5pWR7ag_10amiga_game,-928(%a5)
+	move.l #f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4findCsiXKLB58cYu7_10amiga_game,-928(%a5)
 	move.l %a6,-920(%a5)
 	move.l %d2,%a6
 .L4609:
@@ -27602,7 +27585,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	move.l 530(%a0),-(%sp)
 	move.l %a6,-(%sp)
 	pea -814(%a5)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4both
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4both
 	move.l -814(%a5),%d0
 	lea (24,%sp),%sp
 	jeq .L4753
@@ -29384,7 +29367,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	and.l #255,%d0
 	move.l %d0,-(%sp)
 	move.l %a6,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4wait
 	lea (12,%sp),%sp
 	jra .L4760
 .L4663:
@@ -30392,37 +30375,37 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news:
 	clr.w %d0
 	jra .L4639
 .L4605:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_6
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_5
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4759:
-	pea g_anon_b68489f1eb82053639a5d33a549a0c8c_39
+	pea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_39
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4758:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_17
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_17
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L4757:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_16
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_16
 	jsr f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt
 .L4744:
-	pea g_anon_482f88e65a1f9db5bbd85989297df27c_11_llvm_16804301127332449475
+	pea g_anon_038fc4855dce64a4b191f0f6824a2b84_12_llvm_4292212406285071618
 	jsr f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt
 .L4647:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_8
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_8
 	jsr f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt
 .L4569:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_13
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_13
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4645:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4587:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_9
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news
-	.section	.text.f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4news, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4news
+	.section	.text.f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State3all.constprop.0,"ax",@progbits
 	.align	2
-	.type	f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0, @function
-f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
+	.type	f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State3all.constprop.0, @function
+f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State3all.constprop.0:
 	link.w %a5,#-32
 	movem.l #16186,-(%sp)
 	move.l 8(%a5),%d6
@@ -30468,7 +30451,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l %d6,%a3
 	pea 2244(%a3)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape3yes
+	jsr f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape3yes
 	addq.l #8,%sp
 	moveq #3,%d0
 	cmp.l 20(%a5),%d0
@@ -30492,10 +30475,10 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	add.l %d6,%a2
 	move.l %a5,%d2
 	subq.l #4,%d2
-	lea f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half,%a4
+	lea f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4half,%a4
 	move.l %a5,%d7
 	subq.l #8,%d7
-	lea f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4long,%a3
+	lea f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4long,%a3
 	move.l %d6,-20(%a5)
 	move.l 12(%a5),-32(%a5)
 .L4784:
@@ -30652,7 +30635,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l %d0,10(%a6)
 	pea -1072(%a2)
 	move.l %a6,-(%sp)
-	jsr f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape3yes
+	jsr f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape3yes
 	addq.l #8,%sp
 	cmp.l %a2,%a3
 	jeq .L5079
@@ -30661,7 +30644,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	addq.l #1,%a2
 	cmp.l %d2,%a2
 	jne .L4842
-	pea g_anon_b85215ae8d6b7898386600af2b578148_17
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_17
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L4762:
 	cmp.l %d1,%d0
@@ -30782,7 +30765,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l %d0,10(%a6)
 	pea -1072(%a2)
 	move.l %a6,-(%sp)
-	jsr f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape3yes
+	jsr f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape3yes
 	addq.l #8,%sp
 	cmp.l %a2,%a3
 	jne .L5037
@@ -30793,7 +30776,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l %d6,%a0
 	pea 2248(%a0)
 	move.l 12(%a5),-(%sp)
-	move.l #f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape5count,%d3
+	move.l #f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape5count,%d3
 	move.l %d3,%a1
 	jsr (%a1)
 	move.l %d6,%a2
@@ -30889,7 +30872,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l %d0,10(%a6)
 	move.l %d3,-(%sp)
 	move.l %a6,-(%sp)
-	jsr f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape3yes
+	jsr f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape3yes
 	move.l %d5,-(%sp)
 	move.l %a6,-(%sp)
 	jsr (%a4)
@@ -30955,13 +30938,13 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l %d0,10(%a6)
 	move.l %a2,-(%sp)
 	move.l %a6,-(%sp)
-	jsr f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
+	jsr f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
 	pea 6(%a2)
 	move.l %a6,-(%sp)
-	jsr f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
+	jsr f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
 	pea 12(%a2)
 	move.l %a6,-(%sp)
-	jsr f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
+	jsr f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
 	move.w 28(%a2),-4(%a5)
 	move.w 30(%a2),-8(%a5)
 	move.l %d2,-(%sp)
@@ -31043,13 +31026,13 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l %d0,10(%a6)
 	move.l %a2,-(%sp)
 	move.l %a6,-(%sp)
-	jsr f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
+	jsr f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
 	pea 6(%a2)
 	move.l %a6,-(%sp)
-	jsr f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
+	jsr f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
 	pea 12(%a2)
 	move.l %a6,-(%sp)
-	jsr f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
+	jsr f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
 	move.w 28(%a2),-4(%a5)
 	move.w 30(%a2),-8(%a5)
 	move.l %d2,-(%sp)
@@ -31105,13 +31088,13 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l %d0,10(%a6)
 	move.l %a2,-(%sp)
 	move.l %a6,-(%sp)
-	jsr f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
+	jsr f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
 	pea 6(%a2)
 	move.l %a6,-(%sp)
-	jsr f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
+	jsr f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
 	pea 12(%a2)
 	move.l %a6,-(%sp)
-	jsr f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
+	jsr f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
 	move.w 28(%a2),-4(%a5)
 	move.w 30(%a2),-8(%a5)
 	move.l %d2,-(%sp)
@@ -31154,7 +31137,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l %d0,10(%a6)
 	move.l %d3,-(%sp)
 	move.l %a6,-(%sp)
-	jsr f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape3yes
+	jsr f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape3yes
 	move.l %d5,-(%sp)
 	move.l %a6,-(%sp)
 	jsr (%a4)
@@ -31201,7 +31184,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	add.l %a2,%d4
 	move.l %a5,%d2
 	subq.l #4,%d2
-	lea f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4long,%a3
+	lea f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4long,%a3
 	move.l 12(%a5),-32(%a5)
 .L4861:
 	addq.l #4,%a2
@@ -31315,7 +31298,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l %d6,%a6
 	pea 2192(%a6)
 	move.l 12(%a5),-(%sp)
-	lea f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4long,%a3
+	lea f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4long,%a3
 	jsr (%a3)
 	lea (896,%a6),%a2
 	move.l %d6,%d7
@@ -31362,7 +31345,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l %d6,%a6
 	pea 10(%a6)
 	move.l %a2,-(%sp)
-	lea f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half,%a4
+	lea f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4half,%a4
 	jsr (%a4)
 	pea 12(%a6)
 	move.l %a2,-(%sp)
@@ -31513,7 +31496,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	add.l %a5,%d5
 	move.l %a2,-28(%a5)
 	move.l %d4,-24(%a5)
-	lea f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half,%a2
+	lea f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4half,%a2
 .L4956:
 	move.l %a4,%d2
 	addq.l #4,%a4
@@ -31716,7 +31699,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l %d0,10(%a1)
 	pea -2(%a2)
 	move.l %a1,-(%sp)
-	jsr f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape3yes
+	jsr f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape3yes
 	move.l -32(%a5),%a1
 	move.l 2(%a1),%a0
 	move.l 6(%a1),%d1
@@ -31770,7 +31753,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l -12(%a5),2220(%a6)
 	pea 2232(%a6)
 	move.l 12(%a5),-(%sp)
-	jsr f__RINvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
+	jsr f__RINvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB6_4Tape5maybeNtNtB8_4walk4SpotNvB2_4spotEB8_
 	lea (32,%sp),%sp
 	pea 2224(%a6)
 	move.l 12(%a5),-(%sp)
@@ -31893,7 +31876,7 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	move.l %d6,%a6
 	pea 10(%a6)
 	move.l %a2,-(%sp)
-	lea f__RNvMs2_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_4Tape4half,%a4
+	lea f__RNvMs2_NtCslauh3eQPaR0_9adv_rules5stateNtB5_4Tape4half,%a4
 	jsr (%a4)
 	pea 12(%a6)
 	move.l %a2,-(%sp)
@@ -32161,43 +32144,43 @@ f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0:
 	clr.b %d2
 	jra .L4867
 .L4923:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_15
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_15
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L4953:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_16
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_16
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L5104:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_14
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_14
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L4778:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_6
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_5
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5075:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_10
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_10
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L4857:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_12
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_12
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L5095:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_9
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_8
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5096:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_13
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_13
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L5099:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_8
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_7
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5077:
-	pea g_anon_cbafe343e60d9b1601f713e2f09d51ec_2
+	pea g_anon_1b642d10b30f146ce396de6f0dfa267d_2
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5086:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_11
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_11
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0, .-f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save,"ax",@progbits
+	.size	f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State3all.constprop.0, .-f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State3all.constprop.0
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4save,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4save, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4save:
 	link.w %a5,#-108
 	movem.l #12346,-(%sp)
 .L5124:
@@ -32212,7 +32195,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	move.l %d0,818(%a2)
 	clr.l 814(%a2)
 	moveq #11,%d1
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_10,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_10,%a0
 	move.w #2,%a1
 	clr.l %d0
 	add.l %a0,%d1
@@ -32230,7 +32213,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	cmp.l %d1,%a0
 	jne .L5131
 .L5133:
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_11,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_11,%a0
 	moveq #18,%d1
 	moveq #1,%d2
 	cmp.l %a1,%d2
@@ -32240,7 +32223,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	jra .L5131
 .L5126:
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4disk
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4disk
 	clr.l -(%sp)
 	move.l 8(%a5),%a4
 	move.l 530(%a4),%a0
@@ -32248,7 +32231,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	move.l 534(%a4),%d0
 	addq.l #6,%d0
 	move.l %d0,-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4lookCs92oD5pWR7ag_10amiga_game
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4lookCsiXKLB58cYu7_10amiga_game
 	lea (16,%sp),%sp
 	tst.b %d0
 	jeq .L5209
@@ -32260,7 +32243,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	move.l %a3,-(%sp)
 	pea 542(%a2)
 	pea -58(%a5)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE6newestCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE6newestCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618
 	move.w -58(%a5),%a2
 	lea (12,%sp),%sp
 	moveq #2,%d0
@@ -32322,7 +32305,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	move.l 2324(%a4),-(%sp)
 	pea -48(%a5)
 	move.l %a4,-(%sp)
-	jsr (f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0)
+	jsr (f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State3all.constprop.0)
 	lea (16,%sp),%sp
 	tst.b %d0
 	jeq .L5167
@@ -32478,13 +32461,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	tst.l %d1
 	jne .L5156
 	move.l %a3,-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk6forget
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk6forget
 	move.l -96(%a5),-(%sp)
 	move.l %a3,-(%sp)
 	move.l 8(%a5),%a2
 	pea 542(%a2)
 	pea -64(%a5)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4readCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4readCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618
 	move.w -64(%a5),%d0
 	lea (20,%sp),%sp
 	cmp.w #2,%d0
@@ -32495,7 +32478,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	cmp.l -62(%a5),%a4
 	jne .L5156
 	move.l %a3,-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 	addq.l #4,%sp
 .L5135:
 	move.l 8(%a5),%a4
@@ -32503,7 +32486,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	moveq #-1,%d0
 	move.l %d0,818(%a4)
 	clr.l 814(%a4)
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_9,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_9,%a0
 	clr.l %d0
 .L5163:
 	moveq #79,%d1
@@ -32516,10 +32499,10 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	move.l %d0,814(%a2)
 .L5164:
 	addq.l #1,%a0
-	cmp.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_9+6,%a0
+	cmp.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_9+6,%a0
 	jne .L5163
 .L5165:
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%d0
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%d0
 	move.l 8(%a5),%a2
 	move.l %d0,822(%a2)
 .L5134:
@@ -32531,7 +32514,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	clr.l -(%sp)
 	pea 2.w
 	move.l %a4,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4wait
 	lea (12,%sp),%sp
 	move.l 8(%a5),%a2
 	move.l 554(%a2),-104(%a5)
@@ -32540,7 +32523,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	move.l %a3,-(%sp)
 	pea 542(%a2)
 	pea -58(%a5)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE6newestCs92oD5pWR7ag_10amiga_game_llvm_16804301127332449475
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE6newestCsiXKLB58cYu7_10amiga_game_llvm_4292212406285071618
 	move.w -58(%a5),%a2
 	lea (12,%sp),%sp
 	moveq #2,%d0
@@ -32589,13 +32572,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 .L5210:
 	move.b -56(%a5),%d3
 	move.l %a3,-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 	addq.l #4,%sp
 	cmp.b #-1,%d3
 	jeq .L5135
 	clr.l %d0
 	move.b %d3,%d0
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_51(%d0.l*8),%a2
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_51(%d0.l*8),%a2
 .L5136:
 	move.l (%a2),%a3
 	move.l 4(%a2),%a2
@@ -32605,7 +32588,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	clr.l 814(%a4)
 	move.w #2,%a1
 	moveq #11,%d1
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_10,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_10,%a0
 	clr.l %d0
 .L5159:
 	tst.l %d1
@@ -32643,10 +32626,10 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	jne .L5168
 	jra .L5165
 .L5141:
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_51+8,%a2
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_51+8,%a2
 .L5155:
 	move.l %a3,-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 	addq.l #4,%sp
 .L5216:
 	move.l (%a2),%a3
@@ -32657,44 +32640,44 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save:
 	clr.l 814(%a4)
 	move.w #2,%a1
 	moveq #11,%d1
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_10,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_10,%a0
 	clr.l %d0
 	jra .L5159
 .L5156:
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_51+24,%a2
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_51+24,%a2
 	move.l %a3,-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 	addq.l #4,%sp
 	jra .L5216
 .L5150:
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_51,%a2
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_51,%a2
 	move.l %a3,-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 	addq.l #4,%sp
 	jra .L5216
 .L5214:
 	clr.l %d0
 	move.b -62(%a5),%d0
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_51(%d0.l*8),%a2
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_51(%d0.l*8),%a2
 	move.l %a3,-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk5motor
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk5motor
 	addq.l #4,%sp
 	jra .L5216
 .L5211:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_35
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_35
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L5169:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_9_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_10_llvm_11170963209481967747
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L5213:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_10_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_11_llvm_11170963209481967747
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4save, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4save
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4show,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
-	link.w %a5,#-780
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4show, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4show:
+	link.w %a5,#-768
 	movem.l #16186,-(%sp)
 .L5218:
 	move.l 8(%a5),%a2
@@ -32702,10 +32685,10 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	cmp.w #2,%d2
 	jne .L5366
 .L5219:
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1X_0,%d2
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1Y_0,%d3
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a2
-	move.l (%a2),%d6
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1X_0,%d2
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1Y_0,%d3
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a2
+	move.l (%a2),%a3
 	move.l 8(%a5),%a4
 	cmp.w 518(%a4),%d2
 	jne .L5221
@@ -32717,33 +32700,32 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	move.w %d2,-(%sp)
 	clr.w -(%sp)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5under
 	lea (12,%sp),%sp
 	move.l %d0,%d1
-	moveq #24,%d7
-	lsr.l %d7,%d1
+	moveq #24,%d6
+	lsr.l %d6,%d1
 	bfextu %d0{#8:#8},%d7
-	move.l %d7,%a3
+	move.l %d7,%a0
 	move.l 8(%a5),%a4
-	move.b 838(%a4),%d7
-	subq.b #4,%d7
-	cmp.b #2,%d7
+	move.b 838(%a4),%d6
+	subq.b #4,%d6
+	cmp.b #2,%d6
 	jhi .L5228
-	moveq #3,%d7
-	cmp.l %d1,%d7
+	moveq #3,%d6
+	cmp.l %d1,%d6
 	jne .L5228
 	clr.l %d1
 .L5228:
 	move.l 8(%a5),%a4
 	move.b %d1,516(%a4)
-	move.w %a3,%d1
+	move.w %a0,%d1
 	move.b %d1,517(%a4)
 	move.w %d2,518(%a4)
 	move.w %d3,520(%a4)
 	move.w 598(%a4),522(%a4)
-	moveq #10,%d2
-	add.l %d6,%d2
-	move.l %d2,524(%a4)
+	lea (10,%a3),%a0
+	move.l %a0,524(%a4)
 	move.w %d0,528(%a4)
 .L5222:
 	move.l 8(%a5),%a4
@@ -32784,7 +32766,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	move.l %a2,-(%sp)
 	move.l 356(%a2),-(%sp)
 	move.l 352(%a2),-(%sp)
-	jsr f__RINvMs0_NtCsazcz32V61U9_9adv_parts4roomNtB6_4Room6groundNCNvMNtCs92oD5pWR7ag_10amiga_game4playNtBX_4Play4show0EBZ_
+	jsr f__RINvMs0_NtCs1s9qtl0SGuZ_9adv_parts4roomNtB6_4Room6groundNCNvMNtCsiXKLB58cYu7_10amiga_game4playNtBX_4Play4show0EBZ_
 	lea (12,%sp),%sp
 	cmp.b 496(%a2),%d0
 	jeq .L5219
@@ -32794,7 +32776,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	lea (224,%a0),%a0
 	move.l 8(%a5),%a1
 	lea (244,%a1),%a1
-	move.l 8(%a5),-772(%a5)
+	move.l 8(%a5),-762(%a5)
 .L5223:
 	move.l 94(%a0),%d0
 	move.l (%a0),%d1
@@ -32803,7 +32785,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	move.l %d0,-4(%a0)
 	cmp.l %a1,%a0
 	jne .L5223
-	move.l -772(%a5),8(%a5)
+	move.l -762(%a5),8(%a5)
 	move.l 8(%a5),%a2
 	move.w 496(%a2),%d0
 	ror.w #8,%d0
@@ -32822,12 +32804,14 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	move.l %d0,-(%sp)
 	clr.l -(%sp)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5point
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5point
 	move.l 8(%a5),%a4
-	move.b 184(%a4),%d7
+	move.b 184(%a4),%d0
+	move.w %d0,%a0
 	move.b 838(%a4),%d1
 	lea (12,%sp),%sp
-	btst #0,%d7
+	move.l %a0,%d0
+	btst #0,%d0
 	jeq .L5316
 .L5376:
 	tst.b %d1
@@ -32839,15 +32823,16 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	sne %d0
 	neg.b %d0
 .L5238:
-	move.b %d0,g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer5SHOWN_0
+	move.b %d0,g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer5SHOWN_0
 	move.l 8(%a5),%a4
-	move.b 516(%a4),%d2
-	move.b 517(%a4),%d3
-	move.l (%a2),%a3
-	move.l 818(%a4),%d6
-	lea (734,%a4),%a6
+	move.b 516(%a4),%d3
+	move.b 517(%a4),-754(%a5)
+	move.l (%a2),%a4
+	move.l 8(%a5),%a1
+	move.l 818(%a1),%d2
+	lea (734,%a1),%a6
 	moveq #-1,%d0
-	cmp.l %d6,%d0
+	cmp.l %d2,%d0
 	jeq .L5368
 .L5239:
 	tst.b %d1
@@ -32863,65 +32848,67 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	move.l 36(%a0),%a1
 	clr.l %d0
 	move.b 2(%a1),%d0
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_21,-420(%a5)
-	moveq #18,%d7
-	move.l %d7,-416(%a5)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_21,-420(%a5)
+	moveq #18,%d2
+	move.l %d2,-416(%a5)
 	move.l %d0,-412(%a5)
 	move.b #3,-422(%a5)
+	move.b -754(%a5),%d0
+	move.l %d0,-(%sp)
 	and.l #255,%d3
 	move.l %d3,-(%sp)
-	and.l #255,%d2
-	move.l %d2,-(%sp)
 	pea -422(%a5)
 	move.l %a0,-(%sp)
-	jsr f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board
+	jsr f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen5board
 	lea (16,%sp),%sp
 .L5247:
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7picture
-	move.w g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+16,%d0
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7picture
+	move.w g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+16,%d0
 	addq.w #1,%d0
-	move.w %d0,g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+16
+	move.w %d0,g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+16
 	move.l 8(%a5),%a2
-	move.b 148(%a2),%d7
+	move.b 148(%a2),%d0
 	addq.l #4,%sp
-	cmp.b #3,%d7
+	cmp.b #3,%d0
 	jhi .L5224
 	move.b 186(%a2),%d3
-	move.w 598(%a2),-768(%a5)
-	move.w 518(%a2),-764(%a5)
-	move.w 520(%a2),-756(%a5)
-	move.b 184(%a2),-777(%a5)
-	move.b -777(%a5),%d2
+	move.w 598(%a2),-754(%a5)
+	move.w 518(%a2),-752(%a5)
+	move.w 520(%a2),%a4
+	move.b 184(%a2),-767(%a5)
+	move.b -767(%a5),%d2
 	lsl.b #1,%d2
-	tst.b %d7
-	sne %d7
-	neg.b %d7
+	tst.b %d0
+	sne %d6
+	neg.b %d6
 	move.l 554(%a2),%a3
 	btst #0,2244(%a3)
 	jeq .L5283
 .L5285:
-	clr.w %d6
+	sub.l %a0,%a0
 .L5284:
-	move.l 8(%a5),%a4
-	tst.b 839(%a4)
+	move.l 8(%a5),%a2
+	tst.b 839(%a2)
 	jne .L5320
 .L5374:
-	tst.b 221(%a4)
+	tst.b 221(%a2)
 	sne %d1
 	ext.w %d1
 	neg.w %d1
 	lsl.w #3,%d1
 	move.l 8(%a5),%a2
-	move.b 185(%a2),-778(%a5)
-	move.b -778(%a5),%d0
+	move.b 185(%a2),-768(%a5)
+	move.b -768(%a5),%d0
 	lsl.b #4,%d0
 	or.b %d2,%d0
-	or.b %d7,%d0
+	or.b %d6,%d0
 	and.w #255,%d0
-	or.w %d6,%d0
+	move.w %a0,%d2
+	or.w %d2,%d0
 	or.w %d1,%d0
 	move.b 838(%a2),%d6
+	move.w %d6,%a0
 	move.b 632(%a2),%d2
 	tst.b %d6
 	jne .L5289
@@ -32931,12 +32918,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	tst.b %d2
 	jeq .L5321
 	or.w #32,%d0
-	sub.l %a0,%a0
+	clr.w -762(%a5)
 .L5291:
 	and.w #255,%d3
-	move.w %d3,-772(%a5)
 	move.l 8(%a5),%a2
-	move.w 528(%a2),%a1
+	move.w 528(%a2),-766(%a5)
 	clr.w %d1
 	move.b %d2,%d1
 	move.w %d1,%a3
@@ -32955,79 +32941,79 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	move.w %d1,%a2
 	addq.w #1,%a2
 .L5293:
-	move.l 8(%a5),%a4
-	move.b 220(%a4),%d1
+	move.l 8(%a5),%a1
+	move.b 220(%a1),%d1
 	cmp.b #32,%d1
 	jhi .L5224
-	move.b 70(%a4),%d7
-	cmp.b #4,%d7
+	move.b 70(%a1),%d6
+	cmp.b #4,%d6
 	jhi .L5224
-	moveq #9,%d3
-	move.l %d3,-240(%a5)
-	move.w -772(%a5),-236(%a5)
-	moveq #10,%d4
-	move.l %d4,-234(%a5)
-	move.w -768(%a5),-230(%a5)
-	moveq #11,%d5
-	move.l %d5,-228(%a5)
-	move.w -764(%a5),-224(%a5)
+	moveq #9,%d4
+	move.l %d4,-240(%a5)
+	move.w %d3,-236(%a5)
+	moveq #10,%d5
+	move.l %d5,-234(%a5)
+	move.w -754(%a5),-230(%a5)
+	moveq #11,%d7
+	move.l %d7,-228(%a5)
+	move.w -752(%a5),-224(%a5)
 	moveq #12,%d3
 	move.l %d3,-222(%a5)
-	move.w -756(%a5),-218(%a5)
+	move.w %a4,-218(%a5)
 	moveq #13,%d4
 	move.l %d4,-216(%a5)
 	move.w %d0,-212(%a5)
 	moveq #14,%d5
 	move.l %d5,-210(%a5)
-	move.w %a1,-206(%a5)
-	moveq #15,%d0
-	move.l %d0,-204(%a5)
-	move.w %a0,-200(%a5)
-	moveq #49,%d3
-	move.l %d3,-198(%a5)
+	move.w -766(%a5),-206(%a5)
+	moveq #15,%d7
+	move.l %d7,-204(%a5)
+	move.w -762(%a5),-200(%a5)
+	moveq #49,%d0
+	move.l %d0,-198(%a5)
 	move.w %a3,-194(%a5)
-	moveq #56,%d4
-	move.l %d4,-192(%a5)
+	moveq #56,%d3
+	move.l %d3,-192(%a5)
 	move.w %a6,-188(%a5)
-	moveq #57,%d5
-	move.l %d5,-186(%a5)
+	moveq #57,%d4
+	move.l %d4,-186(%a5)
 	move.w %a2,-182(%a5)
-	moveq #16,%d0
-	move.l %d0,-180(%a5)
+	moveq #16,%d5
+	move.l %d5,-180(%a5)
 	clr.w %d0
 	move.b %d1,%d0
 	move.w %d0,-176(%a5)
-	moveq #58,%d3
-	move.l %d3,-174(%a5)
+	moveq #58,%d7
+	move.l %d7,-174(%a5)
 	clr.w %d0
-	move.b %d7,%d0
+	move.b %d6,%d0
 	move.w %d0,-170(%a5)
 	lea (-240,%a5),%a1
 	lea (-168,%a5),%a3
-	move.l %a4,-772(%a5)
+	move.l 8(%a5),-762(%a5)
 .L5294:
 	move.w 4(%a1),%d3
 	move.l (%a1),%d0
-	moveq #127,%d7
-	cmp.l %d0,%d7
+	moveq #127,%d6
+	cmp.l %d0,%d6
 	jcc .L5295
 	moveq #127,%d0
 .L5295:
 	ext.l %d0
-	lea g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621(%d0.l*2),%a0
-	move.w %d3,(%a0)
+	lea g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618(%d0.l*2),%a2
+	move.w %d3,(%a2)
 	addq.l #6,%a1
 	cmp.l %a3,%a1
 	jne .L5294
-	move.l -772(%a5),8(%a5)
+	move.l -762(%a5),8(%a5)
 	tst.b %d1
 	jeq .L5299
 	move.l 8(%a5),%a1
 	lea (188,%a1),%a1
-	lea g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621,%a2
+	lea g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618,%a2
 	and.l #255,%d1
 	add.l %a1,%d1
-	move.l 8(%a5),-772(%a5)
+	move.l 8(%a5),-762(%a5)
 .L5298:
 	move.b (%a1),%d0
 	addq.l #1,%a1
@@ -33036,17 +33022,18 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	addq.l #2,%a2
 	cmp.l %d1,%a1
 	jne .L5298
-	move.l -772(%a5),8(%a5)
+	move.l -762(%a5),8(%a5)
 .L5299:
-	or.b %d2,%d6
+	move.w %a0,%d0
+	or.b %d2,%d0
 	move.l 8(%a5),%a2
-	move.l 574(%a2),%a6
-	lea g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621,%a2
+	move.l 574(%a2),%a3
+	lea g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618,%a2
 	clr.l %d2
 .L5297:
-	tst.b %d6
+	tst.b %d0
 	jne .L5370
-	move.l 8(%a5),-772(%a5)
+	move.l 8(%a5),-762(%a5)
 .L5300:
 	addq.l #1,%d2
 	move.w #255,100(%a2)
@@ -33055,20 +33042,20 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	cmp.l %d2,%d3
 	jne .L5300
 .L5362:
-	move.l -772(%a5),8(%a5)
+	move.l -762(%a5),8(%a5)
 	move.l 8(%a5),%a2
-	move.b 70(%a2),%d6
-	cmp.b #4,%d6
+	move.b 70(%a2),%d0
+	cmp.b #4,%d0
 	jhi .L5224
-	tst.b %d6
+	tst.b %d0
 	jeq .L5304
 	addq.l #6,%a2
-	and.l #255,%d6
-	lsl.l #4,%d6
-	add.l %a2,%d6
-	move.l #g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+118,%d1
+	and.l #255,%d0
+	lsl.l #4,%d0
+	lea (%a2,%d0.l),%a4
+	move.l #g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+118,%d1
 	lea (-700,%a5),%a3
-	move.l 8(%a5),-772(%a5)
+	move.l 8(%a5),-762(%a5)
 .L5305:
 	clr.l %d5
 	move.w 6(%a2),%d5
@@ -33101,11 +33088,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	jne .L5306
 	lea (16,%a2),%a2
 	addq.l #8,%d1
-	cmp.l %a2,%d6
+	cmp.l %a2,%a4
 	jne .L5305
-	move.l -772(%a5),8(%a5)
+	move.l -762(%a5),8(%a5)
 .L5304:
-	move.w g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+16,%d0
+	move.w g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+16,%d0
 	bftst %d0{#27:#5}
 	jne .L5307
 	move.l 8(%a5),%a2
@@ -33116,7 +33103,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	move.l %d1,-730(%a5)
 	moveq #100,%d0
 	clr.l %d1
-	move.l %a2,-772(%a5)
+	move.l %a2,-762(%a5)
 .L5308:
 	move.l %d1,%d4
 	addq.l #4,%d4
@@ -33137,7 +33124,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	jcc .L5310
 	move.w #127,%a0
 .L5310:
-	lea g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621(%a0.w*2),%a0
+	lea g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618(%a0.w*2),%a0
 	move.w %d3,(%a0)
 	move.l %d0,%a0
 	addq.l #1,%a0
@@ -33146,7 +33133,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	jcc .L5311
 	move.w #127,%a0
 .L5311:
-	lea g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621(%a0.w*2),%a0
+	lea g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618(%a0.w*2),%a0
 	move.w %d1,(%a0)
 	addq.l #2,%d0
 	lea (-618,%a5),%a0
@@ -33155,36 +33142,37 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	moveq #2,%d2
 	jra .L5309
 .L5368:
-	move.l (%a2),%a1
-	lea (100,%a1),%a0
-	move.l %a0,818(%a4)
+	move.l (%a2),%d0
+	moveq #100,%d6
+	add.l %d0,%d6
+	move.l %d6,818(%a1)
 	tst.b %d1
 	jne .L5372
 .L5240:
-	move.l 8(%a5),%a4
-	move.b 632(%a4),%d0
+	move.l 8(%a5),%a1
+	move.b 632(%a1),%d0
 	cmp.b #16,%d0
 	jhi .L5224
 	tst.b %d0
 	jne .L5241
-	or.b 185(%a4),%d7
-	btst #0,%d7
+	move.w %a0,%d0
+	or.b 185(%a1),%d0
+	btst #0,%d0
 	jeq .L5246
-	cmp.l %a3,%d6
+	cmp.l %a4,%d2
 	jhi .L5246
 	move.l 8(%a5),%a4
-	move.l 538(%a4),%d6
-	move.l %d6,%a0
-	move.b 264(%a0),%d2
-	move.b #1,265(%a0)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a3
-	move.l (%a3),%a6
+	move.l 538(%a4),%a3
+	move.b 264(%a3),%d2
+	move.b #1,265(%a3)
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a0
+	move.l (%a0),%a6
 	jsr -456(%a6)
-	lea f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait,%a6
-	jsr (%a6)
+	lea f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait,%a4
+	jsr (%a4)
 	cmp.b #1,%d2
 	jhi .L5373
-	move.l 8(%a5),-772(%a5)
+	move.l 8(%a5),-762(%a5)
 .L5260:
 	move.l (%a2),%d1
 	move.l 14675972,%d0
@@ -33192,38 +33180,37 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	cmp.l %d1,%d0
 	jne .L5260
 .L5381:
-	move.l -772(%a5),8(%a5)
-	jsr (%a6)
-	move.l (%a3),%a6
+	move.l -762(%a5),8(%a5)
+	jsr (%a4)
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a0
+	move.l (%a0),%a6
 	jsr -462(%a6)
 	jra .L5247
 .L5283:
 	move.l %a3,-(%sp)
 	pea -742(%a5)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8choosing
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8choosing
 	addq.l #8,%sp
 	tst.w -742(%a5)
 	jne .L5285
 	lea (896,%a3),%a2
-	move.l %a3,%d6
-	add.l #1776,%d6
-	lea f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds,%a6
-	move.l 8(%a5),-772(%a5)
+	lea (1776,%a3),%a6
+	move.l 8(%a5),-762(%a5)
 .L5286:
 	tst.l (%a2)
 	jeq .L5287
 	cmp.b #1,12(%a2)
 	jeq .L5319
 	pea -96(%a2)
-	jsr (%a6)
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds
 	addq.l #4,%sp
 	tst.b %d0
 	jne .L5319
 .L5287:
 	lea (110,%a2),%a2
-	cmp.l %d6,%a2
+	cmp.l %a6,%a2
 	jne .L5286
-	move.l -772(%a5),8(%a5)
+	move.l -762(%a5),8(%a5)
 	move.b 2245(%a3),%d1
 	cmp.b #7,%d1
 	jhi .L5285
@@ -33235,37 +33222,40 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	add.l %d1,%d0
 	add.l %d0,%d0
 	cmp.w #2,16(%a3,%d0.l)
-	sne %d6
-	ext.w %d6
-	neg.w %d6
-	lsl.w #2,%d6
-	move.l 8(%a5),%a4
-	tst.b 839(%a4)
+	sne %d0
+	ext.w %d0
+	neg.w %d0
+	lsl.w #2,%d0
+	move.w %d0,%a0
+	move.l 8(%a5),%a2
+	tst.b 839(%a2)
 	jeq .L5374
 .L5320:
 	moveq #8,%d1
 	move.l 8(%a5),%a2
-	move.b 185(%a2),-778(%a5)
-	move.b -778(%a5),%d0
+	move.b 185(%a2),-768(%a5)
+	move.b -768(%a5),%d0
 	lsl.b #4,%d0
 	or.b %d2,%d0
-	or.b %d7,%d0
+	or.b %d6,%d0
 	and.w #255,%d0
-	or.w %d6,%d0
+	move.w %a0,%d2
+	or.w %d2,%d0
 	or.w %d1,%d0
 	move.b 838(%a2),%d6
+	move.w %d6,%a0
 	move.b 632(%a2),%d2
 	tst.b %d6
 	jeq .L5375
 .L5289:
 	or.w #32,%d0
-	clr.w %d1
-	move.b %d6,%d1
-	move.w %d1,%a0
+	move.b %d6,%d7
+	and.w #255,%d7
+	move.w %d7,-762(%a5)
 	cmp.b #16,%d2
 	jls .L5291
 .L5224:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_9
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L5234:
 	move.l 8(%a5),%a4
@@ -33277,24 +33267,27 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	move.l %d0,-(%sp)
 	clr.l -(%sp)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5point
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5point
 	move.l 8(%a5),%a4
-	move.b 184(%a4),%d7
+	move.b 184(%a4),%d0
+	move.w %d0,%a0
 	move.b 838(%a4),%d1
 	lea (12,%sp),%sp
-	btst #0,%d7
+	move.l %a0,%d0
+	btst #0,%d0
 	jne .L5376
 .L5316:
 	moveq #1,%d0
-	move.b %d0,g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer5SHOWN_0
+	move.b %d0,g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer5SHOWN_0
 	move.l 8(%a5),%a4
-	move.b 516(%a4),%d2
-	move.b 517(%a4),%d3
-	move.l (%a2),%a3
-	move.l 818(%a4),%d6
-	lea (734,%a4),%a6
+	move.b 516(%a4),%d3
+	move.b 517(%a4),-754(%a5)
+	move.l (%a2),%a4
+	move.l 8(%a5),%a1
+	move.l 818(%a1),%d2
+	lea (734,%a1),%a6
 	moveq #-1,%d0
-	cmp.l %d6,%d0
+	cmp.l %d2,%d0
 	jne .L5239
 	jra .L5368
 .L5230:
@@ -33305,146 +33298,138 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	moveq #4,%d1
 	subq.l #8,%d4
 	jne .L5308
-	move.l -772(%a5),%a2
+	move.l -762(%a5),%a2
 	move.l 534(%a2),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5count
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5count
 	addq.l #4,%sp
-	move.w %d0,g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+216
-	move.w %d1,g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+218
+	move.w %d0,g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+216
+	move.w %d1,g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+218
 .L5307:
-	movem.l -820(%a5),#23804
+	movem.l -808(%a5),#23804
 	unlk %a5
 	rts
 .L5241:
-	cmp.l %a3,%d6
+	cmp.l %a4,%d2
 	jhi .L5251
 	move.l 8(%a5),%a2
-	move.l 574(%a2),%a6
-	lea (-368,%a5),%a2
-	lea (60,%a2),%a1
-	move.l %a2,%a0
-	move.l 8(%a5),-772(%a5)
+	move.l 574(%a2),%a4
+	lea (-368,%a5),%a3
+	move.l %a3,%a2
+	lea (60,%a3),%a1
+	move.l %a3,%a0
+	move.l 8(%a5),-762(%a5)
 .L5252:
-	moveq #1,%d6
-	move.l %d6,(%a0)
+	moveq #1,%d1
+	move.l %d1,(%a0)
 	clr.l 4(%a0)
 	clr.b 8(%a0)
 	lea (10,%a0),%a0
 	cmp.l %a1,%a0
 	jne .L5252
-	move.l -772(%a5),8(%a5)
-	move.l 2248(%a6),%d6
-	move.l %d6,-(%sp)
-	move.l %a6,-(%sp)
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3end_llvm_12606109412637247621,%a3
-	jsr (%a3)
+	move.l -762(%a5),8(%a5)
+	move.l 2248(%a4),%d2
+	move.l %d2,-(%sp)
+	move.l %a4,-(%sp)
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3end_llvm_11170963209481967747,%a6
+	jsr (%a6)
 	addq.l #8,%sp
-	move.l %d0,%d7
-	sub.l %d6,%d7
-	move.l %d7,-768(%a5)
-	cmp.l %d6,%d0
+	move.l %d0,%d6
+	sub.l %d2,%d6
+	move.l %d6,-752(%a5)
+	cmp.l %d2,%d0
 	jls .L5282
-	moveq #39,%d1
-	cmp.l %d6,%d1
-	jcs .L5317
-	move.w #40,%a1
-	sub.l %d6,%a1
-.L5275:
-	move.l -768(%a5),%d1
-	moveq #6,%d7
-	cmp.l %d1,%d7
-	jcc .L5276
+	move.l -752(%a5),%a1
 	moveq #6,%d1
-.L5276:
-	move.l %d6,%d0
+	cmp.l %a1,%d1
+	jcc .L5275
+	move.w #6,%a1
+.L5275:
+	moveq #39,%d6
+	cmp.l %d2,%d6
+	jcs .L5317
+	moveq #40,%d1
+	sub.l %d2,%d1
+	move.l %d2,%d0
 	add.l %d0,%d0
-	add.l %d6,%d0
+	add.l %d2,%d0
 	add.l %d0,%d0
-	lea 2000(%a6,%d0.l),%a0
-	clr.l %d0
-	move.l 8(%a5),-764(%a5)
-	move.l %a1,-776(%a5)
-	move.l %d4,-756(%a5)
-	move.l %d5,-752(%a5)
-	move.b %d3,%d4
-	move.l %d1,%d3
-	move.l %a3,-772(%a5)
-	move.w %d2,%a3
-	move.l %d6,%d2
+	lea 2000(%a4,%d0.l),%a0
+	move.l %d2,%d6
+	add.l %a1,%d6
+	move.l %d1,%a1
+	add.l %d2,%a1
+	move.l 8(%a5),-766(%a5)
+	move.l %d4,-762(%a5)
+	move.l %d5,-758(%a5)
 .L5277:
-	move.l %d0,%d1
-	add.l %d2,%d1
-	moveq #39,%d5
-	cmp.l %d1,%d5
+	moveq #39,%d7
+	cmp.l %d2,%d7
 	jcs .L5278
-	move.w (%a0),%a1
-	move.w 2(%a0),%d6
+	move.w (%a0),%d4
+	move.w 2(%a0),%d7
+	clr.l %d0
+	move.w %d4,%d0
 	clr.l %d1
-	move.w %a1,%d1
-	clr.l %d7
-	move.w %d6,%d7
-	cmp.w %a1,%d6
+	move.w %d7,%d1
+	cmp.w %d4,%d7
 	jcs .L5279
-	cmp.w #2000,%d6
+	cmp.w #2000,%d7
 	jhi .L5279
-	sub.l %d1,%d7
-	add.l %a6,%d1
-	cmp.l -776(%a5),%d0
+	sub.l %d0,%d1
+	add.l %a4,%d0
+	cmp.l %a1,%d2
 	jeq .L5377
-	addq.l #1,%d0
 	cmp.b #-1,4(%a0)
-	sne %d6
-	move.l %d1,(%a2)
-	move.l %d7,4(%a2)
-	neg.b %d6
-	move.b %d6,8(%a2)
+	sne %d7
+	move.l %d0,(%a2)
+	move.l %d1,4(%a2)
+	neg.b %d7
+	move.b %d7,8(%a2)
+	addq.l #1,%d2
 	addq.l #6,%a0
 	lea (10,%a2),%a2
-	cmp.l %d3,%d0
+	cmp.l %d6,%d2
 	jne .L5277
-	move.w %a3,%d2
-	move.b %d4,%d3
-	move.l -764(%a5),8(%a5)
-	move.l -772(%a5),%a3
+	move.l -766(%a5),8(%a5)
 .L5282:
-	move.l %a5,%d7
-	add.l #-308,%d7
+	lea (-308,%a5),%a2
 	pea 60.w
-	pea -368(%a5)
-	move.l %d7,-(%sp)
+	move.l %a3,-(%sp)
+	move.l %a2,-(%sp)
 	jsr memcpy
-	move.l 8(%a5),%a4
-	move.l 538(%a4),%a2
+	move.l 8(%a5),%a0
+	move.l 538(%a0),%d6
 	lea (12,%sp),%sp
 	moveq #6,%d0
-	cmp.l -768(%a5),%d0
+	cmp.l -752(%a5),%d0
 	jcs .L5378
-	move.l 2248(%a6),%d6
-	move.l %d6,-(%sp)
-	move.l %a6,-(%sp)
-	jsr (%a3)
+	move.l 2248(%a4),%d2
+	move.l %d2,-(%sp)
+	move.l %a4,-(%sp)
+	jsr (%a6)
 	addq.l #8,%sp
-	cmp.l 2244(%a6),%d0
+	cmp.l 2244(%a4),%d0
 	scs %d1
 	ext.w %d1
 	neg.w %d1
-	tst.l %d6
+	tst.l %d2
 	sne %d0
 	ext.w %d0
 	neg.w %d0
 	lsl.w #8,%d0
-	move.l %d7,-526(%a5)
-	move.l -768(%a5),-522(%a5)
+	move.l %a2,-526(%a5)
+	move.l -752(%a5),-522(%a5)
 	or.w %d0,%d1
 	move.w %d1,-528(%a5)
 	move.b #2,-530(%a5)
+	clr.l %d0
+	move.b -754(%a5),%d0
+	move.l %d0,-(%sp)
 	and.l #255,%d3
 	move.l %d3,-(%sp)
-	and.l #255,%d2
-	move.l %d2,-(%sp)
 	pea -530(%a5)
-	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board
+	move.l %d6,-(%sp)
+	jsr f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen5board
 	lea (16,%sp),%sp
 	jra .L5247
 .L5323:
@@ -33454,14 +33439,14 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	sub.l %a6,%a6
 	jra .L5292
 .L5370:
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3end_llvm_12606109412637247621,%a3
-	move.l 8(%a5),-772(%a5)
-	move.l 2248(%a6),%d0
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3end_llvm_11170963209481967747,%a6
+	move.l 8(%a5),-762(%a5)
+	move.l 2248(%a3),%d0
 	move.l %d0,%d3
 	add.l %d2,%d3
 	move.l %d0,-(%sp)
-	move.l %a6,-(%sp)
-	jsr (%a3)
+	move.l %a3,-(%sp)
+	jsr (%a6)
 	addq.l #8,%sp
 	cmp.l %d3,%d0
 	jls .L5324
@@ -33474,7 +33459,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	add.l %d0,%d0
 	add.l %d3,%d0
 	add.l %d0,%d0
-	move.b 2004(%a6,%d0.l),%d0
+	move.b 2004(%a3,%d0.l),%d0
 	and.w #255,%d0
 .L5301:
 	addq.l #1,%d2
@@ -33484,12 +33469,12 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	cmp.l %d2,%d1
 	jeq .L5362
 .L5365:
-	move.l 2248(%a6),%d0
+	move.l 2248(%a3),%d0
 	move.l %d0,%d3
 	add.l %d2,%d3
 	move.l %d0,-(%sp)
-	move.l %a6,-(%sp)
-	jsr (%a3)
+	move.l %a3,-(%sp)
+	jsr (%a6)
 	addq.l #8,%sp
 	cmp.l %d3,%d0
 	jhi .L5379
@@ -33506,35 +33491,36 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	move.l 8(%a5),%a4
 	move.l 538(%a4),%d1
 	move.l 814(%a4),%d0
-	moveq #80,%d6
-	cmp.l %d0,%d6
+	moveq #80,%d2
+	cmp.l %d0,%d2
 	jcs .L5253
 	move.l %a6,-726(%a5)
 	move.l %d0,-722(%a5)
 	clr.b -718(%a5)
 	lea (-726,%a5),%a0
 	move.l %a0,-472(%a5)
-	moveq #1,%d4
-	move.l %d4,-468(%a5)
+	moveq #1,%d0
+	move.l %d0,-468(%a5)
 	clr.w -474(%a5)
 	move.b #2,-476(%a5)
+	clr.l %d0
+	move.b -754(%a5),%d0
+	move.l %d0,-(%sp)
 	and.l #255,%d3
 	move.l %d3,-(%sp)
-	and.l #255,%d2
-	move.l %d2,-(%sp)
 	pea -476(%a5)
 	move.l %d1,-(%sp)
-	jsr f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board
+	jsr f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen5board
 	lea (16,%sp),%sp
 	jra .L5247
 .L5321:
-	sub.l %a0,%a0
+	clr.w -762(%a5)
 	jra .L5291
 .L5367:
 	move.w 522(%a4),%d0
 	cmp.w 598(%a4),%d0
 	jne .L5221
-	cmp.l 524(%a4),%d6
+	cmp.l 524(%a4),%a3
 	jcs .L5222
 	jra .L5221
 .L5233:
@@ -33546,7 +33532,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	add.l %d0,%d3
 	move.l %d0,-(%sp)
 	move.l %a3,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3end_llvm_12606109412637247621
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3end_llvm_11170963209481967747
 	addq.l #8,%sp
 	cmp.l %d3,%d0
 	jls .L5314
@@ -33565,24 +33551,23 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	and.l #255,%d0
 	jra .L5237
 .L5246:
-	move.l 8(%a5),%a4
-	move.b 148(%a4),%d0
+	move.l 8(%a5),%a1
+	move.b 148(%a1),%d0
 	cmp.b #3,%d0
 	jhi .L5224
 	tst.b %d0
 	jne .L5255
-	move.l 8(%a5),%a4
+	move.l 8(%a5),%a0
 	clr.l %d0
-	move.w 528(%a4),%d0
+	move.w 528(%a0),%d0
 	move.l %d0,-(%sp)
-	move.l %a4,-(%sp)
-	moveq #-84,%d7
-	add.l %a5,%d7
-	move.l %d7,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order
+	move.l %a0,-(%sp)
+	lea (-84,%a5),%a3
+	move.l %a3,-(%sp)
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5order
 	lea (12,%sp),%sp
 .L5256:
-	cmp.l %a3,%d6
+	cmp.l %a4,%d2
 	jhi .L5261
 	move.l -4(%a5),%d0
 	moveq #80,%d1
@@ -33600,31 +33585,32 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	move.l %a6,-(%sp)
 	pea -168(%a5)
 	jsr memcpy
-	move.l 8(%a5),%a4
-	move.l 558(%a4),%a3
+	move.l 8(%a5),%a2
+	move.l 558(%a2),%a4
 	lea (12,%sp),%sp
 	moveq #1,%d0
-	cmp.l 562(%a4),%d0
+	cmp.l 562(%a2),%d0
 	jcc .L5265
 	lea (-696,%a5),%a2
-	clr.l %d6
-	move.l %a4,-772(%a5)
+	clr.l %d2
+	lea f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb,%a3
+	move.l 8(%a5),-762(%a5)
 .L5266:
 	clr.l %d0
-	move.b 1(%a3),%d0
-	cmp.l %d6,%d0
+	move.b 1(%a4),%d0
+	cmp.l %d2,%d0
 	jhi .L5267
 	moveq #1,%d0
 	clr.l %d1
 .L5268:
 	move.l %d0,(%a2)
 	move.l %d1,4(%a2)
-	addq.l #1,%d6
+	addq.l #1,%d2
 	addq.l #8,%a2
 	moveq #4,%d0
-	cmp.l %d6,%d0
+	cmp.l %d2,%d0
 	jne .L5266
-	move.l -772(%a5),8(%a5)
+	move.l -762(%a5),8(%a5)
 	move.l -696(%a5),-664(%a5)
 	move.l -692(%a5),-660(%a5)
 	move.l -688(%a5),-656(%a5)
@@ -33658,8 +33644,8 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	move.l 8(%a5),%a4
 	move.l 538(%a4),%a1
 	move.l -88(%a5),%a0
-	moveq #80,%d6
-	cmp.l %a0,%d6
+	moveq #80,%d2
+	cmp.l %a0,%d2
 	jcs .L5253
 	lea (-168,%a5),%a2
 	move.l %a2,-578(%a5)
@@ -33675,13 +33661,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	move.w 500(%a4),-584(%a5)
 	lea 188(%a4,%d0.l),%a4
 	move.l %a4,-538(%a5)
-	move.l %d1,%d6
-	sub.l %d0,%d6
-	move.l %d6,-534(%a5)
+	move.l %d1,%d2
+	sub.l %d0,%d2
+	move.l %d2,-534(%a5)
 	tst.l %d0
-	sne %d6
-	neg.b %d6
-	move.b %d6,-582(%a5)
+	sne %d2
+	neg.b %d2
+	move.b %d2,-582(%a5)
 	move.w #16,%a0
 	add.l %d0,%a0
 	cmp.l %d1,%a0
@@ -33690,40 +33676,52 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	move.b %d1,-581(%a5)
 	move.l 8(%a5),%a2
 	move.w 502(%a2),-580(%a5)
+	clr.l %d0
+	move.b -754(%a5),%d0
+	move.l %d0,-(%sp)
 	and.l #255,%d3
 	move.l %d3,-(%sp)
-	and.l #255,%d2
-	move.l %d2,-(%sp)
 	pea -584(%a5)
 	move.l %a1,-(%sp)
-	jsr f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board
+	jsr f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen5board
 	lea (16,%sp),%sp
 	jra .L5247
 .L5267:
-	move.l %d6,-(%sp)
-	move.l -772(%a5),%a4
-	move.l 562(%a4),-(%sp)
-	move.l 558(%a4),-(%sp)
+	move.l %d2,-(%sp)
+	move.l -762(%a5),%a0
+	move.l 562(%a0),-(%sp)
+	move.l 558(%a0),-(%sp)
 	pea -748(%a5)
-	lea f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb,%a0
-	jsr (%a0)
+	jsr (%a3)
 	clr.l %d0
 	move.w -748(%a5),%d0
 	move.l %d0,-(%sp)
-	move.l 570(%a4),-(%sp)
-	move.l 566(%a4),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
+	move.l -762(%a5),%a1
+	move.l 570(%a1),-(%sp)
+	move.l 566(%a1),-(%sp)
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
 	lea (28,%sp),%sp
 	jra .L5268
 .L5317:
-	sub.l %a1,%a1
-	jra .L5275
+	clr.l %d1
+	move.l %d2,%d0
+	add.l %d0,%d0
+	add.l %d2,%d0
+	add.l %d0,%d0
+	lea 2000(%a4,%d0.l),%a0
+	move.l %d2,%d6
+	add.l %a1,%d6
+	move.l %d1,%a1
+	add.l %d2,%a1
+	move.l 8(%a5),-766(%a5)
+	move.l %d4,-762(%a5)
+	move.l %d5,-758(%a5)
+	jra .L5277
 .L5255:
-	moveq #-84,%d7
-	add.l %a5,%d7
+	lea (-84,%a5),%a3
 	pea 84.w
 	clr.l -(%sp)
-	move.l %d7,-(%sp)
+	move.l %a3,-(%sp)
 	jsr memset
 	lea (12,%sp),%sp
 	jra .L5256
@@ -33731,52 +33729,45 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	clr.l %d0
 	jra .L5237
 .L5264:
-	move.l %d7,%a6
+	move.l %a3,%a6
 	jra .L5261
 .L5373:
-	jsr (%a6)
+	jsr (%a4)
 	clr.w 14676034
 	move.w #-1,14676084
 	moveq #-1,%d0
 	move.l %d0,14676036
-	move.l %d6,%a0
-	move.l 28(%a0),-768(%a5)
-	move.l 24(%a0),%d7
-	move.l -768(%a5),%d0
-	muls.l %d7,%d0
+	move.l 28(%a3),%d6
+	move.l 24(%a3),%a6
+	move.l %a6,%d0
+	muls.l %d6,%d0
 	add.w #-40,%d0
 	move.w %d0,14676064
 	move.w %d0,14676070
-	tst.l %d7
+	tst.l %a6
 	jeq .L5259
-	move.l 12(%a0),%d2
+	move.l 12(%a3),%d2
 	clr.l %d3
-	move.l %d4,-764(%a5)
-	move.l %d5,-760(%a5)
-	move.l 8(%a5),%d4
-	move.l %d6,-772(%a5)
-	move.l -768(%a5),%d6
+	move.l 8(%a5),-762(%a5)
 .L5258:
 	addq.l #1,%d3
-	jsr (%a6)
+	jsr (%a4)
 	move.w #778,14676032
 	move.l %d2,14676040
 	move.l %d2,14676052
 	move.w #4628,14676056
 	add.l %d6,%d2
-	cmp.l %d7,%d3
+	cmp.l %a6,%d3
 	jne .L5258
-	move.l -772(%a5),%d6
-	move.l %d4,8(%a5)
+	move.l -762(%a5),8(%a5)
 .L5259:
-	move.l %d6,%a1
-	clr.b 264(%a1)
+	clr.b 264(%a3)
 	pea 96.w
 	clr.l -(%sp)
-	pea 168(%a1)
+	pea 168(%a3)
 	jsr memset
 	lea (12,%sp),%sp
-	move.l 8(%a5),-772(%a5)
+	move.l 8(%a5),-762(%a5)
 	move.l (%a2),%d1
 	move.l 14675972,%d0
 	move.l (%a2),%d0
@@ -33784,41 +33775,41 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show:
 	jne .L5260
 	jra .L5381
 .L5319:
-	move.l -772(%a5),8(%a5)
-	moveq #4,%d6
+	move.l -762(%a5),8(%a5)
+	move.w #4,%a0
 	jra .L5284
 .L5279:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_45_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_42_llvm_11170963209481967747
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L5278:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_44_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_41_llvm_11170963209481967747
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5369:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_14
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_14
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5236:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5378:
-	pea g_anon_b68489f1eb82053639a5d33a549a0c8c_20
+	pea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_20
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L5380:
-	pea g_anon_b68489f1eb82053639a5d33a549a0c8c_19
+	pea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_19
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L5265:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_30
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_30
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5377:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_46_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_43_llvm_11170963209481967747
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5253:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_40_llvm_12606109412637247621
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_37_llvm_11170963209481967747
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show
-	.section	.text.f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4show, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4show
+	.section	.text.f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3run,"ax",@progbits
 	.align	2
-	.type	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run, @function
-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
+	.type	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3run, @function
+f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3run:
 	link.w %a5,#-484
 	movem.l #16186,-(%sp)
 	move.l 8(%a5),%a2
@@ -33827,7 +33818,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %a6,-476(%a5)
 	move.w #20000,%d4
 	clr.b %d3
-	lea f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5ready,%a3
+	lea f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5ready,%a3
 	sub.l %a4,%a4
 	move.l %d6,-212(%a5)
 	move.l %a2,%d7
@@ -33903,7 +33894,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %a2,8(%a5)
 	movem.l -524(%a5),#23804
 	unlk %a5
-	jra f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pose
+	jra f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pose
 .L5952:
 	move.l %a6,%d1
 	addq.l #2,%d1
@@ -33999,7 +33990,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	cmp.l %a6,%d1
 	jcc .L5398
 .L5958:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_33
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_33
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5707:
 	move.l %a0,%d7
@@ -34073,7 +34064,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l 2328(%a2),-(%sp)
 	move.l 2324(%a2),-(%sp)
 	pea -54(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object
 	bfextu %d4{#16:#8},%d5
 	move.b %d5,-469(%a5)
 	move.b -30(%a5),%d6
@@ -34186,7 +34177,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	jcc .L5431
 	move.b (%a0,%d1.l),%d4
 	pea -136(%a5)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4dots
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4dots
 	bfextu %d0{#0:#16},%d5
 	move.w %d5,-454(%a5)
 	move.w %d0,-468(%a5)
@@ -34199,7 +34190,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d6,-468(%a5)
 	move.l %d6,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4find
 	addq.l #8,%sp
 	tst.b %d0
 	jeq .L5963
@@ -34209,7 +34200,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.w -456(%a5),-(%sp)
 	clr.w -(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4find
 	addq.l #8,%sp
 	tst.b %d0
 	jne .L5443
@@ -34257,7 +34248,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d4,-(%sp)
 	move.l %d5,-(%sp)
 	move.l %d3,-(%sp)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4talk
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4talk
 	lea (12,%sp),%sp
 	move.b -449(%a5),%d4
 	btst #2,%d4
@@ -34404,7 +34395,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d5,-(%sp)
 	move.l %d3,-(%sp)
 	pea -156(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6choice
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6choice
 	lea (20,%sp),%sp
 	btst #0,-150(%a5)
 	jeq .L5615
@@ -34442,7 +34433,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	pea -124(%a5)
 	move.l -456(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4eval
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4eval
 	lea (12,%sp),%sp
 	tst.l %d0
 	jne .L5621
@@ -34545,7 +34536,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 .L5483:
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game11kill_action
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game11kill_action
 	move.l 2192(%a2),%d1
 	moveq #31,%d2
 	and.l %d6,%d2
@@ -34565,13 +34556,13 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	or.b %d6,%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell
 	and.l #255,%d6
 	move.l %d6,-(%sp)
 	move.l 2328(%a2),-(%sp)
 	move.l 2324(%a2),-(%sp)
 	pea -98(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	move.w -94(%a5),%d1
 	move.l 2212(%a2),%d0
 	move.l %d0,%d2
@@ -34607,7 +34598,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 .L5970:
 	move.l %d2,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4kill
 	clr.l (%a6)
 	addq.l #8,%sp
 	jra .L5480
@@ -34619,7 +34610,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.b %d6,-430(%a5)
 	moveq #1,%d3
 	move.l %a4,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds
 	addq.l #4,%sp
 	tst.b %d0
 	jeq .L5459
@@ -34637,7 +34628,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l 2328(%a2),-(%sp)
 	move.l 2324(%a2),-(%sp)
 	pea -84(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	clr.l %d0
 	move.w -78(%a5),%d0
 	swap %d0
@@ -34646,7 +34637,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d0,-(%sp)
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d3
 	and.b #1,%d3
@@ -34662,7 +34653,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 .L5459:
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6barred
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6barred
 	addq.l #8,%sp
 	tst.b %d0
 	jeq .L5460
@@ -34820,13 +34811,13 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	or.b %d6,%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell
 	and.l #255,%d6
 	move.l %d6,-(%sp)
 	move.l 2328(%a2),-(%sp)
 	move.l 2324(%a2),-(%sp)
 	pea -98(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	move.w -94(%a5),%d1
 	move.l 2212(%a2),%d0
 	move.l %d0,%d2
@@ -34930,7 +34921,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l -468(%a5),-(%sp)
 	move.l %d2,-(%sp)
 	move.l -452(%a5),-(%sp)
-	move.l #f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7answers,%d5
+	move.l #f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7answers,%d5
 	move.l %d5,%a0
 	jsr (%a0)
 	lea (12,%sp),%sp
@@ -34948,7 +34939,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d2,-(%sp)
 	move.l -452(%a5),-(%sp)
 	pea -112(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	move.b -100(%a5),%d0
 	lea (16,%sp),%sp
 	cmp.b %d4,%d0
@@ -34968,7 +34959,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	jeq .L5910
 .L5922:
 	and.l #65535,%d3
-	lea f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up,%a6
+	lea f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up,%a6
 .L5675:
 	move.l #65535,-(%sp)
 	clr.l %d0
@@ -34989,7 +34980,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d2,-(%sp)
 	move.l -452(%a5),-(%sp)
 	pea -198(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb
 	move.w -194(%a5),%d3
 	lea (16,%sp),%sp
 	jeq .L5925
@@ -35045,7 +35036,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 .L5933:
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d5
 	and.b #1,%d5
@@ -35070,7 +35061,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.w -432(%a5),-468(%a5)
 	move.w -434(%a5),-454(%a5)
 	move.l %a4,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds
 	addq.l #4,%sp
 	tst.b %d0
 	jne .L5460
@@ -35212,7 +35203,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 .L5412:
 	move.l %d4,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4kill
 	addq.l #8,%sp
 	btst #0,2244(%a2)
 	jne .L5400
@@ -35226,7 +35217,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %a2,8(%a5)
 	movem.l -524(%a5),#23804
 	unlk %a5
-	jra f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pose
+	jra f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pose
 .L5696:
 	st 2247(%a2)
 	clr.l 96(%a4)
@@ -35261,7 +35252,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l -404(%a5),-(%sp)
 	move.l %a2,-(%sp)
 	pea -186(%a5)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game6beside
 	move.b -181(%a5),%d0
 	lea (16,%sp),%sp
 	cmp.b #2,%d0
@@ -35281,7 +35272,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l -404(%a5),-(%sp)
 	move.l %a2,-(%sp)
 	lea (-168,%a5),%a0
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game7walk_to
 	lea (28,%sp),%sp
 	btst #0,-167(%a5)
 	jeq .L5982
@@ -35368,7 +35359,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l -468(%a5),-(%sp)
 	move.l %d2,-(%sp)
 	move.l -452(%a5),-(%sp)
-	move.l #f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7answers,%d5
+	move.l #f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7answers,%d5
 	move.l %d5,%a1
 	jsr (%a1)
 	lea (12,%sp),%sp
@@ -35385,7 +35376,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	clr.l %d3
 	move.b %d6,%d3
 	move.l %d3,-460(%a5)
-	lea f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up,%a6
+	lea f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up,%a6
 .L5685:
 	move.l %d4,-(%sp)
 	move.l -460(%a5),-(%sp)
@@ -35459,7 +35450,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l -468(%a5),-(%sp)
 	move.l %d2,-(%sp)
 	move.l -452(%a5),-(%sp)
-	move.l #f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7answers,%d5
+	move.l #f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7answers,%d5
 	move.l %d5,%a0
 	jsr (%a0)
 	lea (12,%sp),%sp
@@ -35475,7 +35466,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	jeq .L5985
 	move.b %d5,%d6
 	and.l #65535,%d3
-	lea f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up,%a6
+	lea f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up,%a6
 	jra .L5675
 .L5716:
 	move.b -430(%a5),-435(%a5)
@@ -35504,7 +35495,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d3,-472(%a5)
 	tst.b %d6
 	jne .L5911
-	lea f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up,%a6
+	lea f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up,%a6
 	clr.b %d6
 	clr.l -460(%a5)
 .L5988:
@@ -35610,14 +35601,14 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 .L5911:
 	and.l #255,%d6
 	clr.l %d3
-	lea f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up,%a6
+	lea f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up,%a6
 .L5682:
 	move.l %d3,-460(%a5)
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
 	move.l -452(%a5),-(%sp)
 	pea -192(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb
 	lea (16,%sp),%sp
 	cmp.w #-1,-190(%a5)
 	jeq .L5683
@@ -35660,7 +35651,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d2,-(%sp)
 	move.l -452(%a5),-(%sp)
 	pea -162(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4verb
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4verb
 	lea (16,%sp),%sp
 	cmp.w #-1,-160(%a5)
 	jne .L5689
@@ -35675,7 +35666,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d2,-(%sp)
 	move.l -452(%a5),-(%sp)
 	lea (-200,%a5),%a0
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7joining
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7joining
 	addq.l #8,%sp
 	move.l %d4,-(%sp)
 	move.l -460(%a5),-(%sp)
@@ -35705,7 +35696,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d2,-(%sp)
 	move.l -452(%a5),-(%sp)
 	pea -26(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object
 	lea (16,%sp),%sp
 	btst #1,-4(%a5)
 	jeq .L5676
@@ -35723,7 +35714,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
 	move.l -452(%a5),-(%sp)
-	lea f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up,%a6
+	lea f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up,%a6
 	jsr (%a6)
 	lea (20,%sp),%sp
 	clr.w %d0
@@ -35797,7 +35788,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.b (%a6,%d6.l),%d2
 	move.l %d0,-140(%a5)
 	pea -148(%a5)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word
 	move.l -404(%a5),%a6
 	move.w -138(%a5),(%a6)
 	addq.l #4,%sp
@@ -35866,7 +35857,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	or.b %d0,%d1
 	move.l %d1,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell
 .L5930:
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d5
@@ -35884,7 +35875,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.w %d4,(%a6)
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8end_talk
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8end_talk
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d5
 	and.b #1,%d5
@@ -35896,7 +35887,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %a5,%d3
 	add.l #-148,%d3
 	move.l %d3,-(%sp)
-	lea f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word,%a6
+	lea f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word,%a6
 	jsr (%a6)
 	move.w %d0,%d2
 	move.l %d3,-(%sp)
@@ -35963,7 +35954,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.w %d0,-(%sp)
 	clr.w -(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell
 	jra .L5930
 .L5591:
 	lsl.w #4,%d2
@@ -36012,7 +36003,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	jne .L5925
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4kill
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d5
 	and.b #1,%d5
@@ -36026,7 +36017,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
 	move.l -452(%a5),-(%sp)
-	lea f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up,%a6
+	lea f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up,%a6
 	jsr (%a6)
 	lea (20,%sp),%sp
 	clr.w %d0
@@ -36062,7 +36053,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	cmp.l -468(%a5),%d6
 	jcc .L5431
 	move.l %a4,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds
 	addq.l #4,%sp
 	tst.b %d0
 	jeq .L5994
@@ -36073,10 +36064,10 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.w %d4,(%a6)
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8end_talk
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8end_talk
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game11kill_action
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game11kill_action
 	clr.l %d0
 	move.b %d2,%d0
 	swap %d0
@@ -36086,7 +36077,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d1,-(%sp)
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d5
 	and.b #1,%d5
@@ -36107,7 +36098,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d0,-(%sp)
 	move.l 2328(%a2),-(%sp)
 	move.l 2324(%a2),-(%sp)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6script
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6script
 	lea (12,%sp),%sp
 	swap %d0
 	clr.w %d0
@@ -36117,7 +36108,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 .L5994:
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6barred
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6barred
 	addq.l #8,%sp
 	tst.b %d0
 	jeq .L5587
@@ -36136,10 +36127,10 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 .L5506:
 	move.l %d6,-140(%a5)
 	pea -148(%a5)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word
 	move.w %d0,%d2
 	move.l %a4,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds
 	addq.l #8,%sp
 	tst.b %d0
 	jeq .L5995
@@ -36148,14 +36139,14 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.w -138(%a5),(%a6)
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game11kill_action
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game11kill_action
 	swap %d2
 	clr.w %d2
 	or.w #512,%d2
 	move.l %d2,-(%sp)
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d5
 	and.b #1,%d5
@@ -36169,7 +36160,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 .L5507:
 	move.l %d6,-140(%a5)
 	pea -148(%a5)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word
 	move.l -404(%a5),%a6
 	move.w -138(%a5),(%a6)
 	addq.l #4,%sp
@@ -36212,7 +36203,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d2,-(%sp)
 	move.l 2328(%a2),-(%sp)
 	move.l 2324(%a2),-(%sp)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6script
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6script
 	lea (12,%sp),%sp
 	swap %d0
 	clr.w %d0
@@ -36221,7 +36212,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d2,-(%sp)
 	pea 3.w
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5spawn
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5spawn
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d5
 	and.b #1,%d5
@@ -36235,7 +36226,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 .L5995:
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6barred
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6barred
 	addq.l #8,%sp
 	tst.b %d0
 	jeq .L5537
@@ -36250,7 +36241,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 .L5993:
 	move.l %d2,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4kill
 	clr.l (%a6)
 	addq.l #8,%sp
 	jra .L5584
@@ -36325,7 +36316,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	clr.w 2252(%a2)
 	pea 1792.w
 	move.l %a2,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell
 	jra .L5930
 .L5516:
 	move.l -480(%a5),%d0
@@ -36339,7 +36330,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.b -440(%a5),%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4eval
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4eval
 	move.l -404(%a5),%a6
 	move.w -138(%a5),(%a6)
 	lea (12,%sp),%sp
@@ -36506,7 +36497,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d1,-(%sp)
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d5
 	and.b #1,%d5
@@ -36518,14 +36509,14 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %a5,%d3
 	add.l #-148,%d3
 	move.l %d3,-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word
 	move.w %d0,%d2
 	move.l %d3,-(%sp)
 	clr.l %d0
 	move.b -440(%a5),%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4eval
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4eval
 	lea (16,%sp),%sp
 	tst.l %d0
 	jne .L5999
@@ -36544,7 +36535,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %a5,%d2
 	add.l #-148,%d2
 	move.l %d2,-(%sp)
-	lea f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word,%a6
+	lea f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word,%a6
 	jsr (%a6)
 	move.w %d0,%d3
 	move.l %d2,-(%sp)
@@ -36555,7 +36546,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.b -440(%a5),%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4eval
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4eval
 	move.l -404(%a5),%a6
 	move.w -138(%a5),(%a6)
 	lea (20,%sp),%sp
@@ -36568,7 +36559,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d3,-(%sp)
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d5
 	and.b #1,%d5
@@ -36581,7 +36572,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d2,-(%sp)
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d5
 	and.b #1,%d5
@@ -36629,7 +36620,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d1,-(%sp)
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d5
 	and.b #1,%d5
@@ -36707,7 +36698,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.b %d2,%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State5holds
+	jsr f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State5holds
 	addq.l #8,%sp
 	tst.b %d0
 	jne .L5925
@@ -36723,7 +36714,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	or.b %d2,%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell
 	jra .L5930
 .L5519:
 	move.l -480(%a5),%d1
@@ -36752,7 +36743,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l 2328(%a2),-(%sp)
 	move.l 2324(%a2),-(%sp)
 	pea -70(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor
 	clr.l %d0
 	move.w -60(%a5),%d0
 	clr.l %d1
@@ -36813,7 +36804,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.b (%a6,%d6.l),%d2
 	move.l %d0,-140(%a5)
 	pea -148(%a5)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word
 	move.w %d0,%d4
 	clr.l %d3
 	move.b %d2,%d3
@@ -36821,7 +36812,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	cmp.b #1,-424(%a5)
 	jeq .L5552
 	move.l %a4,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds
 	addq.l #4,%sp
 	tst.b %d0
 	jeq .L6003
@@ -36833,7 +36824,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d3,-(%sp)
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3say
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3say
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d5
 	and.b #1,%d5
@@ -36866,7 +36857,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 .L5985:
 	clr.b %d6
 	and.l #65535,%d3
-	lea f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7look_up,%a6
+	lea f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7look_up,%a6
 	move.l #65535,-(%sp)
 	clr.l %d0
 	move.b %d6,%d0
@@ -36985,7 +36976,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l -468(%a5),-(%sp)
 	move.l %d2,-(%sp)
 	move.l -452(%a5),-(%sp)
-	move.l #f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game7answers,%d5
+	move.l #f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game7answers,%d5
 	move.l %d5,%a0
 	jsr (%a0)
 	lea (12,%sp),%sp
@@ -37024,7 +37015,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d3,-(%sp)
 	move.l -448(%a5),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game6hushed
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game6hushed
 	lea (12,%sp),%sp
 	tst.b %d0
 	jeq .L5552
@@ -37055,7 +37046,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	jeq .L6010
 	move.l %d0,-140(%a5)
 	pea -148(%a5)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4word
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4word
 	move.l -140(%a5),%d4
 	move.w -420(%a5),-180(%a5)
 	move.w -416(%a5),-178(%a5)
@@ -37067,7 +37058,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
 	pea -180(%a5)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game6beside
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game6beside
 	move.w -180(%a5),-420(%a5)
 	move.w -178(%a5),-416(%a5)
 	move.b -176(%a5),-417(%a5)
@@ -37104,7 +37095,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	move.l %d4,-(%sp)
 	move.l %a2,-(%sp)
 	lea (-174,%a5),%a0
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game7walk_to
 	move.w -174(%a5),%d0
 	and.w #1,%d0
 	and.l %d0,%d3
@@ -37155,7 +37146,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	or.b %d2,%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell
 	move.b 107(%a4),%d2
 	move.b 2244(%a2),%d5
 	and.b #1,%d5
@@ -37177,7 +37168,7 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 .L6010:
 	move.l %d0,-140(%a5)
 	pea -148(%a5)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules3runNtB2_4Code4dots
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules3runNtB2_4Code4dots
 	bfextu %d0{#0:#16},%d4
 	move.w %d4,-420(%a5)
 	move.w %d0,-416(%a5)
@@ -37188,76 +37179,76 @@ f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run:
 	moveq #1,%d1
 	jra .L5555
 .L5602:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_50
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_50
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5562:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_52
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_52
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L6012:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_54
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_54
 	jsr f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt
 .L5557:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_51
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_51
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5647:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_47
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_47
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5671:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_8
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_8
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5579:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_59
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_59
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5574:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_56
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_56
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5960:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_40
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_40
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5389:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_6
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_6
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5628:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_48
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_48
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5573:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_55
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_55
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5625:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_41
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_41
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5631:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_49
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_49
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5431:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_4
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_4
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5578:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_58
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_58
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L6008:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_53
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_53
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L5577:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_57
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_57
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5435:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_43
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_43
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5986:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_30
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_30
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5560:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L5694:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_7
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_7
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run, .-f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run
-	.section	.text.f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5begin,"ax",@progbits
+	.size	f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3run, .-f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3run
+	.section	.text.f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5begin,"ax",@progbits
 	.align	2
-	.type	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5begin, @function
-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5begin:
+	.type	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5begin, @function
+f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5begin:
 	lea (-28,%sp),%sp
 	movem.l #14398,-(%sp)
 	move.l 64(%sp),%a2
@@ -37271,7 +37262,7 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5begin:
 	move.l 76(%sp),2332(%a2)
 	move.l 80(%sp),2336(%a2)
 	pea 2252.w
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_12
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_12
 	move.l %a2,-(%sp)
 	jsr memcpy
 	clr.w 2340(%a2)
@@ -37311,12 +37302,12 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5begin:
 	pea 255.w
 	clr.l -(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game5spawn
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game5spawn
 	lea (16,%sp),%sp
 	move.l %a2,64(%sp)
 	movem.l (%sp)+,#31772
 	lea (28,%sp),%sp
-	jra f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run
+	jra f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3run
 .L6053:
 	move.b 6(%a5),%d4
 	jeq .L6033
@@ -37325,7 +37316,7 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5begin:
 	lea (608,%a2),%a3
 	clr.l %d3
 	lea (34,%sp),%a6
-	lea f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6object,%a4
+	lea f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6object,%a4
 .L6031:
 	move.l %d3,-(%sp)
 	move.l %d2,-(%sp)
@@ -37404,36 +37395,36 @@ f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5begin:
 	cmp.l %d2,%a0
 	jls .L6027
 .L6028:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_9
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L6052:
 	moveq #63,%d0
 	jra .L6022
 .L6051:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_18_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_18_llvm_10776094822545513896
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L6023:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L6050:
-	pea g_anon_cbafe343e60d9b1601f713e2f09d51ec_2
+	pea g_anon_1b642d10b30f146ce396de6f0dfa267d_2
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L6017:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_5_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_4_llvm_10776094822545513896
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L6048:
-	pea g_anon_cbafe343e60d9b1601f713e2f09d51ec_4
+	pea g_anon_1b642d10b30f146ce396de6f0dfa267d_4
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5begin, .-f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5begin
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5begin,"ax",@progbits
+	.size	f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5begin, .-f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5begin
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5begin,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5begin, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5begin:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5begin, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5begin:
 	move.l %a2,-(%sp)
 	move.l 8(%sp),%a2
 .L6055:
 	move.l 830(%a2),%d0
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%d1
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%d1
 	add.l %d1,%d0
 	move.l %d0,830(%a2)
 	move.b #1,834(%a2)
@@ -37446,7 +37437,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5begin:
 	move.l 562(%a2),-(%sp)
 	move.l 558(%a2),-(%sp)
 	move.l 554(%a2),-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5begin
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5begin
 	clr.b 838(%a2)
 	clr.b 500(%a2)
 	clr.b 502(%a2)
@@ -37460,16 +37451,16 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5begin:
 	lea (28,%sp),%sp
 	move.l (%sp)+,%a2
 	rts
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5begin, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5begin
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5begin, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5begin
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4load,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4load, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4load:
 	link.w %a5,#-52
 	movem.l #8240,-(%sp)
 .L6058:
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4disk
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4disk
 	clr.l -(%sp)
 	move.l 8(%a5),%a2
 	move.l 530(%a2),%a0
@@ -37477,7 +37468,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
 	move.l 534(%a2),%d0
 	addq.l #6,%d0
 	move.l %d0,-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4lookCs92oD5pWR7ag_10amiga_game
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4lookCsiXKLB58cYu7_10amiga_game
 	lea (16,%sp),%sp
 	tst.b %d0
 	jeq .L6110
@@ -37487,13 +37478,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
 	move.l 24(%a0),-(%sp)
 	pea 542(%a2)
 	pea -26(%a5)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4loadCs92oD5pWR7ag_10amiga_game
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4loadCsiXKLB58cYu7_10amiga_game
 	lea (12,%sp),%sp
 	btst #0,-26(%a5)
 	jeq .L6060
 	clr.l %d0
 	move.b -25(%a5),%d0
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_51(%d0.l*8),%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_51(%d0.l*8),%a0
 	move.l (%a0),-50(%a5)
 	move.l 4(%a0),%a2
 	move.l 8(%a5),%a3
@@ -37502,7 +37493,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
 	clr.l 814(%a3)
 	move.w #2,%a1
 	moveq #12,%d1
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_5,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_5,%a0
 	clr.l %d0
 .L6061:
 	tst.l %d1
@@ -37533,7 +37524,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
 	move.l -38(%a5),2332(%a2)
 	move.l -34(%a5),2336(%a2)
 	pea 2252.w
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_12
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_12
 	move.l %a2,-(%sp)
 	jsr memcpy
 	clr.w 2340(%a2)
@@ -37548,7 +37539,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
 	move.l -46(%a5),-(%sp)
 	pea -16(%a5)
 	move.l %a2,-(%sp)
-	jsr (f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State3all.constprop.0)
+	jsr (f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State3all.constprop.0)
 	lea (28,%sp),%sp
 	tst.b %d0
 	jne .L6113
@@ -37558,17 +37549,17 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
 	move.l -38(%a5),2332(%a2)
 	move.l -34(%a5),2336(%a2)
 	pea 2252.w
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_12
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_12
 	move.l %a2,-(%sp)
 	jsr memcpy
 	clr.w 2340(%a2)
 	clr.w 2252(%a2)
 	clr.b 2342(%a2)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5begin
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5begin
 	lea (16,%sp),%sp
 .L6067:
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%d0
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%d0
 	move.l 8(%a5),%a2
 	move.l %d0,822(%a2)
 	movem.l -64(%a5),#3076
@@ -37578,7 +37569,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
 	clr.l -(%sp)
 	pea 2.w
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4wait
 	lea (12,%sp),%sp
 	jra .L6059
 .L6111:
@@ -37603,7 +37594,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
 	move.l %d1,818(%a2)
 	clr.l 814(%a2)
 	moveq #12,%d1
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_5,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_5,%a0
 	move.w #2,%a1
 	clr.l %d0
 	add.l %a0,%d1
@@ -37621,7 +37612,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
 	cmp.l %d1,%a0
 	jne .L6077
 .L6079:
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_6,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_6,%a0
 	moveq #23,%d1
 	moveq #1,%d2
 	cmp.l %a1,%d2
@@ -37657,7 +37648,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
 	or.b %d0,%d1
 	move.l %d1,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell
 	addq.l #8,%sp
 .L6075:
 	cmp.b #-1,-50(%a5)
@@ -37666,7 +37657,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
 	or.b -50(%a5),%d2
 	move.l %d2,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4tell
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4tell
 	addq.l #8,%sp
 .L6076:
 	move.l 8(%a5),%a3
@@ -37682,7 +37673,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
 	moveq #-1,%d0
 	move.l %d0,818(%a3)
 	clr.l 814(%a3)
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_8,%a0
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_8,%a0
 	clr.l %d0
 .L6081:
 	moveq #79,%d1
@@ -37695,25 +37686,25 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load:
 	move.l %d0,814(%a2)
 .L6082:
 	addq.l #1,%a0
-	cmp.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_8+7,%a0
+	cmp.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_8+7,%a0
 	jne .L6081
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%d0
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%d0
 	move.l 8(%a5),%a2
 	move.l %d0,822(%a2)
 	movem.l -64(%a5),#3076
 	unlk %a5
 	rts
 .L6072:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_29
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_29
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L6070:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_6
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_5
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play6do_row,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4load, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4load
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play6do_row,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play6do_row, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play6do_row:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play6do_row, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play6do_row:
 	move.l %a2,-(%sp)
 	move.l 8(%sp),%a2
 .L6115:
@@ -37787,8 +37778,8 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play6do_row:
 	moveq #7,%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%d0
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%d0
 	move.l %d0,822(%a2)
 	addq.l #8,%sp
 .L6117:
@@ -37800,28 +37791,28 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play6do_row:
 	move.l %d0,12(%sp)
 	move.l %a2,8(%sp)
 	move.l (%sp)+,%a2
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
 .L6126:
 	move.l %a2,8(%sp)
 	move.l (%sp)+,%a2
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5begin
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5begin
 .L6124:
 	btst #0,185(%a2)
 	jeq .L6138
 	moveq #7,%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%d0
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%d0
 	move.l %d0,822(%a2)
 	addq.l #8,%sp
 	move.l %a2,8(%sp)
 	move.l (%sp)+,%a2
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4save
 .L6123:
 	move.l %a2,8(%sp)
 	move.l (%sp)+,%a2
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4load
 .L6122:
 	move.b 837(%a2),%d0
 	and.b #1,%d0
@@ -37830,33 +37821,33 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play6do_row:
 	and.l #255,%d0
 	move.l %d0,-(%sp)
 	move.l %d0,-(%sp)
-	jsr f__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine5allow
+	jsr f__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5allow
 	addq.l #8,%sp
 	moveq #2,%d1
 	move.l %d1,12(%sp)
 	move.l %a2,8(%sp)
 	move.l (%sp)+,%a2
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
 .L6121:
 	moveq #3,%d0
 	move.l %d0,12(%sp)
 	move.l %a2,8(%sp)
 	move.l (%sp)+,%a2
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
 .L6120:
 	moveq #4,%d1
 	move.l %d1,12(%sp)
 	move.l %a2,8(%sp)
 	move.l (%sp)+,%a2
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
 .L6137:
 	move.b 834(%a2),%d0
 	eor.b #1,%d0
 	and.l #255,%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%d0
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%d0
 	move.l %d0,822(%a2)
 	addq.l #8,%sp
 	jra .L6114
@@ -37866,18 +37857,18 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play6do_row:
 	and.l #255,%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%d0
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%d0
 	move.l %d0,822(%a2)
 	addq.l #8,%sp
 	move.l %a2,8(%sp)
 	move.l (%sp)+,%a2
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play6do_row, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play6do_row
-	.section	.text.f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass,"ax",@progbits
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4save
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play6do_row, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play6do_row
+	.section	.text.f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pass,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass, @function
-f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass:
+	.type	f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pass, @function
+f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pass:
 	link.w %a5,#-216
 	movem.l #16186,-(%sp)
 	move.l 8(%a5),%a4
@@ -37938,7 +37929,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass:
 	moveq #8,%d0
 	cmp.l -190(%a5),%d0
 	jne .L6144
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_20
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_20
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L6245:
 	move.l -170(%a5),%a0
@@ -37948,7 +37939,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass:
 	move.l %a3,-(%sp)
 	move.l %a2,-(%sp)
 	pea -124(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story5actor
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story5actor
 	move.w -118(%a5),%d0
 	lea (16,%sp),%sp
 	jne .L6247
@@ -37963,7 +37954,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass:
 	move.l %d3,-(%sp)
 	move.l %a3,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game7size_at
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game7size_at
 	lea (16,%sp),%sp
 	moveq #26,%d1
 	cmp.l %d0,%d1
@@ -38004,7 +37995,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass:
 	move.l %a3,-(%sp)
 	move.l %a2,-(%sp)
 	pea -152(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	clr.l %d0
 	move.w -144(%a5),%d0
 	lea (16,%sp),%sp
@@ -38015,12 +38006,12 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass:
 	move.l %d2,-(%sp)
 	pea (%a2,%d0.l)
 	pea -108(%a5)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map3new
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map3new
 	move.w -204(%a5),-158(%a5)
 	pea -108(%a5)
 	pea -74(%a5)
 	pea -158(%a5)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules4walkNtB4_3Way4next
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules4walkNtB4_3Way4next
 	move.w -158(%a5),-204(%a5)
 	lea (24,%sp),%sp
 	move.w -204(%a5),%d2
@@ -38084,7 +38075,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass:
 	move.l %a3,-(%sp)
 	move.l -198(%a5),-(%sp)
 	pea -138(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4room
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4room
 	clr.l %d0
 	move.w -130(%a5),%d0
 	lea (16,%sp),%sp
@@ -38096,12 +38087,12 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass:
 	move.l -198(%a5),%a0
 	pea (%a0,%d0.l)
 	pea -108(%a5)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules4walkNtB5_3Map3new
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules4walkNtB5_3Map3new
 	move.w -204(%a5),-158(%a5)
 	pea -108(%a5)
 	pea -74(%a5)
 	pea -158(%a5)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules4walkNtB4_3Way4next
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules4walkNtB4_3Way4next
 	move.w -158(%a5),-204(%a5)
 	lea (24,%sp),%sp
 	move.w -204(%a5),%d2
@@ -38133,7 +38124,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass:
 	and.l #255,%d5
 	lea (682,%a4),%a2
 	clr.l %d3
-	lea f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game9next_part,%a3
+	lea f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game9next_part,%a3
 	move.w -182(%a5),%d6
 .L6149:
 	move.l %d3,%d4
@@ -38170,7 +38161,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass:
 	jne .L6149
 .L6148:
 	move.l %a4,-(%sp)
-	jsr f__RINvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_
+	jsr f__RINvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_
 	clr.l %d2
 	move.w -182(%a5),%d2
 	lea (900,%a4),%a0
@@ -38206,7 +38197,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass:
 	btst #0,2244(%a4)
 	jeq .L6162
 	move.l %a4,-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pose
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pose
 	addq.l #4,%sp
 	movem.l -256(%a5),#23804
 	unlk %a5
@@ -38244,7 +38235,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass:
 	jra .L6256
 .L6162:
 	move.l %a4,-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3run
 	addq.l #4,%sp
 	movem.l -256(%a5),#23804
 	unlk %a5
@@ -38455,19 +38446,19 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass:
 	lsr.l #1,%d3
 	jra .L6266
 .L6198:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_10
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_10
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L6250:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_19
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_19
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L6141:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_6
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_5
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass, .-f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass
-	.section	.text.f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input,"ax",@progbits
+	.size	f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pass, .-f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pass
+	.section	.text.f__RNvMNtCslauh3eQPaR0_9adv_rules5inputNtB4_4Game5input,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input, @function
-f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
+	.type	f__RNvMNtCslauh3eQPaR0_9adv_rules5inputNtB4_4Game5input, @function
+f__RNvMNtCslauh3eQPaR0_9adv_rules5inputNtB4_4Game5input:
 	link.w %a5,#-68
 	movem.l #15416,-(%sp)
 .L6268:
@@ -38496,7 +38487,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.l 8(%a5),%a3
 	lea (896,%a3),%a3
 	move.w #800,%a2
-	move.l #f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread3cut,%d3
+	move.l #f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread3cut,%d3
 .L6304:
 	move.l %a2,%d2
 	lea (110,%a2),%a2
@@ -38551,7 +38542,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.w -62(%a5),-(%sp)
 	clr.w -(%sp)
 	move.l 8(%a5),-(%sp)
-	lea f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find,%a2
+	lea f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4find,%a2
 	jsr (%a2)
 	addq.l #8,%sp
 	tst.b %d0
@@ -38620,7 +38611,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	jra .L6267
 .L6483:
 	pea -96(%a2)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds
 	addq.l #4,%sp
 	tst.b %d0
 	jeq .L6288
@@ -38646,7 +38637,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.l 8(%a5),%a4
 	lea (896,%a4),%a4
 	move.l %a4,-64(%a5)
-	lea f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds,%a3
+	lea f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds,%a3
 .L6295:
 	move.l 4(%a2),%a1
 	tst.l %a1
@@ -38704,7 +38695,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.b 2(%a4),%d3
 	move.l 8(%a5),-(%sp)
 	pea -8(%a5)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8choosing
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8choosing
 	addq.l #8,%sp
 	btst #0,-7(%a5)
 	jeq .L6270
@@ -38730,7 +38721,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.l %a2,-(%sp)
 	move.l %a3,-(%sp)
 	pea -16(%a5)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story6choice
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story6choice
 	move.b -10(%a5),%d3
 	lea (20,%sp),%sp
 	btst #0,%d3
@@ -38758,7 +38749,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.l %d0,-(%sp)
 	move.l %d4,-(%sp)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4push
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4push
 	lea (12,%sp),%sp
 	btst #1,%d3
 	jne .L6338
@@ -38769,11 +38760,11 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.l %d2,-(%sp)
 	move.l %d4,-(%sp)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3say
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3say
 	lea (16,%sp),%sp
 .L6338:
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3run
 	addq.l #4,%sp
 	moveq #1,%d0
 .L6497:
@@ -38866,19 +38857,19 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.l %d1,-(%sp)
 	move.l 8(%a5),-(%sp)
 	lea (-42,%a5),%a0
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game7walk_to
 	lea (28,%sp),%sp
 	cmp.b #-1,70(%a3)
 	jeq .L6270
 .L6474:
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3run
 	addq.l #4,%sp
 	moveq #1,%d0
 	jra .L6497
 .L6493:
 	pea -96(%a2)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds
 	addq.l #4,%sp
 	tst.b %d0
 	jeq .L6285
@@ -38943,7 +38934,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	lea (672,%a4),%a4
 	move.l %a4,-64(%a5)
 	clr.w %d3
-	lea f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8choosing,%a3
+	lea f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8choosing,%a3
 	move.l 8(%a5),%d2
 	add.l #608,%d2
 	move.w #96,%a2
@@ -39034,7 +39025,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.w %d4,-(%sp)
 	clr.w -(%sp)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pass
 	add.w %d4,%d3
 	addq.l #8,%sp
 	move.l 8(%a5),%a4
@@ -39062,14 +39053,14 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	jne .L6338
 	move.b #1,2342(%a4)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3run
 	addq.l #4,%sp
 	moveq #1,%d0
 	jra .L6497
 .L6494:
 	move.l %d0,-(%sp)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4kill
 	clr.l (%a3)
 	addq.l #8,%sp
 	jra .L6314
@@ -39123,7 +39114,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	cmp.b #1,108(%a0)
 	jeq .L6386
 	move.l %a0,-(%sp)
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread5holds
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread5holds
 	addq.l #4,%sp
 	tst.b %d0
 	jne .L6386
@@ -39136,14 +39127,14 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	cmp.l %a2,%d1
 	jne .L6347
 .L6302:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_28
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_28
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L6485:
 	move.w -66(%a5),%d4
 	and.l #255,%d4
 	move.l %d4,-(%sp)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State5holds
+	jsr f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State5holds
 	addq.l #8,%sp
 	tst.b %d0
 	jeq .L6321
@@ -39151,7 +39142,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.w -62(%a5),-(%sp)
 	clr.w -(%sp)
 	move.l 8(%a5),-(%sp)
-	lea f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find,%a2
+	lea f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4find,%a2
 	jsr (%a2)
 	addq.l #8,%sp
 	tst.b %d0
@@ -39167,14 +39158,14 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	and.l #255,%d4
 	move.l %d4,-(%sp)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_5State5holds
+	jsr f__RNvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB5_5State5holds
 	addq.l #8,%sp
 	tst.b %d0
 	jeq .L6325
 	move.w -66(%a5),-(%sp)
 	clr.w -(%sp)
 	move.l 8(%a5),-(%sp)
-	lea f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find,%a2
+	lea f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4find,%a2
 	jsr (%a2)
 	addq.l #8,%sp
 	tst.b %d0
@@ -39185,14 +39176,14 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	jra .L6323
 .L6489:
 	move.l 8(%a5),-(%sp)
-	jsr f__RINvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_
+	jsr f__RINvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_
 	addq.l #4,%sp
 	clr.b %d0
 	jra .L6267
 .L6486:
 	move.l %d0,-(%sp)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game4kill
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game4kill
 	clr.l (%a2)
 	addq.l #8,%sp
 	jra .L6327
@@ -39251,7 +39242,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.l -68(%a5),-(%sp)
 	move.l %a2,-(%sp)
 	move.l %a3,-(%sp)
-	jsr f__RNvMs0_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Story4talk
+	jsr f__RNvMs0_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Story4talk
 	lea (12,%sp),%sp
 	lsr.l #8,%d0
 	add.b -64(%a5),%d0
@@ -39289,12 +39280,12 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	jra .L6301
 .L6346:
 	move.l 8(%a5),-(%sp)
-	jsr f__RINvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_
+	jsr f__RINvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_
 	addq.l #4,%sp
 	tst.b %d3
 	jeq .L6270
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3run
 	addq.l #4,%sp
 	moveq #1,%d0
 	jra .L6497
@@ -39304,16 +39295,16 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 .L6342:
 	move.l %d0,-(%sp)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game9next_part
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game9next_part
 	moveq #1,%d3
 	addq.l #8,%sp
 	cmp.l -68(%a5),%a2
 	jne .L6301
 	move.l 8(%a5),-(%sp)
-	jsr f__RINvMs1_NtCs6zfc5cxDHcF_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_
+	jsr f__RINvMs1_NtCslauh3eQPaR0_9adv_rules5stateNtB6_5State4hushNCNvMNtB8_4timeNtB8_4Game4passs_0EB8_
 	addq.l #4,%sp
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3run
 	addq.l #4,%sp
 	moveq #1,%d0
 	jra .L6497
@@ -39321,7 +39312,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.w -62(%a5),-(%sp)
 	clr.w -(%sp)
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game4find
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game4find
 	addq.l #8,%sp
 	tst.b %d0
 	jeq .L6270
@@ -39341,7 +39332,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.l %d1,-(%sp)
 	move.l 8(%a5),-(%sp)
 	lea (-42,%a5),%a0
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game7walk_to
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game7walk_to
 	lea (28,%sp),%sp
 	cmp.b #-1,70(%a3)
 	jne .L6474
@@ -39365,7 +39356,7 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	tst.l %d0
 	jeq .L6270
 	move.l 8(%a5),-(%sp)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game3run
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game3run
 	addq.l #4,%sp
 	moveq #1,%d0
 	jra .L6497
@@ -39383,25 +39374,25 @@ f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input:
 	move.w -44(%a5),-66(%a5)
 	jra .L6323
 .L6487:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_13
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_13
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L6491:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_2
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_2
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L6336:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_27
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_27
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L6284:
-	pea g_anon_b85215ae8d6b7898386600af2b578148_20_llvm_7136659927815811059
+	pea g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_20_llvm_10776094822545513896
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L6495:
-	pea g_anon_23ffd2cf366dbc7672441a7688b8502c_24
+	pea g_anon_36683225439e53b7ed2c8edfda26a160_24
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input, .-f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play9next_line,"ax",@progbits
+	.size	f__RNvMNtCslauh3eQPaR0_9adv_rules5inputNtB4_4Game5input, .-f__RNvMNtCslauh3eQPaR0_9adv_rules5inputNtB4_4Game5input
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play9next_line,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play9next_line, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play9next_line:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play9next_line, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play9next_line:
 	link.w %a5,#-16
 .L6506:
 	move.l 8(%a5),%a0
@@ -39423,10 +39414,10 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play9next_line:
 	move.l 554(%a0),-12(%a5)
 	pea -8(%a5)
 	move.l -12(%a5),-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules5inputNtB4_4Game5input
 	move.l 8(%a5),-(%sp)
 	move.l -12(%a5),-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5scene
 	move.l 8(%a5),%a0
 	clr.l 524(%a0)
 	lea (16,%sp),%sp
@@ -39435,13 +39426,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play9next_line:
 	unlk %a5
 	rts
 .L6507:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_9
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play9next_line, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play9next_line
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play3act,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play9next_line, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play9next_line
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play3act,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play3act, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play3act:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play3act, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play3act:
 	link.w %a5,#-96
 	movem.l #15904,-(%sp)
 	move.b 15(%a5),%d5
@@ -39454,8 +39445,8 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play3act:
 	clr.w -(%sp)
 	move.l 8(%a5),-(%sp)
 	pea -84(%a5)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5order
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%d6
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5order
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%d6
 	pea 84.w
 	pea -84(%a5)
 	move.l 8(%a5),%a0
@@ -39483,10 +39474,10 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play3act:
 	move.l 554(%a0),%d2
 	pea -92(%a5)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules5inputNtB4_4Game5input
 	move.l 8(%a5),-(%sp)
 	move.l %d2,-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5scene
 	move.l 8(%a5),%a0
 	clr.l 524(%a0)
 	clr.b 500(%a0)
@@ -39495,11 +39486,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play3act:
 	movem.l -120(%a5),#1148
 	unlk %a5
 	rts
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play3act, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play3act
-	.section	.text.f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press,"ax",@progbits
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play3act, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play3act
+	.section	.text.f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5press,"ax",@progbits
 	.align	2
-	.type	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press, @function
-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
+	.type	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5press, @function
+f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5press:
 	link.w %a5,#-44
 	movem.l #12320,-(%sp)
 	move.l 8(%a5),-42(%a5)
@@ -39509,7 +39500,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.b 838(%a2),%d0
 	cmp.b #8,%d0
 	jeq .L6728
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a1
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a1
 	move.l (%a1),%d1
 	move.l -42(%a5),%a2
 	cmp.l 818(%a2),%d1
@@ -39545,7 +39536,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l -42(%a5),8(%a5)
 	movem.l -56(%a5),#1036
 	unlk %a5
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play6do_row
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play6do_row
 .L6729:
 	tst.b %d0
 	jne .L6528
@@ -39597,7 +39588,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.w -30(%a5),-(%sp)
 	clr.w -(%sp)
 	move.l -42(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5under
 	lea (12,%sp),%sp
 	move.l %d0,-34(%a5)
 	moveq #24,%d1
@@ -39616,7 +39607,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l -42(%a5),%a2
 	move.w 598(%a2),-28(%a5)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play9next_line
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play9next_line
 	addq.l #4,%sp
 	tst.b %d0
 	jne .L6519
@@ -39656,7 +39647,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	and.l #255,%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play3act
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play3act
 	lea (24,%sp),%sp
 .L6752:
 	movem.l -56(%a5),#1036
@@ -39669,7 +39660,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.w 2(%a0),%d0
 	move.l %d0,-(%sp)
 	move.l -42(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5under
 	lea (12,%sp),%sp
 	move.l %d0,%d1
 	and.l #117440512,%d1
@@ -39684,7 +39675,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l %d1,-34(%a5)
 	move.l %a0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3end_llvm_12606109412637247621
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3end_llvm_11170963209481967747
 	addq.l #8,%sp
 	cmp.l -34(%a5),%d0
 	jls .L6644
@@ -39707,7 +39698,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.w 2(%a0),%d0
 	move.l %d0,-(%sp)
 	move.l -42(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5under
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5under
 	lea (12,%sp),%sp
 	move.l -42(%a5),%a2
 	tst.b 838(%a2)
@@ -39732,7 +39723,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	clr.l -(%sp)
 	pea 1.w
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play3act
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play3act
 	lea (24,%sp),%sp
 	movem.l -56(%a5),#1036
 	unlk %a5
@@ -39755,8 +39746,8 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 .L6558:
 	move.l %d0,-(%sp)
 	move.l -42(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 	move.l (%a0),%d0
 	move.l -42(%a5),%a2
 	move.l %d0,822(%a2)
@@ -39802,7 +39793,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l -42(%a5),8(%a5)
 	movem.l -56(%a5),#1036
 	unlk %a5
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play9next_line
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play9next_line
 .L6739:
 	tst.b %d0
 	jne .L6645
@@ -39814,8 +39805,8 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	and.l #255,%d0
 	move.l %d0,-(%sp)
 	move.l -42(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 	move.l (%a0),%d0
 	move.l -42(%a5),%a2
 	move.l %d0,822(%a2)
@@ -39902,7 +39893,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l -42(%a5),8(%a5)
 	movem.l -56(%a5),#1036
 	unlk %a5
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5begin
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5begin
 .L6564:
 	cmp.b #95,%d1
 	jne .L6519
@@ -39925,7 +39916,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l %d0,8(%a5)
 	movem.l -56(%a5),#1036
 	unlk %a5
-	jra f__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine5allow
+	jra f__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5allow
 .L6569:
 	cmp.b #7,%d0
 	jeq .L6519
@@ -40024,24 +40015,24 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l -42(%a5),8(%a5)
 	movem.l -56(%a5),#1036
 	unlk %a5
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play11choose_verb
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play11choose_verb
 .L6571:
 	moveq #4,%d2
 	move.l %d2,12(%a5)
 	move.l -42(%a5),8(%a5)
 	movem.l -56(%a5),#1036
 	unlk %a5
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
 .L6573:
 	move.l -42(%a5),8(%a5)
 	movem.l -56(%a5),#1036
 	unlk %a5
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4load
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4load
 .L6574:
 	move.l -42(%a5),8(%a5)
 	movem.l -56(%a5),#1036
 	unlk %a5
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4save
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4save
 .L6575:
 	move.l -42(%a5),%a2
 	btst #0,184(%a2)
@@ -40067,11 +40058,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l 554(%a2),-38(%a5)
 	pea -24(%a5)
 	move.l -38(%a5),-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules5inputNtB4_4Game5input
 	move.b %d0,-34(%a5)
 	move.l %a2,-(%sp)
 	move.l -38(%a5),-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5scene
 	clr.l 524(%a2)
 	lea (16,%sp),%sp
 	tst.b -34(%a5)
@@ -40082,7 +40073,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 .L6587:
 	pea 2.w
 	move.l -42(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
 	addq.l #8,%sp
 	movem.l -56(%a5),#1036
 	unlk %a5
@@ -40097,11 +40088,11 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	and.l #255,%d0
 	move.l %d0,-(%sp)
 	move.l %d0,-(%sp)
-	jsr f__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine5allow
+	jsr f__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5allow
 	addq.l #8,%sp
 	tst.b %d2
 	jeq .L6646
-	lea g_anon_e847c71b292e5b16c2e889322bdbe9cd_21_llvm_12606109412637247621,%a0
+	lea g_anon_bca8e6422aee9ad1b99020a3defb132c_20_llvm_11170963209481967747,%a0
 	moveq #9,%d0
 	move.l -42(%a5),%a2
 	moveq #-1,%d1
@@ -40138,7 +40129,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l -42(%a5),8(%a5)
 	movem.l -56(%a5),#1036
 	unlk %a5
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
 .L6652:
 	moveq #55,%d0
 	not.b %d0
@@ -40146,7 +40137,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l -42(%a5),8(%a5)
 	movem.l -56(%a5),#1036
 	unlk %a5
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play6do_row
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play6do_row
 .L6738:
 	move.l -42(%a5),%a2
 	btst #0,184(%a2)
@@ -40168,7 +40159,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l -42(%a5),8(%a5)
 	movem.l -56(%a5),#1036
 	unlk %a5
-	jra f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play11choose_verb
+	jra f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play11choose_verb
 .L6553:
 	move.l -42(%a5),%a2
 	move.l 574(%a2),-34(%a5)
@@ -40179,7 +40170,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l %d1,-28(%a5)
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3end_llvm_12606109412637247621
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3end_llvm_11170963209481967747
 	addq.l #8,%sp
 	cmp.l -28(%a5),%d0
 	jls .L6649
@@ -40201,7 +40192,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.w 638(%a2),%a1
 	move.w 640(%a2),-34(%a5)
 	move.l 634(%a2),%a0
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a2
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a2
 	move.l (%a2),%d1
 	lea (75,%a0),%a0
 	cmp.l %d1,%a0
@@ -40218,7 +40209,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 .L6610:
 	cmp.w #3,%d1
 	jgt .L6602
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 	move.l (%a0),%d0
 	move.l -42(%a5),%a2
 	move.l %d0,634(%a2)
@@ -40272,7 +40263,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l %d0,-28(%a5)
 	move.l %d0,-(%sp)
 	move.l -38(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3end_llvm_12606109412637247621
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3end_llvm_11170963209481967747
 	addq.l #8,%sp
 	cmp.l -34(%a5),%d0
 	jcs .L6614
@@ -40289,7 +40280,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l -38(%a5),%a2
 	move.l 2248(%a2),-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3end_llvm_12606109412637247621
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3end_llvm_11170963209481967747
 	addq.l #8,%sp
 	move.l %d0,-28(%a5)
 	cmp.l 2244(%a2),%d0
@@ -40329,10 +40320,10 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l 554(%a2),-38(%a5)
 	pea -16(%a5)
 	move.l -38(%a5),-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules5inputNtB4_4Game5input
 	move.l %a2,-(%sp)
 	move.l -38(%a5),-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5scene
 	clr.l 524(%a2)
 	lea (16,%sp),%sp
 .L6753:
@@ -40343,9 +40334,9 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	st %d0
 	jra .L6591
 .L6624:
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1X_0,%a1
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1X_0,%a1
 	move.l (%a1),-38(%a5)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1Y_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1Y_0,%a0
 	move.l (%a0),%d1
 	move.l -42(%a5),%a2
 	tst.b 838(%a2)
@@ -40353,7 +40344,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.w 638(%a2),-34(%a5)
 	move.w 640(%a2),-30(%a5)
 	move.l 634(%a2),%d0
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a2
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a2
 	move.l (%a2),-28(%a5)
 	moveq #75,%d2
 	add.l %d2,%d0
@@ -40371,7 +40362,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 .L6628:
 	cmp.w #3,%d0
 	jgt .L6519
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a2
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a2
 	move.l (%a2),-38(%a5)
 	move.l (%a1),%d1
 	move.l (%a0),%d0
@@ -40394,7 +40385,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	and.l #255,%d0
 	move.l %d0,-(%sp)
 	move.l -42(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play6do_row
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play6do_row
 	addq.l #8,%sp
 	movem.l -56(%a5),#1036
 	unlk %a5
@@ -40421,7 +40412,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.b 501(%a2),-38(%a5)
 	move.l %a2,-(%sp)
 	lea (-16,%a5),%a0
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7joining
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7joining
 	addq.l #4,%sp
 	tst.b -16(%a5)
 	jeq .L6619
@@ -40438,13 +40429,13 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l %d0,-(%sp)
 	pea 1.w
 	move.l -42(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play3act
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play3act
 	lea (24,%sp),%sp
 	movem.l -56(%a5),#1036
 	unlk %a5
 	rts
 .L6646:
-	lea g_anon_e847c71b292e5b16c2e889322bdbe9cd_22_llvm_12606109412637247621,%a0
+	lea g_anon_bca8e6422aee9ad1b99020a3defb132c_21_llvm_11170963209481967747,%a0
 	moveq #8,%d0
 	move.l -42(%a5),%a2
 	moveq #-1,%d1
@@ -40459,7 +40450,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l 554(%a2),-34(%a5)
 	move.l -34(%a5),-(%sp)
 	pea -16(%a5)
-	jsr f__RNvMs_NtCs6zfc5cxDHcF_9adv_rules3runNtB6_4Game8choosing
+	jsr f__RNvMs_NtCslauh3eQPaR0_9adv_rules3runNtB6_4Game8choosing
 	addq.l #8,%sp
 	tst.w -16(%a5)
 	jne .L6519
@@ -40486,7 +40477,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l -38(%a5),%a2
 	pea -96(%a2)
 	lea (-24,%a5),%a0
-	jsr f__RNvMs0_NtCs6zfc5cxDHcF_9adv_rules5stateNtB5_6Thread3cut
+	jsr f__RNvMs0_NtCslauh3eQPaR0_9adv_rules5stateNtB5_6Thread3cut
 	addq.l #4,%sp
 	tst.b -24(%a5)
 	jeq .L6634
@@ -40494,8 +40485,8 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	moveq #-1,%d0
 	move.l %d0,818(%a2)
 	clr.l 814(%a2)
-	lea g_anon_b68489f1eb82053639a5d33a549a0c8c_22,%a0
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_22+19,%d1
+	lea g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_22,%a0
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_22+19,%d1
 	clr.l %d0
 .L6638:
 	moveq #79,%d2
@@ -40516,7 +40507,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 .L6737:
 	move.l %a2,-(%sp)
 	lea (-16,%a5),%a0
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7joining
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7joining
 	move.b -16(%a5),%d0
 	move.b -15(%a5),%d1
 	addq.l #4,%sp
@@ -40534,7 +40525,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	and.l #255,%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play3act
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play3act
 	lea (24,%sp),%sp
 	jra .L6752
 .L6588:
@@ -40553,10 +40544,10 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.l 554(%a2),-38(%a5)
 	pea -16(%a5)
 	move.l -38(%a5),-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules5inputNtB4_4Game5input
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules5inputNtB4_4Game5input
 	move.l %a2,-(%sp)
 	move.l -38(%a5),-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5scene
 	clr.l 524(%a2)
 	lea (16,%sp),%sp
 	jra .L6753
@@ -40564,7 +40555,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.b 503(%a2),-38(%a5)
 	move.l %a2,-(%sp)
 	lea (-16,%a5),%a0
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play7joining
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play7joining
 	clr.l %d0
 	move.b -38(%a5),%d0
 	move.l %d0,-(%sp)
@@ -40582,21 +40573,21 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	move.b -16(%a5),%d0
 	move.l %d0,-(%sp)
 	move.l %a2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play3act
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play3act
 	lea (28,%sp),%sp
 	movem.l -56(%a5),#1036
 	unlk %a5
 	rts
 .L6537:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_9
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_9
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 .L6535:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_14
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_14
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
 .L6533:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-	.size	f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press, .-f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press
+	.size	f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5press, .-f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5press
 	.section	.rodata
 .LC0:
 	.zero	8
@@ -40607,7 +40598,7 @@ f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press:
 	.globl	amiga_main
 	.type	amiga_main, @function
 amiga_main:
-	link.w %a5,#-3712
+	link.w %a5,#-3548
 	movem.l #16186,-(%sp)
 	move.l 8(%a5),%d2
 .L6755:
@@ -40618,11 +40609,11 @@ amiga_main:
 	addq.l #4,%a0
 	cmp.l %d0,%a0
 	jne .L6756
-	lea g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621,%a0
+	lea g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618,%a0
 	clr.l %d1
 .L6757:
-	move.w %d1,-3674(%a5)
-	move.w -3674(%a5),%d0
+	move.w %d1,-3472(%a5)
+	move.w -3472(%a5),%d0
 	muls.w #6965,%d0
 	eor.w #19069,%d0
 	move.w %d0,(%a0)
@@ -40632,39 +40623,39 @@ amiga_main:
 	cmp.l %d1,%d0
 	jne .L6757
 	moveq #4,%d5
-	move.l %d5,-3628(%a5)
+	move.l %d5,-3426(%a5)
 	move.l %a5,%d0
-	add.l #-3628,%d0
-	lea g_anon_cbafe343e60d9b1601f713e2f09d51ec_5,%a1
+	add.l #-3426,%d0
+	lea g_anon_1b642d10b30f146ce396de6f0dfa267d_5,%a1
 	clr.l %d0
-	move.l -3628(%a5),%a0
+	move.l -3426(%a5),%a0
 	move.l (%a0),%a6
 	jsr -552(%a6)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a0
 	move.l %d0,(%a0)
 	moveq #4,%d6
-	move.l %d6,-3632(%a5)
+	move.l %d6,-3430(%a5)
 	move.l %a5,%d0
-	add.l #-3632,%d0
+	add.l #-3430,%d0
 	move.l #131074,%d1
-	move.l -3632(%a5),%a0
+	move.l -3430(%a5),%a0
 	move.l (%a0),%a6
 	jsr -216(%a6)
 	move.l %d0,%d3
 	moveq #4,%d7
-	move.l %d7,-3636(%a5)
+	move.l %d7,-3434(%a5)
 	move.l %a5,%d0
-	add.l #-3636,%d0
-	move.l -3636(%a5),%a0
+	add.l #-3434,%d0
+	move.l -3434(%a5),%a0
 	move.l (%a0),%a0
 	move.l 322(%a0),%a1
 	move.l (%a1),%a0
 	tst.l %a0
 	jeq .L6758
 .L6759:
-	cmp.l #g__RNvNtCsa0g1SMA6vM1_10amiga_bare6memory4HERE,20(%a1)
+	cmp.l #g__RNvNtCsiFtEXcKcduk_10amiga_bare6memory4HERE,20(%a1)
 	jhi .L6760
-	cmp.l #g__RNvNtCsa0g1SMA6vM1_10amiga_bare6memory4HERE,24(%a1)
+	cmp.l #g__RNvNtCsiFtEXcKcduk_10amiga_bare6memory4HERE,24(%a1)
 	jhi .L6758
 .L6760:
 	move.l (%a0),%d0
@@ -40676,7 +40667,7 @@ amiga_main:
 	move.l %d3,%d0
 	lsr.l #1,%d0
 	and.l #2147483640,%d0
-	move.l %d0,-3694(%a5)
+	move.l %d0,-3494(%a5)
 	btst #1,15(%a1)
 	jne .L6761
 	move.l 16(%a1),%a1
@@ -40701,215 +40692,226 @@ amiga_main:
 .L6762:
 	move.l 4(%a1),%d0
 	cmp.l #4096,%d0
-	jcs .L7042
+	jcs .L7041
 	add.l #-4096,%d0
 	moveq #-8,%d5
 	and.l %d0,%d5
-	move.l %d5,-3698(%a5)
+	move.l %d5,-3498(%a5)
 	moveq #4,%d4
-	move.l %d4,-3640(%a5)
+	move.l %d4,-3438(%a5)
 	move.l %a5,%d0
-	add.l #-3640,%d0
+	add.l #-3438,%d0
 	move.l %d5,%d0
-	move.l -3640(%a5),%a0
+	move.l -3438(%a5),%a0
 	move.l (%a0),%a6
 	jsr -204(%a6)
-	move.l %d0,-3706(%a5)
+	move.l %d0,%a4
+	tst.l %d0
 	jeq .L6761
 .L6768:
 	and.w #65528,%d3
-	tst.l -3698(%a5)
+	tst.l -3498(%a5)
 	jeq .L6769
 	add.l #-12288,%d3
-	move.l %d3,-3694(%a5)
+	move.l %d3,-3494(%a5)
 .L6769:
 	moveq #4,%d3
-	move.l %d3,-3644(%a5)
+	move.l %d3,-3442(%a5)
 	move.l %a5,%d0
-	add.l #-3644,%d0
-	move.l -3694(%a5),%d0
+	add.l #-3442,%d0
+	move.l -3494(%a5),%d0
 	moveq #2,%d1
-	move.l -3644(%a5),%a0
+	move.l -3442(%a5),%a0
 	move.l (%a0),%a6
 	jsr -198(%a6)
-	move.l %d0,-3702(%a5)
-	tst.l -3698(%a5)
+	move.l %d0,-3502(%a5)
+	tst.l -3498(%a5)
 	jne .L6770
 	moveq #4,%d1
-	move.l %d1,-3648(%a5)
+	move.l %d1,-3446(%a5)
 	move.l %a5,%d0
-	add.l #-3648,%d0
+	add.l #-3446,%d0
 	moveq #2,%d1
 	swap %d1
-	move.l -3648(%a5),%a0
+	move.l -3446(%a5),%a0
 	move.l (%a0),%a6
 	jsr -216(%a6)
 	and.w #65528,%d0
 	cmp.l #12288,%d0
-	jcs .L7043
+	jcs .L7042
 	add.l #-12288,%d0
-	move.l %d0,-3698(%a5)
+	move.l %d0,-3498(%a5)
 	moveq #4,%d0
-	move.l %d0,-3652(%a5)
+	move.l %d0,-3450(%a5)
 	move.l %a5,%d0
-	add.l #-3652,%d0
-	move.l -3698(%a5),%d0
+	add.l #-3450,%d0
+	move.l -3498(%a5),%d0
 	clr.l %d1
-	move.l -3652(%a5),%a0
+	move.l -3450(%a5),%a0
 	move.l (%a0),%a6
 	jsr -198(%a6)
-	move.l %d0,-3706(%a5)
+	move.l %d0,%a4
 .L6770:
 	moveq #4,%d4
-	move.l %d4,-3656(%a5)
+	move.l %d4,-3454(%a5)
 	move.l %a5,%d0
-	add.l #-3656,%d0
+	add.l #-3454,%d0
 	moveq #5,%d0
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time6SERVER,%a1
-	move.l -3656(%a5),%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time6SERVER,%a1
+	move.l -3454(%a5),%a0
 	move.l (%a0),%a6
 	jsr -168(%a6)
 	move.w 14675978,%d0
-	move.w %d0,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input8COUNTERS_0
+	move.w %d0,g__RNvNtCsiFtEXcKcduk_10amiga_bare5input8COUNTERS_0
 	moveq #4,%d5
-	move.l %d5,-3664(%a5)
+	move.l %d5,-3462(%a5)
 	move.l %a5,%d0
-	add.l #-3664,%d0
+	add.l #-3462,%d0
 	moveq #-1,%d0
-	move.l -3664(%a5),%a0
+	move.l -3462(%a5),%a0
 	move.l (%a0),%a6
 	jsr -330(%a6)
-	move.b %d0,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4PORT+15
+	move.b %d0,g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4PORT+15
 	moveq #4,%d6
-	move.l %d6,-3668(%a5)
+	move.l %d6,-3466(%a5)
 	move.l %a5,%d0
-	add.l #-3668,%d0
+	add.l #-3466,%d0
 	sub.l %a1,%a1
-	move.l -3668(%a5),%a0
+	move.l -3466(%a5),%a0
 	move.l (%a0),%a6
 	jsr -294(%a6)
-	move.l %d0,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4PORT+16
-	move.l #g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4PORT+24,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4PORT+20
-	move.l #g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4PORT+20,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4PORT+28
-	move.l #g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4PORT,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7REQUEST+14
+	move.l %d0,g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4PORT+16
+	move.l #g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4PORT+24,g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4PORT+20
+	move.l #g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4PORT+20,g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4PORT+28
+	move.l #g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4PORT,g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7REQUEST+14
 	moveq #4,%d7
-	move.l %d7,-3672(%a5)
+	move.l %d7,-3470(%a5)
 	move.l %a5,%d0
-	add.l #-3672,%d0
-	lea g_anon_cbafe343e60d9b1601f713e2f09d51ec_8,%a0
+	add.l #-3470,%d0
+	lea g_anon_1b642d10b30f146ce396de6f0dfa267d_8,%a0
 	clr.l %d0
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7REQUEST,%a1
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7REQUEST,%a1
 	clr.l %d1
-	move.l -3672(%a5),%a2
+	move.l -3470(%a5),%a2
 	move.l (%a2),%a6
 	jsr -444(%a6)
 	tst.l %d0
 	jne .L6772
-	move.w #9,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7REQUEST+28
-	move.l #g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7HANDLER,g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7REQUEST+40
+	move.w #9,g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7REQUEST+28
+	move.l #g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7HANDLER,g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7REQUEST+40
 	moveq #4,%d3
-	move.l %d3,-3660(%a5)
+	move.l %d3,-3458(%a5)
 	move.l %a5,%d0
-	add.l #-3660,%d0
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7REQUEST,%a1
-	move.l -3660(%a5),%a0
+	add.l #-3458,%d0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7REQUEST,%a1
+	move.l -3458(%a5),%a0
 	move.l (%a0),%a6
 	jsr -456(%a6)
 .L6772:
-	tst.l -3702(%a5)
-	jeq .L6909
-	move.l -3702(%a5),-3410(%a5)
-	move.l -3694(%a5),-3406(%a5)
-	move.l -3706(%a5),-3398(%a5)
-	move.l -3698(%a5),-3394(%a5)
-	move.l %d2,-3386(%a5)
-	cmp.l #12287,-3694(%a5)
-	jls .L6909
-	move.l -3702(%a5),%d5
+	tst.l -3502(%a5)
+	jeq .L6911
+	move.l -3502(%a5),-3310(%a5)
+	move.l -3494(%a5),-3306(%a5)
+	move.l %a4,-3298(%a5)
+	move.l -3498(%a5),-3294(%a5)
+	move.l %d2,-3286(%a5)
+	cmp.l #12287,-3494(%a5)
+	jls .L6911
+	move.l -3502(%a5),%d5
 	add.l #6144,%d5
-	move.l %d5,-3686(%a5)
-	move.l #12288,-3402(%a5)
+	move.l %d5,-3484(%a5)
+	move.l #12288,-3302(%a5)
 	pea 2.w
-	move.l -3702(%a5),-(%sp)
+	move.l -3502(%a5),-(%sp)
 	pea 4.w
 	move.l %d2,-(%sp)
-	jsr f__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well
+	jsr f__RNvNtCsiFtEXcKcduk_10amiga_bare5parts9read_well
 	lea (16,%sp),%sp
 	cmp.b #-1,%d0
-	jne .L6909
-	cmp.l #1023,-3698(%a5)
-	jls .L6909
-	move.l #1024,-3390(%a5)
-	tst.l -3706(%a5)
-	jeq .L6909
+	jne .L6911
+	cmp.l #1023,-3498(%a5)
+	jls .L6911
+	move.l #1024,-3290(%a5)
+	tst.l %a4
+	jeq .L6911
 	pea 1024.w
-	move.l -3702(%a5),-(%sp)
-	move.l -3706(%a5),-(%sp)
+	move.l -3502(%a5),-(%sp)
+	move.l %a4,-(%sp)
 	jsr memcpy
-	move.l -3706(%a5),%a0
 	clr.l %d0
-	move.b (%a0),%d0
+	move.b (%a4),%d0
 	moveq #24,%d1
 	lsl.l %d1,%d0
 	clr.l %d1
-	move.b 1(%a0),%d1
+	move.b 1(%a4),%d1
 	swap %d1
 	clr.w %d1
 	or.l %d0,%d1
 	clr.l %d0
-	move.b 2(%a0),%d0
+	move.b 2(%a4),%d0
 	lsl.l #8,%d0
 	or.l %d1,%d0
-	or.b 3(%a0),%d0
+	or.b 3(%a4),%d0
 	lea (12,%sp),%sp
 	cmp.l #1195462228,%d0
-	jne .L6909
+	jne .L6911
 	clr.l %d0
-	move.b 4(%a0),%d0
+	move.b 4(%a4),%d0
 	lsl.l #8,%d0
-	or.b 5(%a0),%d0
+	or.b 5(%a4),%d0
 	cmp.w #3,%d0
-	jne .L6909
-	cmp.b #63,9(%a0)
-	jhi .L6909
-	move.b 7(%a0),-3690(%a5)
+	jne .L6911
+	cmp.b #63,9(%a4)
+	jhi .L6911
+	move.b 7(%a4),-3489(%a5)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk7changes
-	move.l %d0,-3682(%a5)
-	lea (-3147,%a5),%a3
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk7changes
+	move.l %d0,-3480(%a5)
+	lea (-840,%a5),%a0
+	move.l %a0,-3506(%a5)
+	move.l %a0,-3530(%a5)
+	lea (63,%a0),%a1
+	move.l %a1,-3510(%a5)
 	addq.l #4,%sp
-	sub.l %a6,%a6
-	lea f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part,%a2
-	lea (-3512,%a5),%a4
-	move.l %a5,%d7
-	add.l #-3528,%d7
+	clr.l -3542(%a5)
+	clr.l -3538(%a5)
+	move.l #-3220,%d2
+	add.l %a5,%d2
+	move.l %d2,-3534(%a5)
 .L6774:
-	move.l -3706(%a5),%a0
-	clr.l %d3
-	move.b 9(%a0),%d3
-	cmp.l %d3,%a6
+	move.l -3538(%a5),%d3
+	clr.l %d4
+	move.b 9(%a4),%d4
+	cmp.l %d4,%d3
 	jcc .L6775
-	move.l %a6,%d3
+	move.l %d3,%d4
 .L6775:
-	tst.l %d3
-	jne .L7044
-	move.l %a6,%d2
+	tst.l %d4
+	jne .L7043
 .L6778:
-	move.b %d2,(%a3)
-	addq.l #1,%a3
-	addq.l #1,%a6
-	moveq #63,%d0
-	cmp.l %a6,%d0
+	move.l -3530(%a5),%a0
+	move.b %d3,(%a0)
+	addq.l #1,-3530(%a5)
+	clr.l %d0
+	moveq #1,%d1
+	add.l %d1,-3538(%a5)
+	move.l -3542(%a5),%d2
+	addx.l %d0,%d2
+	move.l %d2,-3542(%a5)
+	move.l -3510(%a5),%a0
+	cmp.l -3530(%a5),%a0
 	jne .L6774
+.L7045:
 	move.w #2,-1810(%a5)
+	clr.b -1807(%a5)
 	move.b #1,-1738(%a5)
-	move.b -3690(%a5),-1737(%a5)
-	move.l -3682(%a5),-1736(%a5)
-	move.l -3706(%a5),-1732(%a5)
+	move.b -3489(%a5),-1737(%a5)
+	move.l -3480(%a5),-1736(%a5)
+	move.l %a4,-1732(%a5)
 	move.l #1024,-1728(%a5)
-	move.l -3702(%a5),-1724(%a5)
-	move.l -3686(%a5),-1720(%a5)
-	move.b -3690(%a5),-1716(%a5)
+	move.l -3502(%a5),-1724(%a5)
+	move.l -3484(%a5),-1720(%a5)
+	move.b -3489(%a5),-1716(%a5)
 	pea 252.w
 	clr.l -(%sp)
 	pea -1712(%a5)
@@ -40919,7 +40921,7 @@ amiga_main:
 	pea -1455(%a5)
 	jsr memset
 	pea 63.w
-	pea -3147(%a5)
+	move.l -3506(%a5),-(%sp)
 	pea -1392(%a5)
 	jsr memcpy
 	clr.w -1816(%a5)
@@ -40930,288 +40932,581 @@ amiga_main:
 	clr.l (%sp)
 	clr.l -(%sp)
 	pea 3.w
-	move.l %a5,%d4
-	add.l #-3410,%d4
-	move.l %d4,-(%sp)
+	move.l %a5,%d5
+	add.l #-3310,%d5
+	move.l %d5,-(%sp)
 	pea -1816(%a5)
-	pea -3578(%a5)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need
-	move.l -3578(%a5),%d6
+	pea -3376(%a5)
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4need,%a4
+	jsr (%a4)
+	move.l -3376(%a5),%d2
 	lea (24,%sp),%sp
-	jeq .L6909
-	move.l -3574(%a5),-3702(%a5)
+	jeq .L6911
+	move.l -3372(%a5),%d7
 	clr.l -(%sp)
 	clr.l -(%sp)
 	pea 4.w
-	move.l %d4,-(%sp)
+	move.l %d5,-(%sp)
 	pea -1816(%a5)
-	pea -3586(%a5)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need
-	move.l -3586(%a5),%a2
+	pea -3384(%a5)
+	jsr (%a4)
+	move.l -3384(%a5),%a2
 	lea (24,%sp),%sp
 	tst.l %a2
-	jeq .L6909
-	move.l -3582(%a5),%d7
-	move.l -3406(%a5),%d5
-	move.l -3402(%a5),%d2
-	move.l %d5,%d0
-	sub.l %d2,%d0
+	jeq .L6911
+	move.l -3306(%a5),%d4
+	move.l -3302(%a5),%d3
+	move.l %d4,%d0
+	sub.l %d3,%d0
 	cmp.l #14399,%d0
-	jls .L6909
-	move.l -3410(%a5),%a3
-	move.l %d2,%d0
+	jhi .L7044
+.L6773:
+.L6910:
+.L6911:
+	jsr f__RNvNvNtCsjCkq0JRU0h2_4core6result13unwrap_failed19unwrap_failed_inner
+.L6761:
+	clr.l -3498(%a5)
+	sub.l %a4,%a4
+	jra .L6769
+.L7043:
+	clr.l %d6
+	clr.l %d7
+	clr.l %d2
+	lea (-2300,%a5),%a0
+	move.l %a0,-3518(%a5)
+	lea f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part,%a3
+	lea (-2566,%a5),%a1
+	move.l %a1,-3522(%a5)
+	lea (-3096,%a5),%a0
+	move.l %a0,-3526(%a5)
+	lea (-3164,%a5),%a2
+	move.l %d4,-3514(%a5)
+.L6777:
+	move.l %d2,-(%sp)
+	pea 1024.w
+	move.l %a4,-(%sp)
+	move.l -3518(%a5),-(%sp)
+	jsr (%a3)
+	move.b -2287(%a5),%d0
+	move.w %d0,%a6
+	move.l %d2,-(%sp)
+	pea 1024.w
+	move.l %a4,-(%sp)
+	move.l -3522(%a5),-(%sp)
+	jsr (%a3)
+	move.w -2558(%a5),%d5
+	lea (28,%sp),%sp
+	move.l %d3,(%sp)
+	pea 1024.w
+	move.l %a4,-(%sp)
+	pea -2832(%a5)
+	jsr (%a3)
+	move.b -2819(%a5),%d4
+	move.l %d3,-(%sp)
+	pea 1024.w
+	move.l %a4,-(%sp)
+	move.l -3526(%a5),-(%sp)
+	jsr (%a3)
+	lea (32,%sp),%sp
+	cmp.w -3088(%a5),%d5
+	jne .L6931
+	move.w %a6,%d1
+	cmp.b %d1,%d4
+	jeq .L6917
+.L6931:
+	addq.l #1,%d2
+	move.l %d6,%d5
+	or.l -3542(%a5),%d5
+	move.l %d5,-3228(%a5)
+	move.l %d7,%d0
+	or.l -3538(%a5),%d0
+	move.l %d0,-3224(%a5)
+	lea (-3228,%a5),%a0
+	move.l %a0,-3546(%a5)
+	lea (-1328,%a5),%a6
+.L6780:
+	addq.l #4,-3546(%a5)
+	move.l -3546(%a5),%a1
+	move.l -4(%a1),-(%sp)
+	pea 1024.w
+	move.l %a4,-(%sp)
+	move.l %a2,-(%sp)
+	jsr (%a3)
+	move.l (%a2),(%a6)
+	move.l 4(%a2),4(%a6)
+	move.l 8(%a2),8(%a6)
+	move.l 12(%a2),12(%a6)
+	lea (-1312,%a5),%a6
+	lea (16,%sp),%sp
+	move.l -3546(%a5),%a1
+	cmp.l -3534(%a5),%a1
+	jne .L6780
+	moveq #1,%d0
+	add.l #0,%d7
+	addx.l %d0,%d6
+	cmp.l -3514(%a5),%d2
+	jne .L6777
+	move.l -3530(%a5),%a0
+	move.b %d3,(%a0)
+	addq.l #1,-3530(%a5)
+	clr.l %d0
+	moveq #1,%d1
+	add.l %d1,-3538(%a5)
+	move.l -3542(%a5),%d2
+	addx.l %d0,%d2
+	move.l %d2,-3542(%a5)
+	move.l -3510(%a5),%a0
+	cmp.l -3530(%a5),%a0
+	jne .L6774
+	jra .L7045
+.L6917:
+	move.l %d2,%d3
+	move.l -3530(%a5),%a0
+	move.b %d3,(%a0)
+	addq.l #1,-3530(%a5)
+	clr.l %d0
+	moveq #1,%d1
+	add.l %d1,-3538(%a5)
+	move.l -3542(%a5),%d2
+	addx.l %d0,%d2
+	move.l %d2,-3542(%a5)
+	move.l -3510(%a5),%a0
+	cmp.l -3530(%a5),%a0
+	jne .L6774
+	jra .L7045
+.L7044:
+	move.l -3310(%a5),%d6
+	jeq .L6911
+	move.l -3380(%a5),%a6
+	move.l %d3,%d0
 	add.l #14400,%d0
-	tst.l %a3
-	jeq .L6909
-	lea (%a3,%d2.l),%a0
-	move.l %a0,-3690(%a5)
-	move.l %a0,-3430(%a5)
-	move.l #320,-3426(%a5)
+	move.l %d6,%d1
+	add.l %d3,%d1
+	move.l %d1,-3542(%a5)
+	move.l %d1,-3164(%a5)
+	move.l #320,-3160(%a5)
 	moveq #72,%d1
-	move.l %d1,-3422(%a5)
-	moveq #5,%d3
-	move.l %d3,-3418(%a5)
+	move.l %d1,-3156(%a5)
+	moveq #5,%d1
+	move.l %d1,-3152(%a5)
 	moveq #40,%d1
-	move.l %d1,-3414(%a5)
-	move.l %d5,%d1
+	move.l %d1,-3148(%a5)
+	move.l %d4,%d1
 	sub.l %d0,%d1
 	cmp.l #583,%d1
-	jls .L6909
-	lea (%a3,%d0.l),%a6
-	move.l %d2,%d3
-	add.l #14984,%d3
+	jls .L6911
+	add.l %d6,%d0
+	move.l %d0,-3534(%a5)
+	move.l %d3,%a3
+	lea (14984,%a3),%a3
 	pea 584.w
 	clr.l -(%sp)
-	move.l %a6,-(%sp)
+	move.l %d0,-(%sp)
 	jsr memset
 	lea (12,%sp),%sp
-	cmp.l #199,%d7
-	jls .L7045
-	sub.l %d3,%d5
+	cmp.w #199,%a6
+	jls .L7046
+	sub.l %a3,%d4
 	moveq #79,%d0
-	cmp.l %d5,%d0
-	jcc .L6909
-	lea (132,%a2),%a4
-	add.l #15064,%d2
-	move.l %d2,-3402(%a5)
-	add.l %d3,%a3
+	cmp.l %d4,%d0
+	jcc .L6911
+	add.l #15064,%d3
+	move.l %d3,-3302(%a5)
+	add.l %d6,%a3
 	pea 80.w
 	clr.l -(%sp)
 	move.l %a3,-(%sp)
 	jsr memset
-	lea g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer6SPRITE_0,%a0
+	lea g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer6SPRITE_0,%a0
 	move.l %a3,(%a0)
 	move.b 132(%a2),%d0
-	move.b %d0,g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_0
+	move.b %d0,g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_0
 	move.b 133(%a2),%d0
-	move.b %d0,g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_1
+	move.b %d0,g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_1
 	move.l (%a0),%a0
-	addq.l #4,%a0
-	move.l %a2,%d2
-	add.l #196,%d2
-	lea (12,%sp),%sp
-.L6781:
-	move.l %a4,%a1
-	addq.l #4,%a4
-	clr.w %d1
-	move.b (%a4),%d1
-	lsl.w #8,%d1
-	clr.w %d0
-	move.b 1(%a4),%d0
-	or.w %d0,%d1
+	clr.l %d1
+	move.b 136(%a2),%d1
+	lsl.l #8,%d1
+	or.b 137(%a2),%d1
 	clr.l %d0
-	move.b 6(%a1),%d0
+	move.b 138(%a2),%d0
 	lsl.l #8,%d0
-	or.b 7(%a1),%d0
-	move.w %d1,(%a0)
-	lea (2,%a0),%a1
+	or.b 139(%a2),%d0
+	lea (4,%a0),%a1
+	move.w %d1,(%a1)
+	lea (6,%a0),%a1
 	move.w %d0,(%a1)
-	addq.l #4,%a0
-	cmp.l %a4,%d2
-	jne .L6781
+	clr.l %d1
+	move.b 140(%a2),%d1
+	lsl.l #8,%d1
+	or.b 141(%a2),%d1
+	clr.l %d0
+	move.b 142(%a2),%d0
+	lsl.l #8,%d0
+	or.b 143(%a2),%d0
+	lea (8,%a0),%a1
+	move.w %d1,(%a1)
+	lea (10,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 144(%a2),%d1
+	lsl.l #8,%d1
+	or.b 145(%a2),%d1
+	clr.l %d0
+	move.b 146(%a2),%d0
+	lsl.l #8,%d0
+	or.b 147(%a2),%d0
+	lea (12,%a0),%a1
+	move.w %d1,(%a1)
+	lea (14,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 148(%a2),%d1
+	lsl.l #8,%d1
+	or.b 149(%a2),%d1
+	clr.l %d0
+	move.b 150(%a2),%d0
+	lsl.l #8,%d0
+	or.b 151(%a2),%d0
+	lea (16,%a0),%a1
+	move.w %d1,(%a1)
+	lea (18,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 152(%a2),%d1
+	lsl.l #8,%d1
+	or.b 153(%a2),%d1
+	clr.l %d0
+	move.b 154(%a2),%d0
+	lsl.l #8,%d0
+	or.b 155(%a2),%d0
+	lea (20,%a0),%a1
+	move.w %d1,(%a1)
+	lea (22,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 156(%a2),%d1
+	lsl.l #8,%d1
+	or.b 157(%a2),%d1
+	clr.l %d0
+	move.b 158(%a2),%d0
+	lsl.l #8,%d0
+	or.b 159(%a2),%d0
+	lea (24,%a0),%a1
+	move.w %d1,(%a1)
+	lea (26,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 160(%a2),%d1
+	lsl.l #8,%d1
+	or.b 161(%a2),%d1
+	clr.l %d0
+	move.b 162(%a2),%d0
+	lsl.l #8,%d0
+	or.b 163(%a2),%d0
+	lea (28,%a0),%a1
+	move.w %d1,(%a1)
+	lea (30,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 164(%a2),%d1
+	lsl.l #8,%d1
+	or.b 165(%a2),%d1
+	clr.l %d0
+	move.b 166(%a2),%d0
+	lsl.l #8,%d0
+	or.b 167(%a2),%d0
+	lea (32,%a0),%a1
+	move.w %d1,(%a1)
+	lea (34,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 168(%a2),%d1
+	lsl.l #8,%d1
+	or.b 169(%a2),%d1
+	clr.l %d0
+	move.b 170(%a2),%d0
+	lsl.l #8,%d0
+	or.b 171(%a2),%d0
+	lea (36,%a0),%a1
+	move.w %d1,(%a1)
+	lea (38,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 172(%a2),%d1
+	lsl.l #8,%d1
+	or.b 173(%a2),%d1
+	clr.l %d0
+	move.b 174(%a2),%d0
+	lsl.l #8,%d0
+	or.b 175(%a2),%d0
+	lea (40,%a0),%a1
+	move.w %d1,(%a1)
+	lea (42,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 176(%a2),%d1
+	lsl.l #8,%d1
+	or.b 177(%a2),%d1
+	clr.l %d0
+	move.b 178(%a2),%d0
+	lsl.l #8,%d0
+	or.b 179(%a2),%d0
+	lea (44,%a0),%a1
+	move.w %d1,(%a1)
+	lea (46,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 180(%a2),%d1
+	lsl.l #8,%d1
+	or.b 181(%a2),%d1
+	clr.l %d0
+	move.b 182(%a2),%d0
+	lsl.l #8,%d0
+	or.b 183(%a2),%d0
+	lea (48,%a0),%a1
+	move.w %d1,(%a1)
+	lea (50,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 184(%a2),%d1
+	lsl.l #8,%d1
+	or.b 185(%a2),%d1
+	clr.l %d0
+	move.b 186(%a2),%d0
+	lsl.l #8,%d0
+	or.b 187(%a2),%d0
+	lea (52,%a0),%a1
+	move.w %d1,(%a1)
+	lea (54,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 188(%a2),%d1
+	lsl.l #8,%d1
+	or.b 189(%a2),%d1
+	clr.l %d0
+	move.b 190(%a2),%d0
+	lsl.l #8,%d0
+	or.b 191(%a2),%d0
+	lea (56,%a0),%a1
+	move.w %d1,(%a1)
+	lea (58,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 192(%a2),%d1
+	lsl.l #8,%d1
+	or.b 193(%a2),%d1
+	clr.l %d0
+	move.b 194(%a2),%d0
+	lsl.l #8,%d0
+	or.b 195(%a2),%d0
+	lea (60,%a0),%a1
+	move.w %d1,(%a1)
+	lea (62,%a0),%a1
+	move.w %d0,(%a1)
+	clr.l %d1
+	move.b 196(%a2),%d1
+	lsl.l #8,%d1
+	or.b 197(%a2),%d1
+	clr.l %d0
+	move.b 198(%a2),%d0
+	lsl.l #8,%d0
+	or.b 199(%a2),%d0
+	lea (64,%a0),%a1
+	move.w %d1,(%a1)
+	lea (66,%a0),%a0
+	move.w %d0,(%a0)
 	pea 72(%a3)
 	move.l %a3,-(%sp)
-	move.l %a5,%d3
-	add.l #-3430,%d3
-	move.l %d3,-(%sp)
-	move.l %d4,-(%sp)
-	move.l %a5,%d5
-	add.l #-3208,%d5
+	lea (-3164,%a5),%a0
+	move.l %a0,-3526(%a5)
+	pea -3164(%a5)
 	move.l %d5,-(%sp)
-	lea f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE3newBX_,%a4
-	jsr (%a4)
-	lea (20,%sp),%sp
-	cmp.b #2,-3191(%a5)
-	jeq .L6909
-	move.l %a5,%d2
-	add.l #-3268,%d2
-	pea 60.w
-	move.l %d5,-(%sp)
-	move.l %d2,-(%sp)
-	jsr memcpy
-	pea 72(%a3)
-	move.l %a3,-(%sp)
-	move.l %d3,-(%sp)
+	move.l %a5,%d4
+	add.l #-2300,%d4
 	move.l %d4,-(%sp)
-	move.l %a5,%d3
-	add.l #-3328,%d3
-	move.l %d3,-(%sp)
-	jsr (%a4)
+	jsr f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE3newBX_
 	lea (32,%sp),%sp
-	cmp.b #2,-3311(%a5)
-	jeq .L6909
+	cmp.b #2,-2283(%a5)
+	jeq .L6911
+	lea (-2566,%a5),%a1
+	move.l %a1,-3488(%a5)
 	pea 60.w
-	move.l %d3,-(%sp)
-	pea -2892(%a5)
+	move.l %d4,-(%sp)
+	move.l %a1,-(%sp)
 	jsr memcpy
-	add.l #376,%d3
+	pea 72(%a3)
+	move.l %a3,-(%sp)
+	pea -3164(%a5)
+	move.l %d5,-(%sp)
+	move.l %a5,%d6
+	add.l #-3096,%d6
+	move.l %d6,-(%sp)
+	jsr f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE3newBX_
+	lea (32,%sp),%sp
+	cmp.b #2,-3079(%a5)
+	jeq .L6911
 	pea 60.w
-	move.l %d2,-(%sp)
-	move.l %d3,-(%sp)
+	move.l %d6,-(%sp)
+	pea -1268(%a5)
+	jsr memcpy
+	pea 60.w
+	move.l -3488(%a5),-(%sp)
+	pea -1328(%a5)
 	jsr memcpy
 	pea 120.w
-	move.l %d3,-(%sp)
-	pea -2784(%a5)
+	pea -1328(%a5)
+	pea -792(%a5)
 	jsr memcpy
-	moveq #1,%d0
-	move.l %d0,-2824(%a5)
-	move.l -3690(%a5),-2820(%a5)
-	move.l #320,-2816(%a5)
-	moveq #72,%d1
-	move.l %d1,-2812(%a5)
-	moveq #5,%d2
-	move.l %d2,-2808(%a5)
-	moveq #40,%d3
-	move.l %d3,-2804(%a5)
-	move.l %d6,-2832(%a5)
-	move.l -3702(%a5),-2828(%a5)
-	move.l %a2,-2796(%a5)
-	move.l %d7,-2792(%a5)
-	move.l #128,-2788(%a5)
-	move.l %a6,-2800(%a5)
-	lea (-2832,%a5),%a4
+	moveq #1,%d1
+	move.l %d1,-832(%a5)
+	move.l -3542(%a5),-828(%a5)
+	move.l #320,-824(%a5)
+	moveq #72,%d3
+	move.l %d3,-820(%a5)
+	moveq #5,%d0
+	move.l %d0,-816(%a5)
+	moveq #40,%d1
+	move.l %d1,-812(%a5)
+	move.l %d2,-840(%a5)
+	move.l %d7,-836(%a5)
+	move.l %a2,-804(%a5)
+	move.l %a6,-800(%a5)
+	move.l #128,-796(%a5)
+	move.l -3534(%a5),-808(%a5)
 	lea (36,%sp),%sp
 	pea 98.w
 	clr.l -(%sp)
-	pea 168(%a4)
+	move.l -3506(%a5),%a0
+	pea 168(%a0)
 	jsr memset
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a0
-	move.l (%a0),%a6
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a1
+	move.l (%a1),%a6
 	sub.l %a1,%a1
 	jsr -222(%a6)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a1
-	move.l (%a1),%a6
-	jsr -270(%a6)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a0
 	move.l (%a0),%a6
 	jsr -270(%a6)
-	move.w #-32192,14676118
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a1
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a1
 	move.l (%a1),%a6
+	jsr -270(%a6)
+	move.w #-32192,14676118
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a0
+	move.l (%a0),%a6
 	jsr -456(%a6)
-	lea f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4blit4wait,%a3
+	lea f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4blit4wait,%a3
 	jsr (%a3)
 	jsr (%a3)
 	clr.w 14676034
 	move.w #-1,14676084
 	moveq #-1,%d0
 	move.l %d0,14676036
-	move.l -2804(%a5),%d6
-	move.l -2808(%a5),%d5
-	move.l %d6,%d1
-	muls.l %d5,%d1
-	move.l %d1,%a0
+	move.l -812(%a5),-3542(%a5)
+	move.l -816(%a5),%d3
+	move.l -3542(%a5),%d2
+	muls.l %d3,%d2
+	move.l %d2,%a0
 	lea (-40,%a0),%a0
 	move.w %a0,14676064
 	move.w %a0,14676070
 	lea (12,%sp),%sp
-	tst.l %d5
-	jeq .L6785
-	move.l -2820(%a5),%d2
-	clr.l %d3
-.L6784:
-	addq.l #1,%d3
+	tst.l %d3
+	jeq .L6789
+	move.l -828(%a5),%d2
+	clr.l %d7
+.L6788:
+	addq.l #1,%d7
 	jsr (%a3)
 	move.w #778,14676032
 	move.l %d2,14676040
 	move.l %d2,14676052
 	move.w #4628,14676056
-	add.l %d6,%d2
-	cmp.l %d5,%d3
-	jne .L6784
-.L6785:
+	add.l -3542(%a5),%d2
+	cmp.l %d3,%d7
+	jne .L6788
+.L6789:
 	jsr (%a3)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a0
 	move.l (%a0),%a6
 	jsr -462(%a6)
 	pea 98.w
 	clr.l -(%sp)
-	pea 168(%a4)
+	move.l -3506(%a5),%a1
+	pea 168(%a1)
 	jsr memset
-	addq.l #4,%a2
-	move.l %a2,-3440(%a5)
-	moveq #32,%d3
-	move.l %d3,-3436(%a5)
-	clr.l -3448(%a5)
-	clr.l -3444(%a5)
-	move.w #1,-3432(%a5)
-	move.l %a5,%d2
-	add.l #-3448,%d2
-	move.l %d2,-(%sp)
+	move.l %a2,%d2
+	addq.l #4,%d2
+	move.l %d2,-3220(%a5)
+	moveq #32,%d7
+	move.l %d7,-3216(%a5)
+	clr.l -3228(%a5)
+	clr.l -3224(%a5)
+	move.w #1,-3212(%a5)
+	move.l %a5,%d7
+	add.l #-3228,%d7
+	move.l %d7,-(%sp)
 	pea 1.w
-	pea 48(%a4)
-	jsr f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE7coloursBX_
-	move.l %a2,-3440(%a5)
-	moveq #32,%d5
-	move.l %d5,-3436(%a5)
-	clr.l -3448(%a5)
-	clr.l -3444(%a5)
-	move.w #1,-3432(%a5)
-	move.l %d2,-(%sp)
+	move.l -3506(%a5),%a0
+	pea 48(%a0)
+	lea f__RNvMs_NtCsdwFWn1O1KA1_17amiga_bare_screen6copperINtB4_4ListNtCsjlB20s98qPL_12amiga_screen6LayoutE7coloursBX_,%a2
+	jsr (%a2)
+	move.l %d2,-3220(%a5)
+	moveq #32,%d0
+	move.l %d0,-3216(%a5)
+	clr.l -3228(%a5)
+	clr.l -3224(%a5)
+	move.w #1,-3212(%a5)
+	move.l %d7,-(%sp)
 	pea 1.w
-	pea 108(%a4)
-	jsr f__RNvMs_NtCs53zZe31DG2b_17amiga_bare_screen6copperINtB4_4ListNtCsfdoddNT4Thu_12amiga_screen6LayoutE7coloursBX_
+	move.l -3506(%a5),%a0
+	pea 108(%a0)
+	jsr (%a2)
 	lea (32,%sp),%sp
-	move.l %a4,(%sp)
-	jsr f__RNvMs0_CsfdoddNT4Thu_12amiga_screenNtB5_6Screen4dark
-	move.l -2748(%a5),14676096
+	move.l -3506(%a5),(%sp)
+	jsr f__RNvMs0_CsjlB20s98qPL_12amiga_screenNtB5_6Screen4dark
+	move.l -756(%a5),14676096
 	move.w #32,14676444
 	move.w #-31776,14676118
-	move.l #f__RNvCs53zZe31DG2b_17amiga_bare_screen14vertical_blank,g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5HOOKS_0
-	move.w -2832(%a5),%d6
-	move.b -2567(%a5),%d2
-	addq.l #4,%sp
-	cmp.b #2,%d2
-	jeq .L6909
-	move.w -1816(%a5),%d3
-	move.w -1814(%a5),%d7
-	move.l %a5,%d5
-	add.l #-2300,%d5
+	move.l #f__RNvCsdwFWn1O1KA1_17amiga_bare_screen14vertical_blank,g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5HOOKS_0
+	pea 266.w
+	move.l -3506(%a5),-(%sp)
+	pea -2832(%a5)
+	jsr memcpy
+	move.w -840(%a5),-3542(%a5)
+	move.b -575(%a5),%d3
+	lea (16,%sp),%sp
+	cmp.b #2,%d3
+	jeq .L6911
+	pea 263.w
+	pea -2830(%a5)
+	move.l %d6,-(%sp)
+	jsr memcpy
+	move.w -1816(%a5),%d2
+	move.w -1814(%a5),%a2
 	pea 484.w
 	pea -1812(%a5)
-	move.l %d5,-(%sp)
+	move.l %d4,-(%sp)
 	jsr memcpy
-	lea (12,%sp),%sp
-	cmp.w #2,%d3
-	jeq .L6909
+	lea (24,%sp),%sp
+	cmp.w #2,%d2
+	jeq .L6911
 	pea 484.w
-	move.l %d5,-(%sp)
+	move.l %d4,-(%sp)
 	pea -1324(%a5)
 	jsr memcpy
 	pea 263.w
-	pea 2(%a4)
+	move.l %d6,-(%sp)
 	pea -2564(%a5)
 	jsr memcpy
-	move.w %d3,-1328(%a5)
-	move.w %d7,-1326(%a5)
-	move.w %d6,-2566(%a5)
-	move.b %d2,-2301(%a5)
+	move.w %d2,-1328(%a5)
+	move.w %a2,-1326(%a5)
+	move.w -3542(%a5),-2566(%a5)
+	move.b %d3,-2301(%a5)
 	move.w #255,14676126
-	moveq #4,%d2
-	move.l %d2,-3020(%a5)
-	lea (-3020,%a5),%a0
-	move.l %a0,-3682(%a5)
-	move.l -3020(%a5),%a0
+	moveq #4,%d4
+	move.l %d4,-3164(%a5)
+	move.l -3526(%a5),%d2
+	move.l -3164(%a5),%a0
 	move.l (%a0),%a6
 	jsr -120(%a6)
 	move.w #15,14676118
@@ -41219,21 +41514,22 @@ amiga_main:
 	clr.w 14676152
 	clr.w 14676168
 	clr.w 14676184
-	clr.l -840(%a5)
-	clr.l -836(%a5)
-	moveq #1,%d3
-	move.l %d3,-832(%a5)
-	clr.l -828(%a5)
-	clr.l -824(%a5)
-	clr.l -820(%a5)
-	clr.l -816(%a5)
-	clr.l -812(%a5)
-	clr.l -808(%a5)
-	clr.w -804(%a5)
+	move.l -3506(%a5),%a0
+	clr.l (%a0)
+	clr.l 4(%a0)
+	moveq #1,%d6
+	move.l %d6,8(%a0)
+	clr.l 12(%a0)
+	clr.l 16(%a0)
+	clr.l 20(%a0)
+	clr.l 24(%a0)
+	clr.l 28(%a0)
+	clr.l 32(%a0)
+	clr.w 36(%a0)
 	clr.l -802(%a5)
 	clr.l -798(%a5)
-	moveq #1,%d5
-	move.l %d5,-794(%a5)
+	moveq #1,%d0
+	move.l %d0,-794(%a5)
 	clr.l -790(%a5)
 	clr.l -786(%a5)
 	clr.l -782(%a5)
@@ -41243,8 +41539,8 @@ amiga_main:
 	clr.w -766(%a5)
 	clr.l -764(%a5)
 	clr.l -760(%a5)
-	moveq #1,%d6
-	move.l %d6,-756(%a5)
+	moveq #1,%d1
+	move.l %d1,-756(%a5)
 	clr.l -752(%a5)
 	clr.l -748(%a5)
 	clr.l -744(%a5)
@@ -41254,8 +41550,8 @@ amiga_main:
 	clr.w -728(%a5)
 	clr.l -726(%a5)
 	clr.l -722(%a5)
-	moveq #1,%d7
-	move.l %d7,-718(%a5)
+	moveq #1,%d2
+	move.l %d2,-718(%a5)
 	clr.l -714(%a5)
 	clr.l -710(%a5)
 	clr.l -706(%a5)
@@ -41263,68 +41559,367 @@ amiga_main:
 	clr.l -698(%a5)
 	clr.l -694(%a5)
 	clr.w -690(%a5)
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+8
-	moveq #1,%d0
-	move.l %d0,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+16
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+20
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+24
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+28
-	moveq #1,%d1
-	move.l %d1,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+30
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+34
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+38
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+42
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+46
-	lea (-840,%a5),%a4
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+8
+	moveq #1,%d3
+	move.l %d3,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+16
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+20
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+24
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+28
+	moveq #1,%d4
+	move.l %d4,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+30
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+34
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+38
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+42
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+46
 	pea 152.w
-	move.l %a4,-(%sp)
-	pea g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+50
+	move.l %a0,-(%sp)
+	pea g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+50
 	jsr memcpy
-	moveq #4,%d2
-	move.l %d2,-3084(%a5)
-	lea (-3084,%a5),%a0
-	move.l %a0,-3686(%a5)
-	move.l -3084(%a5),%a0
+	moveq #4,%d6
+	move.l %d6,-3228(%a5)
+	move.l -3228(%a5),%a0
 	move.l (%a0),%a6
 	jsr -126(%a6)
-	move.l #f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_,g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5HOOKS_1
+	move.l #f__RNvYNCNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_,g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5HOOKS_1
 	move.l -1244(%a5),%a2
-	move.l -1240(%a5),%d5
+	move.l -1240(%a5),%d4
 	lea (36,%sp),%sp
-	moveq #9,%d0
-	cmp.l %d5,%d0
-	jcc .L6786
+	moveq #9,%d2
+	cmp.l %d4,%d2
+	jcc .L6790
 	move.b 9(%a2),%d6
-	move.l -3406(%a5),-3690(%a5)
-	move.l -3402(%a5),-3702(%a5)
+	move.l -3306(%a5),-3530(%a5)
+	move.l -3302(%a5),-3534(%a5)
 	tst.b %d6
-	jne .L7046
+	jne .L7047
 	clr.l %d0
-	sub.l %a6,%a6
-.L6787:
-	move.l -3410(%a5),%d3
-	move.l -3702(%a5),%d2
+	clr.l -3542(%a5)
+.L6791:
+	move.l -3310(%a5),%d6
+	move.l -3534(%a5),%d2
 	add.l %d0,%d2
-	move.l %d2,-3402(%a5)
-	tst.l %d3
-	jeq .L6794
-	move.l %d5,-(%sp)
+	move.l %d2,-3302(%a5)
+	tst.l %d6
+	jeq .L6798
+	move.l %d4,-(%sp)
 	move.l %a2,-(%sp)
-	pea -3570(%a5)
-	jsr f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4head
-	move.l -3690(%a5),%d0
+	pea -3368(%a5)
+	jsr f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4head
+	move.l -3530(%a5),%d0
 	sub.l %d2,%d0
 	lea (12,%sp),%sp
 	cmp.l #5631,%d0
-	jhi .L7047
-.L6794:
-	clr.b %d2
-.L6807:
+	jls .L6798
+	move.l -3534(%a5),%d3
+	add.l %d6,%d3
+	bfextu %d3{#0:#8},%d0
+	move.b %d0,-3531(%a5)
+	move.l %d3,%d1
+	and.l #16777215,%d1
+	move.l %d1,-3530(%a5)
+	move.l -3368(%a5),%a6
+	move.l %d2,%d0
+	add.l #5632,%d0
+	move.l %d0,-3302(%a5)
+	move.l %d7,%a2
+	clr.l %d4
+.L6799:
+	pea 16.w
+	pea .LC0
+	move.l %a2,-(%sp)
+	jsr memcpy
+	addq.l #1,%d4
+	lea (16,%a2),%a2
+	lea (12,%sp),%sp
+	moveq #4,%d1
+	cmp.l %d4,%d1
+	jne .L6799
+	pea 32.w
+	clr.l -(%sp)
+	move.l -3506(%a5),%a0
+	pea 188(%a0)
+	jsr memset
+	pea 12.w
+	clr.l -(%sp)
+	move.l -3506(%a5),%a1
+	pea 136(%a1)
+	jsr memset
+	pea 64.w
+	move.l %d7,-(%sp)
+	pea -3160(%a5)
+	jsr memcpy
+	lea (36,%sp),%sp
+	pea 33.w
+	clr.l -(%sp)
+	pea -240(%a5)
+	jsr memset
+	pea 84.w
+	clr.l -(%sp)
+	pea -194(%a5)
+	jsr memset
+	pea 84.w
+	clr.l -(%sp)
+	pea -106(%a5)
+	jsr memset
+	lea (-3310,%a5),%a0
+	move.l %a0,-310(%a5)
+	lea (-1328,%a5),%a1
+	move.l %a1,-306(%a5)
+	lea (-2566,%a5),%a0
+	move.l %a0,-302(%a5)
+	add.l %d2,%d6
+	move.l %d6,-298(%a5)
+	clr.w -294(%a5)
+	move.w #5632,-292(%a5)
+	move.l %a6,-290(%a5)
+	move.b -3531(%a5),-262(%a5)
+	move.l -3530(%a5),%d0
+	clr.w %d0
+	swap %d0
+	move.b %d0,-261(%a5)
+	move.w %d3,-260(%a5)
+	move.l -3542(%a5),-258(%a5)
+	clr.l -254(%a5)
+	clr.l -250(%a5)
+	move.l #g__RNvNtCsiXKLB58cYu7_10amiga_game4play4GAME,-286(%a5)
+	moveq #1,%d6
+	move.l %d6,-282(%a5)
+	clr.l -278(%a5)
+	moveq #1,%d0
+	move.l %d0,-274(%a5)
+	clr.l -270(%a5)
+	clr.w -840(%a5)
+	lea (36,%sp),%sp
+	pea 68.w
+	pea -3164(%a5)
+	pea -838(%a5)
+	jsr memcpy
+	clr.b -770(%a5)
+	pea 64.w
+	pea 255.w
+	move.l -3506(%a5),%a0
+	pea 72(%a0)
+	jsr memset
+	clr.b -692(%a5)
+	pea 33.w
+	clr.l -(%sp)
+	move.l -3506(%a5),%a1
+	pea 150(%a1)
+	jsr memset
+	clr.l -656(%a5)
+	clr.w -620(%a5)
+	move.w #2,-618(%a5)
+	clr.l -246(%a5)
+	clr.w -242(%a5)
+	move.w #64,-2(%a5)
+	clr.w -6(%a5)
+	move.l #g__RNvNtCsiXKLB58cYu7_10amiga_game4play4ROWS,-266(%a5)
+	clr.b -340(%a5)
+	clr.b -338(%a5)
+	clr.b -324(%a5)
+	lea (36,%sp),%sp
+	pea 12.w
+	clr.l -(%sp)
+	pea -206(%a5)
+	jsr memset
+	move.w #-1,-322(%a5)
+	clr.l -320(%a5)
+	clr.l -316(%a5)
+	move.w #-1,-312(%a5)
+	clr.l -110(%a5)
+	clr.l -22(%a5)
+	move.w #1,-4(%a5)
+	clr.b -336(%a5)
+	clr.b -334(%a5)
+	clr.l -18(%a5)
+	clr.l -14(%a5)
+	clr.l -10(%a5)
+	moveq #1,%d1
+	move.l %d1,-330(%a5)
+	clr.b -326(%a5)
+	clr.b -332(%a5)
+	move.l #g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_17,-3336(%a5)
+	moveq #35,%d2
+	move.l %d2,-3332(%a5)
+	clr.b -3328(%a5)
+	lea (-3336,%a5),%a0
+	move.l %a0,-3278(%a5)
+	moveq #1,%d3
+	move.l %d3,-3274(%a5)
+	clr.w -3280(%a5)
+	move.b #2,-3282(%a5)
+	lea (12,%sp),%sp
+	moveq #12,%d2
+	move.l %a5,%d4
+	add.l #-3282,%d4
+	lea f__RNvMs_NtCsjlB20s98qPL_12amiga_screen5boardNtB6_6Screen5board,%a2
+	move.l -3488(%a5),%d3
+.L6800:
+	clr.l -(%sp)
+	clr.l -(%sp)
+	move.l %d4,-(%sp)
+	move.l %d3,-(%sp)
+	jsr (%a2)
+	subq.l #1,%d2
+	lea (16,%sp),%sp
+	jne .L6800
+	move.l %a5,%d3
+	add.l #-3344,%d3
+	move.l %a5,%d6
+	add.l #-3352,%d6
+	lea f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4findCsiXKLB58cYu7_10amiga_game,%a6
+.L6801:
+	clr.l -(%sp)
+	clr.l -(%sp)
+	pea 1.w
+	move.l %d5,-(%sp)
+	pea -1328(%a5)
+	move.l %d3,-(%sp)
+	jsr (%a4)
+	move.l -3344(%a5),%a2
+	lea (24,%sp),%sp
+	tst.l %a2
+	jeq .L7048
+.L6802:
+	move.l -3340(%a5),%d2
+	move.l %a2,-282(%a5)
+	move.l %d2,-278(%a5)
+	clr.l -(%sp)
+	clr.l -(%sp)
+	pea 2.w
+	move.l %d5,-(%sp)
+	pea -1328(%a5)
+	move.l %d6,-(%sp)
+	jsr (%a4)
+	move.l -3352(%a5),%d0
+	lea (24,%sp),%sp
+	jeq .L7049
+	move.l %d0,-274(%a5)
+	move.l -3348(%a5),-270(%a5)
+	tst.l %d2
+	jeq .L7050
+	clr.l %d2
+	move.b (%a2),%d2
+	pea 255.w
+	move.l %d2,-(%sp)
+	pea 7.w
+	move.l -1240(%a5),-(%sp)
+	move.l -1244(%a5),-(%sp)
+	lea (-3402,%a5),%a0
+	jsr (%a6)
+	lea (20,%sp),%sp
+	tst.w -3402(%a5)
+	jeq .L6809
+	pea 255.w
+	move.l %d2,-(%sp)
+	pea 1804.w
+	move.l %d5,-(%sp)
+	pea -1328(%a5)
+	move.l %d4,-(%sp)
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4both
+	lea (24,%sp),%sp
+	tst.l -3282(%a5)
+	jne .L6809
+	move.b -3278(%a5),%d2
+	move.b -3277(%a5),%d0
+.L6803:
+	move.b %d2,%d1
+	and.b #-2,%d1
+	cmp.b #2,%d1
+	jne .L6810
+	and.l #255,%d0
+	move.l %d0,-(%sp)
+	and.l #255,%d2
+	move.l %d2,-(%sp)
+	move.l -3506(%a5),-(%sp)
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4wait
+	lea (12,%sp),%sp
+	clr.l -(%sp)
+	clr.l -(%sp)
+	pea 1.w
+	move.l %d5,-(%sp)
+	pea -1328(%a5)
+	move.l %d3,-(%sp)
+	jsr (%a4)
+	move.l -3344(%a5),%a2
+	lea (24,%sp),%sp
+	tst.l %a2
+	jne .L6802
+.L7048:
+	move.b -3340(%a5),%d2
+	move.b -3339(%a5),%d0
+	jra .L6803
+.L7042:
+	move.l #12288,%d0
+	add.l #-12288,%d0
+	move.l %d0,-3498(%a5)
 	moveq #4,%d0
-	move.l %d0,-3020(%a5)
-	move.l -3682(%a5),%d5
-	move.l -3020(%a5),%a0
+	move.l %d0,-3450(%a5)
+	move.l %a5,%d0
+	add.l #-3450,%d0
+	move.l -3498(%a5),%d0
+	clr.l %d1
+	move.l -3450(%a5),%a0
+	move.l (%a0),%a6
+	jsr -198(%a6)
+	move.l %d0,%a4
+	jra .L6770
+.L7041:
+	move.l #4096,%d0
+	add.l #-4096,%d0
+	moveq #-8,%d5
+	and.l %d0,%d5
+	move.l %d5,-3498(%a5)
+	moveq #4,%d4
+	move.l %d4,-3438(%a5)
+	move.l %a5,%d0
+	add.l #-3438,%d0
+	move.l %d5,%d0
+	move.l -3438(%a5),%a0
+	move.l (%a0),%a6
+	jsr -204(%a6)
+	move.l %d0,%a4
+	tst.l %d0
+	jne .L6768
+	jra .L6761
+.L7047:
+	and.l #255,%d6
+	clr.l %d2
+	clr.l -3542(%a5)
+	move.l #f__RNvMs0_NtCsiQ2zKCX8XbF_17amiga_bare_format4diskNtB5_4List4part,-3522(%a5)
+	lea (-3326,%a5),%a6
+.L6793:
+	move.l %d2,-(%sp)
+	addq.l #1,%d2
+	move.l %d4,-(%sp)
+	move.l %a2,-(%sp)
+	move.l %a6,-(%sp)
+	move.l -3522(%a5),%a0
+	jsr (%a0)
+	lea (16,%sp),%sp
+	cmp.b #5,-3316(%a5)
+	jne .L6794
+	tst.b -3314(%a5)
+	jeq .L7051
+.L6794:
+	cmp.l %d6,%d2
+	jne .L6793
+.L6797:
+	move.l -3542(%a5),%d0
+	addq.l #7,%d0
+	and.w #65528,%d0
+	move.l -3530(%a5),%d1
+	sub.l -3534(%a5),%d1
+	cmp.l %d0,%d1
+	jcc .L6791
+.L6798:
+	clr.b %d2
+.L6811:
+	moveq #4,%d0
+	move.l %d0,-3164(%a5)
+	move.l -3526(%a5),%d5
+	move.l -3164(%a5),%a0
 	move.l (%a0),%a6
 	jsr -120(%a6)
 	move.w #15,14676118
@@ -41332,17 +41927,18 @@ amiga_main:
 	clr.w 14676152
 	clr.w 14676168
 	clr.w 14676184
-	clr.l (%a4)
-	clr.l 4(%a4)
+	move.l -3506(%a5),%a0
+	clr.l (%a0)
+	clr.l 4(%a0)
 	moveq #1,%d1
-	move.l %d1,8(%a4)
-	clr.l 12(%a4)
-	clr.l 16(%a4)
-	clr.l 20(%a4)
-	clr.l 24(%a4)
-	clr.l 28(%a4)
-	clr.l 32(%a4)
-	clr.w 36(%a4)
+	move.l %d1,8(%a0)
+	clr.l 12(%a0)
+	clr.l 16(%a0)
+	clr.l 20(%a0)
+	clr.l 24(%a0)
+	clr.l 28(%a0)
+	clr.l 32(%a0)
+	clr.w 36(%a0)
 	clr.l -802(%a5)
 	clr.l -798(%a5)
 	moveq #1,%d3
@@ -41376,99 +41972,99 @@ amiga_main:
 	clr.l -698(%a5)
 	clr.l -694(%a5)
 	clr.w -690(%a5)
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+8
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+8
 	moveq #1,%d6
-	move.l %d6,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+16
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+20
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+24
-	clr.w g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+28
-	moveq #1,%d7
-	move.l %d7,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+30
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+34
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+38
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+42
-	clr.l g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+46
-	lea (-840,%a5),%a4
+	move.l %d6,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+16
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+20
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+24
+	clr.w g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+28
+	moveq #1,%d0
+	move.l %d0,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+30
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+34
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+38
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+42
+	clr.l g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+46
+	lea (-840,%a5),%a0
+	move.l %a0,-3506(%a5)
 	pea 152.w
-	move.l %a4,-(%sp)
-	pea g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+50
+	move.l %a0,-(%sp)
+	pea g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+50
 	jsr memcpy
-	moveq #4,%d0
-	move.l %d0,-3084(%a5)
-	move.l -3686(%a5),%d5
-	move.l -3084(%a5),%a0
+	moveq #4,%d1
+	move.l %d1,-3228(%a5)
+	move.l -3228(%a5),%a0
 	move.l (%a0),%a6
 	jsr -126(%a6)
 	pea 84.w
 	clr.l -(%sp)
-	move.l %a4,-(%sp)
+	move.l -3506(%a5),-(%sp)
 	jsr memset
 	and.l #255,%d2
 	clr.l %d1
-	move.b g_switch_table_amiga_main_27(%d2.l),%d1
+	move.b g_switch_table_amiga_main_9(%d2.l),%d1
 	lea (24,%sp),%sp
 	tst.l %d1
-	jeq .L6877
+	jeq .L6881
 	lsl.l #2,%d2
 	move.l g_switch_table_amiga_main(%d2.l),%a0
 	add.l %a0,%d1
 	clr.l %d0
-.L6880:
+.L6884:
 	addq.l #1,%a0
 	moveq #79,%d2
 	cmp.l %d0,%d2
-	jcs .L6881
-	move.b -1(%a0),-840(%a5,%d0.l)
-	move.l -760(%a5),%d0
-	addq.l #1,%d0
-	move.l %d0,-760(%a5)
-.L6881:
-	cmp.l %d1,%a0
-	jne .L6880
-.L6877:
-	move.l -760(%a5),%d0
-	lea g_anon_482f88e65a1f9db5bbd85989297df27c_23,%a0
-.L6882:
-	addq.l #1,%a0
-	moveq #79,%d5
-	cmp.l %d0,%d5
-	jcs .L6883
-	move.b -1(%a0),-840(%a5,%d0.l)
-	move.l -760(%a5),%d0
-	addq.l #1,%d0
-	move.l %d0,-760(%a5)
-.L6883:
-	cmp.l #g_anon_482f88e65a1f9db5bbd85989297df27c_23+6,%a0
-	jne .L6882
-	move.l -3694(%a5),-(%sp)
-	move.l %a4,-(%sp)
-	lea (f__RNvMNtCs92oD5pWR7ag_10amiga_game4lineNtB2_4Line6number.isra.0),%a2
-	jsr (%a2)
-	move.l -760(%a5),%d0
-	addq.l #8,%sp
-	lea g_anon_482f88e65a1f9db5bbd85989297df27c_24,%a0
-.L6884:
-	addq.l #1,%a0
-	moveq #79,%d1
-	cmp.l %d0,%d1
 	jcs .L6885
 	move.b -1(%a0),-840(%a5,%d0.l)
 	move.l -760(%a5),%d0
 	addq.l #1,%d0
 	move.l %d0,-760(%a5)
 .L6885:
-	cmp.l #g_anon_482f88e65a1f9db5bbd85989297df27c_24+8,%a0
+	cmp.l %d1,%a0
 	jne .L6884
-	move.l -3698(%a5),-(%sp)
-	move.l %a4,-(%sp)
+.L6881:
+	move.l -760(%a5),%d0
+	lea g_anon_bca8e6422aee9ad1b99020a3defb132c_50,%a0
+.L6886:
+	addq.l #1,%a0
+	moveq #79,%d5
+	cmp.l %d0,%d5
+	jcs .L6887
+	move.b -1(%a0),-840(%a5,%d0.l)
+	move.l -760(%a5),%d0
+	addq.l #1,%d0
+	move.l %d0,-760(%a5)
+.L6887:
+	cmp.l #g_anon_bca8e6422aee9ad1b99020a3defb132c_50+6,%a0
+	jne .L6886
+	move.l -3494(%a5),-(%sp)
+	move.l -3506(%a5),-(%sp)
+	lea (f__RNvMNtCsiXKLB58cYu7_10amiga_game4lineNtB2_4Line6number.isra.0),%a2
+	jsr (%a2)
+	move.l -760(%a5),%d0
+	addq.l #8,%sp
+	lea g_anon_bca8e6422aee9ad1b99020a3defb132c_51,%a0
+.L6888:
+	addq.l #1,%a0
+	moveq #79,%d1
+	cmp.l %d0,%d1
+	jcs .L6889
+	move.b -1(%a0),-840(%a5,%d0.l)
+	move.l -760(%a5),%d0
+	addq.l #1,%d0
+	move.l %d0,-760(%a5)
+.L6889:
+	cmp.l #g_anon_bca8e6422aee9ad1b99020a3defb132c_51+8,%a0
+	jne .L6888
+	move.l -3498(%a5),-(%sp)
+	move.l -3506(%a5),-(%sp)
 	jsr (%a2)
 	move.l -760(%a5),%a2
 	addq.l #8,%sp
 	moveq #80,%d2
 	cmp.l %a2,%d2
-	jcs .L7048
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a0
+	jcs .L7052
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a0
 	move.l (%a0),%a6
 	jsr -456(%a6)
 	jsr (%a3)
@@ -41486,10 +42082,10 @@ amiga_main:
 	move.w %d0,14676064
 	move.w %d0,14676070
 	tst.l %d3
-	jeq .L6891
+	jeq .L6895
 	move.l -2554(%a5),%d2
 	clr.l %d5
-.L6890:
+.L6894:
 	addq.l #1,%d5
 	jsr (%a3)
 	move.w #778,14676032
@@ -41498,33 +42094,34 @@ amiga_main:
 	move.w #4628,14676056
 	add.l %d4,%d2
 	cmp.l %d3,%d5
-	jne .L6890
-.L6891:
+	jne .L6894
+.L6895:
 	jsr (%a3)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a0
 	move.l (%a0),%a6
 	jsr -462(%a6)
 	pea 98.w
 	clr.l -(%sp)
-	pea -2398(%a5)
+	move.l -3488(%a5),%a1
+	pea 168(%a1)
 	jsr memset
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a1
-	move.l (%a1),%a6
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a0
+	move.l (%a0),%a6
 	jsr -456(%a6)
 	jsr (%a3)
-	move.l -2566(%a5),-3702(%a5)
-	move.l -2562(%a5),%a6
+	move.l -2566(%a5),%a4
+	move.l -2562(%a5),-3542(%a5)
 	move.l %a2,-(%sp)
-	move.l %a4,-(%sp)
+	move.l -3506(%a5),-(%sp)
 	clr.l -(%sp)
-	move.l %a6,-(%sp)
-	move.l -3702(%a5),-(%sp)
-	jsr f__RNvMs_NtCs6nRK4HFfLfd_17amiga_bare_format7lettersNtB4_7Letters5width
+	move.l -3542(%a5),-(%sp)
+	move.l %a4,-(%sp)
+	jsr f__RNvMs_NtCsiQ2zKCX8XbF_17amiga_bare_format7lettersNtB4_7Letters5width
 	lea (32,%sp),%sp
 	tst.l %d0
-	jne .L7049
+	jne .L7053
 	moveq #4,%d2
-.L6888:
+.L6892:
 	move.l %d2,%d6
 	lsr.l #4,%d6
 	addq.l #1,%d6
@@ -41543,13 +42140,13 @@ amiga_main:
 	move.w %d0,14676064
 	move.w %d0,14676070
 	tst.l %d3
-	jeq .L6898
+	jeq .L6902
 	move.l %d7,%d2
 	add.l %d2,%d2
 	add.l -2554(%a5),%d2
 	or.w #768,%d6
 	clr.l %d5
-.L6897:
+.L6901:
 	addq.l #1,%d5
 	jsr (%a3)
 	move.w #778,14676032
@@ -41558,8 +42155,8 @@ amiga_main:
 	move.w %d6,14676056
 	add.l %d4,%d2
 	cmp.l %d3,%d5
-	jne .L6897
-.L6898:
+	jne .L6901
+.L6902:
 	jsr (%a3)
 	move.l -2534(%a5),%d2
 	pea 528.w
@@ -41567,14 +42164,14 @@ amiga_main:
 	move.l %d2,-(%sp)
 	jsr memset
 	move.l %a2,-(%sp)
-	move.l %a4,-(%sp)
+	move.l -3506(%a5),-(%sp)
 	pea 320.w
 	pea 4.w
 	clr.l -(%sp)
-	move.l %a6,-(%sp)
-	move.l -3702(%a5),-(%sp)
+	move.l -3542(%a5),-(%sp)
+	move.l %a4,-(%sp)
 	move.l %d2,-(%sp)
-	jsr (f__RNvNtCs53zZe31DG2b_17amiga_bare_screen4text4draw.constprop.0)
+	jsr (f__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen4text4draw.constprop.0)
 	lea (44,%sp),%sp
 	bftst %d0{#28:#4}
 	sne %d6
@@ -41588,509 +42185,153 @@ amiga_main:
 	move.w %d0,%d5
 	sub.w %d6,%d5
 	cmp.w %d5,%d1
-	jge .L6894
+	jge .L6898
 	move.w %d1,%d5
-.L6894:
+.L6898:
 	move.l -2546(%a5),%d0
 	move.w %d0,%d1
 	cmp.w #13,%d0
-	jle .L6895
+	jle .L6899
 	moveq #14,%d0
-.L6895:
-	move.w %d0,%d6
-	tst.w %d5
-	jle .L6902
-	cmp.w #2,%d1
-	jgt .L6899
-.L6902:
-	jsr (%a3)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,%a0
-	move.l (%a0),%a6
-	jsr -462(%a6)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a2
-.L6901:
-	move.l (%a2),%d1
-.L6905:
-	move.l (%a2),%d0
-	cmp.l %d1,%d0
-	jeq .L6905
-	move.l (%a2),%d1
-	jra .L6905
-.L6761:
-	clr.l -3698(%a5)
-	clr.l -3706(%a5)
-	jra .L6769
-.L7044:
-	clr.l %d2
-.L6777:
-	move.l %d2,-(%sp)
-	pea 1024.w
-	move.l -3706(%a5),-(%sp)
-	pea -3480(%a5)
-	jsr (%a2)
-	move.b -3467(%a5),%d6
-	move.l %d2,-(%sp)
-	pea 1024.w
-	move.l -3706(%a5),-(%sp)
-	pea -3496(%a5)
-	jsr (%a2)
-	move.w -3488(%a5),%d4
-	lea (28,%sp),%sp
-	move.l %a6,(%sp)
-	pea 1024.w
-	move.l -3706(%a5),-(%sp)
-	move.l %a4,-(%sp)
-	jsr (%a2)
-	move.b -3499(%a5),%d5
-	move.l %a6,-(%sp)
-	pea 1024.w
-	move.l -3706(%a5),-(%sp)
-	move.l %d7,-(%sp)
-	jsr (%a2)
-	lea (32,%sp),%sp
-	cmp.w -3520(%a5),%d4
-	jne .L6928
-	cmp.b %d6,%d5
-	jeq .L6778
-.L6928:
-	addq.l #1,%d2
-	cmp.l %d3,%d2
-	jne .L6777
-	move.l %a6,%d2
-	jra .L6778
-.L7049:
-	cmp.l #316,%d0
-	jhi .L7050
-	move.l %d0,%d2
-	addq.l #3,%d2
-	jra .L6888
-.L7046:
-	and.l #255,%d6
-	clr.l %d2
-	sub.l %a6,%a6
-	move.l %a5,%d7
-	add.l #-3464,%d7
-.L6789:
-	move.l %d2,-(%sp)
-	addq.l #1,%d2
-	move.l %d5,-(%sp)
-	move.l %a2,-(%sp)
-	move.l %d7,-(%sp)
-	jsr f__RNvMs0_NtCs6nRK4HFfLfd_17amiga_bare_format4diskNtB5_4List4part
-	lea (16,%sp),%sp
-	cmp.b #5,-3454(%a5)
-	jne .L6790
-	tst.b -3452(%a5)
-	jeq .L7051
-.L6790:
-	cmp.l %d6,%d2
-	jne .L6789
-.L7053:
-.L6793:
-	move.l %a6,%d0
-	addq.l #7,%d0
-	and.w #65528,%d0
-	move.l -3690(%a5),%d1
-	sub.l -3702(%a5),%d1
-	cmp.l %d0,%d1
-	jcc .L6787
-	clr.b %d2
-	jra .L6807
-.L7051:
-	move.l -3460(%a5),%d0
-	mulu.l #2443359173,%d3:%d0
-	moveq #9,%d1
-	lsr.l %d1,%d3
-	lsl.l #3,%d3
-	pea 1.w
-	clr.l %d0
-	move.b -3453(%a5),%d0
-	move.l %d0,-(%sp)
-	pea 5.w
-	move.l %d5,-(%sp)
-	move.l %a2,-(%sp)
-	lea (-3598,%a5),%a0
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4findCs92oD5pWR7ag_10amiga_game
-	moveq #56,%d0
-	add.l %d3,%d0
-	lsr.l #6,%d0
-	move.l %d0,%d1
-	lsl.l #4,%d1
-	add.l %d0,%d1
-	lsl.l #3,%d1
-	sub.l %d0,%d1
-	lsl.l #8,%d1
-	lea (20,%sp),%sp
-	tst.w -3598(%a5)
-	jne .L7052
-	clr.l %d0
-.L6791:
-	move.l %d0,%a1
-	lea 90800(%a1,%d1.l),%a0
-	cmp.l %a6,%a0
-	jls .L6790
-	move.l %a0,%a6
-	cmp.l %d6,%d2
-	jne .L6789
-	jra .L7053
-.L7052:
-	move.l %d0,%d3
-	add.l %d3,%d3
-	add.l %d0,%d3
-	move.l %d3,%d0
-	lsl.l #4,%d0
-	sub.l %d3,%d0
-	lsl.l #8,%d0
-	jra .L6791
 .L6899:
-	move.l -2554(%a5),%a4
-	move.w %d5,%d0
-	lsl.w #1,%d0
 	move.w %d0,%a2
-	sub.w %d0,%d7
+	tst.w %d5
+	jle .L6906
+	cmp.w #2,%d1
+	jle .L6906
+	move.l -2554(%a5),%a4
+	move.w %d5,%d6
+	lsl.w #1,%d6
+	sub.w %d6,%d7
 	jsr (%a3)
 	clr.w 14676034
-	moveq #-1,%d1
-	move.l %d1,14676036
+	moveq #-1,%d0
+	move.l %d0,14676036
 	moveq #44,%d0
-	sub.w %a2,%d0
+	sub.w %d6,%d0
 	move.w %d0,14676068
 	move.w %d7,14676064
 	move.w %d7,14676070
 	tst.l %d3
-	jeq .L6902
-	move.l %d4,%d7
-	add.l %d7,%d7
-	muls.l %d3,%d7
-	add.l %a4,%d7
-	move.w %d6,%d0
+	jeq .L6906
+	move.l %d4,%d6
+	add.l %d6,%d6
+	muls.l %d3,%d6
+	add.l %a4,%d6
+	move.w %a2,%d0
 	lsl.w #6,%d0
 	add.w #-128,%d0
 	or.w %d5,%d0
 	move.w %d0,%a2
-	clr.l %d6
-.L6903:
-	move.l %d6,%d5
+	clr.l %d7
+.L6907:
+	move.l %d7,%d5
 	jsr (%a3)
 	and.l #7,%d5
-	addq.l #1,%d6
+	addq.l #1,%d7
 	subq.l #2,%d5
 	jeq .L7054
-.L6926:
 	move.w #2826,%d0
 	move.w %d0,14676032
-	move.l %d7,14676040
+	move.l %d6,14676040
 	move.l %d2,14676048
-	move.l %d7,14676052
+	move.l %d6,14676052
 	move.w %a2,14676056
-	add.l %d4,%d7
-	cmp.l %d3,%d6
-	jeq .L6902
-.L7039:
-	move.l %d6,%d5
+	add.l %d4,%d6
+	cmp.l %d3,%d7
+	jne .L6907
+.L6906:
 	jsr (%a3)
-	and.l #7,%d5
-	addq.l #1,%d6
-	subq.l #2,%d5
-	jne .L6926
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,%a0
+	move.l (%a0),%a6
+	jsr -462(%a6)
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a2
+.L6905:
+	move.l (%a2),%d1
+.L6909:
+	move.l (%a2),%d0
+	cmp.l %d1,%d0
+	jeq .L6909
+	move.l (%a2),%d1
+	jra .L6909
 .L7054:
 	move.w #3066,%d0
 	move.w %d0,14676032
-	move.l %d7,14676040
+	move.l %d6,14676040
 	move.l %d2,14676048
-	move.l %d7,14676052
+	move.l %d6,14676052
 	move.w %a2,14676056
-	add.l %d4,%d7
-	cmp.l %d3,%d6
-	jne .L7039
-	jra .L6902
-.L7050:
+	add.l %d4,%d6
+	cmp.l %d3,%d7
+	jne .L6907
+	jra .L6906
+.L7053:
+	cmp.l #316,%d0
+	jls .L6896
 	move.l #316,%d0
+.L6896:
 	move.l %d0,%d2
 	addq.l #3,%d2
-	jra .L6888
-.L7043:
-	move.l #12288,%d0
-	add.l #-12288,%d0
-	move.l %d0,-3698(%a5)
-	moveq #4,%d0
-	move.l %d0,-3652(%a5)
-	move.l %a5,%d0
-	add.l #-3652,%d0
-	move.l -3698(%a5),%d0
-	clr.l %d1
-	move.l -3652(%a5),%a0
-	move.l (%a0),%a6
-	jsr -198(%a6)
-	move.l %d0,-3706(%a5)
-	jra .L6770
-.L7042:
-	move.l #4096,%d0
-	add.l #-4096,%d0
-	moveq #-8,%d5
-	and.l %d0,%d5
-	move.l %d5,-3698(%a5)
-	moveq #4,%d4
-	move.l %d4,-3640(%a5)
-	move.l %a5,%d0
-	add.l #-3640,%d0
-	move.l %d5,%d0
-	move.l -3640(%a5),%a0
-	move.l (%a0),%a6
-	jsr -204(%a6)
-	move.l %d0,-3706(%a5)
-	jne .L6768
-	jra .L6761
-.L7047:
-	move.l -3702(%a5),%d6
-	add.l %d3,%d6
-	bfextu %d6{#0:#8},%d5
-	move.b %d5,-3699(%a5)
-	move.l %d6,%d7
-	and.l #16777215,%d7
-	move.l -3570(%a5),-3690(%a5)
-	move.l %d2,%d0
-	add.l #5632,%d0
-	move.l %d0,-3402(%a5)
-	lea (-3084,%a5),%a2
-	clr.l %d5
-.L6795:
-	pea 16.w
-	pea .LC0
-	move.l %a2,-(%sp)
-	jsr memcpy
-	addq.l #1,%d5
-	lea (16,%a2),%a2
-	lea (12,%sp),%sp
-	moveq #4,%d1
-	cmp.l %d5,%d1
-	jne .L6795
-	pea 32.w
-	clr.l -(%sp)
-	pea 188(%a4)
-	jsr memset
-	pea 12.w
-	clr.l -(%sp)
-	pea 136(%a4)
-	jsr memset
-	pea 64.w
-	pea -3084(%a5)
-	pea -3016(%a5)
-	jsr memcpy
-	lea (36,%sp),%sp
-	pea 33.w
-	clr.l -(%sp)
-	pea -240(%a5)
-	jsr memset
-	pea 84.w
-	clr.l -(%sp)
-	pea -194(%a5)
-	jsr memset
-	pea 84.w
-	clr.l -(%sp)
-	pea -106(%a5)
-	jsr memset
-	lea (-3410,%a5),%a0
-	move.l %a0,-310(%a5)
-	lea (-1328,%a5),%a1
-	move.l %a1,-306(%a5)
-	lea (-2566,%a5),%a0
-	move.l %a0,-302(%a5)
-	add.l %d2,%d3
-	move.l %d3,-298(%a5)
-	clr.w -294(%a5)
-	move.w #5632,-292(%a5)
-	move.l -3690(%a5),-290(%a5)
-	move.b -3699(%a5),-262(%a5)
-	clr.w %d7
-	swap %d7
-	move.b %d7,-261(%a5)
-	move.w %d6,-260(%a5)
-	move.l %a6,-258(%a5)
-	clr.l -254(%a5)
-	clr.l -250(%a5)
-	move.l #g__RNvNtCs92oD5pWR7ag_10amiga_game4play4GAME,-286(%a5)
-	moveq #1,%d5
-	move.l %d5,-282(%a5)
-	clr.l -278(%a5)
-	moveq #1,%d6
-	move.l %d6,-274(%a5)
-	clr.l -270(%a5)
-	clr.w -840(%a5)
-	lea (36,%sp),%sp
-	pea 68.w
-	pea -3020(%a5)
-	pea -838(%a5)
-	jsr memcpy
-	clr.b -770(%a5)
-	pea 64.w
-	pea 255.w
-	pea 72(%a4)
-	jsr memset
-	clr.b -692(%a5)
-	pea 33.w
-	clr.l -(%sp)
-	pea 150(%a4)
-	jsr memset
-	clr.l -656(%a5)
-	clr.w -620(%a5)
-	move.w #2,-618(%a5)
-	clr.l -246(%a5)
-	clr.w -242(%a5)
-	move.w #64,-2(%a5)
-	clr.w -6(%a5)
-	move.l #g__RNvNtCs92oD5pWR7ag_10amiga_game4play4ROWS,-266(%a5)
-	clr.b -340(%a5)
-	clr.b -338(%a5)
-	clr.b -324(%a5)
-	lea (36,%sp),%sp
-	pea 12.w
-	clr.l -(%sp)
-	pea -206(%a5)
-	jsr memset
-	move.w #-1,-322(%a5)
-	clr.l -320(%a5)
-	clr.l -316(%a5)
-	move.w #-1,-312(%a5)
-	clr.l -110(%a5)
-	clr.l -22(%a5)
-	move.w #1,-4(%a5)
-	clr.b -336(%a5)
-	clr.b -334(%a5)
-	clr.l -18(%a5)
-	clr.l -14(%a5)
-	clr.l -10(%a5)
-	moveq #1,%d7
-	move.l %d7,-330(%a5)
-	clr.b -326(%a5)
-	clr.b -332(%a5)
-	move.l #g_anon_b68489f1eb82053639a5d33a549a0c8c_17,-3538(%a5)
-	moveq #35,%d0
-	move.l %d0,-3534(%a5)
-	clr.b -3530(%a5)
-	lea (-3538,%a5),%a0
-	move.l %a0,-3378(%a5)
-	moveq #1,%d1
-	move.l %d1,-3374(%a5)
-	clr.w -3380(%a5)
-	move.b #2,-3382(%a5)
-	lea (12,%sp),%sp
-	moveq #12,%d2
-	move.l %a5,%d5
-	add.l #-3382,%d5
-	lea f__RNvMs_NtCsfdoddNT4Thu_12amiga_screen5boardNtB6_6Screen5board,%a2
-.L6796:
-	clr.l -(%sp)
-	clr.l -(%sp)
-	move.l %d5,-(%sp)
-	pea -2566(%a5)
-	jsr (%a2)
-	subq.l #1,%d2
-	lea (16,%sp),%sp
-	jne .L6796
-	move.l %a5,%d3
-	add.l #-1328,%d3
-	move.l %a5,%d6
-	add.l #-3546,%d6
-	move.l %a5,%d7
-	add.l #-3554,%d7
-	lea f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5partsINtB2_5PartsNtNtCsazcz32V61U9_9adv_parts4disk4KindE4findCs92oD5pWR7ag_10amiga_game,%a6
-.L6797:
-	clr.l -(%sp)
-	clr.l -(%sp)
+	jra .L6892
+.L7051:
+	move.l -3322(%a5),%d0
+	mulu.l #2443359173,%d3:%d0
+	moveq #9,%d0
+	lsr.l %d0,%d3
+	lsl.l #3,%d3
 	pea 1.w
-	move.l %d4,-(%sp)
-	move.l %d3,-(%sp)
-	move.l %d6,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need
-	move.l -3546(%a5),%a2
-	lea (24,%sp),%sp
-	tst.l %a2
-	jeq .L7055
-.L6798:
-	move.l -3542(%a5),%d2
-	move.l %a2,-282(%a5)
-	move.l %d2,-278(%a5)
-	clr.l -(%sp)
-	clr.l -(%sp)
-	pea 2.w
-	move.l %d4,-(%sp)
-	move.l %d3,-(%sp)
-	move.l %d7,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need
-	move.l -3554(%a5),%d0
-	lea (24,%sp),%sp
-	jeq .L7056
-	move.l %d0,-274(%a5)
-	move.l -3550(%a5),-270(%a5)
-	tst.l %d2
-	jeq .L7057
-	clr.l %d2
-	move.b (%a2),%d2
-	pea 255.w
-	move.l %d2,-(%sp)
-	pea 7.w
-	move.l -1240(%a5),-(%sp)
-	move.l -1244(%a5),-(%sp)
-	lea (-3604,%a5),%a0
-	jsr (%a6)
-	lea (20,%sp),%sp
-	tst.w -3604(%a5)
-	jeq .L6805
-	pea 255.w
-	move.l %d2,-(%sp)
-	pea 1804.w
-	move.l %d4,-(%sp)
-	move.l %d3,-(%sp)
-	move.l %d5,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4both
-	lea (24,%sp),%sp
-	tst.l -3382(%a5)
-	jne .L6805
-	move.b -3378(%a5),%d2
-	move.b -3377(%a5),%d0
-.L6799:
-	move.b %d2,%d1
-	and.b #-2,%d1
-	cmp.b #2,%d1
-	jne .L6806
-	and.l #255,%d0
+	clr.l %d0
+	move.b -3315(%a5),%d0
 	move.l %d0,-(%sp)
-	and.l #255,%d2
-	move.l %d2,-(%sp)
-	move.l %a4,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait
-	lea (12,%sp),%sp
-	clr.l -(%sp)
-	clr.l -(%sp)
-	pea 1.w
+	pea 5.w
 	move.l %d4,-(%sp)
-	move.l %d3,-(%sp)
-	move.l %d6,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need
-	move.l -3546(%a5),%a2
-	lea (24,%sp),%sp
-	tst.l %a2
-	jne .L6798
+	move.l %a2,-(%sp)
+	lea (-3396,%a5),%a0
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5partsINtB2_5PartsNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4findCsiXKLB58cYu7_10amiga_game
+	moveq #56,%d1
+	add.l %d3,%d1
+	lsr.l #6,%d1
+	move.l %d1,%d0
+	lsl.l #4,%d0
+	add.l %d1,%d0
+	lsl.l #3,%d0
+	sub.l %d1,%d0
+	lsl.l #8,%d0
+	lea (20,%sp),%sp
+	tst.w -3396(%a5)
+	jne .L7055
+	clr.l %d1
+.L6795:
+	move.l %d1,%a1
+	lea 90800(%a1,%d0.l),%a0
+	cmp.l -3542(%a5),%a0
+	jls .L6794
+	move.l %a0,-3542(%a5)
+	jra .L6794
 .L7055:
-	move.b -3542(%a5),%d2
-	move.b -3541(%a5),%d0
-	jra .L6799
-.L7056:
-	move.b -3550(%a5),%d2
-	move.b -3549(%a5),%d0
-	jra .L6799
-.L6806:
+	move.l %d1,%d3
+	add.l %d3,%d3
+	add.l %d1,%d3
+	move.l %d3,%d1
+	lsl.l #4,%d1
+	sub.l %d3,%d1
+	lsl.l #8,%d1
+	jra .L6795
+.L7049:
+	move.b -3348(%a5),%d2
+	move.b -3347(%a5),%d0
+	jra .L6803
+.L6810:
 	cmp.b #-1,%d2
-	jne .L6807
-.L6805:
+	jne .L6811
+.L6809:
 	moveq #2,%d0
 	cmp.l -2526(%a5),%d0
-	jcc .L7058
+	jcc .L7056
 	move.l -2530(%a5),%a0
 	cmp.b #1,2(%a0)
-	jhi .L7059
-.L6809:
+	jhi .L7057
+.L6813:
 	clr.l -(%sp)
 	clr.l -(%sp)
 	move.l -270(%a5),-(%sp)
@@ -42098,36 +42339,36 @@ amiga_main:
 	move.l -278(%a5),-(%sp)
 	move.l -282(%a5),-(%sp)
 	move.l -286(%a5),-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5begin
-	move.l %a4,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5begin
+	move.l -3506(%a5),-(%sp)
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4news
 	move.w %d0,%d2
 	lsr.w #8,%d2
 	lea (32,%sp),%sp
 	cmp.w #255,%d2
-	jne .L6807
+	jne .L6811
 	move.l -306(%a5),%a2
 	cmp.w #2,6(%a2)
-	jeq .L7033
+	jeq .L7034
 	tst.l 52(%a2)
-	jeq .L7033
+	jeq .L7034
 	cmp.b #-2,34(%a2)
-	jeq .L7018
-.L7033:
+	jeq .L7021
+.L7034:
 	move.l %a5,%d2
-	add.l #-3538,%d2
-.L6820:
+	add.l #-3336,%d2
+.L6824:
 	move.b #1,360(%a2)
 	move.l -310(%a5),%a0
 	move.l 24(%a0),-(%sp)
 	pea -298(%a5)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4loadCs92oD5pWR7ag_10amiga_game
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4loadCsiXKLB58cYu7_10amiga_game
 	lea (12,%sp),%sp
-	tst.l -3536(%a5)
+	tst.l -3334(%a5)
 	sne %d0
 	neg.b %d0
-	move.b -3538(%a5),%d1
+	move.b -3336(%a5),%d1
 	and.b #1,%d1
 	eor.b #1,%d1
 	and.b %d1,%d0
@@ -42155,224 +42396,228 @@ amiga_main:
 	and.l %d0,%d5
 	move.l %d5,-(%sp)
 	pea 1.w
-	jsr f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a2
+	jsr f__RINvNtCsiXKLB58cYu7_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a2
 	move.l (%a2),%d0
-	move.w %d0,g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+226
+	move.w %d0,g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+226
 	lea (24,%sp),%sp
-	lea (150,%a4),%a0
-	move.l %a0,-3702(%a5)
-	lea (-3620,%a5),%a1
-	move.l %a1,-3690(%a5)
-	lea (-3624,%a5),%a0
-	move.l %a0,-3706(%a5)
-.L6822:
-	pea -3610(%a5)
-	lea f__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5press,%a1
+	move.l #f__RNvNtCsiFtEXcKcduk_10amiga_bare5input5press,-3542(%a5)
+	move.l -3506(%a5),%a0
+	lea (150,%a0),%a0
+	move.l %a0,-3534(%a5)
+	lea (-3418,%a5),%a1
+	move.l %a1,-3530(%a5)
+	lea (-3422,%a5),%a0
+	move.l %a0,-3522(%a5)
+	move.l -3506(%a5),%a4
+.L6826:
+	pea -3408(%a5)
+	move.l -3542(%a5),%a1
 	jsr (%a1)
 	addq.l #4,%sp
-	cmp.b #-1,-3610(%a5)
-	jne .L6823
+	cmp.b #-1,-3408(%a5)
+	jne .L6827
 	move.l %a4,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4news
 	move.w %d0,%d1
 	lsr.w #8,%d1
 	addq.l #4,%sp
 	cmp.w #255,%d1
-	jne .L6825
+	jne .L6829
 	move.l (%a2),%d3
 	move.l -18(%a5),%d4
 	move.l %d3,%d2
 	sub.l %d4,%d2
 	moveq #10,%d0
 	cmp.l %d2,%d0
-	jcc .L6827
+	jcc .L6831
 	moveq #10,%d2
-.L6827:
+.L6831:
 	move.l %d3,-18(%a5)
 	cmp.l %d3,%d4
-	jne .L6918
-.L6836:
+	jne .L6921
+.L6840:
 	move.b -655(%a5),%d0
 	btst #0,-6(%a5)
-	jne .L6829
+	jne .L6833
 	and.b #1,%d0
-.L6830:
-	jeq .L6841
-.L6976:
+.L6834:
+	jeq .L6845
+.L6979:
 	move.b -2(%a5),%d0
-.L6840:
+.L6844:
 	tst.b %d0
-	jne .L6841
+	jne .L6845
 	move.l %d3,%d0
 	sub.l -14(%a5),%d0
 	moveq #100,%d1
 	cmp.l %d0,%d1
-	jcs .L7060
-.L6841:
+	jcs .L7058
+.L6845:
 	move.l -286(%a5),%a0
 	move.b 2342(%a0),%d0
 	clr.b 2342(%a0)
 	move.b %d0,%d1
 	subq.b #4,%d1
 	cmp.b #-4,%d1
-	jls .L6842
+	jls .L6846
 	and.w #255,%d0
-	move.w %d0,g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+224
-.L6842:
+	move.w %d0,g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+224
+.L6846:
 	move.b -770(%a5),%d0
 	cmp.b #4,%d0
-	jhi .L6843
+	jhi .L6847
 	tst.b %d0
-	jne .L7061
-.L6844:
+	jne .L7059
+.L6848:
 	move.w -840(%a5),%d1
 	move.b %d1,%d5
 	and.b #1,%d5
 	btst #0,%d1
-	jeq .L6850
+	jeq .L6854
 	move.w -838(%a5),%d6
 	sub.l %a0,%a0
-.L6849:
+.L6853:
 	cmp.w #2,-618(%a5)
-	jeq .L6921
+	jeq .L6924
 	move.l -488(%a5),%a1
 	moveq #1,%d0
 	cmp.l -484(%a5),%d0
-	jcc .L7062
+	jcc .L7060
 	clr.l %d0
 	move.b (%a1),%d0
 	lsl.l #8,%d0
 	or.b 1(%a1),%d0
 	cmp.l #319,%d0
-	jls .L7063
-.L6851:
+	jls .L7061
+.L6855:
 	cmp.w #159,%d6
-	jle .L6922
+	jle .L6925
 	and.l #65535,%d6
 	move.l %d6,%a1
 	lea (-160,%a1),%a1
 	add.l #-320,%d0
 	cmp.l %d0,%a1
-	jcc .L6854
+	jcc .L6858
 	move.l %a1,%d0
-.L6854:
+.L6858:
 	lsl.l #8,%d0
 	move.l -246(%a5),%a1
 	cmp.l %d3,%d4
-	jne .L7064
-.L6855:
+	jne .L7062
+.L6859:
 	move.l %a1,%d0
 	add.l #128,%d0
 	lsr.l #8,%d0
 	move.w %d0,-242(%a5)
 	tst.b %d5
-	jne .L6858
+	jne .L6862
 	cmp.b #1,13(%a0)
-	jne .L6858
+	jne .L6862
 	tst.b -2(%a5)
-	jne .L6858
+	jne .L6862
 	move.b -654(%a5),%d0
 	and.b #7,%d0
 	and.l #7,%d0
-	lea g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621(%d0.l*2),%a0
+	lea g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618(%d0.l*2),%a0
 	move.w 152(%a0),%d0
 	add.w %d2,%d0
 	move.w %d0,152(%a0)
 	move.w 168(%a0),%d0
 	addq.w #1,%d0
 	move.w %d0,168(%a0)
-.L6858:
+.L6862:
 	move.l -306(%a5),%a0
 	move.w -336(%a5),102(%a0)
 	move.b -336(%a5),%d3
 	move.b -334(%a5),%d0
 	move.b %d3,%d1
 	and.b %d0,%d1
-	jne .L6859
+	jne .L6863
 	or.b %d3,%d0
-	jne .L6860
-.L6861:
+	jne .L6864
+.L6865:
 	btst #0,-656(%a5)
-	jne .L6865
+	jne .L6869
 	move.b -658(%a5),%d2
 	cmp.b #16,%d2
-	jhi .L6843
+	jhi .L6847
 	tst.b %d2
-	jne .L7065
+	jne .L7063
 	move.b -2(%a5),%d2
-	jne .L6874
+	jne .L6878
 	clr.l %d3
-.L6910:
+.L6912:
 	move.b -208(%a5),%d0
 	cmp.b #16,%d0
-	jhi .L6843
+	jhi .L6847
 	add.l %d3,%d3
-	cmp.b %d2,%d0
-	jeq .L7066
-.L6870:
+	cmp.b %d0,%d2
+	jeq .L7064
+.L6874:
 	move.l -266(%a5),%a0
 	clr.l 2240(%a0)
 	clr.l 2244(%a0)
 	clr.l 2248(%a0)
 	pea 34.w
-	move.l -3702(%a5),-(%sp)
+	move.l -3534(%a5),-(%sp)
 	pea -240(%a5)
 	jsr memcpy
 	lea (12,%sp),%sp
 	tst.b %d2
-	jne .L6873
-.L6876:
+	jne .L6877
+.L6880:
 	move.l (%a2),%a0
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1X_0,%d1
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1Y_0,%d0
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1X_0,%d1
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1Y_0,%d0
 	move.l %a0,-206(%a5)
 	move.w %d1,-202(%a5)
 	move.w %d0,-200(%a5)
-.L6874:
+.L6878:
 	move.l %a4,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4show
 	move.l -310(%a5),-(%sp)
 	move.l -306(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4idle
 	lea (12,%sp),%sp
-	jra .L6822
-.L7059:
+	jra .L6826
+.L7057:
 	pea 8.w
-	move.l %a4,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4open
+	move.l -3506(%a5),-(%sp)
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4open
 	addq.l #8,%sp
 	move.l %a5,%d2
-	add.l #-3616,%d2
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press,%a2
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle,%a6
-.L6810:
+	add.l #-3414,%d2
+	move.l #f__RNvNtCsiFtEXcKcduk_10amiga_bare5input5press,-3542(%a5)
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5press,%a2
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4idle,%a6
+.L6814:
 	move.l %d2,-(%sp)
-	lea f__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5press,%a0
+	move.l -3542(%a5),%a0
 	jsr (%a0)
 	addq.l #4,%sp
-	cmp.b #-1,-3616(%a5)
-	jne .L6811
+	cmp.b #-1,-3414(%a5)
+	jne .L6815
 	move.b -332(%a5),%d0
 	and.b #1,%d0
 	move.b -331(%a5),%d3
 	clr.b -332(%a5)
 	tst.b %d0
-	jne .L7067
-	move.l %a4,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show
+	jne .L7065
+	move.l -3506(%a5),-(%sp)
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4show
 	move.l -310(%a5),-(%sp)
 	move.l -306(%a5),-(%sp)
 	jsr (%a6)
 	lea (12,%sp),%sp
-	jra .L6810
-.L6811:
+	jra .L6814
+.L6815:
 	move.l %d2,-(%sp)
-	move.l %a4,-(%sp)
+	move.l -3506(%a5),-(%sp)
 	jsr (%a2)
 	addq.l #8,%sp
-	jra .L6810
-.L7067:
+	jra .L6814
+.L7065:
 	move.l -306(%a5),%d5
 	move.l -310(%a5),%d4
 	clr.l %d2
@@ -42383,17 +42628,17 @@ amiga_main:
 	move.l %d4,-(%sp)
 	move.l %d5,-(%sp)
 	move.l %a5,%d6
-	add.l #-3562,%d6
+	add.l #-3360,%d6
 	move.l %d6,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need
-	move.l -3562(%a5),%d0
+	jsr (%a4)
+	move.l -3360(%a5),%d0
 	lea (24,%sp),%sp
-	jeq .L7068
-.L6816:
+	jeq .L7066
+.L6820:
 	move.l %d0,-274(%a5)
-	move.l -3558(%a5),-270(%a5)
+	move.l -3356(%a5),-270(%a5)
 	and.w #255,%d3
-	move.w %d3,g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+252
+	move.w %d3,g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+252
 	clr.b -2(%a5)
 	clr.b -340(%a5)
 	clr.b -338(%a5)
@@ -42404,352 +42649,19 @@ amiga_main:
 	clr.l 2244(%a0)
 	clr.l 2248(%a0)
 	clr.b -208(%a5)
-	jra .L6809
-.L6918:
-	clr.l %d5
-	move.b -655(%a5),%d6
-	and.b #1,%d6
-.L6828:
-	addq.l #1,%d5
-	move.b -1(%a5),%d0
-	tst.b %d6
-	jeq .L6919
-.L7070:
-	moveq #2,%d1
-	cmp.b %d0,%d1
-	jcc .L6920
-.L7071:
-	sub.b %d1,%d0
-	move.b %d0,-1(%a5)
-	tst.b -2(%a5)
-	jeq .L7069
-.L6833:
-	cmp.l %d2,%d5
-	jcc .L6836
-	addq.l #1,%d5
-	move.b -1(%a5),%d0
-	tst.b %d6
-	jne .L7070
-.L6919:
-	moveq #4,%d1
-	cmp.b %d0,%d1
-	jcs .L7071
-.L6920:
-	clr.b %d0
-	move.b %d0,-1(%a5)
-	tst.b -2(%a5)
-	jne .L6833
-.L7069:
-	pea 1.w
-	move.l -286(%a5),-(%sp)
-	jsr f__RNvMNtCs6zfc5cxDHcF_9adv_rules4timeNtB4_4Game4pass
-	move.l %a4,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4news
-	move.w %d0,%d1
-	lsr.w #8,%d1
-	lea (12,%sp),%sp
-	cmp.w #255,%d1
-	jne .L6825
-	btst #0,%d0
-	jne .L6836
-	cmp.l %d2,%d5
-	jcc .L6836
-	move.b -655(%a5),%d6
-	and.b #1,%d6
-	jra .L6828
-.L7064:
-	tst.w %d1
-	jne .L6923
-	moveq #22,%d4
-	clr.l %d3
-.L6857:
-	addq.l #1,%d3
-	move.l %d0,%d1
-	sub.l %a1,%d1
-	muls.l %d4,%d1
-	asr.l #8,%d1
-	add.l %d1,%a1
-	cmp.l %d2,%d3
-	jne .L6857
-	move.l %a1,-246(%a5)
-	jra .L6855
-.L7061:
-	and.l #255,%d0
-	lsl.l #4,%d0
-	lea 6(%a4,%d0.l),%a1
-	move.b -653(%a5),%d0
-	lea (6,%a4),%a0
-.L6846:
-	cmp.b 12(%a0),%d0
-	jeq .L7072
-	lea (16,%a0),%a0
-	cmp.l %a1,%a0
-	jne .L6846
-	jra .L6844
-.L6859:
-	move.b -335(%a5),%d2
-	cmp.b -333(%a5),%d2
-	jeq .L6861
-.L6860:
-	move.b -335(%a5),%d4
-	btst #0,%d3
-	jne .L7073
-	clr.l %d2
-	clr.b %d3
-.L6863:
-	move.b %d3,-334(%a5)
-	move.b %d4,-333(%a5)
-	moveq #4,%d1
-	move.l %d1,-3620(%a5)
-	move.l -3690(%a5),%d5
-	move.l -3620(%a5),%a0
-	move.l (%a0),%a6
-	jsr -120(%a6)
-	move.l %d2,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+8
-	move.l -3678(%a5),g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+12
-	moveq #4,%d2
-	move.l %d2,-3624(%a5)
-	move.l -3706(%a5),%d2
-	move.l -3624(%a5),%a0
-	move.l (%a0),%a6
-	jsr -126(%a6)
-	jra .L6861
+	jra .L6813
 .L7066:
-	tst.l %d3
-	jeq .L6874
-	lea (150,%a4),%a0
-	clr.l %d0
-.L6871:
-	move.b (%a0),%d1
-	addq.l #1,%a0
-	cmp.b 449(%a0),%d1
-	jne .L6870
-	addq.l #1,%d0
-	cmp.l %d0,%d3
-	jne .L6871
-	move.l %a4,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4show
-	move.l -310(%a5),-(%sp)
-	move.l -306(%a5),-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4idle
-	lea (12,%sp),%sp
-	jra .L6822
-.L6865:
-	clr.b -340(%a5)
-	clr.b -338(%a5)
-	tst.b -2(%a5)
-	jne .L6874
-	move.b -658(%a5),%d2
-	clr.l %d3
-	move.b %d2,%d3
-	cmp.b #16,%d2
-	jls .L6910
-.L6843:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_9
-	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-.L6823:
-	pea -3610(%a5)
-	move.l %a4,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play5press
-	addq.l #8,%sp
-	jra .L6822
-.L6922:
-	clr.l %d0
-	move.l -246(%a5),%a1
-	cmp.l %d3,%d4
-	jeq .L6855
-	jra .L7064
-.L6921:
-	move.l #320,%d0
-	jra .L6851
-.L6850:
-	move.w -242(%a5),%d6
-	add.w #160,%d6
-	sub.l %a0,%a0
-	moveq #1,%d5
-	jra .L6849
-.L7065:
-	clr.b -340(%a5)
-	clr.b -338(%a5)
-	tst.b -2(%a5)
-	jne .L6874
-	clr.l %d3
-	move.b %d2,%d3
-	jra .L6910
-.L6825:
-	move.b %d1,%d2
-	jra .L6807
-.L6829:
-	move.b %d0,%d5
-	and.b #1,%d5
-	move.l %a4,-(%sp)
-	move.l -286(%a5),-(%sp)
-	jsr f__RNvMCs6zfc5cxDHcF_9adv_rulesNtB2_4Game5scene
-	move.b -655(%a5),%d0
-	and.b #1,%d0
-	addq.l #8,%sp
-	jeq .L6841
-	tst.b %d5
-	jne .L6976
-	move.b -2(%a5),%d0
-	move.b #64,-1(%a5)
-	jra .L6840
-.L7073:
-	move.l -306(%a5),%d2
-	clr.l -(%sp)
-	clr.l %d0
-	move.b %d4,%d0
-	move.l %d0,-(%sp)
-	pea 9.w
-	move.l %d2,-(%sp)
-	lea (-3592,%a5),%a0
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4find_llvm_16804301127332449475
-	lea (16,%sp),%sp
-	btst #0,-3591(%a5)
-	jeq .L6861
-	move.l -3590(%a5),-(%sp)
-	move.l %d2,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store5bytes_llvm_16804301127332449475
-	addq.l #8,%sp
-	move.l %d0,%d2
-	jeq .L6861
-	move.l %d1,-3678(%a5)
-	move.b %d3,-334(%a5)
-	move.b %d4,-333(%a5)
-	moveq #4,%d1
-	move.l %d1,-3620(%a5)
-	move.l -3690(%a5),%d5
-	move.l -3620(%a5),%a0
-	move.l (%a0),%a6
-	jsr -120(%a6)
-	move.l %d2,g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+8
-	move.l -3678(%a5),g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER+12
-	moveq #4,%d2
-	move.l %d2,-3624(%a5)
-	move.l -3706(%a5),%d2
-	move.l -3624(%a5),%a0
-	move.l (%a0),%a6
-	jsr -126(%a6)
-	jra .L6861
-.L6923:
-	moveq #11,%d4
-	clr.l %d3
-	jra .L6857
-.L6873:
-	moveq #-17,%d5
-	not.b %d5
-	add.l %a5,%d5
-	add.l %d5,%d3
-	lea (-240,%a5),%a0
-	move.l %a0,-3710(%a5)
-	clr.b %d4
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add,%a6
-.L6875:
-	addq.l #2,-3710(%a5)
-	move.l -302(%a5),%d5
-	move.l -3710(%a5),%a1
-	clr.l %d0
-	move.w -2(%a1),%d0
-	move.l %d0,-(%sp)
-	move.l -270(%a5),-(%sp)
-	move.l -274(%a5),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
-	lea (12,%sp),%sp
-	clr.l %d2
-	move.b %d4,%d2
-	addq.b #1,%d4
-	move.l %d2,-(%sp)
-	move.l %d1,-(%sp)
-	move.l %d0,-(%sp)
-	move.l %d5,%a1
-	move.l 4(%a1),-(%sp)
-	move.l (%a1),-(%sp)
-	move.l -266(%a5),-(%sp)
-	jsr (%a6)
-	lea (24,%sp),%sp
-	cmp.l -3710(%a5),%d3
-	jeq .L6876
-	addq.l #2,-3710(%a5)
-	move.l -302(%a5),%d5
-	move.l -3710(%a5),%a1
-	clr.l %d0
-	move.w -2(%a1),%d0
-	move.l %d0,-(%sp)
-	move.l -270(%a5),-(%sp)
-	move.l -274(%a5),-(%sp)
-	jsr f__RNvMs1_NtCsazcz32V61U9_9adv_parts5storyNtB5_5Words4text
-	lea (12,%sp),%sp
-	clr.l %d2
-	move.b %d4,%d2
-	addq.b #1,%d4
-	move.l %d2,-(%sp)
-	move.l %d1,-(%sp)
-	move.l %d0,-(%sp)
-	move.l %d5,%a1
-	move.l 4(%a1),-(%sp)
-	move.l (%a1),-(%sp)
-	move.l -266(%a5),-(%sp)
-	jsr (%a6)
-	lea (24,%sp),%sp
-	cmp.l -3710(%a5),%d3
-	jne .L6875
-	jra .L6876
-.L7060:
-	move.b #7,-2(%a5)
-	clr.b -340(%a5)
-	clr.b -338(%a5)
-	clr.l -316(%a5)
-	clr.l -22(%a5)
-	move.l -266(%a5),-3710(%a5)
-	move.l -3710(%a5),%a0
-	clr.l 2240(%a0)
-	clr.l 2244(%a0)
-	clr.l 2248(%a0)
-	clr.b -208(%a5)
-	move.l -302(%a5),%d5
-	move.l %d5,%d6
-	addq.l #4,%d6
-	pea 200.w
-	pea 11.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_36_llvm_12606109412637247621
-	move.l %d6,%a1
-	move.l (%a1),-(%sp)
-	move.l %d5,%a0
-	move.l (%a0),-(%sp)
-	move.l -3710(%a5),-(%sp)
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game4rowsNtB2_4Rows3add,%a6
-	jsr (%a6)
-	pea 207.w
-	pea 15.w
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_17_llvm_12606109412637247621
-	move.l %d6,%a1
-	move.l (%a1),-(%sp)
-	move.l %d5,%a0
-	move.l (%a0),-(%sp)
-	move.l -3710(%a5),-(%sp)
-	jsr (%a6)
-	lea (48,%sp),%sp
-	jra .L6841
-.L7072:
-	move.w -840(%a5),%d1
-	move.b %d1,%d5
-	and.b #1,%d5
-	btst #0,%d1
-	jne .L6848
-	move.w 4(%a0),%d6
-	jra .L6849
-.L7068:
-	lea f__RNvMNtCs92oD5pWR7ag_10amiga_game4playNtB2_4Play4wait,%a2
-.L6815:
-	move.b -3558(%a5),%d0
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4wait,%a2
+.L6819:
+	move.b -3356(%a5),%d0
 	cmp.b #1,%d0
-	jls .L7074
+	jls .L7067
 	clr.l %d1
-	move.b -3557(%a5),%d1
+	move.b -3355(%a5),%d1
 	move.l %d1,-(%sp)
 	and.l #255,%d0
 	move.l %d0,-(%sp)
-	move.l %a4,-(%sp)
+	move.l -3506(%a5),-(%sp)
 	jsr (%a2)
 	clr.l -(%sp)
 	move.l %d2,-(%sp)
@@ -42757,14 +42669,14 @@ amiga_main:
 	move.l %d4,-(%sp)
 	move.l %d5,-(%sp)
 	move.l %d6,-(%sp)
-	jsr f__RNvMNtCs92oD5pWR7ag_10amiga_game5storeNtB2_5Store4need
-	move.l -3562(%a5),%d0
+	jsr (%a4)
+	move.l -3360(%a5),%d0
 	lea (36,%sp),%sp
-	jeq .L6815
+	jeq .L6819
 	move.l %d0,-274(%a5)
-	move.l -3558(%a5),-270(%a5)
+	move.l -3356(%a5),-270(%a5)
 	and.w #255,%d3
-	move.w %d3,g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+252
+	move.w %d3,g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+252
 	clr.b -2(%a5)
 	clr.b -340(%a5)
 	clr.b -338(%a5)
@@ -42775,37 +42687,37 @@ amiga_main:
 	clr.l 2244(%a0)
 	clr.l 2248(%a0)
 	clr.b -208(%a5)
-	jra .L6809
-.L7018:
+	jra .L6813
+.L7021:
 	move.l -310(%a5),%a0
 	move.l 24(%a0),%a1
-	moveq #4,%d3
-	move.l %d3,-3538(%a5)
+	moveq #4,%d5
+	move.l %d5,-3336(%a5)
 	move.l %a5,%d2
-	add.l #-3538,%d2
-	move.l -3538(%a5),%a0
+	add.l #-3336,%d2
+	move.l -3336(%a5),%a0
 	move.l (%a0),%a6
 	jsr -474(%a6)
 	cmp.b #29,%d0
-	jhi .L6917
+	jhi .L6920
 	moveq #31,%d1
 	and.l %d0,%d1
-	move.b g_switch_table__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk3end(%d1.l),%d1
-.L6821:
+	move.b g_switch_table__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk3end(%d1.l),%d1
+.L6825:
 	move.b %d1,34(%a2)
 	move.b %d0,35(%a2)
-.L7075:
+.L7073:
 	move.b #1,360(%a2)
 	move.l -310(%a5),%a0
 	move.l 24(%a0),-(%sp)
 	pea -298(%a5)
 	move.l %d2,-(%sp)
-	jsr f__RNvMNtCsa0g1SMA6vM1_10amiga_bare5savesINtB2_5SavesNtNtCsazcz32V61U9_9adv_parts4disk4KindE4loadCs92oD5pWR7ag_10amiga_game
+	jsr f__RNvMNtCsiFtEXcKcduk_10amiga_bare5savesINtB2_5SavesNtNtCs1s9qtl0SGuZ_9adv_parts4disk4KindE4loadCsiXKLB58cYu7_10amiga_game
 	lea (12,%sp),%sp
-	tst.l -3536(%a5)
+	tst.l -3334(%a5)
 	sne %d0
 	neg.b %d0
-	move.b -3538(%a5),%d1
+	move.b -3336(%a5),%d1
 	and.b #1,%d1
 	eor.b #1,%d1
 	and.b %d1,%d0
@@ -42833,59 +42745,389 @@ amiga_main:
 	and.l %d0,%d5
 	move.l %d5,-(%sp)
 	pea 1.w
-	jsr f__RINvNtCs92oD5pWR7ag_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a2
+	jsr f__RINvNtCsiXKLB58cYu7_10amiga_game5pages4pageNCNvMNtB4_4playNtBK_4Play4open0EB4_
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a2
 	move.l (%a2),%d0
-	move.w %d0,g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621+226
+	move.w %d0,g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618+226
 	lea (24,%sp),%sp
-	lea (150,%a4),%a0
-	move.l %a0,-3702(%a5)
-	lea (-3620,%a5),%a1
-	move.l %a1,-3690(%a5)
-	lea (-3624,%a5),%a0
-	move.l %a0,-3706(%a5)
-	jra .L6822
-.L6848:
-	move.w -838(%a5),%d6
-	clr.b %d5
-	jra .L6849
-.L7074:
+	move.l #f__RNvNtCsiFtEXcKcduk_10amiga_bare5input5press,-3542(%a5)
+	move.l -3506(%a5),%a0
+	lea (150,%a0),%a0
+	move.l %a0,-3534(%a5)
+	lea (-3418,%a5),%a1
+	move.l %a1,-3530(%a5)
+	lea (-3422,%a5),%a0
+	move.l %a0,-3522(%a5)
+	move.l -3506(%a5),%a4
+	jra .L6826
+.L7067:
 	clr.l %d2
 	move.b %d0,%d2
 	cmp.l #255,%d2
-	jne .L6807
-	jra .L6809
-.L6917:
+	jne .L6811
+	jra .L6813
+.L6921:
+	clr.l %d5
+	move.b -655(%a5),%d6
+	and.b #1,%d6
+.L6832:
+	addq.l #1,%d5
+	move.b -1(%a5),%d0
+	tst.b %d6
+	jeq .L6922
+.L7069:
+	moveq #2,%d1
+	cmp.b %d0,%d1
+	jcc .L6923
+.L7070:
+	sub.b %d1,%d0
+	move.b %d0,-1(%a5)
+	tst.b -2(%a5)
+	jeq .L7068
+.L6837:
+	cmp.l %d2,%d5
+	jcc .L6840
+	addq.l #1,%d5
+	move.b -1(%a5),%d0
+	tst.b %d6
+	jne .L7069
+.L6922:
+	moveq #4,%d1
+	cmp.b %d0,%d1
+	jcs .L7070
+.L6923:
+	clr.b %d0
+	move.b %d0,-1(%a5)
+	tst.b -2(%a5)
+	jne .L6837
+.L7068:
+	pea 1.w
+	move.l -286(%a5),-(%sp)
+	jsr f__RNvMNtCslauh3eQPaR0_9adv_rules4timeNtB4_4Game4pass
+	move.l %a4,-(%sp)
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4news
+	move.w %d0,%d1
+	lsr.w #8,%d1
+	lea (12,%sp),%sp
+	cmp.w #255,%d1
+	jne .L6829
+	btst #0,%d0
+	jne .L6840
+	cmp.l %d2,%d5
+	jcc .L6840
+	move.b -655(%a5),%d6
+	and.b #1,%d6
+	jra .L6832
+.L7059:
+	and.l #255,%d0
+	lsl.l #4,%d0
+	lea 6(%a4,%d0.l),%a1
+	move.b -653(%a5),%d0
+	lea (6,%a4),%a0
+.L6850:
+	cmp.b 12(%a0),%d0
+	jeq .L7071
+	lea (16,%a0),%a0
+	cmp.l %a0,%a1
+	jne .L6850
+	jra .L6848
+.L6924:
+	move.l #320,%d0
+	jra .L6855
+.L6833:
+	move.b %d0,%d5
+	and.b #1,%d5
+	move.l %a4,-(%sp)
+	move.l -286(%a5),-(%sp)
+	jsr f__RNvMCslauh3eQPaR0_9adv_rulesNtB2_4Game5scene
+	move.b -655(%a5),%d0
+	and.b #1,%d0
+	addq.l #8,%sp
+	jeq .L6845
+	tst.b %d5
+	jne .L6979
+	move.b -2(%a5),%d0
+	move.b #64,-1(%a5)
+	jra .L6844
+.L6827:
+	pea -3408(%a5)
+	move.l %a4,-(%sp)
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play5press
+	addq.l #8,%sp
+	jra .L6826
+.L6854:
+	move.w -242(%a5),%d6
+	add.w #160,%d6
+	sub.l %a0,%a0
+	moveq #1,%d5
+	jra .L6853
+.L7062:
+	tst.w %d1
+	jne .L6926
+	moveq #22,%d4
+	clr.l %d3
+.L6861:
+	addq.l #1,%d3
+	move.l %d0,%d1
+	sub.l %a1,%d1
+	muls.l %d4,%d1
+	asr.l #8,%d1
+	add.l %d1,%a1
+	cmp.l %d2,%d3
+	jne .L6861
+	move.l %a1,-246(%a5)
+	jra .L6859
+.L6869:
+	clr.b -340(%a5)
+	clr.b -338(%a5)
+	tst.b -2(%a5)
+	jne .L6878
+	move.b -658(%a5),%d2
+	clr.l %d3
+	move.b %d2,%d3
+	cmp.b #16,%d2
+	jls .L6912
+.L6847:
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_9
+	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
+.L6925:
+	clr.l %d0
+	move.l -246(%a5),%a1
+	cmp.l %d3,%d4
+	jeq .L6859
+	jra .L7062
+.L6863:
+	move.b -335(%a5),%d2
+	cmp.b -333(%a5),%d2
+	jeq .L6865
+.L6864:
+	move.b -335(%a5),%d4
+	btst #0,%d3
+	jne .L7072
+	clr.l %d2
+	clr.b %d3
+.L6867:
+	move.b %d3,-334(%a5)
+	move.b %d4,-333(%a5)
+	moveq #4,%d3
+	move.l %d3,-3418(%a5)
+	move.l -3530(%a5),%d5
+	move.l -3418(%a5),%a0
+	move.l (%a0),%a6
+	jsr -120(%a6)
+	move.l %d2,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+8
+	move.l -3476(%a5),g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+12
+	moveq #4,%d4
+	move.l %d4,-3422(%a5)
+	move.l -3522(%a5),%d2
+	move.l -3422(%a5),%a0
+	move.l (%a0),%a6
+	jsr -126(%a6)
+	jra .L6865
+.L6926:
+	moveq #11,%d4
+	clr.l %d3
+	jra .L6861
+.L6829:
+	move.b %d1,%d2
+	jra .L6811
+.L7072:
+	move.l -306(%a5),%d2
+	clr.l -(%sp)
+	clr.l %d0
+	move.b %d4,%d0
+	move.l %d0,-(%sp)
+	pea 9.w
+	move.l %d2,-(%sp)
+	lea (-3390,%a5),%a0
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4find_llvm_4292212406285071618
+	lea (16,%sp),%sp
+	btst #0,-3389(%a5)
+	jeq .L6865
+	move.l -3388(%a5),-(%sp)
+	move.l %d2,-(%sp)
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store5bytes_llvm_4292212406285071618
+	addq.l #8,%sp
+	move.l %d0,%d2
+	jeq .L6865
+	move.l %d1,-3476(%a5)
+	move.b %d3,-334(%a5)
+	move.b %d4,-333(%a5)
+	moveq #4,%d3
+	move.l %d3,-3418(%a5)
+	move.l -3530(%a5),%d5
+	move.l -3418(%a5),%a0
+	move.l (%a0),%a6
+	jsr -120(%a6)
+	move.l %d2,g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+8
+	move.l -3476(%a5),g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER+12
+	moveq #4,%d4
+	move.l %d4,-3422(%a5)
+	move.l -3522(%a5),%d2
+	move.l -3422(%a5),%a0
+	move.l (%a0),%a6
+	jsr -126(%a6)
+	jra .L6865
+.L7063:
+	clr.b -340(%a5)
+	clr.b -338(%a5)
+	tst.b -2(%a5)
+	jne .L6878
+	clr.l %d3
+	move.b %d2,%d3
+	jra .L6912
+.L7064:
+	tst.l %d3
+	jeq .L6878
+	lea (150,%a4),%a0
+	clr.l %d0
+.L6875:
+	move.b (%a0),%d1
+	addq.l #1,%a0
+	cmp.b 449(%a0),%d1
+	jne .L6874
+	addq.l #1,%d0
+	cmp.l %d0,%d3
+	jne .L6875
+	move.l %a4,-(%sp)
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game4playNtB2_4Play4show
+	move.l -310(%a5),-(%sp)
+	move.l -306(%a5),-(%sp)
+	jsr f__RNvMNtCsiXKLB58cYu7_10amiga_game5storeNtB2_5Store4idle
+	lea (12,%sp),%sp
+	jra .L6826
+.L6877:
+	moveq #-17,%d5
+	not.b %d5
+	add.l %a5,%d5
+	add.l %d5,%d3
+	lea (-240,%a5),%a0
+	move.l %a0,-3518(%a5)
+	clr.b %d4
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add,%a6
+.L6879:
+	addq.l #2,-3518(%a5)
+	move.l -302(%a5),%d5
+	move.l -3518(%a5),%a1
+	clr.l %d0
+	move.w -2(%a1),%d0
+	move.l %d0,-(%sp)
+	move.l -270(%a5),-(%sp)
+	move.l -274(%a5),-(%sp)
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
+	lea (12,%sp),%sp
+	clr.l %d2
+	move.b %d4,%d2
+	addq.b #1,%d4
+	move.l %d2,-(%sp)
+	move.l %d1,-(%sp)
+	move.l %d0,-(%sp)
+	move.l %d5,%a1
+	move.l 4(%a1),-(%sp)
+	move.l (%a1),-(%sp)
+	move.l -266(%a5),-(%sp)
+	jsr (%a6)
+	lea (24,%sp),%sp
+	cmp.l -3518(%a5),%d3
+	jeq .L6880
+	addq.l #2,-3518(%a5)
+	move.l -302(%a5),%d5
+	move.l -3518(%a5),%a1
+	clr.l %d0
+	move.w -2(%a1),%d0
+	move.l %d0,-(%sp)
+	move.l -270(%a5),-(%sp)
+	move.l -274(%a5),-(%sp)
+	jsr f__RNvMs1_NtCs1s9qtl0SGuZ_9adv_parts5storyNtB5_5Words4text
+	lea (12,%sp),%sp
+	clr.l %d2
+	move.b %d4,%d2
+	addq.b #1,%d4
+	move.l %d2,-(%sp)
+	move.l %d1,-(%sp)
+	move.l %d0,-(%sp)
+	move.l %d5,%a1
+	move.l 4(%a1),-(%sp)
+	move.l (%a1),-(%sp)
+	move.l -266(%a5),-(%sp)
+	jsr (%a6)
+	lea (24,%sp),%sp
+	cmp.l -3518(%a5),%d3
+	jne .L6879
+	jra .L6880
+.L7071:
+	move.w -840(%a5),%d1
+	move.b %d1,%d5
+	and.b #1,%d5
+	btst #0,%d1
+	jne .L6852
+	move.w 4(%a0),%d6
+	jra .L6853
+.L7058:
+	move.b #7,-2(%a5)
+	clr.b -340(%a5)
+	clr.b -338(%a5)
+	clr.l -316(%a5)
+	clr.l -22(%a5)
+	move.l -266(%a5),-3518(%a5)
+	move.l -3518(%a5),%a0
+	clr.l 2240(%a0)
+	clr.l 2244(%a0)
+	clr.l 2248(%a0)
+	clr.b -208(%a5)
+	move.l -302(%a5),%d5
+	move.l %d5,%d6
+	addq.l #4,%d6
+	pea 200.w
+	pea 11.w
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_35_llvm_11170963209481967747
+	move.l %d6,%a1
+	move.l (%a1),-(%sp)
+	move.l %d5,%a0
+	move.l (%a0),-(%sp)
+	move.l -3518(%a5),-(%sp)
+	lea f__RNvMNtCsiXKLB58cYu7_10amiga_game4rowsNtB2_4Rows3add,%a6
+	jsr (%a6)
+	pea 207.w
+	pea 15.w
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_16_llvm_11170963209481967747
+	move.l %d6,%a1
+	move.l (%a1),-(%sp)
+	move.l %d5,%a0
+	move.l (%a0),-(%sp)
+	move.l -3518(%a5),-(%sp)
+	jsr (%a6)
+	lea (48,%sp),%sp
+	jra .L6845
+.L6852:
+	move.w -838(%a5),%d6
+	clr.b %d5
+	jra .L6853
+.L6920:
 	moveq #3,%d1
 	move.b %d1,34(%a2)
 	move.b %d0,35(%a2)
-	jra .L7075
-.L7062:
-	pea g_anon_75143c589dfee525b9c09e7af7f1fe4e_3
-	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-.L7063:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_8
+	jra .L7073
+.L7061:
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_8
 	jsr f__RNvNtCsjCkq0JRU0h2_4core9panicking9panic_fmt
-.L7058:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_14
+.L7060:
+	pea g_anon_1a184c012b303bf555d7a9f09b56904f_3
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-.L7057:
-	pea g_anon_cbafe343e60d9b1601f713e2f09d51ec_4
+.L7050:
+	pea g_anon_1b642d10b30f146ce396de6f0dfa267d_4
 	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-.L6786:
-	pea g_anon_169c6523e32fd1fa74320e23b9e97b03_12
-	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
-.L6773:
-.L6906:
-.L6907:
-.L6908:
-.L6909:
-	jsr f__RNvNvNtCsjCkq0JRU0h2_4core6result13unwrap_failed19unwrap_failed_inner
-.L7048:
-	pea g_anon_e847c71b292e5b16c2e889322bdbe9cd_40_llvm_12606109412637247621
+.L7052:
+	pea g_anon_bca8e6422aee9ad1b99020a3defb132c_37_llvm_11170963209481967747
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
-.L7045:
-	pea g_anon_8c3f7520535ffe38b83c60402c1f24d6_18
+.L6790:
+	pea g_anon_e88ab6c1fa23489cbf3181033bf07f90_12
+	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
+.L7056:
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_14
+	jsr (f__RNvNtCsjCkq0JRU0h2_4core9panicking18panic_bounds_check.isra.0)
+.L7046:
+	pea g_anon_5e5280091ecd971e7a3cf1b7817a015a_18
 	jsr (f__RNvNtNtCsjCkq0JRU0h2_4core5slice5index16slice_index_fail.isra.0)
 	.size	amiga_main, .-amiga_main
 	.section	.text.input_events,"ax",@progbits
@@ -42896,25 +43138,25 @@ input_events:
 	subq.l #8,%sp
 	movem.l #12294,-(%sp)
 	move.l 28(%sp),%a5
-.L7077:
+.L7075:
 	tst.l %a5
-	jeq .L7076
-.L7079:
+	jeq .L7074
+.L7077:
 	cmp.b #1,4(%a5)
-	jeq .L7088
-.L7080:
+	jeq .L7086
+.L7078:
 	move.l (%a5),%a5
 	tst.l %a5
-	jne .L7079
-.L7076:
+	jne .L7077
+.L7074:
 	movem.l (%sp)+,#24588
 	addq.l #8,%sp
 	rts
-.L7088:
+.L7086:
 	tst.b 7(%a5)
-	jmi .L7080
+	jmi .L7078
 	btst #1,8(%a5)
-	jne .L7080
+	jne .L7078
 	moveq #4,%d1
 	move.l %d1,20(%sp)
 	moveq #20,%d0
@@ -42923,24 +43165,24 @@ input_events:
 	move.l (%a0),%a6
 	jsr -120(%a6)
 	move.w 6(%a5),%a0
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4FULL_0,%a1
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4FULL_0,%a1
 	move.b (%a1),%d1
 	move.b %d1,%d0
 	addq.b #1,%d0
 	and.b #15,%d0
-	move.b g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4READ_0,%d2
+	move.b g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4READ_0,%d2
 	cmp.b %d0,%d2
-	jeq .L7081
+	jeq .L7079
 	move.l %a0,%d2
 	and.l #127,%d2
 	and.l #15,%d1
 	move.l %d1,%a6
-	add.l #g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5KINDS,%a6
+	add.l #g__RNvNtCsiFtEXcKcduk_10amiga_bare5input5KINDS,%a6
 	move.b #3,(%a6)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input6PLACES(%d1.l*4),%a6
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input6PLACES(%d1.l*4),%a6
 	move.l %d2,(%a6)
 	move.b %d0,(%a1)
-.L7081:
+.L7079:
 	moveq #4,%d0
 	move.l %d0,16(%sp)
 	moveq #16,%d0
@@ -42950,8 +43192,8 @@ input_events:
 	jsr -126(%a6)
 	move.l (%a5),%a5
 	tst.l %a5
-	jne .L7079
-	jra .L7076
+	jne .L7077
+	jra .L7074
 	.size	input_events, .-input_events
 	.section	.text.vertical_blank,"ax",@progbits
 	.align	2
@@ -42960,40 +43202,40 @@ input_events:
 vertical_blank:
 	subq.l #4,%sp
 	movem.l #12336,-(%sp)
-.L7090:
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,%a0
+.L7088:
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,%a0
 	move.l (%a0),%d0
 	addq.l #1,%d0
 	move.l %d0,(%a0)
 	move.w 14675978,%d0
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input8COUNTERS_0,%a0
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input8COUNTERS_0,%a0
 	move.w (%a0),%d1
 	move.w %d0,(%a0)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1X_0,%a2
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1X_0,%a2
 	move.l (%a2),%a1
 	move.l %d0,%d2
 	sub.l %d1,%d2
 	extb.l %d2
 	lea (%a1,%d2.l),%a0
 	tst.l %a0
-	jlt .L7108
+	jlt .L7106
 	cmp.w #319,%a0
-	jls .L7092
+	jls .L7090
 	move.w #319,%a0
-.L7092:
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1Y_0,%a1
+.L7090:
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1Y_0,%a1
 	move.l (%a1),%d2
 	lsr.w #8,%d0
 	lsr.w #8,%d1
 	sub.l %d1,%d0
 	extb.l %d0
 	add.l %d2,%d0
-	jmi .L7109
+	jmi .L7107
 	cmp.l #255,%d0
-	jls .L7094
+	jls .L7092
 	moveq #0,%d0
 	not.b %d0
-.L7094:
+.L7092:
 	move.l %a0,(%a2)
 	move.l %d0,(%a1)
 	move.b 12574721,%d1
@@ -43005,7 +43247,7 @@ vertical_blank:
 	bfextu %d1{#25:#1},%d1
 	or.b %d2,%d1
 	eor.b #1,%d1
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7BUTTONS_0,%a2
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7BUTTONS_0,%a2
 	move.b (%a2),%d2
 	not.b %d2
 	move.b %d1,(%a2)
@@ -43016,64 +43258,64 @@ vertical_blank:
 	move.l %d3,%a0
 	and.b %d2,%d1
 	btst #0,%d1
-	jeq .L7096
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4FULL_0,%a2
+	jeq .L7094
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4FULL_0,%a2
 	move.b (%a2),%d1
 	move.b %d1,%d0
 	addq.b #1,%d0
 	and.b #15,%d0
-	move.b g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4READ_0,16(%sp)
+	move.b g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4READ_0,16(%sp)
 	cmp.b 16(%sp),%d0
-	jeq .L7096
+	jeq .L7094
 	and.l #255,%d1
 	move.l %d1,%a3
-	add.l #g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5KINDS,%a3
+	add.l #g__RNvNtCsiFtEXcKcduk_10amiga_bare5input5KINDS,%a3
 	move.b #1,(%a3)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input6PLACES(%d1.l*4),%a3
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input6PLACES(%d1.l*4),%a3
 	move.l %d3,(%a3)
 	move.b %d0,(%a2)
-.L7096:
+.L7094:
 	move.w %a1,%d0
 	and.b %d0,%d2
-	jeq .L7099
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4FULL_0,%a1
+	jeq .L7097
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4FULL_0,%a1
 	move.b (%a1),%d1
 	move.b %d1,%d0
 	addq.b #1,%d0
 	and.b #15,%d0
-	move.b g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4READ_0,%d2
+	move.b g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4READ_0,%d2
 	cmp.b %d0,%d2
-	jeq .L7099
+	jeq .L7097
 	and.l #255,%d1
 	move.l %d1,%a2
-	add.l #g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5KINDS,%a2
+	add.l #g__RNvNtCsiFtEXcKcduk_10amiga_bare5input5KINDS,%a2
 	move.b #2,(%a2)
-	lea g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input6PLACES(%d1.l*4),%a2
+	lea g__RNvNtCsiFtEXcKcduk_10amiga_bare5input6PLACES(%d1.l*4),%a2
 	move.l %a0,(%a2)
 	move.b %d0,(%a1)
+.L7097:
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5HOOKS_0,%d0
+	tst.l %d0
+	jeq .L7099
+	jsr f__RNvCsdwFWn1O1KA1_17amiga_bare_screen14vertical_blank
 .L7099:
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5HOOKS_0,%d0
+	move.l g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5HOOKS_1,%d0
 	tst.l %d0
-	jeq .L7101
-	jsr f__RNvCs53zZe31DG2b_17amiga_bare_screen14vertical_blank
-.L7101:
-	move.l g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5HOOKS_1,%d0
-	tst.l %d0
-	jeq .L7089
+	jeq .L7087
 	movem.l (%sp)+,#3084
 	addq.l #4,%sp
-	jra f__RNvYNCNvNtCscepNjNzshLi_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_
-.L7102:
-.L7089:
+	jra f__RNvYNCNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine5start0INtNtNtCsjCkq0JRU0h2_4core3ops8function6FnOnceuE9call_onceB8_
+.L7100:
+.L7087:
 	movem.l (%sp)+,#3084
 	addq.l #4,%sp
 	rts
-.L7109:
+.L7107:
 	clr.l %d0
-	jra .L7094
-.L7108:
-	sub.l %a0,%a0
 	jra .L7092
+.L7106:
+	sub.l %a0,%a0
+	jra .L7090
 	.size	vertical_blank, .-vertical_blank
 	.section	.text.__umoddi3,"ax",@progbits
 	.align	2
@@ -43086,7 +43328,7 @@ __umoddi3:
 	move.l %a5,%d0
 	and.w #65532,%d0
 	move.l %d0,%a5
-.L7111:
+.L7109:
 	move.l 40(%sp),-(%sp)
 	move.l 40(%sp),-(%sp)
 	move.l 40(%sp),-(%sp)
@@ -43110,18 +43352,18 @@ __ashldi3:
 	move.l 12(%sp),%d1
 	move.l 16(%sp),%a0
 	move.l 20(%sp),%d0
-.L7114:
+.L7112:
 	btst #5,%d0
-	jne .L7115
+	jne .L7113
 	tst.l %d0
-	jne .L7122
+	jne .L7120
 	move.l %d1,%d0
 	move.l %a0,%d1
-.L7116:
+.L7114:
 	move.l (%sp)+,%d2
 	addq.l #4,%sp
 	rts
-.L7115:
+.L7113:
 	moveq #31,%d1
 	and.l %d0,%d1
 	move.l %a0,%d0
@@ -43130,7 +43372,7 @@ __ashldi3:
 	move.l (%sp)+,%d2
 	addq.l #4,%sp
 	rts
-.L7122:
+.L7120:
 	moveq #31,%d2
 	and.l %d0,%d2
 	move.l %d2,%a1
@@ -43158,7 +43400,7 @@ __muldi3:
 	movem.l #16176,-(%sp)
 	move.l 52(%sp),%d3
 	move.l 60(%sp),%d2
-.L7124:
+.L7122:
 	move.l %d2,%d5
 	clr.w %d5
 	swap %d5
@@ -43222,18 +43464,18 @@ __divdi3:
 	moveq #17,%d2
 	add.l %sp,%d2
 	and.w #65532,%d2
-.L7127:
+.L7125:
 	move.l %d3,%d0
 	move.l 48(%sp),%d1
 	tst.l %d3
-	jlt .L7133
+	jlt .L7131
 	move.l %d1,-(%sp)
 	move.l %d0,-(%sp)
 	move.l %a5,%d0
 	move.l %a0,%d1
 	tst.l %a5
-	jlt .L7134
-.L7129:
+	jlt .L7132
+.L7127:
 	move.l %d1,-(%sp)
 	move.l %d0,-(%sp)
 	move.l %d2,-(%sp)
@@ -43244,42 +43486,42 @@ __divdi3:
 	move.l %a5,%d2
 	eor.l %d2,%d3
 	lea (20,%sp),%sp
-	jmi .L7135
-.L7126:
+	jmi .L7133
+.L7124:
 	movem.l (%sp)+,#8204
 	lea (20,%sp),%sp
 	rts
-.L7135:
-	neg.l %d1
-	negx.l %d0
-	movem.l (%sp)+,#8204
-	lea (20,%sp),%sp
-	rts
-.L7134:
-	neg.l %d1
-	negx.l %d0
-	move.l %d1,-(%sp)
-	move.l %d0,-(%sp)
-	move.l %d2,-(%sp)
-	jsr f__RNvNtNtCsc2Qookm5sRt_17compiler_builtins3int19specialized_div_rem11u64_div_rem
-	move.l %d2,%a0
-	move.l (%a0),%d0
-	move.l 4(%a0),%d1
-	move.l %a5,%d2
-	eor.l %d2,%d3
-	lea (20,%sp),%sp
-	jpl .L7126
-	jra .L7135
 .L7133:
 	neg.l %d1
 	negx.l %d0
+	movem.l (%sp)+,#8204
+	lea (20,%sp),%sp
+	rts
+.L7132:
+	neg.l %d1
+	negx.l %d0
+	move.l %d1,-(%sp)
+	move.l %d0,-(%sp)
+	move.l %d2,-(%sp)
+	jsr f__RNvNtNtCsc2Qookm5sRt_17compiler_builtins3int19specialized_div_rem11u64_div_rem
+	move.l %d2,%a0
+	move.l (%a0),%d0
+	move.l 4(%a0),%d1
+	move.l %a5,%d2
+	eor.l %d2,%d3
+	lea (20,%sp),%sp
+	jpl .L7124
+	jra .L7133
+.L7131:
+	neg.l %d1
+	negx.l %d0
 	move.l %d1,-(%sp)
 	move.l %d0,-(%sp)
 	move.l %a5,%d0
 	move.l %a0,%d1
 	tst.l %a5
-	jge .L7129
-	jra .L7134
+	jge .L7127
+	jra .L7132
 	.size	__divdi3, .-__divdi3
 	.section	.text.__lshrdi3,"ax",@progbits
 	.align	2
@@ -43291,25 +43533,25 @@ __lshrdi3:
 	move.l 12(%sp),%d1
 	move.l 16(%sp),%a0
 	move.l 20(%sp),%d0
-.L7137:
+.L7135:
 	btst #5,%d0
-	jne .L7138
+	jne .L7136
 	tst.l %d0
-	jne .L7145
+	jne .L7143
 	move.l %d1,%d0
 	move.l %a0,%d1
-.L7139:
+.L7137:
 	move.l (%sp)+,%d2
 	addq.l #4,%sp
 	rts
-.L7138:
+.L7136:
 	and.l #31,%d0
 	lsr.l %d0,%d1
 	clr.l %d0
 	move.l (%sp)+,%d2
 	addq.l #4,%sp
 	rts
-.L7145:
+.L7143:
 	moveq #31,%d2
 	and.l %d0,%d2
 	move.l %d2,%a1
@@ -43342,20 +43584,20 @@ __moddi3:
 	move.l %a5,%d0
 	and.w #65532,%d0
 	move.l %d0,%a5
-.L7147:
+.L7145:
 	move.l 32(%sp),%d2
 	move.l 36(%sp),%a0
 	move.l 40(%sp),%d0
 	move.l 44(%sp),%d1
 	tst.l %d0
-	jlt .L7153
+	jlt .L7151
 	move.l %d1,-(%sp)
 	move.l %d0,-(%sp)
 	move.l %d2,%d0
 	move.l %a0,%d1
 	tst.l %d2
-	jlt .L7154
-.L7149:
+	jlt .L7152
+.L7147:
 	move.l %d1,-(%sp)
 	move.l %d0,-(%sp)
 	move.l %a5,-(%sp)
@@ -43364,42 +43606,42 @@ __moddi3:
 	move.l 12(%a5),%d1
 	lea (20,%sp),%sp
 	tst.l %d2
-	jlt .L7155
-.L7146:
+	jlt .L7153
+.L7144:
 	move.l (%sp)+,%d2
 	move.l (%sp)+,%a5
 	lea (20,%sp),%sp
 	rts
-.L7155:
-	neg.l %d1
-	negx.l %d0
-	move.l (%sp)+,%d2
-	move.l (%sp)+,%a5
-	lea (20,%sp),%sp
-	rts
-.L7154:
-	neg.l %d1
-	negx.l %d0
-	move.l %d1,-(%sp)
-	move.l %d0,-(%sp)
-	move.l %a5,-(%sp)
-	jsr f__RNvNtNtCsc2Qookm5sRt_17compiler_builtins3int19specialized_div_rem11u64_div_rem
-	move.l 8(%a5),%d0
-	move.l 12(%a5),%d1
-	lea (20,%sp),%sp
-	tst.l %d2
-	jge .L7146
-	jra .L7155
 .L7153:
 	neg.l %d1
 	negx.l %d0
+	move.l (%sp)+,%d2
+	move.l (%sp)+,%a5
+	lea (20,%sp),%sp
+	rts
+.L7152:
+	neg.l %d1
+	negx.l %d0
+	move.l %d1,-(%sp)
+	move.l %d0,-(%sp)
+	move.l %a5,-(%sp)
+	jsr f__RNvNtNtCsc2Qookm5sRt_17compiler_builtins3int19specialized_div_rem11u64_div_rem
+	move.l 8(%a5),%d0
+	move.l 12(%a5),%d1
+	lea (20,%sp),%sp
+	tst.l %d2
+	jge .L7144
+	jra .L7153
+.L7151:
+	neg.l %d1
+	negx.l %d0
 	move.l %d1,-(%sp)
 	move.l %d0,-(%sp)
 	move.l %d2,%d0
 	move.l %a0,%d1
 	tst.l %d2
-	jge .L7149
-	jra .L7154
+	jge .L7147
+	jra .L7152
 	.size	__moddi3, .-__moddi3
 	.section	.text.__ashrdi3,"ax",@progbits
 	.align	2
@@ -43408,17 +43650,17 @@ __moddi3:
 __ashrdi3:
 	move.l %d2,-(%sp)
 	move.l 16(%sp),%d1
-.L7157:
+.L7155:
 	btst #5,%d1
-	jne .L7158
+	jne .L7156
 	tst.l %d1
-	jne .L7165
+	jne .L7163
 	move.l 8(%sp),%d0
 	move.l 12(%sp),%d1
-.L7159:
+.L7157:
 	move.l (%sp)+,%d2
 	rts
-.L7158:
+.L7156:
 	moveq #31,%d0
 	and.l %d1,%d0
 	move.l %d0,%d2
@@ -43432,7 +43674,7 @@ __ashrdi3:
 	asr.l %d2,%d1
 	move.l (%sp)+,%d2
 	rts
-.L7165:
+.L7163:
 	moveq #31,%d0
 	and.l %d1,%d0
 	move.l %d0,%a1
@@ -43462,7 +43704,7 @@ __udivdi3:
 	move.l %a5,%d0
 	and.w #65532,%d0
 	move.l %d0,%a5
-.L7167:
+.L7165:
 	move.l 40(%sp),-(%sp)
 	move.l 40(%sp),-(%sp)
 	move.l 40(%sp),-(%sp)
@@ -43476,1261 +43718,1261 @@ __udivdi3:
 	lea (20,%sp),%sp
 	rts
 	.size	__udivdi3, .-__udivdi3
-	.section	.rodata.g_switch_table__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well,"a"
-	.type	g_switch_table__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well, @object
-	.size	g_switch_table__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well, 30
-g_switch_table__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts9read_well:
+	.section	.rodata.g_switch_table__RNvNtCsiFtEXcKcduk_10amiga_bare5parts9read_well,"a"
+	.type	g_switch_table__RNvNtCsiFtEXcKcduk_10amiga_bare5parts9read_well, @object
+	.size	g_switch_table__RNvNtCsiFtEXcKcduk_10amiga_bare5parts9read_well, 30
+g_switch_table__RNvNtCsiFtEXcKcduk_10amiga_bare5parts9read_well:
 	.string	"\377\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\001"
 	.section	.rodata.g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030,"a"
 	.type	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030, @object
 	.size	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030, 11
 g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030:
 	.string	"<redacted>"
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_17,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_17,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_17, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_17, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_17:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_17, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_17, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_17:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\020"
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_16,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_16,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_16, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_16, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_16:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_16, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_16, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_16:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\r"
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_14,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_14,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_14, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_14, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_14:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_14, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_14, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_14:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"-"
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_13,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_13,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_13, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_13, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_13:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_13, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_13, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_13:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"."
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_12,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_12,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_12, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_12, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_12:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_12, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_12, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_12:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	","
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_11,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_11,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_11, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_11, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_11:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_11, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_11, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_11:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"9"
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_10,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_10,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_10, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_10, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_10:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_10, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_10, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_10:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"C"
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_9,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_9,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_9, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_9, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_9:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_9, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_9, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_9:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"D"
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_8,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_8,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_8, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_8, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_8:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_8, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_8, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_8:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"G"
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_7,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_7,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_7, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_7, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_7:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_7, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_7, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_7:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"v"
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_6,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_6,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_6, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_6, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_6:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_6, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_6, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_6:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"m"
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_4,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_4,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_4, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_4, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_4:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_4, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_4, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_4:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"!"
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_3,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_3,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_3, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_3, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_3:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_3, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_3, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_3:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"E"
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_2,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_2,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_2, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_2, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_2:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_2, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_2, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_2:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"4"
 	.zero	3
-	.section	.rodata.g_anon_75143c589dfee525b9c09e7af7f1fe4e_1,"a"
+	.section	.rodata.g_anon_1a184c012b303bf555d7a9f09b56904f_1,"a"
 	.align	2
-	.type	g_anon_75143c589dfee525b9c09e7af7f1fe4e_1, @object
-	.size	g_anon_75143c589dfee525b9c09e7af7f1fe4e_1, 16
-g_anon_75143c589dfee525b9c09e7af7f1fe4e_1:
+	.type	g_anon_1a184c012b303bf555d7a9f09b56904f_1, @object
+	.size	g_anon_1a184c012b303bf555d7a9f09b56904f_1, 16
+g_anon_1a184c012b303bf555d7a9f09b56904f_1:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"I"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_23,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_23,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_23, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_23, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_23:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_23, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_23, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_23:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"]"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_22,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_22,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_22, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_22, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_22:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_22, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_22, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_22:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\\"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_21,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_21,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_21, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_21, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_21:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_21, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_21, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_21:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"P"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_20,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_20,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_20, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_20, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_20:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_20, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_20, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_20:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\202"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_19,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_19,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_19, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_19, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_19:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_19, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_19, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_19:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\204"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_18,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_18,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_18, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_18, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_18:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_18, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_18, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_18:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"u"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_17,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_17,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_17, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_17, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_17:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_17, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_17, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_17:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"r"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_16,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_16,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_16, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_16, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_16:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_16, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_16, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_16:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"x"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_15,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_15,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_15, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_15, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_15:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_15, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_15, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_15:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\207"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_14,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_14,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_14, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_14, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_14:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_14, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_14, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_14:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"o"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_13,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_13,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_13, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_13, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_13:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_13, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_13, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_13:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"k"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_12,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_12,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_12, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_12, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_12:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_12, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_12, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_12:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\236"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_11,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_11,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_11, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_11, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_11:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_11, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_11, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_11:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001{"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_10,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_10,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_10, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_10, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_10:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_10, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_10, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_10:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\202"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_9,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_9,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_9, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_9, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_9:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_9, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_9, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_9:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\001"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_7,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_7,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_7, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_7, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_7:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_7, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_7, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_7:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"s"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_6,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_6,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_6, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_6, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_6:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_6, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_6, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_6:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\206"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_5,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_5,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_5, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_5, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_5:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_5, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_5, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_5:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\205"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_4,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_4,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_4, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_4, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_4:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_4, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_4, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_4:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"&"
 	.zero	3
-	.section	.rodata.g_anon_8c3f7520535ffe38b83c60402c1f24d6_3,"a"
+	.section	.rodata.g_anon_5e5280091ecd971e7a3cf1b7817a015a_3,"a"
 	.align	2
-	.type	g_anon_8c3f7520535ffe38b83c60402c1f24d6_3, @object
-	.size	g_anon_8c3f7520535ffe38b83c60402c1f24d6_3, 16
-g_anon_8c3f7520535ffe38b83c60402c1f24d6_3:
+	.type	g_anon_5e5280091ecd971e7a3cf1b7817a015a_3, @object
+	.size	g_anon_5e5280091ecd971e7a3cf1b7817a015a_3, 16
+g_anon_5e5280091ecd971e7a3cf1b7817a015a_3:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"'"
 	.zero	3
-	.section	.rodata.g_switch_table__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk3end,"a"
-	.type	g_switch_table__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk3end, @object
-	.size	g_switch_table__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk3end, 30
-g_switch_table__RNvMNtCsa0g1SMA6vM1_10amiga_bare4diskNtB2_4Disk3end:
+	.section	.rodata.g_switch_table__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk3end,"a"
+	.type	g_switch_table__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk3end, @object
+	.size	g_switch_table__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk3end, 30
+g_switch_table__RNvMNtCsiFtEXcKcduk_10amiga_bare4diskNtB2_4Disk3end:
 	.string	"\377\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\003\001"
-	.section	.rodata.g_anon_cbafe343e60d9b1601f713e2f09d51ec_10,"a"
+	.section	.rodata.g_anon_1b642d10b30f146ce396de6f0dfa267d_10,"a"
 	.align	2
-	.type	g_anon_cbafe343e60d9b1601f713e2f09d51ec_10, @object
-	.size	g_anon_cbafe343e60d9b1601f713e2f09d51ec_10, 16
-g_anon_cbafe343e60d9b1601f713e2f09d51ec_10:
+	.type	g_anon_1b642d10b30f146ce396de6f0dfa267d_10, @object
+	.size	g_anon_1b642d10b30f146ce396de6f0dfa267d_10, 16
+g_anon_1b642d10b30f146ce396de6f0dfa267d_10:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001V"
 	.zero	3
-	.section	.data.g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7HANDLER,"aw"
+	.section	.data.g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7HANDLER,"aw"
 	.align	2
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7HANDLER, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7HANDLER, 22
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7HANDLER:
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7HANDLER, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7HANDLER, 22
+g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7HANDLER:
 	.zero	8
 	.ascii	"\002d"
-	.long	g_anon_cbafe343e60d9b1601f713e2f09d51ec_7
+	.long	g_anon_1b642d10b30f146ce396de6f0dfa267d_7
 	.zero	4
 	.long	input_stub
-	.section	.rodata.g_anon_cbafe343e60d9b1601f713e2f09d51ec_8,"a"
-	.type	g_anon_cbafe343e60d9b1601f713e2f09d51ec_8, @object
-	.size	g_anon_cbafe343e60d9b1601f713e2f09d51ec_8, 13
-g_anon_cbafe343e60d9b1601f713e2f09d51ec_8:
+	.section	.rodata.g_anon_1b642d10b30f146ce396de6f0dfa267d_8,"a"
+	.type	g_anon_1b642d10b30f146ce396de6f0dfa267d_8, @object
+	.size	g_anon_1b642d10b30f146ce396de6f0dfa267d_8, 13
+g_anon_1b642d10b30f146ce396de6f0dfa267d_8:
 	.string	"input.device"
-	.section	.data.g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time6SERVER,"aw"
+	.section	.data.g__RNvNtCsiFtEXcKcduk_10amiga_bare4time6SERVER,"aw"
 	.align	2
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time6SERVER, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time6SERVER, 22
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time6SERVER:
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare4time6SERVER, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare4time6SERVER, 22
+g__RNvNtCsiFtEXcKcduk_10amiga_bare4time6SERVER:
 	.zero	8
 	.ascii	"\002\n"
-	.long	g_anon_cbafe343e60d9b1601f713e2f09d51ec_7
+	.long	g_anon_1b642d10b30f146ce396de6f0dfa267d_7
 	.zero	4
 	.long	vertical_blank_stub
-	.section	.rodata.g_anon_cbafe343e60d9b1601f713e2f09d51ec_7,"a"
-	.type	g_anon_cbafe343e60d9b1601f713e2f09d51ec_7, @object
-	.size	g_anon_cbafe343e60d9b1601f713e2f09d51ec_7, 7
-g_anon_cbafe343e60d9b1601f713e2f09d51ec_7:
+	.section	.rodata.g_anon_1b642d10b30f146ce396de6f0dfa267d_7,"a"
+	.type	g_anon_1b642d10b30f146ce396de6f0dfa267d_7, @object
+	.size	g_anon_1b642d10b30f146ce396de6f0dfa267d_7, 7
+g_anon_1b642d10b30f146ce396de6f0dfa267d_7:
 	.string	"gannet"
-	.section	.rodata.g_anon_cbafe343e60d9b1601f713e2f09d51ec_5,"a"
-	.type	g_anon_cbafe343e60d9b1601f713e2f09d51ec_5, @object
-	.size	g_anon_cbafe343e60d9b1601f713e2f09d51ec_5, 17
-g_anon_cbafe343e60d9b1601f713e2f09d51ec_5:
+	.section	.rodata.g_anon_1b642d10b30f146ce396de6f0dfa267d_5,"a"
+	.type	g_anon_1b642d10b30f146ce396de6f0dfa267d_5, @object
+	.size	g_anon_1b642d10b30f146ce396de6f0dfa267d_5, 17
+g_anon_1b642d10b30f146ce396de6f0dfa267d_5:
 	.string	"graphics.library"
-	.section	.rodata.g_anon_cbafe343e60d9b1601f713e2f09d51ec_4,"a"
+	.section	.rodata.g_anon_1b642d10b30f146ce396de6f0dfa267d_4,"a"
 	.align	2
-	.type	g_anon_cbafe343e60d9b1601f713e2f09d51ec_4, @object
-	.size	g_anon_cbafe343e60d9b1601f713e2f09d51ec_4, 16
-g_anon_cbafe343e60d9b1601f713e2f09d51ec_4:
+	.type	g_anon_1b642d10b30f146ce396de6f0dfa267d_4, @object
+	.size	g_anon_1b642d10b30f146ce396de6f0dfa267d_4, 16
+g_anon_1b642d10b30f146ce396de6f0dfa267d_4:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\004"
 	.zero	3
-	.section	.rodata.g_anon_cbafe343e60d9b1601f713e2f09d51ec_2,"a"
+	.section	.rodata.g_anon_1b642d10b30f146ce396de6f0dfa267d_2,"a"
 	.align	2
-	.type	g_anon_cbafe343e60d9b1601f713e2f09d51ec_2, @object
-	.size	g_anon_cbafe343e60d9b1601f713e2f09d51ec_2, 16
-g_anon_cbafe343e60d9b1601f713e2f09d51ec_2:
+	.type	g_anon_1b642d10b30f146ce396de6f0dfa267d_2, @object
+	.size	g_anon_1b642d10b30f146ce396de6f0dfa267d_2, 16
+g_anon_1b642d10b30f146ce396de6f0dfa267d_2:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\026"
 	.zero	3
-	.section	.rodata.g__RNvNtCsa0g1SMA6vM1_10amiga_bare6memory4HERE,"a"
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare6memory4HERE, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare6memory4HERE, 1
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare6memory4HERE:
+	.section	.rodata.g__RNvNtCsiFtEXcKcduk_10amiga_bare6memory4HERE,"a"
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare6memory4HERE, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare6memory4HERE, 1
+g__RNvNtCsiFtEXcKcduk_10amiga_bare6memory4HERE:
 	.ascii	"\001"
-	.section	.bss.g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN,"aw",@nobits
+	.section	.bss.g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN,"aw",@nobits
 	.align	2
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN, 24
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare5parts4SEEN:
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN, 24
+g__RNvNtCsiFtEXcKcduk_10amiga_bare5parts4SEEN:
 	.zero	24
-	.section	.bss.g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input8COUNTERS_0,"aw",@nobits
+	.section	.bss.g__RNvNtCsiFtEXcKcduk_10amiga_bare5input8COUNTERS_0,"aw",@nobits
 	.align	2
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input8COUNTERS_0, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input8COUNTERS_0, 2
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input8COUNTERS_0:
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input8COUNTERS_0, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input8COUNTERS_0, 2
+g__RNvNtCsiFtEXcKcduk_10amiga_bare5input8COUNTERS_0:
 	.zero	2
-	.section	.data.g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7REQUEST,"aw"
+	.section	.data.g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7REQUEST,"aw"
 	.align	2
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7REQUEST, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7REQUEST, 48
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7REQUEST:
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7REQUEST, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7REQUEST, 48
+g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7REQUEST:
 	.zero	8
 	.string	"\005"
 	.zero	9
 	.string	"0"
 	.zero	27
-	.section	.bss.g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7BUTTONS_0,"aw",@nobits
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7BUTTONS_0, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7BUTTONS_0, 1
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input7BUTTONS_0:
+	.section	.bss.g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7BUTTONS_0,"aw",@nobits
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7BUTTONS_0, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7BUTTONS_0, 1
+g__RNvNtCsiFtEXcKcduk_10amiga_bare5input7BUTTONS_0:
 	.zero	1
-	.section	.bss.g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input6PLACES,"aw",@nobits
+	.section	.bss.g__RNvNtCsiFtEXcKcduk_10amiga_bare5input6PLACES,"aw",@nobits
 	.align	4
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input6PLACES, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input6PLACES, 64
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input6PLACES:
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input6PLACES, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input6PLACES, 64
+g__RNvNtCsiFtEXcKcduk_10amiga_bare5input6PLACES:
 	.zero	64
-	.section	.bss.g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5KINDS,"aw",@nobits
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5KINDS, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5KINDS, 16
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input5KINDS:
+	.section	.bss.g__RNvNtCsiFtEXcKcduk_10amiga_bare5input5KINDS,"aw",@nobits
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input5KINDS, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input5KINDS, 16
+g__RNvNtCsiFtEXcKcduk_10amiga_bare5input5KINDS:
 	.zero	16
-	.section	.bss.g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4READ_0,"aw",@nobits
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4READ_0, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4READ_0, 1
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4READ_0:
+	.section	.bss.g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4READ_0,"aw",@nobits
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4READ_0, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4READ_0, 1
+g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4READ_0:
 	.zero	1
-	.section	.data.g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4PORT,"aw"
+	.section	.data.g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4PORT,"aw"
 	.align	2
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4PORT, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4PORT, 34
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4PORT:
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4PORT, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4PORT, 34
+g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4PORT:
 	.zero	8
 	.string	"\004"
 	.zero	22
 	.string	"\005"
-	.section	.bss.g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4FULL_0,"aw",@nobits
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4FULL_0, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4FULL_0, 1
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input4FULL_0:
+	.section	.bss.g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4FULL_0,"aw",@nobits
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4FULL_0, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4FULL_0, 1
+g__RNvNtCsiFtEXcKcduk_10amiga_bare5input4FULL_0:
 	.zero	1
-	.section	.data.g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1Y_0,"aw"
+	.section	.data.g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1Y_0,"aw"
 	.align	4
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1Y_0, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1Y_0, 4
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1Y_0:
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1Y_0, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1Y_0, 4
+g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1Y_0:
 	.zero	3
 	.ascii	"d"
-	.section	.data.g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1X_0,"aw"
+	.section	.data.g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1X_0,"aw"
 	.align	4
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1X_0, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1X_0, 4
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare5input1X_0:
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1X_0, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1X_0, 4
+g__RNvNtCsiFtEXcKcduk_10amiga_bare5input1X_0:
 	.zero	3
 	.ascii	"\240"
-	.section	.bss.g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0,"aw",@nobits
+	.section	.bss.g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0,"aw",@nobits
 	.align	4
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0, 4
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5TICKS_0:
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0, 4
+g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5TICKS_0:
 	.zero	4
-	.section	.bss.g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5HOOKS_1,"aw",@nobits
+	.section	.bss.g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5HOOKS_1,"aw",@nobits
 	.align	4
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5HOOKS_1, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5HOOKS_1, 4
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5HOOKS_1:
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5HOOKS_1, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5HOOKS_1, 4
+g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5HOOKS_1:
 	.zero	4
-	.section	.bss.g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5HOOKS_0,"aw",@nobits
+	.section	.bss.g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5HOOKS_0,"aw",@nobits
 	.align	4
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5HOOKS_0, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5HOOKS_0, 4
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare4time5HOOKS_0:
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5HOOKS_0, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5HOOKS_0, 4
+g__RNvNtCsiFtEXcKcduk_10amiga_bare4time5HOOKS_0:
 	.zero	4
-	.section	.bss.g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0,"aw",@nobits
+	.section	.bss.g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0,"aw",@nobits
 	.align	4
-	.type	g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0, @object
-	.size	g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0, 4
-g__RNvNtCsa0g1SMA6vM1_10amiga_bare2os8GRAPHICS_0:
+	.type	g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0, @object
+	.size	g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0, 4
+g__RNvNtCsiFtEXcKcduk_10amiga_bare2os8GRAPHICS_0:
 	.zero	4
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_20_llvm_7136659927815811059,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_20_llvm_10776094822545513896,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_20_llvm_7136659927815811059, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_20_llvm_7136659927815811059, 16
-g_anon_b85215ae8d6b7898386600af2b578148_20_llvm_7136659927815811059:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_20_llvm_10776094822545513896, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_20_llvm_10776094822545513896, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_20_llvm_10776094822545513896:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001("
 	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_19_llvm_7136659927815811059,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_19_llvm_10776094822545513896,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_19_llvm_7136659927815811059, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_19_llvm_7136659927815811059, 16
-g_anon_b85215ae8d6b7898386600af2b578148_19_llvm_7136659927815811059:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_19_llvm_10776094822545513896, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_19_llvm_10776094822545513896, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_19_llvm_10776094822545513896:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\0016"
 	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_18_llvm_7136659927815811059,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_18_llvm_10776094822545513896,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_18_llvm_7136659927815811059, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_18_llvm_7136659927815811059, 16
-g_anon_b85215ae8d6b7898386600af2b578148_18_llvm_7136659927815811059:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_18_llvm_10776094822545513896, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_18_llvm_10776094822545513896, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_18_llvm_10776094822545513896:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001#"
 	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_17,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_17,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_17, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_17, 16
-g_anon_b85215ae8d6b7898386600af2b578148_17:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_17, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_17, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_17:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001c"
 	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_16,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_16,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_16, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_16, 16
-g_anon_b85215ae8d6b7898386600af2b578148_16:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_16, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_16, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_16:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001~"
 	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_15,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_15,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_15, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_15, 16
-g_anon_b85215ae8d6b7898386600af2b578148_15:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_15, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_15, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_15:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\222"
 	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_14,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_14,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_14, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_14, 16
-g_anon_b85215ae8d6b7898386600af2b578148_14:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_14, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_14, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_14:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\220"
 	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_13,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_13,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_13, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_13, 16
-g_anon_b85215ae8d6b7898386600af2b578148_13:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_13, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_13, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_13:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001m"
 	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_12,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_12,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_12, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_12, 16
-g_anon_b85215ae8d6b7898386600af2b578148_12:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_12, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_12, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_12:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001h"
 	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_11,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_11,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_11, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_11, 16
-g_anon_b85215ae8d6b7898386600af2b578148_11:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_11, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_11, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_11:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001g"
 	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_10,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_10,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_10, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_10, 16
-g_anon_b85215ae8d6b7898386600af2b578148_10:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_10, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_10, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_10:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001C"
 	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_9,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_9_llvm_10776094822545513896,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_9, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_9, 16
-g_anon_b85215ae8d6b7898386600af2b578148_9:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.string	""
-	.string	"\001 "
-	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_8,"a"
-	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_8, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_8, 16
-g_anon_b85215ae8d6b7898386600af2b578148_8:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.string	""
-	.string	"\001$"
-	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_6,"a"
-	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_6, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_6, 16
-g_anon_b85215ae8d6b7898386600af2b578148_6:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.string	""
-	.string	"\001\r"
-	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_5_llvm_7136659927815811059,"a"
-	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_5_llvm_7136659927815811059, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_5_llvm_7136659927815811059, 16
-g_anon_b85215ae8d6b7898386600af2b578148_5_llvm_7136659927815811059:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.string	""
-	.string	"\001\n"
-	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_3_llvm_7136659927815811059,"a"
-	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_3_llvm_7136659927815811059, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_3_llvm_7136659927815811059, 16
-g_anon_b85215ae8d6b7898386600af2b578148_3_llvm_7136659927815811059:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_9_llvm_10776094822545513896, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_9_llvm_10776094822545513896, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_9_llvm_10776094822545513896:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"|"
 	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_2_llvm_7136659927815811059,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_8,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_2_llvm_7136659927815811059, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_2_llvm_7136659927815811059, 16
-g_anon_b85215ae8d6b7898386600af2b578148_2_llvm_7136659927815811059:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_8, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_8, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_8:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.string	""
+	.string	"\001 "
+	.zero	3
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_7,"a"
+	.align	2
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_7, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_7, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_7:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.string	""
+	.string	"\001$"
+	.zero	3
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_5,"a"
+	.align	2
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_5, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_5, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_5:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.string	""
+	.string	"\001\r"
+	.zero	3
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_4_llvm_10776094822545513896,"a"
+	.align	2
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_4_llvm_10776094822545513896, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_4_llvm_10776094822545513896, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_4_llvm_10776094822545513896:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.string	""
+	.string	"\001\n"
+	.zero	3
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_2_llvm_10776094822545513896,"a"
+	.align	2
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_2_llvm_10776094822545513896, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_2_llvm_10776094822545513896, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_2_llvm_10776094822545513896:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001/"
 	.zero	3
-	.section	.rodata.g_anon_b85215ae8d6b7898386600af2b578148_1_llvm_7136659927815811059,"a"
+	.section	.rodata.g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_1_llvm_10776094822545513896,"a"
 	.align	2
-	.type	g_anon_b85215ae8d6b7898386600af2b578148_1_llvm_7136659927815811059, @object
-	.size	g_anon_b85215ae8d6b7898386600af2b578148_1_llvm_7136659927815811059, 16
-g_anon_b85215ae8d6b7898386600af2b578148_1_llvm_7136659927815811059:
+	.type	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_1_llvm_10776094822545513896, @object
+	.size	g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_1_llvm_10776094822545513896, 16
+g_anon_91a78bcf6cb7cbb197d0c5e8cdc0b5d4_1_llvm_10776094822545513896:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001."
 	.zero	3
-	.section	.rodata.g_anon_a6f0ec85fab619ea064c81a81b224aab_35,"a"
+	.section	.rodata.g_anon_a6538311fcf8287a8aeaa6ae56e662c2_35,"a"
 	.align	2
-	.type	g_anon_a6f0ec85fab619ea064c81a81b224aab_35, @object
-	.size	g_anon_a6f0ec85fab619ea064c81a81b224aab_35, 16
-g_anon_a6f0ec85fab619ea064c81a81b224aab_35:
+	.type	g_anon_a6538311fcf8287a8aeaa6ae56e662c2_35, @object
+	.size	g_anon_a6538311fcf8287a8aeaa6ae56e662c2_35, 16
+g_anon_a6538311fcf8287a8aeaa6ae56e662c2_35:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"W"
 	.zero	3
-	.section	.rodata.g_anon_a6f0ec85fab619ea064c81a81b224aab_16,"a"
+	.section	.rodata.g_anon_a6538311fcf8287a8aeaa6ae56e662c2_23,"a"
 	.align	2
-	.type	g_anon_a6f0ec85fab619ea064c81a81b224aab_16, @object
-	.size	g_anon_a6f0ec85fab619ea064c81a81b224aab_16, 16
-g_anon_a6f0ec85fab619ea064c81a81b224aab_16:
+	.type	g_anon_a6538311fcf8287a8aeaa6ae56e662c2_23, @object
+	.size	g_anon_a6538311fcf8287a8aeaa6ae56e662c2_23, 16
+g_anon_a6538311fcf8287a8aeaa6ae56e662c2_23:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\304"
 	.zero	3
-	.section	.rodata.g_anon_a6f0ec85fab619ea064c81a81b224aab_14_llvm_3635832419543966793,"a"
+	.section	.rodata.g_anon_a6538311fcf8287a8aeaa6ae56e662c2_21_llvm_11849516039640794689,"a"
 	.align	2
-	.type	g_anon_a6f0ec85fab619ea064c81a81b224aab_14_llvm_3635832419543966793, @object
-	.size	g_anon_a6f0ec85fab619ea064c81a81b224aab_14_llvm_3635832419543966793, 16
-g_anon_a6f0ec85fab619ea064c81a81b224aab_14_llvm_3635832419543966793:
+	.type	g_anon_a6538311fcf8287a8aeaa6ae56e662c2_21_llvm_11849516039640794689, @object
+	.size	g_anon_a6538311fcf8287a8aeaa6ae56e662c2_21_llvm_11849516039640794689, 16
+g_anon_a6538311fcf8287a8aeaa6ae56e662c2_21_llvm_11849516039640794689:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\242"
 	.zero	3
-	.section	.rodata.g_anon_a6f0ec85fab619ea064c81a81b224aab_13_llvm_3635832419543966793,"a"
+	.section	.rodata.g_anon_a6538311fcf8287a8aeaa6ae56e662c2_20_llvm_11849516039640794689,"a"
 	.align	2
-	.type	g_anon_a6f0ec85fab619ea064c81a81b224aab_13_llvm_3635832419543966793, @object
-	.size	g_anon_a6f0ec85fab619ea064c81a81b224aab_13_llvm_3635832419543966793, 16
-g_anon_a6f0ec85fab619ea064c81a81b224aab_13_llvm_3635832419543966793:
+	.type	g_anon_a6538311fcf8287a8aeaa6ae56e662c2_20_llvm_11849516039640794689, @object
+	.size	g_anon_a6538311fcf8287a8aeaa6ae56e662c2_20_llvm_11849516039640794689, 16
+g_anon_a6538311fcf8287a8aeaa6ae56e662c2_20_llvm_11849516039640794689:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\225"
 	.zero	3
-	.section	.rodata.g_anon_a6f0ec85fab619ea064c81a81b224aab_12_llvm_3635832419543966793,"a"
+	.section	.rodata.g_anon_a6538311fcf8287a8aeaa6ae56e662c2_19_llvm_11849516039640794689,"a"
 	.align	2
-	.type	g_anon_a6f0ec85fab619ea064c81a81b224aab_12_llvm_3635832419543966793, @object
-	.size	g_anon_a6f0ec85fab619ea064c81a81b224aab_12_llvm_3635832419543966793, 16
-g_anon_a6f0ec85fab619ea064c81a81b224aab_12_llvm_3635832419543966793:
+	.type	g_anon_a6538311fcf8287a8aeaa6ae56e662c2_19_llvm_11849516039640794689, @object
+	.size	g_anon_a6538311fcf8287a8aeaa6ae56e662c2_19_llvm_11849516039640794689, 16
+g_anon_a6538311fcf8287a8aeaa6ae56e662c2_19_llvm_11849516039640794689:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\222"
 	.zero	3
-	.section	.rodata.g_anon_a6f0ec85fab619ea064c81a81b224aab_1,"a"
+	.section	.rodata.g_anon_a6538311fcf8287a8aeaa6ae56e662c2_1,"a"
 	.align	2
-	.type	g_anon_a6f0ec85fab619ea064c81a81b224aab_1, @object
-	.size	g_anon_a6f0ec85fab619ea064c81a81b224aab_1, 16
-g_anon_a6f0ec85fab619ea064c81a81b224aab_1:
+	.type	g_anon_a6538311fcf8287a8aeaa6ae56e662c2_1, @object
+	.size	g_anon_a6538311fcf8287a8aeaa6ae56e662c2_1, 16
+g_anon_a6538311fcf8287a8aeaa6ae56e662c2_1:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\254"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_59,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_59,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_59, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_59, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_59:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_59, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_59, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_59:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\002j"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_58,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_58,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_58, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_58, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_58:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_58, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_58, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_58:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\002e"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_57,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_57,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_57, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_57, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_57:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_57, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_57, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_57:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\002Z"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_56,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_56,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_56, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_56, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_56:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_56, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_56, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_56:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\002E"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_55,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_55,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_55, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_55, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_55:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_55, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_55, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_55:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\0021"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_54,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_54,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_54, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_54, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_54:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_54, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_54, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_54:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\002("
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_53,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_53,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_53, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_53, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_53:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_53, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_53, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_53:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\002'"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_52,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_52,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_52, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_52, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_52:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_52, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_52, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_52:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\002\021"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_51,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_51,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_51, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_51, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_51:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_51, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_51, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_51:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\002\006"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_50,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_50,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_50, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_50, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_50:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_50, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_50, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_50:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\371"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_49,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_49,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_49, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_49, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_49:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_49, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_49, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_49:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\270"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_48,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_48,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_48, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_48, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_48:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_48, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_48, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_48:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\267"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_47,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_47,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_47, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_47, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_47:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_47, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_47, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_47:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\327"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_43,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_43,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_43, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_43, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_43:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_43, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_43, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_43:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\212"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_42,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_42,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_42, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_42, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_42:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_42, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_42, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_42:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\002\335"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_41,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_41,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_41, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_41, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_41:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_41, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_41, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_41:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001Z"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_40,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_40,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_40, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_40, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_40:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_40, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_40, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_40:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001H"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_39,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_39,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_39, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_39, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_39:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_39, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_39, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_39:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"g"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_38,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_38,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_38, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_38, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_38:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_38, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_38, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_38:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"Z"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_37,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_37,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_37, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_37, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_37:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_37, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_37, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_37:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"V"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_36,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_36,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_36, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_36, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_36:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_36, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_36, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_36:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"M"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_35,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_35,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_35, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_35, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_35:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_35, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_35, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_35:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"J"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_34,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_34,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_34, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_34, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_34:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_34, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_34, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_34:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\002\347"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_33,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_33,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_33, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_33, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_33:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_33, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_33, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_33:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\036"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_32,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_32,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_32, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_32, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_32:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_32, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_32, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_32:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\306"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_30,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_30,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_30, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_30, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_30:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_30, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_30, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_30:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\007"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_29,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_29,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_29, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_29, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_29:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_29, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_29, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_29:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\023"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_28,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_28,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_28, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_28, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_28:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_28, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_28, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_28:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"H"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_27,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_27,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_27, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_27, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_27:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_27, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_27, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_27:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	":"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_24,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_24,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_24, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_24, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_24:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_24, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_24, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_24:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\035"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_22,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_22,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_22, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_22, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_22:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_22, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_22, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_22:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"t"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_21,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_21,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_21, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_21, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_21:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_21, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_21, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_21:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"{"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_20,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_20,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_20, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_20, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_20:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_20, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_20, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_20:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"+"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_19,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_19,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_19, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_19, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_19:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_19, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_19, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_19:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"7"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_17,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_17,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_17, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_17, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_17:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_17, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_17, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_17:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\253"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_15,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_15,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_15, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_15, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_15:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_15, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_15, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_15:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\241"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_14,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_14,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_14, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_14, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_14:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_14, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_14, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_14:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\231"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_13,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_13,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_13, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_13, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_13:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_13, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_13, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_13:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"c"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_12,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_12,"a"
 	.align	4
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_12, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_12, 2252
-g_anon_23ffd2cf366dbc7672441a7688b8502c_12:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_12, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_12, 2252
+g_anon_36683225439e53b7ed2c8edfda26a160_12:
 	.zero	10
 	.string	"\377\377\377\377\377"
 	.string	""
@@ -44804,159 +45046,159 @@ g_anon_23ffd2cf366dbc7672441a7688b8502c_12:
 	.string	"\377\377\377"
 	.zero	2
 	.ascii	"\377"
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_11,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_11,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_11, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_11, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_11:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_11, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_11, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_11:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\312"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_10,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_10,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_10, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_10, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_10:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_10, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_10, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_10:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\336"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_9,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_9,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_9, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_9, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_9:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_9, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_9, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_9:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\350"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_8,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_8,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_8, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_8, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_8:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_8, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_8, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_8:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\275"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_7,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_7,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_7, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_7, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_7:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_7, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_7, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_7:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\003)"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_6,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_6,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_6, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_6, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_6:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_6, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_6, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_6:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001>"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_5,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_5,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_5, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_5, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_5:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_5, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_5, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_5:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001o"
 	.zero	3
-	.section	.rodata.g_anon_23ffd2cf366dbc7672441a7688b8502c_3,"a"
+	.section	.rodata.g_anon_36683225439e53b7ed2c8edfda26a160_3,"a"
 	.align	2
-	.type	g_anon_23ffd2cf366dbc7672441a7688b8502c_3, @object
-	.size	g_anon_23ffd2cf366dbc7672441a7688b8502c_3, 16
-g_anon_23ffd2cf366dbc7672441a7688b8502c_3:
+	.type	g_anon_36683225439e53b7ed2c8edfda26a160_3, @object
+	.size	g_anon_36683225439e53b7ed2c8edfda26a160_3, 16
+g_anon_36683225439e53b7ed2c8edfda26a160_3:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001p"
 	.zero	3
-	.section	.rodata.g_anon_69aa987a586c8938dda8e395568dc341_6,"a"
+	.section	.rodata.g_anon_7d3f0fbe7044d731b25062aafe032350_6,"a"
 	.align	2
-	.type	g_anon_69aa987a586c8938dda8e395568dc341_6, @object
-	.size	g_anon_69aa987a586c8938dda8e395568dc341_6, 16
-g_anon_69aa987a586c8938dda8e395568dc341_6:
+	.type	g_anon_7d3f0fbe7044d731b25062aafe032350_6, @object
+	.size	g_anon_7d3f0fbe7044d731b25062aafe032350_6, 16
+g_anon_7d3f0fbe7044d731b25062aafe032350_6:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\""
 	.zero	3
-	.section	.rodata.g_anon_69aa987a586c8938dda8e395568dc341_4,"a"
+	.section	.rodata.g_anon_7d3f0fbe7044d731b25062aafe032350_4,"a"
 	.align	2
-	.type	g_anon_69aa987a586c8938dda8e395568dc341_4, @object
-	.size	g_anon_69aa987a586c8938dda8e395568dc341_4, 16
-g_anon_69aa987a586c8938dda8e395568dc341_4:
+	.type	g_anon_7d3f0fbe7044d731b25062aafe032350_4, @object
+	.size	g_anon_7d3f0fbe7044d731b25062aafe032350_4, 16
+g_anon_7d3f0fbe7044d731b25062aafe032350_4:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\023"
 	.zero	3
-	.section	.rodata.g_anon_69aa987a586c8938dda8e395568dc341_3,"a"
+	.section	.rodata.g_anon_7d3f0fbe7044d731b25062aafe032350_3,"a"
 	.align	2
-	.type	g_anon_69aa987a586c8938dda8e395568dc341_3, @object
-	.size	g_anon_69aa987a586c8938dda8e395568dc341_3, 16
-g_anon_69aa987a586c8938dda8e395568dc341_3:
+	.type	g_anon_7d3f0fbe7044d731b25062aafe032350_3, @object
+	.size	g_anon_7d3f0fbe7044d731b25062aafe032350_3, 16
+g_anon_7d3f0fbe7044d731b25062aafe032350_3:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"i"
 	.zero	3
-	.section	.bss.g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer6SPRITE_0,"aw",@nobits
+	.section	.bss.g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer6SPRITE_0,"aw",@nobits
 	.align	4
-	.type	g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer6SPRITE_0, @object
-	.size	g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer6SPRITE_0, 4
-g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer6SPRITE_0:
+	.type	g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer6SPRITE_0, @object
+	.size	g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer6SPRITE_0, 4
+g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer6SPRITE_0:
 	.zero	4
-	.section	.data.g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer5SHOWN_0,"aw"
-	.type	g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer5SHOWN_0, @object
-	.size	g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer5SHOWN_0, 1
-g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer5SHOWN_0:
+	.section	.data.g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer5SHOWN_0,"aw"
+	.type	g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer5SHOWN_0, @object
+	.size	g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer5SHOWN_0, 1
+g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer5SHOWN_0:
 	.ascii	"\001"
-	.section	.bss.g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_1,"aw",@nobits
-	.type	g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_1, @object
-	.size	g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_1, 1
-g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_1:
+	.section	.bss.g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_1,"aw",@nobits
+	.type	g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_1, @object
+	.size	g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_1, 1
+g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_1:
 	.zero	1
-	.section	.bss.g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_0,"aw",@nobits
-	.type	g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_0, @object
-	.size	g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_0, 1
-g__RNvNtCs53zZe31DG2b_17amiga_bare_screen7pointer3HOT_0:
+	.section	.bss.g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_0,"aw",@nobits
+	.type	g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_0, @object
+	.size	g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_0, 1
+g__RNvNtCsdwFWn1O1KA1_17amiga_bare_screen7pointer3HOT_0:
 	.zero	1
-	.section	.bss.g__RNvCs53zZe31DG2b_17amiga_bare_screen4NEXT_0,"aw",@nobits
+	.section	.bss.g__RNvCsdwFWn1O1KA1_17amiga_bare_screen4NEXT_0,"aw",@nobits
 	.align	4
-	.type	g__RNvCs53zZe31DG2b_17amiga_bare_screen4NEXT_0, @object
-	.size	g__RNvCs53zZe31DG2b_17amiga_bare_screen4NEXT_0, 4
-g__RNvCs53zZe31DG2b_17amiga_bare_screen4NEXT_0:
+	.type	g__RNvCsdwFWn1O1KA1_17amiga_bare_screen4NEXT_0, @object
+	.size	g__RNvCsdwFWn1O1KA1_17amiga_bare_screen4NEXT_0, 4
+g__RNvCsdwFWn1O1KA1_17amiga_bare_screen4NEXT_0:
 	.zero	4
-	.section	.rodata.g_anon_af231dabc174eabb9da3c4be01f615f5_9,"a"
+	.section	.rodata.g_anon_470e4c1d6f97e8bb193c1dd5005c508c_9,"a"
 	.align	2
-	.type	g_anon_af231dabc174eabb9da3c4be01f615f5_9, @object
-	.size	g_anon_af231dabc174eabb9da3c4be01f615f5_9, 20
-g_anon_af231dabc174eabb9da3c4be01f615f5_9:
+	.type	g_anon_470e4c1d6f97e8bb193c1dd5005c508c_9, @object
+	.size	g_anon_470e4c1d6f97e8bb193c1dd5005c508c_9, 20
+g_anon_470e4c1d6f97e8bb193c1dd5005c508c_9:
 	.zero	3
 	.string	"\n"
 	.zero	2
@@ -44967,180 +45209,180 @@ g_anon_af231dabc174eabb9da3c4be01f615f5_9:
 	.string	"\016"
 	.zero	2
 	.ascii	"\n"
-	.section	.rodata.g_anon_af231dabc174eabb9da3c4be01f615f5_7,"a"
-	.type	g_anon_af231dabc174eabb9da3c4be01f615f5_7, @object
-	.size	g_anon_af231dabc174eabb9da3c4be01f615f5_7, 1
-g_anon_af231dabc174eabb9da3c4be01f615f5_7:
+	.section	.rodata.g_anon_470e4c1d6f97e8bb193c1dd5005c508c_7,"a"
+	.type	g_anon_470e4c1d6f97e8bb193c1dd5005c508c_7, @object
+	.size	g_anon_470e4c1d6f97e8bb193c1dd5005c508c_7, 1
+g_anon_470e4c1d6f97e8bb193c1dd5005c508c_7:
 	.ascii	">"
-	.section	.rodata.g_anon_af231dabc174eabb9da3c4be01f615f5_6,"a"
-	.type	g_anon_af231dabc174eabb9da3c4be01f615f5_6, @object
-	.size	g_anon_af231dabc174eabb9da3c4be01f615f5_6, 1
-g_anon_af231dabc174eabb9da3c4be01f615f5_6:
+	.section	.rodata.g_anon_470e4c1d6f97e8bb193c1dd5005c508c_6,"a"
+	.type	g_anon_470e4c1d6f97e8bb193c1dd5005c508c_6, @object
+	.size	g_anon_470e4c1d6f97e8bb193c1dd5005c508c_6, 1
+g_anon_470e4c1d6f97e8bb193c1dd5005c508c_6:
 	.ascii	"<"
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_21,"a"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_21,"a"
 	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_21, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_21, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_21:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.zero	2
-	.string	"X"
-	.zero	3
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_19,"a"
-	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_19, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_19, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_19:
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_21, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_21, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_21:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\256"
 	.zero	3
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_18,"a"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_20,"a"
 	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_18, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_18, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_18:
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_20, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_20, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_20:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\217"
 	.zero	3
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_16,"a"
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_16, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_16, 2
-g_anon_169c6523e32fd1fa74320e23b9e97b03_16:
-	.ascii	"\024\025"
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_15,"a"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_19,"a"
 	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_15, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_15, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_15:
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_19, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_19, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_19:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.zero	2
+	.string	"X"
+	.zero	3
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_16,"a"
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_16, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_16, 2
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_16:
+	.ascii	"\024\025"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_15,"a"
+	.align	2
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_15, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_15, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_15:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001*"
 	.zero	3
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_14,"a"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_14,"a"
 	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_14, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_14, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_14:
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_14, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_14, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_14:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001b"
 	.zero	3
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_13,"a"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_13,"a"
 	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_13, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_13, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_13:
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_13, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_13, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_13:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001\003"
 	.zero	3
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_12,"a"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_12,"a"
 	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_12, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_12, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_12:
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_12, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_12, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_12:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"p"
 	.zero	3
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_11,"a"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_11,"a"
 	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_11, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_11, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_11:
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_11, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_11, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_11:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\353"
 	.zero	3
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_9,"a"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_9,"a"
 	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_9, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_9, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_9:
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_9, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_9, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_9:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\214"
 	.zero	3
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_8,"a"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_8,"a"
 	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_8, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_8, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_8:
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_8, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_8, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_8:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"5"
 	.zero	3
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_6,"a"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_6,"a"
 	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_6, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_6, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_6:
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_6, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_6, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_6:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001"
 	.zero	4
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_4,"a"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_4,"a"
 	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_4, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_4, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_4:
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_4, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_4, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_4:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"b"
 	.zero	3
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_3,"a"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_3,"a"
 	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_3, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_3, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_3:
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_3, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_3, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_3:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"d"
 	.zero	3
-	.section	.rodata.g_anon_169c6523e32fd1fa74320e23b9e97b03_1,"a"
+	.section	.rodata.g_anon_e88ab6c1fa23489cbf3181033bf07f90_1,"a"
 	.align	2
-	.type	g_anon_169c6523e32fd1fa74320e23b9e97b03_1, @object
-	.size	g_anon_169c6523e32fd1fa74320e23b9e97b03_1, 16
-g_anon_169c6523e32fd1fa74320e23b9e97b03_1:
+	.type	g_anon_e88ab6c1fa23489cbf3181033bf07f90_1, @object
+	.size	g_anon_e88ab6c1fa23489cbf3181033bf07f90_1, 16
+g_anon_e88ab6c1fa23489cbf3181033bf07f90_1:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"a"
 	.zero	3
-	.section	.data.g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER,"aw"
+	.section	.data.g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER,"aw"
 	.align	4
-	.type	g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER, @object
-	.size	g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER, 204
-g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER:
+	.type	g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER, @object
+	.size	g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER, 204
+g__RNvNtCsiJveZ26Q5aA_16amiga_bare_sound7machine6PLAYER:
 	.zero	19
 	.string	"\001"
 	.zero	12
@@ -45155,423 +45397,446 @@ g__RNvNtCscepNjNzshLi_16amiga_bare_sound7machine6PLAYER:
 	.string	"\001"
 	.zero	25
 	.ascii	"\001\001"
-	.section	.rodata.g_anon_dcd458289bf0fe888fd650d8f442e55d_7,"a"
+	.section	.rodata.g_anon_7abd16c3c83680a13fef7617e327c90e_7,"a"
 	.align	2
-	.type	g_anon_dcd458289bf0fe888fd650d8f442e55d_7, @object
-	.size	g_anon_dcd458289bf0fe888fd650d8f442e55d_7, 16
-g_anon_dcd458289bf0fe888fd650d8f442e55d_7:
+	.type	g_anon_7abd16c3c83680a13fef7617e327c90e_7, @object
+	.size	g_anon_7abd16c3c83680a13fef7617e327c90e_7, 16
+g_anon_7abd16c3c83680a13fef7617e327c90e_7:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"@"
 	.zero	3
-	.section	.rodata.g_anon_dcd458289bf0fe888fd650d8f442e55d_5,"a"
+	.section	.rodata.g_anon_7abd16c3c83680a13fef7617e327c90e_5,"a"
 	.align	2
-	.type	g_anon_dcd458289bf0fe888fd650d8f442e55d_5, @object
-	.size	g_anon_dcd458289bf0fe888fd650d8f442e55d_5, 16
-g_anon_dcd458289bf0fe888fd650d8f442e55d_5:
+	.type	g_anon_7abd16c3c83680a13fef7617e327c90e_5, @object
+	.size	g_anon_7abd16c3c83680a13fef7617e327c90e_5, 16
+g_anon_7abd16c3c83680a13fef7617e327c90e_5:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\331"
 	.zero	3
-	.section	.rodata.g_anon_dcd458289bf0fe888fd650d8f442e55d_4,"a"
+	.section	.rodata.g_anon_7abd16c3c83680a13fef7617e327c90e_4,"a"
 	.align	2
-	.type	g_anon_dcd458289bf0fe888fd650d8f442e55d_4, @object
-	.size	g_anon_dcd458289bf0fe888fd650d8f442e55d_4, 16
-g_anon_dcd458289bf0fe888fd650d8f442e55d_4:
+	.type	g_anon_7abd16c3c83680a13fef7617e327c90e_4, @object
+	.size	g_anon_7abd16c3c83680a13fef7617e327c90e_4, 16
+g_anon_7abd16c3c83680a13fef7617e327c90e_4:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\345"
 	.zero	3
-	.section	.rodata.g_anon_dcd458289bf0fe888fd650d8f442e55d_3,"a"
+	.section	.rodata.g_anon_7abd16c3c83680a13fef7617e327c90e_3,"a"
 	.align	2
-	.type	g_anon_dcd458289bf0fe888fd650d8f442e55d_3, @object
-	.size	g_anon_dcd458289bf0fe888fd650d8f442e55d_3, 16
-g_anon_dcd458289bf0fe888fd650d8f442e55d_3:
+	.type	g_anon_7abd16c3c83680a13fef7617e327c90e_3, @object
+	.size	g_anon_7abd16c3c83680a13fef7617e327c90e_3, 16
+g_anon_7abd16c3c83680a13fef7617e327c90e_3:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"\033"
 	.zero	3
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_46_llvm_12606109412637247621,"a"
-	.align	2
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_46_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_46_llvm_12606109412637247621, 16
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_46_llvm_12606109412637247621:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.zero	2
-	.string	">"
-	.zero	3
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_45_llvm_12606109412637247621,"a"
-	.align	2
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_45_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_45_llvm_12606109412637247621, 16
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_45_llvm_12606109412637247621:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.zero	2
-	.string	"1"
-	.zero	3
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_44_llvm_12606109412637247621,"a"
-	.align	2
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_44_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_44_llvm_12606109412637247621, 16
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_44_llvm_12606109412637247621:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.zero	2
-	.string	"0"
-	.zero	3
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_43_llvm_12606109412637247621,"a"
-	.align	2
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_43_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_43_llvm_12606109412637247621, 16
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_43_llvm_12606109412637247621:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.zero	2
-	.string	"6"
-	.zero	3
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_42_llvm_12606109412637247621,"a"
-	.align	2
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_42_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_42_llvm_12606109412637247621, 16
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_42_llvm_12606109412637247621:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.zero	2
-	.string	")"
-	.zero	3
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_40_llvm_12606109412637247621,"a"
-	.align	2
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_40_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_40_llvm_12606109412637247621, 16
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_40_llvm_12606109412637247621:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.zero	2
-	.string	"\022"
-	.zero	3
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_37_llvm_12606109412637247621,"a"
-	.align	2
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_37_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_37_llvm_12606109412637247621, 16
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_37_llvm_12606109412637247621:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.string	""
-	.string	"\0019"
-	.zero	3
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_36_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_36_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_36_llvm_12606109412637247621, 11
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_36_llvm_12606109412637247621:
-	.ascii	"Begin again"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_35_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_35_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_35_llvm_12606109412637247621, 20
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_35_llvm_12606109412637247621:
-	.ascii	"Rust's core library."
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_34_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_34_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_34_llvm_12606109412637247621, 41
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_34_llvm_12606109412637247621:
-	.ascii	"Program: MIT or Apache 2.0, with parts of"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_33_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_33_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_33_llvm_12606109412637247621, 39
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_33_llvm_12606109412637247621:
-	.ascii	"for this game. Pictures and story: CC0."
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_32_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_32_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_32_llvm_12606109412637247621, 45
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_32_llvm_12606109412637247621:
-	.ascii	"Story, pictures, sounds and program were made"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_31_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_31_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_31_llvm_12606109412637247621, 48
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_31_llvm_12606109412637247621:
-	.ascii	"Leave the disk in the drive. It keeps your game."
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_30_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_30_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_30_llvm_12606109412637247621, 38
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_30_llvm_12606109412637247621:
-	.ascii	"F5: save. F9: load. M: sound on or off"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_29_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_29_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_29_llvm_12606109412637247621, 47
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_29_llvm_12606109412637247621:
-	.ascii	"1 to 9: a verb or an answer. H: names of things"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_28_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_28_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_28_llvm_12606109412637247621, 48
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_28_llvm_12606109412637247621:
-	.ascii	"Space: next line. Esc: skip a scene, or the menu"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_27_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_27_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_27_llvm_12606109412637247621, 45
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_27_llvm_12606109412637247621:
-	.ascii	"Right button: look, or put away what you hold"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_26_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_26_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_26_llvm_12606109412637247621, 43
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_26_llvm_12606109412637247621:
-	.ascii	"Left button: go there, or do what is likely"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_25_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_25_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_25_llvm_12606109412637247621, 15
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_25_llvm_12606109412637247621:
-	.ascii	"Yes, begin anew"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_24_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_24_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_24_llvm_12606109412637247621, 9
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_24_llvm_12606109412637247621:
-	.ascii	"No, go on"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_23_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_23_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_23_llvm_12606109412637247621, 39
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_23_llvm_12606109412637247621:
-	.ascii	"Begin anew? What was not saved is lost."
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_22_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_22_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_22_llvm_12606109412637247621, 8
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_22_llvm_12606109412637247621:
-	.ascii	"Sound on"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_21_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_21_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_21_llvm_12606109412637247621, 9
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_21_llvm_12606109412637247621:
-	.ascii	"Sound off"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_20_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_20_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_20_llvm_12606109412637247621, 4
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_20_llvm_12606109412637247621:
-	.ascii	"Load"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_19_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_19_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_19_llvm_12606109412637247621, 4
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_19_llvm_12606109412637247621:
-	.ascii	"Save"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_18_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_18_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_18_llvm_12606109412637247621, 16
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_18_llvm_12606109412637247621:
-	.ascii	"Back to the game"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_17_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_17_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_17_llvm_12606109412637247621, 15
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_17_llvm_12606109412637247621:
-	.ascii	"About this game"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_16_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_16_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_16_llvm_12606109412637247621, 11
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_16_llvm_12606109412637247621:
-	.ascii	"How to play"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_15_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_15_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_15_llvm_12606109412637247621, 10
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_15_llvm_12606109412637247621:
-	.ascii	"Begin anew"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_14_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_14_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_14_llvm_12606109412637247621, 20
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_14_llvm_12606109412637247621:
-	.ascii	"Go on where you were"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_13_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_13_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_13_llvm_12606109412637247621, 5
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_13_llvm_12606109412637247621:
-	.ascii	"Begin"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_12_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_12_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_12_llvm_12606109412637247621, 37
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_12_llvm_12606109412637247621:
-	.ascii	"and the keeper says it is not broken."
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_11_llvm_12606109412637247621,"a"
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_11_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_11_llvm_12606109412637247621, 29
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_11_llvm_12606109412637247621:
-	.ascii	"The lighthouse has gone dark,"
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_10_llvm_12606109412637247621,"a"
-	.align	2
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_10_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_10_llvm_12606109412637247621, 16
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_10_llvm_12606109412637247621:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.zero	2
-	.string	"\210"
-	.zero	3
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_9_llvm_12606109412637247621,"a"
-	.align	2
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_9_llvm_12606109412637247621, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_9_llvm_12606109412637247621, 16
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_9_llvm_12606109412637247621:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.zero	2
-	.string	"\216"
-	.zero	3
-	.section	.rodata.g_anon_e847c71b292e5b16c2e889322bdbe9cd_7,"a"
-	.align	2
-	.type	g_anon_e847c71b292e5b16c2e889322bdbe9cd_7, @object
-	.size	g_anon_e847c71b292e5b16c2e889322bdbe9cd_7, 16
-g_anon_e847c71b292e5b16c2e889322bdbe9cd_7:
-	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
-	.zero	3
-	.string	"\n"
-	.zero	2
-	.string	"\224"
-	.zero	3
-	.section	.bss.g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621,"aw",@nobits
-	.align	2
-	.type	g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621, @object
-	.size	g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621, 256
-g__RNvNtCs92oD5pWR7ag_10amiga_game4told4TOLD_llvm_12606109412637247621:
-	.zero	256
-	.section	.rodata.g_switch_table_amiga_main_27,"a"
+	.section	.rodata.g_switch_table_amiga_main_9,"a"
 	.align	4
-	.type	g_switch_table_amiga_main_27, @object
-	.size	g_switch_table_amiga_main_27, 4
-g_switch_table_amiga_main_27:
+	.type	g_switch_table_amiga_main_9, @object
+	.size	g_switch_table_amiga_main_9, 4
+g_switch_table_amiga_main_9:
 	.ascii	"\022\"\033\031"
 	.section	.rodata.g_switch_table_amiga_main,"a"
 	.align	4
 	.type	g_switch_table_amiga_main, @object
 	.size	g_switch_table_amiga_main, 16
 g_switch_table_amiga_main:
-	.long	g_anon_482f88e65a1f9db5bbd85989297df27c_19
-	.long	g_anon_482f88e65a1f9db5bbd85989297df27c_20
-	.long	g_anon_482f88e65a1f9db5bbd85989297df27c_21
-	.long	g_anon_482f88e65a1f9db5bbd85989297df27c_22
-	.section	.rodata.g_anon_482f88e65a1f9db5bbd85989297df27c_24,"a"
-	.type	g_anon_482f88e65a1f9db5bbd85989297df27c_24, @object
-	.size	g_anon_482f88e65a1f9db5bbd85989297df27c_24, 8
-g_anon_482f88e65a1f9db5bbd85989297df27c_24:
-	.ascii	", other "
-	.section	.rodata.g_anon_482f88e65a1f9db5bbd85989297df27c_23,"a"
-	.type	g_anon_482f88e65a1f9db5bbd85989297df27c_23, @object
-	.size	g_anon_482f88e65a1f9db5bbd85989297df27c_23, 6
-g_anon_482f88e65a1f9db5bbd85989297df27c_23:
-	.ascii	" Chip "
-	.section	.rodata.g_anon_482f88e65a1f9db5bbd85989297df27c_22,"a"
-	.type	g_anon_482f88e65a1f9db5bbd85989297df27c_22, @object
-	.size	g_anon_482f88e65a1f9db5bbd85989297df27c_22, 25
-g_anon_482f88e65a1f9db5bbd85989297df27c_22:
-	.ascii	"The disk can not be read."
-	.section	.rodata.g_anon_482f88e65a1f9db5bbd85989297df27c_21,"a"
-	.type	g_anon_482f88e65a1f9db5bbd85989297df27c_21, @object
-	.size	g_anon_482f88e65a1f9db5bbd85989297df27c_21, 27
-g_anon_482f88e65a1f9db5bbd85989297df27c_21:
-	.ascii	"This is not the right disk."
-	.section	.rodata.g_anon_482f88e65a1f9db5bbd85989297df27c_20,"a"
-	.type	g_anon_482f88e65a1f9db5bbd85989297df27c_20, @object
-	.size	g_anon_482f88e65a1f9db5bbd85989297df27c_20, 34
-g_anon_482f88e65a1f9db5bbd85989297df27c_20:
-	.ascii	"Something is missing on this disk."
-	.section	.rodata.g_anon_482f88e65a1f9db5bbd85989297df27c_19,"a"
-	.type	g_anon_482f88e65a1f9db5bbd85989297df27c_19, @object
-	.size	g_anon_482f88e65a1f9db5bbd85989297df27c_19, 18
-g_anon_482f88e65a1f9db5bbd85989297df27c_19:
-	.ascii	"Not enough memory."
-	.section	.rodata.g_anon_482f88e65a1f9db5bbd85989297df27c_16,"a"
+	.long	g_anon_bca8e6422aee9ad1b99020a3defb132c_46
+	.long	g_anon_bca8e6422aee9ad1b99020a3defb132c_47
+	.long	g_anon_bca8e6422aee9ad1b99020a3defb132c_48
+	.long	g_anon_bca8e6422aee9ad1b99020a3defb132c_49
+	.section	.bss.g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618,"aw",@nobits
 	.align	2
-	.type	g_anon_482f88e65a1f9db5bbd85989297df27c_16, @object
-	.size	g_anon_482f88e65a1f9db5bbd85989297df27c_16, 16
-g_anon_482f88e65a1f9db5bbd85989297df27c_16:
+	.type	g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618, @object
+	.size	g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618, 256
+g__RNvNtCsiXKLB58cYu7_10amiga_game4told4TOLD_llvm_4292212406285071618:
+	.zero	256
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_51,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_51, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_51, 8
+g_anon_bca8e6422aee9ad1b99020a3defb132c_51:
+	.ascii	", other "
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_50,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_50, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_50, 6
+g_anon_bca8e6422aee9ad1b99020a3defb132c_50:
+	.ascii	" Chip "
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_49,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_49, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_49, 25
+g_anon_bca8e6422aee9ad1b99020a3defb132c_49:
+	.ascii	"The disk can not be read."
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_48,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_48, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_48, 27
+g_anon_bca8e6422aee9ad1b99020a3defb132c_48:
+	.ascii	"This is not the right disk."
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_47,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_47, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_47, 34
+g_anon_bca8e6422aee9ad1b99020a3defb132c_47:
+	.ascii	"Something is missing on this disk."
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_46,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_46, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_46, 18
+g_anon_bca8e6422aee9ad1b99020a3defb132c_46:
+	.ascii	"Not enough memory."
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_43_llvm_11170963209481967747,"a"
+	.align	2
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_43_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_43_llvm_11170963209481967747, 16
+g_anon_bca8e6422aee9ad1b99020a3defb132c_43_llvm_11170963209481967747:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.zero	2
+	.string	">"
+	.zero	3
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_42_llvm_11170963209481967747,"a"
+	.align	2
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_42_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_42_llvm_11170963209481967747, 16
+g_anon_bca8e6422aee9ad1b99020a3defb132c_42_llvm_11170963209481967747:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.zero	2
+	.string	"1"
+	.zero	3
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_41_llvm_11170963209481967747,"a"
+	.align	2
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_41_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_41_llvm_11170963209481967747, 16
+g_anon_bca8e6422aee9ad1b99020a3defb132c_41_llvm_11170963209481967747:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.zero	2
+	.string	"0"
+	.zero	3
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_40_llvm_11170963209481967747,"a"
+	.align	2
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_40_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_40_llvm_11170963209481967747, 16
+g_anon_bca8e6422aee9ad1b99020a3defb132c_40_llvm_11170963209481967747:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.zero	2
+	.string	"6"
+	.zero	3
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_39_llvm_11170963209481967747,"a"
+	.align	2
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_39_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_39_llvm_11170963209481967747, 16
+g_anon_bca8e6422aee9ad1b99020a3defb132c_39_llvm_11170963209481967747:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.zero	2
+	.string	")"
+	.zero	3
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_37_llvm_11170963209481967747,"a"
+	.align	2
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_37_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_37_llvm_11170963209481967747, 16
+g_anon_bca8e6422aee9ad1b99020a3defb132c_37_llvm_11170963209481967747:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.zero	2
+	.string	"\022"
+	.zero	3
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_35_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_35_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_35_llvm_11170963209481967747, 11
+g_anon_bca8e6422aee9ad1b99020a3defb132c_35_llvm_11170963209481967747:
+	.ascii	"Begin again"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_34_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_34_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_34_llvm_11170963209481967747, 20
+g_anon_bca8e6422aee9ad1b99020a3defb132c_34_llvm_11170963209481967747:
+	.ascii	"Rust's core library."
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_33_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_33_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_33_llvm_11170963209481967747, 41
+g_anon_bca8e6422aee9ad1b99020a3defb132c_33_llvm_11170963209481967747:
+	.ascii	"Program: MIT or Apache 2.0, with parts of"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_32_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_32_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_32_llvm_11170963209481967747, 39
+g_anon_bca8e6422aee9ad1b99020a3defb132c_32_llvm_11170963209481967747:
+	.ascii	"for this game. Pictures and story: CC0."
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_31_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_31_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_31_llvm_11170963209481967747, 45
+g_anon_bca8e6422aee9ad1b99020a3defb132c_31_llvm_11170963209481967747:
+	.ascii	"Story, pictures, sounds and program were made"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_30_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_30_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_30_llvm_11170963209481967747, 48
+g_anon_bca8e6422aee9ad1b99020a3defb132c_30_llvm_11170963209481967747:
+	.ascii	"Leave the disk in the drive. It keeps your game."
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_29_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_29_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_29_llvm_11170963209481967747, 38
+g_anon_bca8e6422aee9ad1b99020a3defb132c_29_llvm_11170963209481967747:
+	.ascii	"F5: save. F9: load. M: sound on or off"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_28_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_28_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_28_llvm_11170963209481967747, 47
+g_anon_bca8e6422aee9ad1b99020a3defb132c_28_llvm_11170963209481967747:
+	.ascii	"1 to 9: a verb or an answer. H: names of things"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_27_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_27_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_27_llvm_11170963209481967747, 48
+g_anon_bca8e6422aee9ad1b99020a3defb132c_27_llvm_11170963209481967747:
+	.ascii	"Space: next line. Esc: skip a scene, or the menu"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_26_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_26_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_26_llvm_11170963209481967747, 45
+g_anon_bca8e6422aee9ad1b99020a3defb132c_26_llvm_11170963209481967747:
+	.ascii	"Right button: look, or put away what you hold"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_25_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_25_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_25_llvm_11170963209481967747, 43
+g_anon_bca8e6422aee9ad1b99020a3defb132c_25_llvm_11170963209481967747:
+	.ascii	"Left button: go there, or do what is likely"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_24_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_24_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_24_llvm_11170963209481967747, 15
+g_anon_bca8e6422aee9ad1b99020a3defb132c_24_llvm_11170963209481967747:
+	.ascii	"Yes, begin anew"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_23_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_23_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_23_llvm_11170963209481967747, 9
+g_anon_bca8e6422aee9ad1b99020a3defb132c_23_llvm_11170963209481967747:
+	.ascii	"No, go on"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_22_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_22_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_22_llvm_11170963209481967747, 39
+g_anon_bca8e6422aee9ad1b99020a3defb132c_22_llvm_11170963209481967747:
+	.ascii	"Begin anew? What was not saved is lost."
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_21_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_21_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_21_llvm_11170963209481967747, 8
+g_anon_bca8e6422aee9ad1b99020a3defb132c_21_llvm_11170963209481967747:
+	.ascii	"Sound on"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_20_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_20_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_20_llvm_11170963209481967747, 9
+g_anon_bca8e6422aee9ad1b99020a3defb132c_20_llvm_11170963209481967747:
+	.ascii	"Sound off"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_19_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_19_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_19_llvm_11170963209481967747, 4
+g_anon_bca8e6422aee9ad1b99020a3defb132c_19_llvm_11170963209481967747:
+	.ascii	"Load"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_18_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_18_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_18_llvm_11170963209481967747, 4
+g_anon_bca8e6422aee9ad1b99020a3defb132c_18_llvm_11170963209481967747:
+	.ascii	"Save"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_17_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_17_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_17_llvm_11170963209481967747, 16
+g_anon_bca8e6422aee9ad1b99020a3defb132c_17_llvm_11170963209481967747:
+	.ascii	"Back to the game"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_16_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_16_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_16_llvm_11170963209481967747, 15
+g_anon_bca8e6422aee9ad1b99020a3defb132c_16_llvm_11170963209481967747:
+	.ascii	"About this game"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_15_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_15_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_15_llvm_11170963209481967747, 11
+g_anon_bca8e6422aee9ad1b99020a3defb132c_15_llvm_11170963209481967747:
+	.ascii	"How to play"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_14_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_14_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_14_llvm_11170963209481967747, 10
+g_anon_bca8e6422aee9ad1b99020a3defb132c_14_llvm_11170963209481967747:
+	.ascii	"Begin anew"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_13_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_13_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_13_llvm_11170963209481967747, 20
+g_anon_bca8e6422aee9ad1b99020a3defb132c_13_llvm_11170963209481967747:
+	.ascii	"Go on where you were"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_12_llvm_11170963209481967747,"a"
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_12_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_12_llvm_11170963209481967747, 5
+g_anon_bca8e6422aee9ad1b99020a3defb132c_12_llvm_11170963209481967747:
+	.ascii	"Begin"
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_11_llvm_11170963209481967747,"a"
+	.align	2
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_11_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_11_llvm_11170963209481967747, 16
+g_anon_bca8e6422aee9ad1b99020a3defb132c_11_llvm_11170963209481967747:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.zero	2
+	.string	"\210"
+	.zero	3
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_10_llvm_11170963209481967747,"a"
+	.align	2
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_10_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_10_llvm_11170963209481967747, 16
+g_anon_bca8e6422aee9ad1b99020a3defb132c_10_llvm_11170963209481967747:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.zero	2
+	.string	"\216"
+	.zero	3
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_8,"a"
+	.align	2
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_8, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_8, 16
+g_anon_bca8e6422aee9ad1b99020a3defb132c_8:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.zero	2
+	.string	"\224"
+	.zero	3
+	.section	.rodata.g_anon_bca8e6422aee9ad1b99020a3defb132c_7_llvm_11170963209481967747,"a"
+	.align	2
+	.type	g_anon_bca8e6422aee9ad1b99020a3defb132c_7_llvm_11170963209481967747, @object
+	.size	g_anon_bca8e6422aee9ad1b99020a3defb132c_7_llvm_11170963209481967747, 16
+g_anon_bca8e6422aee9ad1b99020a3defb132c_7_llvm_11170963209481967747:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.string	""
+	.string	"\0019"
+	.zero	3
+	.section	.rodata.g_anon_038fc4855dce64a4b191f0f6824a2b84_17,"a"
+	.align	2
+	.type	g_anon_038fc4855dce64a4b191f0f6824a2b84_17, @object
+	.size	g_anon_038fc4855dce64a4b191f0f6824a2b84_17, 16
+g_anon_038fc4855dce64a4b191f0f6824a2b84_17:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
 	.string	"3"
 	.zero	3
-	.section	.rodata.g_anon_482f88e65a1f9db5bbd85989297df27c_12,"a"
+	.section	.rodata.g_anon_038fc4855dce64a4b191f0f6824a2b84_13,"a"
 	.align	2
-	.type	g_anon_482f88e65a1f9db5bbd85989297df27c_12, @object
-	.size	g_anon_482f88e65a1f9db5bbd85989297df27c_12, 16
-g_anon_482f88e65a1f9db5bbd85989297df27c_12:
+	.type	g_anon_038fc4855dce64a4b191f0f6824a2b84_13, @object
+	.size	g_anon_038fc4855dce64a4b191f0f6824a2b84_13, 16
+g_anon_038fc4855dce64a4b191f0f6824a2b84_13:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
-	.string	"\260"
+	.string	"\266"
 	.zero	3
-	.section	.rodata.g_anon_482f88e65a1f9db5bbd85989297df27c_11_llvm_16804301127332449475,"a"
+	.section	.rodata.g_anon_038fc4855dce64a4b191f0f6824a2b84_12_llvm_4292212406285071618,"a"
 	.align	2
-	.type	g_anon_482f88e65a1f9db5bbd85989297df27c_11_llvm_16804301127332449475, @object
-	.size	g_anon_482f88e65a1f9db5bbd85989297df27c_11_llvm_16804301127332449475, 16
-g_anon_482f88e65a1f9db5bbd85989297df27c_11_llvm_16804301127332449475:
+	.type	g_anon_038fc4855dce64a4b191f0f6824a2b84_12_llvm_4292212406285071618, @object
+	.size	g_anon_038fc4855dce64a4b191f0f6824a2b84_12_llvm_4292212406285071618, 16
+g_anon_038fc4855dce64a4b191f0f6824a2b84_12_llvm_4292212406285071618:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
-	.string	"\240"
+	.string	"\246"
 	.zero	3
-	.section	.rodata.g_anon_482f88e65a1f9db5bbd85989297df27c_8_llvm_16804301127332449475,"a"
+	.section	.rodata.g_anon_038fc4855dce64a4b191f0f6824a2b84_10,"a"
 	.align	2
-	.type	g_anon_482f88e65a1f9db5bbd85989297df27c_8_llvm_16804301127332449475, @object
-	.size	g_anon_482f88e65a1f9db5bbd85989297df27c_8_llvm_16804301127332449475, 16
-g_anon_482f88e65a1f9db5bbd85989297df27c_8_llvm_16804301127332449475:
+	.type	g_anon_038fc4855dce64a4b191f0f6824a2b84_10, @object
+	.size	g_anon_038fc4855dce64a4b191f0f6824a2b84_10, 16
+g_anon_038fc4855dce64a4b191f0f6824a2b84_10:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
-	.string	"}"
+	.string	"q"
 	.zero	3
-	.section	.rodata.g_anon_482f88e65a1f9db5bbd85989297df27c_7_llvm_16804301127332449475,"a"
+	.section	.rodata.g_anon_038fc4855dce64a4b191f0f6824a2b84_9_llvm_4292212406285071618,"a"
 	.align	2
-	.type	g_anon_482f88e65a1f9db5bbd85989297df27c_7_llvm_16804301127332449475, @object
-	.size	g_anon_482f88e65a1f9db5bbd85989297df27c_7_llvm_16804301127332449475, 16
-g_anon_482f88e65a1f9db5bbd85989297df27c_7_llvm_16804301127332449475:
+	.type	g_anon_038fc4855dce64a4b191f0f6824a2b84_9_llvm_4292212406285071618, @object
+	.size	g_anon_038fc4855dce64a4b191f0f6824a2b84_9_llvm_4292212406285071618, 16
+g_anon_038fc4855dce64a4b191f0f6824a2b84_9_llvm_4292212406285071618:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
-	.string	"\213"
+	.string	"\203"
 	.zero	3
-	.section	.rodata.g_anon_482f88e65a1f9db5bbd85989297df27c_6,"a"
+	.section	.rodata.g_anon_038fc4855dce64a4b191f0f6824a2b84_8_llvm_4292212406285071618,"a"
 	.align	2
-	.type	g_anon_482f88e65a1f9db5bbd85989297df27c_6, @object
-	.size	g_anon_482f88e65a1f9db5bbd85989297df27c_6, 16
-g_anon_482f88e65a1f9db5bbd85989297df27c_6:
+	.type	g_anon_038fc4855dce64a4b191f0f6824a2b84_8_llvm_4292212406285071618, @object
+	.size	g_anon_038fc4855dce64a4b191f0f6824a2b84_8_llvm_4292212406285071618, 16
+g_anon_038fc4855dce64a4b191f0f6824a2b84_8_llvm_4292212406285071618:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
-	.string	"\307"
+	.string	"\221"
 	.zero	3
-	.section	.rodata.g_anon_482f88e65a1f9db5bbd85989297df27c_3_llvm_16804301127332449475,"a"
+	.section	.rodata.g_anon_038fc4855dce64a4b191f0f6824a2b84_7,"a"
 	.align	2
-	.type	g_anon_482f88e65a1f9db5bbd85989297df27c_3_llvm_16804301127332449475, @object
-	.size	g_anon_482f88e65a1f9db5bbd85989297df27c_3_llvm_16804301127332449475, 16
-g_anon_482f88e65a1f9db5bbd85989297df27c_3_llvm_16804301127332449475:
+	.type	g_anon_038fc4855dce64a4b191f0f6824a2b84_7, @object
+	.size	g_anon_038fc4855dce64a4b191f0f6824a2b84_7, 16
+g_anon_038fc4855dce64a4b191f0f6824a2b84_7:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.zero	2
-	.string	"L"
+	.string	"\315"
 	.zero	3
-	.section	.rodata.g__RNvNtCs92oD5pWR7ag_10amiga_game5check5RIGHT,"a"
+	.section	.rodata.g_anon_038fc4855dce64a4b191f0f6824a2b84_6,"a"
 	.align	2
-	.type	g__RNvNtCs92oD5pWR7ag_10amiga_game5check5RIGHT, @object
-	.size	g__RNvNtCs92oD5pWR7ag_10amiga_game5check5RIGHT, 784
-g__RNvNtCs92oD5pWR7ag_10amiga_game5check5RIGHT:
+	.type	g_anon_038fc4855dce64a4b191f0f6824a2b84_6, @object
+	.size	g_anon_038fc4855dce64a4b191f0f6824a2b84_6, 16
+g_anon_038fc4855dce64a4b191f0f6824a2b84_6:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.zero	2
+	.string	"N"
+	.zero	3
+	.section	.rodata.g_anon_038fc4855dce64a4b191f0f6824a2b84_5_llvm_4292212406285071618,"a"
+	.align	2
+	.type	g_anon_038fc4855dce64a4b191f0f6824a2b84_5_llvm_4292212406285071618, @object
+	.size	g_anon_038fc4855dce64a4b191f0f6824a2b84_5_llvm_4292212406285071618, 16
+g_anon_038fc4855dce64a4b191f0f6824a2b84_5_llvm_4292212406285071618:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.zero	2
+	.string	"`"
+	.zero	3
+	.section	.rodata.g_anon_038fc4855dce64a4b191f0f6824a2b84_4_llvm_4292212406285071618,"a"
+	.align	2
+	.type	g_anon_038fc4855dce64a4b191f0f6824a2b84_4_llvm_4292212406285071618, @object
+	.size	g_anon_038fc4855dce64a4b191f0f6824a2b84_4_llvm_4292212406285071618, 16
+g_anon_038fc4855dce64a4b191f0f6824a2b84_4_llvm_4292212406285071618:
+	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
+	.zero	3
+	.string	"\n"
+	.zero	2
+	.string	"R"
+	.zero	3
+	.section	.rodata.g__RNvNtCsiXKLB58cYu7_10amiga_game5check5RIGHT,"a"
+	.align	2
+	.type	g__RNvNtCsiXKLB58cYu7_10amiga_game5check5RIGHT, @object
+	.size	g__RNvNtCsiXKLB58cYu7_10amiga_game5check5RIGHT, 784
+g__RNvNtCsiXKLB58cYu7_10amiga_game5check5RIGHT:
 	.zero	2
 	.string	" !ff&k\314\315\314\3353# 2"
 	.string	"\201\254\001\200"
@@ -45598,11 +45863,11 @@ g__RNvNtCs92oD5pWR7ag_10amiga_game5check5RIGHT:
 	.string	"\377\337\377\330"
 	.string	"A\027\007UT!4iR{\223\2328\367\232\021\366\026\227\025A\223\304:0\036\356\207\300\1779-\307\306\316"
 	.ascii	"\230v\261\377Wq\305b@\017\332\377\247\305\352"
-	.section	.rodata.g__RNvNtCs92oD5pWR7ag_10amiga_game5check5ASKED,"a"
+	.section	.rodata.g__RNvNtCsiXKLB58cYu7_10amiga_game5check5ASKED,"a"
 	.align	2
-	.type	g__RNvNtCs92oD5pWR7ag_10amiga_game5check5ASKED, @object
-	.size	g__RNvNtCs92oD5pWR7ag_10amiga_game5check5ASKED, 56
-g__RNvNtCs92oD5pWR7ag_10amiga_game5check5ASKED:
+	.type	g__RNvNtCsiXKLB58cYu7_10amiga_game5check5ASKED, @object
+	.size	g__RNvNtCsiXKLB58cYu7_10amiga_game5check5ASKED, 56
+g__RNvNtCsiXKLB58cYu7_10amiga_game5check5ASKED:
 	.zero	7
 	.string	"\001"
 	.zero	2
@@ -45622,11 +45887,11 @@ g__RNvNtCs92oD5pWR7ag_10amiga_game5check5ASKED:
 	.string	"\017BC\177\377\377\377\200"
 	.zero	2
 	.ascii	"\377\377\377\366\377\377\377\377"
-	.section	.data.g__RNvNtCs92oD5pWR7ag_10amiga_game4play4GAME,"aw"
+	.section	.data.g__RNvNtCsiXKLB58cYu7_10amiga_game4play4GAME,"aw"
 	.align	4
-	.type	g__RNvNtCs92oD5pWR7ag_10amiga_game4play4GAME, @object
-	.size	g__RNvNtCs92oD5pWR7ag_10amiga_game4play4GAME, 2344
-g__RNvNtCs92oD5pWR7ag_10amiga_game4play4GAME:
+	.type	g__RNvNtCsiXKLB58cYu7_10amiga_game4play4GAME, @object
+	.size	g__RNvNtCsiXKLB58cYu7_10amiga_game4play4GAME, 2344
+g__RNvNtCsiXKLB58cYu7_10amiga_game4play4GAME:
 	.zero	10
 	.string	"\377\377\377\377\377"
 	.string	""
@@ -45738,217 +46003,217 @@ g__RNvNtCs92oD5pWR7ag_10amiga_game4play4GAME:
 	.zero	6
 	.string	"\001"
 	.zero	7
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_51,"a"
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_51,"a"
 	.align	2
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_51, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_51, 32
-g_anon_b68489f1eb82053639a5d33a549a0c8c_51:
-	.long	g_anon_b68489f1eb82053639a5d33a549a0c8c_47
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_51, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_51, 32
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_51:
+	.long	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_47
 	.zero	3
 	.ascii	"\036"
-	.long	g_anon_b68489f1eb82053639a5d33a549a0c8c_48
+	.long	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_48
 	.zero	3
 	.ascii	"\026"
-	.long	g_anon_b68489f1eb82053639a5d33a549a0c8c_49
+	.long	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_49
 	.zero	3
 	.ascii	"!"
-	.long	g_anon_b68489f1eb82053639a5d33a549a0c8c_50
+	.long	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_50
 	.zero	3
 	.ascii	"\027"
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_50,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_50, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_50, 23
-g_anon_b68489f1eb82053639a5d33a549a0c8c_50:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_50,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_50, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_50, 23
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_50:
 	.ascii	"the disk does not work."
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_49,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_49, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_49, 33
-g_anon_b68489f1eb82053639a5d33a549a0c8c_49:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_49,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_49, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_49, 33
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_49:
 	.ascii	"this is not the disk of the game."
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_48,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_48, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_48, 22
-g_anon_b68489f1eb82053639a5d33a549a0c8c_48:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_48,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_48, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_48, 22
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_48:
 	.ascii	"the disk is protected."
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_47,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_47, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_47, 30
-g_anon_b68489f1eb82053639a5d33a549a0c8c_47:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_47,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_47, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_47, 30
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_47:
 	.ascii	"there is no disk in the drive."
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_39,"a"
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_39,"a"
 	.align	2
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_39, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_39, 16
-g_anon_b68489f1eb82053639a5d33a549a0c8c_39:
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_39, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_39, 16
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_39:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\001?"
 	.zero	3
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_37,"a"
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_37,"a"
 	.align	2
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_37, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_37, 16
-g_anon_b68489f1eb82053639a5d33a549a0c8c_37:
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_37, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_37, 16
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_37:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\002="
 	.zero	3
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_36,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_36, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_36, 7
-g_anon_b68489f1eb82053639a5d33a549a0c8c_36:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_36,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_36, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_36, 7
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_36:
 	.ascii	"The End"
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_35,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_35, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_35, 22
-g_anon_b68489f1eb82053639a5d33a549a0c8c_35:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_35,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_35, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_35, 22
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_35:
 	.ascii	", fault of the story: "
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_34,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_34, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_34, 12
-g_anon_b68489f1eb82053639a5d33a549a0c8c_34:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_34,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_34, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_34, 12
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_34:
 	.ascii	"Wrong sums: "
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_33,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_33, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_33, 14
-g_anon_b68489f1eb82053639a5d33a549a0c8c_33:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_33,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_33, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_33, 14
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_33:
 	.ascii	". Stack left: "
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_32,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_32, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_32, 4
-g_anon_b68489f1eb82053639a5d33a549a0c8c_32:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_32,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_32, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_32, 4
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_32:
 	.ascii	" of "
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_31,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_31, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_31, 17
-g_anon_b68489f1eb82053639a5d33a549a0c8c_31:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_31,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_31, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_31, 17
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_31:
 	.ascii	"Parts in memory: "
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_30,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_30, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_30, 12
-g_anon_b68489f1eb82053639a5d33a549a0c8c_30:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_30,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_30, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_30, 12
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_30:
 	.ascii	", to start: "
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_29,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_29, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_29, 25
-g_anon_b68489f1eb82053639a5d33a549a0c8c_29:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_29,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_29, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_29, 25
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_29:
 	.ascii	"Ticks to load this room: "
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_28,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_28, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_28, 38
-g_anon_b68489f1eb82053639a5d33a549a0c8c_28:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_28,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_28, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_28, 38
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_28:
 	.ascii	"Pictures a second while walking here: "
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_27,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_27, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_27, 14
-g_anon_b68489f1eb82053639a5d33a549a0c8c_27:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_27,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_27, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_27, 14
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_27:
 	.ascii	"Other memory: "
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_26,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_26, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_26, 9
-g_anon_b68489f1eb82053639a5d33a549a0c8c_26:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_26,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_26, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_26, 9
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_26:
 	.ascii	" free of "
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_25,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_25, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_25, 13
-g_anon_b68489f1eb82053639a5d33a549a0c8c_25:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_25,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_25, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_25, 13
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_25:
 	.ascii	"Chip memory: "
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_24,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_24, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_24, 5
-g_anon_b68489f1eb82053639a5d33a549a0c8c_24:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_24,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_24, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_24, 5
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_24:
 	.ascii	"Go to"
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_22,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_22, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_22, 19
-g_anon_b68489f1eb82053639a5d33a549a0c8c_22:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_22,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_22, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_22, 19
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_22:
 	.ascii	"Esc skips the scene"
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_21,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_21, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_21, 18
-g_anon_b68489f1eb82053639a5d33a549a0c8c_21:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_21,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_21, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_21, 18
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_21:
 	.ascii	"Choose a language."
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_20,"a"
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_20,"a"
 	.align	2
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_20, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_20, 16
-g_anon_b68489f1eb82053639a5d33a549a0c8c_20:
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_20, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_20, 16
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_20:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\002\b"
 	.zero	3
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_19,"a"
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_19,"a"
 	.align	2
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_19, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_19, 16
-g_anon_b68489f1eb82053639a5d33a549a0c8c_19:
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_19, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_19, 16
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_19:
 	.long	g_anon_f94a29ae57392a822d4c696a3e252c76_1_llvm_4764481884319013030
 	.zero	3
 	.string	"\n"
 	.string	""
 	.string	"\002\032"
 	.zero	3
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_17,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_17, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_17, 35
-g_anon_b68489f1eb82053639a5d33a549a0c8c_17:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_17,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_17, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_17, 35
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_17:
 	.ascii	"One moment. The disk is being read."
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_16,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_16, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_16, 46
-g_anon_b68489f1eb82053639a5d33a549a0c8c_16:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_16,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_16, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_16, 46
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_16:
 	.ascii	"The disk can not be read. Another try follows."
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_15,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_15, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_15, 16
-g_anon_b68489f1eb82053639a5d33a549a0c8c_15:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_15,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_15, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_15, 16
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_15:
 	.ascii	" into the drive."
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_14,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_14, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_14, 12
-g_anon_b68489f1eb82053639a5d33a549a0c8c_14:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_14,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_14, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_14, 12
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_14:
 	.ascii	"Insert disk "
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_11,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_11, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_11, 18
-g_anon_b68489f1eb82053639a5d33a549a0c8c_11:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_11,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_11, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_11, 18
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_11:
 	.ascii	"the story is over."
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_10,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_10, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_10, 11
-g_anon_b68489f1eb82053639a5d33a549a0c8c_10:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_10,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_10, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_10, 11
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_10:
 	.ascii	"Not saved: "
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_9,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_9, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_9, 6
-g_anon_b68489f1eb82053639a5d33a549a0c8c_9:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_9,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_9, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_9, 6
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_9:
 	.ascii	"Saved."
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_8,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_8, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_8, 7
-g_anon_b68489f1eb82053639a5d33a549a0c8c_8:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_8,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_8, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_8, 7
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_8:
 	.ascii	"Loaded."
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_6,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_6, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_6, 23
-g_anon_b68489f1eb82053639a5d33a549a0c8c_6:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_6,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_6, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_6, 23
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_6:
 	.ascii	"there is no saved game."
-	.section	.rodata.g_anon_b68489f1eb82053639a5d33a549a0c8c_5,"a"
-	.type	g_anon_b68489f1eb82053639a5d33a549a0c8c_5, @object
-	.size	g_anon_b68489f1eb82053639a5d33a549a0c8c_5, 12
-g_anon_b68489f1eb82053639a5d33a549a0c8c_5:
+	.section	.rodata.g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_5,"a"
+	.type	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_5, @object
+	.size	g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_5, 12
+g_anon_19b2d4c92b72bd639a97312aaf5f7bd6_5:
 	.ascii	"Not loaded: "
-	.section	.bss.g__RNvNtCs92oD5pWR7ag_10amiga_game4play4ROWS,"aw",@nobits
+	.section	.bss.g__RNvNtCsiXKLB58cYu7_10amiga_game4play4ROWS,"aw",@nobits
 	.align	2
-	.type	g__RNvNtCs92oD5pWR7ag_10amiga_game4play4ROWS, @object
-	.size	g__RNvNtCs92oD5pWR7ag_10amiga_game4play4ROWS, 2252
-g__RNvNtCs92oD5pWR7ag_10amiga_game4play4ROWS:
+	.type	g__RNvNtCsiXKLB58cYu7_10amiga_game4play4ROWS, @object
+	.size	g__RNvNtCsiXKLB58cYu7_10amiga_game4play4ROWS, 2252
+g__RNvNtCsiXKLB58cYu7_10amiga_game4play4ROWS:
 	.zero	2252
 	.globl	__umoddi3
 	.globl	__udivdi3

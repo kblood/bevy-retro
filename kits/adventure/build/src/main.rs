@@ -6,8 +6,9 @@ use std::{
     process::{Command, ExitCode},
 };
 
-const USAGE: &str = "usage: adv-build build a500|dos|c64 --story FOLDER [--assets FOLDER] [--out FOLDER] [--tools FOLDER]
+const USAGE: &str = "usage: adv-build build a500|a500-hdf|dos|c64 --story FOLDER [--assets FOLDER] [--out FOLDER] [--tools FOLDER]
   a500      disks (ADF) for the A500 with 1 MB and the A1200, the same ones for both
+  a500-hdf  the image of a hard disk (HDF) for both, which starts the game by itself
   dos       a folder for a 486 with VGA; RUN.BAT in it starts the game
   c64       a cartridge (CRT) for an EasyFlash
   --story   the folder with the .adv files
@@ -32,6 +33,7 @@ fn go(words: &[String]) -> Res<bool> {
     let machine = match words {
         [build, machine, ..] if build == "build" => match machine.as_str() {
             "a500" | "amiga" => Machine::Amiga,
+            "a500-hdf" | "amiga-hdf" => Machine::AmigaHdf,
             "dos" => Machine::Dos,
             "c64" => Machine::C64,
             _ => return Err(USAGE.into()),
@@ -87,7 +89,7 @@ fn make_tools(machine: Machine) -> Res<Tools> {
         done(&mut c)
     };
     match machine {
-        Machine::Amiga => python("amiga/make.py", &["tools", "--out"], &to.join("amiga-tools"))?,
+        Machine::Amiga | Machine::AmigaHdf => python("amiga/make.py", &["tools", "--out"], &to.join("amiga-tools"))?,
         Machine::Dos => python("dos/make.py", &["--tools"], &to)?,
         Machine::C64 => {
             let c64 = kit.join("c64");

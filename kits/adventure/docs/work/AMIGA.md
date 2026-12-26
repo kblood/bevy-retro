@@ -272,7 +272,7 @@ with a hard disk. Those are not tested by CI; the owner tests them. I do not tou
   So after a wrong disk its header came back for the right one, and other tracks of the old disk could have come back as well.
 - **The fix:** when the drive's change count has moved, `parts.rs` reads eight other tracks first (`fresh`), which pushes all four out;
   only then the header. It takes about two seconds a swap. A real Kickstart is not known to need it; not tried there.
-- `hdf-aga` and `hdf-over` can not pass as the HDF build is made (see `AMIGA-HDF.md`); they are reported, but do not count (`KNOWN`).
+- `hdf-aga` and `hdf-over` can not pass as the HDF build is made (see `AMIGA-HDF.md`); they are reported, but do not count (`KNOWN`). Since 2026-12-26 the game is started by AmigaDOS, and all hard disk tries pass.
 
 ## Traps
 

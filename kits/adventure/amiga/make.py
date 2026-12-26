@@ -3,7 +3,8 @@
 
     python make.py code  a500 aga    Rust to assembler, into made/ (needs ir2c)
     python make.py disk              made/ to one disk for both, into the folder of --out (needs only as, ld and cargo);
-                                     with --disks auto|N, --place FILE, --report FILE and --hdf FILE as amiga-pack reads them
+                                     with --disks auto|N, --place FILE and --report FILE as amiga-pack reads them; with --hdf FILE
+                                     no floppies, but a hard disk that starts by itself
     python make.py tools             what the editor needs to make disks by itself, into the folder of --out (as `disk`)
     python make.py check             whether made/ belongs to the sources as they are now
     python make.py stamp             the stamp that made/ has to carry, printed
@@ -33,7 +34,7 @@ sys.path.insert(0, str(bare()))
 sys.dont_write_bytecode = True
 from build import MACHINES, Game, run  # noqa: E402
 
-# The plain programs, and the `hdf-` ones: the same sources with the `hdf` feature (the game reads its disks from the image), and the
+# The plain programs, and the `hdf-` ones: the same sources with the `hdf` feature (started from a hard disk, where the disks are files), and the
 # `two-` ones: with the `two` feature (the second disk is read from drive 1). The plain ones are one drive, as before.
 GAME = Game(HOME, "amiga-game", "gannet", {
     f"{more and more + '-'}{machine}": (machine, (["aga"] if machine == "aga" else []) + ([more] if more else []))
@@ -43,16 +44,16 @@ TARGET = GAME.target
 
 
 def disk(out, options):
-    """`options` are amiga-pack's own: --disks auto|N, --place FILE, --report FILE, --hdf FILE. With --hdf the floppy has the
-    `hdf-` programs (the game reads the hard disk image), and the image goes to the file after --hdf. With --two (make.py's own, not
+    """`options` are amiga-pack's own: --disks auto|N, --place FILE, --report FILE. With --hdf FILE the `hdf-` programs and the disks
+    go to that file, the image of a hard disk, and there are no floppies. With --two (make.py's own, not
     amiga-pack's) the programs are the `two-` ones: the second disk is read from drive 1."""
     out.mkdir(parents=True, exist_ok=True)
     prefix = "hdf-" if "--hdf" in options else "two-" if "--two" in options else ""
     options = [o for o in options if o != "--two"]
     a500, aga = (GAME.program(prefix + m) for m in MACHINES)
+    first = ["--launch", a500 / "launch.o"] if "--hdf" in options else ["--boot", a500 / "boot.o", "--out", out / "gannet.adf"]
     run("cargo", "run", "--release", "--locked", "-p", "amiga-pack", "-j", os.environ.get("AMIGA_JOBS", "2"), "--", "disk",
-        "--a500", a500 / "game.elf", "--aga", aga / "game.elf", "--boot", a500 / "boot.o", "--out", out / "gannet.adf", *options,
-        cwd=HOME)
+        "--a500", a500 / "game.elf", "--aga", aga / "game.elf", *first, *options, cwd=HOME)
 
 
 def from_here(words):
@@ -62,9 +63,10 @@ def from_here(words):
 
 def tools(out):
     out.mkdir(parents=True, exist_ok=True)
-    for machine in MACHINES:
-        shutil.copy(GAME.program(machine) / "game.elf", out / f"{machine}.elf")
-    shutil.copy(TARGET / "disks/a500/boot.o", out)
+    for program in [way + machine for way in ("", "hdf-") for machine in MACHINES]:
+        shutil.copy(GAME.program(program) / "game.elf", out / f"{program}.elf")
+    for first in ("boot.o", "launch.o"):
+        shutil.copy(TARGET / "disks/a500" / first, out)
     run("cargo", "build", "--release", "--locked", "-p", "amiga-pack", "-j", os.environ.get("AMIGA_JOBS", "2"), cwd=HOME)
     shutil.copy(TARGET / f"release/amiga-pack{EXE}", out)
 

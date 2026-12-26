@@ -1,8 +1,0 @@
-# Diagnostic (hdf build): the screen while the boot block loads the program, and later; the game has not been found by then.
-run 300
-picture hdf-6s 1
-run 1200
-picture hdf-30s 1
-run 1500
-picture hdf-60s 1
-probe

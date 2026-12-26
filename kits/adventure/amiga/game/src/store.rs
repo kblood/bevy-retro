@@ -52,7 +52,13 @@ impl Store {
         let list = parts.list();
         // Sectors count on one disk only: the same sector on two disks is two different parts.
         let place = |nr| (list.part(nr).disk, list.part(nr).sector);
-        let first = core::array::from_fn(|nr| (0..nr.min(list.len())).find(|i| place(*i) == place(nr)).unwrap_or(nr) as u8);
+        // On a hard disk all disks are there at once: a copy on another disk is never needed, and would only take memory.
+        let copy = |a, b| {
+            let [a, b] = [a, b].map(|nr| list.part(nr));
+            cfg!(feature = "hdf") && (a.kind, a.id, a.sub) == (b.kind, b.id, b.sub)
+        };
+        let equal = |a, b| place(a) == place(b) || copy(a, b);
+        let first = core::array::from_fn(|nr| (0..nr.min(list.len())).find(|i| equal(*i, nr)).unwrap_or(nr) as u8);
         Store { parts, places, states, first, now: None, tune: None, after: 0, turns: true }
     }
 

@@ -1,4 +1,4 @@
-# The save and the load of proof.txt, with the story on the hard disk image (D6): the floppy stays in, and the image is kept at the end.
+# The save and the load of proof.txt, for a game started from a hard disk, which is kept at the end.
 # What the story does not need: pages, names, a verb and a thing in hand, and a game that is saved, loaded, and the disk that is
 # protected or not there.
 page 1 3000

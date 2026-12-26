@@ -60,8 +60,6 @@ pub const WHY: [&[u8]; 4] =
 pub fn page(page: Page, saved: bool, sound: bool, mut row: impl FnMut(&'static [u8], Do)) {
     match page {
         Page::Start => {
-            row(b"The lighthouse has gone dark,", Do::Nothing);
-            row(b"and the keeper says it is not broken.", Do::Nothing);
             if saved {
                 row(b"Go on where you were", Do::Load);
             }

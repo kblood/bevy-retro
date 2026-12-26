@@ -530,36 +530,26 @@ Measured on the emulated 68000 with the whole walkthrough, 29,628 ticks (the end
 
 `time::lines` can go back by a picture when the beam has begun a new one and the interrupt has not run yet: take differences with care.
 
-## The hard disk build (HDF)
-For a story that does not fit the floppies. `python make.py disk --out dist/hdf --hdf dist/hdf/game.hdf` makes two files:
+## The hard disk (HDF)
+`python make.py disk --hdf game.hdf`, or `adv-build build a500-hdf`, makes one file: the image of a hard disk that starts the game by itself, for both machines
+and without a floppy. How a game starts there is in rust-amiga, `bare/README.md`; on the disk are
 
-- **The floppy** (`gannet.adf`) boots and carries the program only, for both machines: 281 KB of 869. It has no parts.
-- **The hard disk image** (`game.hdf`) has one partition, `DH0`, an OFS volume (`DOS\0`), with the story disk inside as the file
-  `gannet.adf`. The layout is the same as a floppy's, without the program, so the story has more room (594 KB of 869 used in the test).
-  The image is one head and 32 sectors a cylinder, rounded to whole cylinders.
+| file | |
+|---|---|
+| `gannet` | finds out which machine it is and loads one of the next two |
+| `gannet.a500`, `gannet.aga` | the game, built with the feature `hdf` |
+| `gannet-1.adf` and so on, up to 8 | the story's disks, without programs. All are open at once, so the game never asks for one; a part that is on several is loaded once |
+| `s/startup-sequence` | starts `gannet` |
 
-The program reads that file with dos.library (Open, Seek, Read, Write), so the sectors come where a floppy would have them, and
-saves are written into the file. Only the `hdf` build has this code (`bare/machine/src/hdf.rs`, Cargo feature `hdf`); the plain
-`gannet.adf` has none. If `DH0:gannet.adf` is not there, the game reads the floppy as before.
+The files may as well be copied into a folder of another hard disk and started there. Saved games are written into `gannet-1.adf`. After a story is built anew they are gone,
+as with floppies.
 
-Limits, honest: the image holds one story disk. A story that needs more disks is refused by the packer; several files and a choice
-of file by disk number in the game are not built. The Amiga's own file system must mount `DH0` when it starts.
+A started system takes memory that the floppy build has: in the emulator about 55 KB of chip memory and as much of the other on the A1200. The program needs the
+machine to itself and never gives it back.
 
-**It does not work yet, on any machine:** the boot block starts the program before the system has a dos.library to read the hard disk with. It needs another way to
-start, or to read the drive itself; see [work/AMIGA-HDF.md](work/AMIGA-HDF.md). Its two tries are run and reported, but do not make the test red (`KNOWN` in `look.py`).
-
-CI tests (`amiga/test/look.py`): `hdf-aga` starts the floppy with the image on an A1200 with its IDE controller, plays the save and
-the load of `proof.txt`, and keeps the image; `hdf-over` starts from that image and loads a game saved elsewhere. Both are tests
-of the emulator's own disk and hard disk; they do not show a real drive.
-
-**Checklist for real hardware (not tested by CI):**
-1. A real A1200 (or a MiSTer Minimig, when it is ready to be used): the floppy boots and the title comes up with no disk but `gannet.adf`.
-2. `game.hdf` is on the hard drive as a partition `DH0` (its geometry and the partition's DOS type as the packer wrote them;
-   check in HDToolBox or with `DIR DH0:`). The file `gannet.adf` is in it.
-3. Walk into a room (the story reads from `DH0`, not from the floppy), save, reset, load, and check the room and the saved items.
-4. Without the hard drive (or with a `game.hdf` that is not mounted as `DH0`): not checked yet. The floppy has no parts, so the game
-   finds nothing there; write down what it shows, and whether it hangs.
-5. Note the time a room takes to load from the hard disk against the floppy, and the machine (memory, chip, hard drive).
+Tests (`amiga/test/look.py`), with nothing in the drive: `hdf-a500` and `hdf-aga` play the first game to its end; `hdf-two-*` have it on two disks and walk to the room
+that is on the second; `hdf-*-more` save and load; `hdf-*-over` go on with what the other machine has saved. The system there is AROS. **Not tried:** Kickstart 1.3 to 3.1,
+a real Amiga, a MiSTer, and an A500 with a hard disk and only 1 MB.
 
 ## Tests
 `.github/workflows/amiga.yml`, for every push that touches the Amiga, the story or the pictures:

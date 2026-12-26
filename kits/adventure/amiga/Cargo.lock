@@ -72,7 +72,7 @@ dependencies = [
 [[package]]
 name = "amiga-bare"
 version = "0.1.0"
-source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3cba823ff41a412da#d48b73b013753569078a27a3cba823ff41a412da"
+source = "git+https://github.com/kblood/rust-amiga?rev=13a695432b8cf5f49112e799e702ee8b05653335#13a695432b8cf5f49112e799e702ee8b05653335"
 dependencies = [
  "amiga-bare-format",
 ]
@@ -80,12 +80,12 @@ dependencies = [
 [[package]]
 name = "amiga-bare-format"
 version = "0.1.0"
-source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3cba823ff41a412da#d48b73b013753569078a27a3cba823ff41a412da"
+source = "git+https://github.com/kblood/rust-amiga?rev=13a695432b8cf5f49112e799e702ee8b05653335#13a695432b8cf5f49112e799e702ee8b05653335"
 
 [[package]]
 name = "amiga-bare-pack"
 version = "0.1.0"
-source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3cba823ff41a412da#d48b73b013753569078a27a3cba823ff41a412da"
+source = "git+https://github.com/kblood/rust-amiga?rev=13a695432b8cf5f49112e799e702ee8b05653335#13a695432b8cf5f49112e799e702ee8b05653335"
 dependencies = [
  "amiga-bare-format",
  "lz4_flex",
@@ -94,7 +94,7 @@ dependencies = [
 [[package]]
 name = "amiga-bare-screen"
 version = "0.1.0"
-source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3cba823ff41a412da#d48b73b013753569078a27a3cba823ff41a412da"
+source = "git+https://github.com/kblood/rust-amiga?rev=13a695432b8cf5f49112e799e702ee8b05653335#13a695432b8cf5f49112e799e702ee8b05653335"
 dependencies = [
  "amiga-bare",
  "amiga-bare-format",
@@ -103,7 +103,7 @@ dependencies = [
 [[package]]
 name = "amiga-bare-sound"
 version = "0.1.0"
-source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3cba823ff41a412da#d48b73b013753569078a27a3cba823ff41a412da"
+source = "git+https://github.com/kblood/rust-amiga?rev=13a695432b8cf5f49112e799e702ee8b05653335#13a695432b8cf5f49112e799e702ee8b05653335"
 dependencies = [
  "amiga-bare",
  "amiga-bare-format",

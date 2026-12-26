@@ -1,5 +1,8 @@
 # Amiga HDF: research (T13) and decision D5
 
+**Solved on 2026-12-26:** the game is started by AmigaDOS and not by the boot block, see "The hard disk" in [../AMIGA.md](../AMIGA.md). What follows is how it was before; `use_hdf`, `diagnose` and the try
+`hdf-diag` are gone.
+
 > Working notes from AdventureBevy, where this kit began: `crates/adv-editor`, `story/`, `art/`, `EDITOR.md` and lane or commit names are of that repository.
 > Later names: `amiga/contract` (`ami-contract`) is `crates/adv-parts`, `amiga/rules` (`ami-rules`) is `crates/adv-rules`, `story`, `orders`,
 > `language` and `floor` of `amiga/pack` are in `crates/adv-pack`, and the rest of `ami-…` is called `amiga-…`.

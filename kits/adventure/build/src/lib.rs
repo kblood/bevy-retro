@@ -21,6 +21,8 @@ pub const AMIGA_NOT_READY: &str = "The programs for the Amiga did not come with 
 pub enum Machine {
     /// Disks for the A500 and the A1200, the same ones for both.
     Amiga,
+    /// A hard disk that starts the game by itself, for both of them.
+    AmigaHdf,
     /// A folder for a 486 with VGA.
     Dos,
     /// A cartridge for an EasyFlash.
@@ -80,7 +82,7 @@ pub(crate) fn faults(text: &str) -> Vec<Said> {
 /// The packers and players, where they were found. `make.py tools` of `amiga` and `dos` make theirs; `c64-pack` is one program.
 #[derive(Clone, Debug, Default)]
 pub struct Tools {
-    /// The folder with `amiga-pack`, `a500.elf`, `aga.elf` and `boot.o`.
+    /// The folder with `amiga-pack`, `boot.o`, `launch.o`, and the programs for disks and (`hdf-`) for a hard disk.
     pub amiga: Option<PathBuf>,
     /// The program `c64-pack`.
     pub c64: Option<PathBuf>,
@@ -100,7 +102,7 @@ impl Tools {
         let tools = whole(&format!("dos-tools/packstory{EXE}"), &[&pack]);
         let player = whole("dos-player/PLAY.COM", &["PLAYER.BIN", "CWSDPMI.EXE", "CWSDPMI.DOC"]);
         Tools {
-            amiga: whole(&format!("amiga-tools/amiga-pack{EXE}"), &["a500.elf", "aga.elf", "boot.o"]),
+            amiga: whole(&format!("amiga-tools/amiga-pack{EXE}"), &["a500.elf", "aga.elf", "boot.o", "hdf-a500.elf", "hdf-aga.elf", "launch.o"]),
             c64: find(Path::new(&format!("c64-tools/c64-pack{EXE}"))),
             dos: tools.zip(player),
         }
@@ -113,7 +115,7 @@ impl Tools {
 
     pub fn has(&self, machine: Machine) -> bool {
         match machine {
-            Machine::Amiga => self.amiga.is_some(),
+            Machine::Amiga | Machine::AmigaHdf => self.amiga.is_some(),
             Machine::Dos => self.dos.is_some(),
             Machine::C64 => self.c64.is_some(),
         }
@@ -157,6 +159,7 @@ impl Game {
     pub fn place(&self, machine: Machine, out: &Path) -> PathBuf {
         out.join(match machine {
             Machine::Amiga => format!("{}.adf", self.name),
+            Machine::AmigaHdf => format!("{}.hdf", self.name),
             Machine::Dos => format!("{}-dos", self.name),
             Machine::C64 => format!("{}.crt", self.name),
         })
@@ -165,7 +168,8 @@ impl Game {
     /// Builds it into the folder `out`. What is wrong is told in the answer.
     pub fn build(&self, machine: Machine, tools: &Tools, out: &Path) -> Done {
         let done = match machine {
-            Machine::Amiga => tools.amiga.as_ref().ok_or(AMIGA_NOT_READY.into()).and_then(|t| self.amiga(t, out)),
+            Machine::Amiga => tools.amiga.as_ref().ok_or(AMIGA_NOT_READY.into()).and_then(|t| self.amiga(t, out, false)),
+            Machine::AmigaHdf => tools.amiga.as_ref().ok_or(AMIGA_NOT_READY.into()).and_then(|t| self.amiga(t, out, true)),
             Machine::Dos => tools.dos.as_ref().ok_or(DOS_NOT_READY.into()).and_then(|(t, p)| self.dos(t, p, out)),
             Machine::C64 => tools.c64.as_ref().ok_or(C64_NOT_READY.into()).and_then(|t| self.c64(t, out)),
         };
@@ -267,17 +271,19 @@ impl Game {
         })
     }
 
-    fn amiga(&self, tools: &Path, out: &Path) -> Res<Done> {
+    fn amiga(&self, tools: &Path, out: &Path, hard: bool) -> Res<Done> {
         self.packed("amiga", out, |work| {
             let packer = tools.join(format!("amiga-pack{EXE}"));
             let run = |what: &str, more: &[(&str, &Path)]| run_packer(&packer, &[what], work, more);
-            let (a500, aga, boot) = (tools.join("a500.elf"), tools.join("aga.elf"), tools.join("boot.o"));
-            run("disk", &[("--a500", &a500), ("--aga", &aga), ("--boot", &boot), ("--out", &work.join("disk.adf"))])?;
+            let way = if hard { "hdf-" } else { "" };
+            let programs = ["a500", "aga"].map(|m| tools.join(format!("{way}{m}.elf")));
+            let [first, to] = if hard { [("--launch", "launch.o"), ("--hdf", "disk.hdf")] } else { [("--boot", "boot.o"), ("--out", "disk.adf")] };
+            run("disk", &[("--a500", &programs[0]), ("--aga", &programs[1]), (first.0, &tools.join(first.1)), (to.0, &work.join(to.1))])?;
             // One disk is named disk.adf by the packer, several are disk-1.adf, disk-2.adf ... (the work folder is new for each build).
             let mut made: Vec<PathBuf> = std::fs::read_dir(work)
                 .map_err(|e| at(work, e))?
                 .filter_map(|e| e.ok().map(|e| e.path()))
-                .filter(|p| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("disk") && n.ends_with(".adf")))
+                .filter(|p| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("disk") && (n.ends_with(".adf") || n.ends_with(".hdf"))))
                 .collect();
             made.sort();
             if made.is_empty() {
@@ -297,14 +303,16 @@ impl Game {
                 }
             }
             let places: Vec<PathBuf> = if made.len() == 1 {
-                vec![self.place(Machine::Amiga, out)]
+                vec![self.place(if hard { Machine::AmigaHdf } else { Machine::Amiga }, out)]
             } else {
                 (1..=made.len()).map(|d| out.join(format!("{}-{d}.adf", self.name))).collect()
             };
             for (from, to) in made.iter().zip(&places) {
                 std::fs::copy(from, to).map_err(|e| at(to, e))?;
             }
-            about += &if places.len() == 1 {
+            about += &if hard {
+                "A hard disk for both, for an emulator or a card; the game starts by itself, and nothing has to be put into the drive.".to_string()
+            } else if places.len() == 1 {
                 "One disk for both; put it into a real Amiga or an emulator.".to_string()
             } else {
                 format!("{} disks for both: disk 1 boots, and the game asks for another when it needs it.", places.len())
