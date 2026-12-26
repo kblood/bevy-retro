@@ -59,7 +59,8 @@ The far layer costs 1 to 3 of these per cent.
 | far layer moved in the picture that is seen | 1,600 by the clock |
 
 - The other bitmap is ready 3 to 5 pictures after it was begun (more at the slowest speed, where there is no hurry).
-- 40 turns at random moments, for each speed, with and without the far layer: the room never had to wait, except on NTSC at 2 dots a picture (about half of the turns, at most 13 pictures).
+- 40 turns at random moments, at least 6 pictures apart, for each speed, with and without the far layer: the room never had to wait, except on NTSC at 2 dots a picture (29 of the 40 turns, at most 11 pictures).
+  Tried further, once and not in this test: 6,020 such turns at 1.5 dots without a wait. Two turns 1 to 5 pictures apart can cost one picture at 1.5 dots on NTSC (4 in 2,537 turns), and at 2 dots on PAL a turn does now and then (6 in 1,060).
 - 240 pictures in a row, with turns, at two speeds, with and without the far layer, on both systems: all 1,920 are right in every dot, except that the panel's four numbers are not compared.
 
 A first version copied whole screens. It needed about 91,000 steps for a column, which left 3 to 5 % on NTSC at the game's pace, and 9,200 for the colour RAM.
