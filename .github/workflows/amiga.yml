@@ -42,5 +42,29 @@ jobs:
         run: |
           cargo retro test amiga games/doodle 2>&1 | tee log.txt
           tr -d '\r' < log.txt | grep -x last_picture=d7886ffc
+      # vamos draws the Amiga's screen into PNG files. The last one must hold the picture that the game says it has drawn, dot by dot.
+      - name: The same on a screen
+        run: |
+          printf '#!/bin/sh\nexec "%s" "%s" "$@"\n' ~/vamos/bin/python "$(realpath ../rust-amiga/tools/vamos-display.py)" > ~/vamos/screen && chmod +x ~/vamos/screen
+          mkdir -p shown
+          program=$(find target -path '*vamos*' -name doodle -type f | head -1); echo "$program"
+          AMIGA_VAMOS=~/vamos/screen AMIGA_VAMOS_FLAGS="--display-backend png --display-output $PWD/shown" \
+            cargo amiga vamos "$program" --frames 30 --picture LAST.BMP | tee log.txt
+          tr -d '\r' < log.txt | grep "^screen=.*320x200"
+          tr -d '\r' < log.txt | grep -x last_picture=d7886ffc
+          ls -l shown LAST.BMP
+          ~/vamos/bin/pip install -q pillow && ~/vamos/bin/python - <<'EOF'
+          import glob, os
+          from PIL import Image
+          low = lambda f: [(r >> 3, g >> 2, b >> 3) for r, g, b in Image.open(f).convert("RGB").crop((0, 0, 320, 200)).get_flattened_data()]
+          last = low("LAST.BMP")
+          names = sorted(glob.glob("shown/**/*.png", recursive=True), key=os.path.getmtime)
+          off = {f: sum(a != b for a, b in zip(low(f), last)) for f in names[-3:]}
+          print(len(names), "pictures shown; dots that differ from the game's last one:", off)
+          assert 0 in off.values()
+          EOF
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with: { name: amiga-screen, path: bevy-retro/shown, if-no-files-found: ignore }
       - name: The program for BigMig
         run: cargo retro build amiga games/doodle && ls -l games/doodle/retro/amiga
