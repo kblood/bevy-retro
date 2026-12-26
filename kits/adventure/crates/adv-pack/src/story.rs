@@ -1,4 +1,4 @@
-//! The story and its words as numbers, see `ami_contract::story`.
+//! The story and its words as numbers, see `adv_parts::story`.
 
 use crate::{Kind, Made, Res, floor};
 use adv_contract::{Block, Expr, Facing, Name, Op as Two, Place, RoomKind, Stmt, Story, Value};
@@ -7,7 +7,7 @@ use adv_view::{
     art::{Art, sheet_clips},
     letters::{self, Face},
 };
-use ami_contract::{
+use adv_parts::{
     panel,
     scene::{ACTORS, CHOICES, ITEMS, OBJECTS, Thing},
     story::{self, CLIPS, EXIT, Ex, HIDDEN, NEW_ROW, NEXT_PART, NO, NONE, ONCE, Op, SILENT},

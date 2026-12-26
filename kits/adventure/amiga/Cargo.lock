@@ -37,74 +37,36 @@ dependencies = [
 ]
 
 [[package]]
-name = "adv-script"
+name = "adv-pack"
 version = "0.1.0"
 dependencies = [
+ "adv-art",
  "adv-contract",
+ "adv-core",
+ "adv-parts",
+ "adv-script",
+ "amiga-bare-pack",
 ]
 
 [[package]]
-name = "ami-contract"
+name = "adv-parts"
 version = "0.1.0"
 dependencies = [
  "amiga-bare-format",
 ]
 
 [[package]]
-name = "ami-game"
+name = "adv-rules"
 version = "0.1.0"
 dependencies = [
- "ami-contract",
- "ami-rules",
- "ami-screen",
- "amiga-bare",
- "amiga-bare-sound",
+ "adv-parts",
 ]
 
 [[package]]
-name = "ami-pack"
+name = "adv-script"
 version = "0.1.0"
 dependencies = [
- "adv-art",
  "adv-contract",
- "adv-core",
- "adv-script",
- "ami-contract",
- "ami-rules",
- "ami-sound-make",
- "amiga-bare-pack",
- "retro-amiga-picture",
-]
-
-[[package]]
-name = "ami-rules"
-version = "0.1.0"
-dependencies = [
- "adv-art",
- "adv-contract",
- "adv-core",
- "adv-script",
- "ami-contract",
- "ami-pack",
-]
-
-[[package]]
-name = "ami-screen"
-version = "0.1.0"
-dependencies = [
- "ami-contract",
- "amiga-bare",
- "amiga-bare-screen",
-]
-
-[[package]]
-name = "ami-sound-make"
-version = "0.1.0"
-dependencies = [
- "adv-art",
- "ami-contract",
- "amiga-bare-pack",
- "amiga-bare-sound",
 ]
 
 [[package]]
@@ -145,6 +107,52 @@ source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3c
 dependencies = [
  "amiga-bare",
  "amiga-bare-format",
+]
+
+[[package]]
+name = "amiga-game"
+version = "0.1.0"
+dependencies = [
+ "adv-parts",
+ "adv-rules",
+ "amiga-bare",
+ "amiga-bare-sound",
+ "amiga-screen",
+]
+
+[[package]]
+name = "amiga-pack"
+version = "0.1.0"
+dependencies = [
+ "adv-art",
+ "adv-contract",
+ "adv-core",
+ "adv-pack",
+ "adv-parts",
+ "adv-rules",
+ "adv-script",
+ "amiga-bare-pack",
+ "amiga-sound-make",
+ "retro-amiga-picture",
+]
+
+[[package]]
+name = "amiga-screen"
+version = "0.1.0"
+dependencies = [
+ "adv-parts",
+ "amiga-bare",
+ "amiga-bare-screen",
+]
+
+[[package]]
+name = "amiga-sound-make"
+version = "0.1.0"
+dependencies = [
+ "adv-art",
+ "adv-parts",
+ "amiga-bare-pack",
+ "amiga-bare-sound",
 ]
 
 [[package]]

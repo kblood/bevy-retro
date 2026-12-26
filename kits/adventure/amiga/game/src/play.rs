@@ -9,7 +9,7 @@ use crate::{
     store::Store,
     told,
 };
-use ami_contract::{
+use adv_parts::{
     PANEL_TOP, ROOM_HIGH, SHARED, WIDE,
     disk::Kind,
     figure::Figure,
@@ -29,8 +29,8 @@ use amiga_bare::{
     saves::Saves,
     time,
 };
-use ami_rules::{Game, LOOK};
-use ami_screen::{
+use adv_rules::{Game, LOOK};
+use amiga_screen::{
     MACHINE, Screen,
     blit::Bitmap,
     board::Board,

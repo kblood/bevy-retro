@@ -4,7 +4,7 @@ use adv_view::{
     bilingual, home,
     pixels::{Pic, Rect, ink},
 };
-use ami_pack::story::Names;
+use adv_pack::story::Names;
 use c64_pack::{
     hand,
     look::{COLOURS, HIGH, PEPTO, WIDE},

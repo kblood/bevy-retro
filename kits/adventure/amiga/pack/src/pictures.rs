@@ -3,15 +3,15 @@
 use crate::{
     Made, Res,
     colours::{finer, pointer},
-    story::{Names, every},
 };
-use adv_contract::{Facing, Layer, Name, Room, Stmt, Story};
+use adv_pack::{acts, story::Names};
+use adv_contract::{Layer, Name, Room, Story};
 use adv_view::{
-    art::{Art, Figure, frame, view},
+    art::{Art, Figure, frame},
     flat,
     pixels::{Ink, Pic, Rect},
 };
-use ami_contract::{
+use adv_parts::{
     BLACK, HERO, HERO_COLOURS, Machine, POINTER, ROOM_HIGH, SHARED, WIDE, WORDS,
     disk::Kind,
     figure::{self, View},
@@ -58,7 +58,7 @@ struct Colours {
 }
 
 impl Colours {
-    /// A picture, or one with holes, see `ami_contract::room::Cut`: what both machines have of it, and what only the A1200 has.
+    /// A picture, or one with holes, see `adv_parts::room::Cut`: what both machines have of it, and what only the A1200 has.
     fn cut(&self, d: &Dots) -> [Vec<u8>; 2] {
         let row = Machine::A500.row(d.w);
         let finer = d.numbers(&self.aga.numbers);
@@ -103,35 +103,6 @@ fn bounds(w: i32, h: i32, full: impl Fn(i32, i32) -> bool) -> (i32, i32, usize, 
 }
 
 // ---------- people ----------
-
-/// Which clips of an actor the story can show, by name and view: the rest would only take memory.
-pub fn acts(story: &Story, actor: &str) -> BTreeSet<(Name, &'static str)> {
-    let (mut hero, mut walks) = (story.hero == actor, false);
-    let (mut clips, mut views) = (BTreeSet::from([Name::from("stand")]), BTreeSet::new());
-    every(story, &mut |s| match s {
-        Stmt::Hero(who) if who == actor => hero = true,
-        Stmt::Walk { who, .. } if who == actor => walks = true,
-        Stmt::Say { who, .. } if who == actor => {
-            clips.insert("talk".into());
-        }
-        Stmt::Play { who, clip, .. } if who == actor => {
-            clips.insert(clip.clone());
-        }
-        Stmt::Put { who, facing: to, .. } | Stmt::Face { who, to } if who == actor => {
-            views.insert(view(*to));
-        }
-        _ => {}
-    });
-    if hero || walks {
-        clips.insert("walk".into());
-        views.extend([Facing::Front, Facing::Back, Facing::Left].map(view));
-    }
-    if hero {
-        // Options of a talk are said by whoever leads.
-        clips.insert("talk".into());
-    }
-    clips.iter().flat_map(|c| views.iter().map(move |v| (c.clone(), *v))).collect()
-}
 
 /// An actor's pictures before they have colours.
 struct Person {
@@ -194,7 +165,7 @@ fn person(story: &Story, names: &Names, actor: &str, f: &Figure, mixer: &mut Mix
 }
 
 impl Person {
-    /// See `ami_contract::figure`.
+    /// See `adv_parts::figure`.
     fn part(&self, colours: &Colours) -> Res<[Vec<u8>; 2]> {
         let (mut frames, mut dots, mut finer) = (vec![], vec![], vec![]);
         for (x, y, pic) in &self.frames {
@@ -354,7 +325,7 @@ pub fn room(story: &Story, names: &Names, art: &mut Art, nr: u8, actors: &[&Stri
     let mut a500 = mixer.solve(&fixed, &free);
     let fixed: Vec<(u8, Rgb)> = pointer().into_iter().chain(own.aga.iter().copied()).collect();
     let aga = finer(&a500.shades, &a500.numbers, &fixed, count);
-    // `ami-screen` sets these two; until then they can be read.
+    // `amiga-screen` sets these two; until then they can be read.
     a500.colours.iter_mut().for_each(|p| WORDS.iter().for_each(|w| p[*w as usize] = p[POINTER as usize + 1]));
     let colours = Colours { a500, aga };
 
@@ -430,7 +401,7 @@ fn piece(layers: &Layers, nr: usize, mixer: &mut Mixer, group: usize) -> Piece {
     Piece { nr, x: x0 + l0, y: y0 + t0, frames: (0..count).map(one).collect() }
 }
 
-/// The parts of kinds `Room` and `FinerRoom`, see `ami_contract::room`.
+/// The parts of kinds `Room` and `FinerRoom`, see `adv_parts::room`.
 fn small_things(wide: i32, layers: &Layers, pieces: &[Piece], colours: &Colours) -> Res<[Vec<u8>; 2]> {
     let (mut table, mut dots) = (vec![], vec![]);
     let mut finer = palette::bytes(amiga::Machine::Aga, &colours.aga.colours);

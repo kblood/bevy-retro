@@ -80,7 +80,7 @@ pub(crate) fn faults(text: &str) -> Vec<Said> {
 /// The packers and players, where they were found. `make.py tools` of `amiga` and `dos` make theirs; `c64-pack` is one program.
 #[derive(Clone, Debug, Default)]
 pub struct Tools {
-    /// The folder with `ami-pack`, `a500.elf`, `aga.elf` and `boot.o`.
+    /// The folder with `amiga-pack`, `a500.elf`, `aga.elf` and `boot.o`.
     pub amiga: Option<PathBuf>,
     /// The program `c64-pack`.
     pub c64: Option<PathBuf>,
@@ -100,7 +100,7 @@ impl Tools {
         let tools = whole(&format!("dos-tools/packstory{EXE}"), &[&pack]);
         let player = whole("dos-player/PLAY.COM", &["PLAYER.BIN", "CWSDPMI.EXE", "CWSDPMI.DOC"]);
         Tools {
-            amiga: whole(&format!("amiga-tools/ami-pack{EXE}"), &["a500.elf", "aga.elf", "boot.o"]),
+            amiga: whole(&format!("amiga-tools/amiga-pack{EXE}"), &["a500.elf", "aga.elf", "boot.o"]),
             c64: find(Path::new(&format!("c64-tools/c64-pack{EXE}"))),
             dos: tools.zip(player),
         }
@@ -269,7 +269,7 @@ impl Game {
 
     fn amiga(&self, tools: &Path, out: &Path) -> Res<Done> {
         self.packed("amiga", out, |work| {
-            let packer = tools.join(format!("ami-pack{EXE}"));
+            let packer = tools.join(format!("amiga-pack{EXE}"));
             let run = |what: &str, more: &[(&str, &Path)]| run_packer(&packer, &[what], work, more);
             let (a500, aga, boot) = (tools.join("a500.elf"), tools.join("aga.elf"), tools.join("boot.o"));
             run("disk", &[("--a500", &a500), ("--aga", &aga), ("--boot", &boot), ("--out", &work.join("disk.adf"))])?;

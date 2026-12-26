@@ -1,7 +1,7 @@
 //! Sounds and tunes of the story, as c64-sound makes them, into the cartridge, and the table by which `player/sound.c` finds them.
 
 use crate::{Bytes, Res, Sound, Told, cart::{Banks, Place}};
-use ami_pack::story::Names;
+use adv_pack::story::Names;
 use c64_sound::{Converted, Kind, convert, original};
 use std::path::Path;
 

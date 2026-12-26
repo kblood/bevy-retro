@@ -6,7 +6,7 @@ use crate::langs::{FLAG_H, FLAG_INK, FLAG_W, Langs, hit, place};
 use crate::live_core::{WIN_H, WIN_W};
 use crate::panel::{self, LINE, NIGHT, PALE, RGB, WARM};
 use crate::{EV_CLICK, EV_KEY};
-use ami_contract::letters::{Face, Letters};
+use adv_parts::letters::{Face, Letters};
 
 /// What an event does on the page.
 pub enum Event {

@@ -1,6 +1,8 @@
 # DOS: handover and plan
 
 > Working notes from AdventureBevy, where this kit began: `crates/adv-editor`, `story/`, `art/`, `EDITOR.md` and lane or commit names are of that repository.
+> Later names: `amiga/contract` (`ami-contract`) is `crates/adv-parts`, `amiga/rules` (`ami-rules`) is `crates/adv-rules`, `story`, `orders`,
+> `language` and `floor` of `amiga/pack` are in `crates/adv-pack`, and the rest of `ami-…` is called `amiga-…`.
 
 State 2026-12-23, branch `try/editor`. This file replaces the research agent's first draft (never committed). The DOS agent
 took it over. For what the DOS build is and how to use it: [../DOS.md](../DOS.md). For the other machines: [TARGETS.md](TARGETS.md),

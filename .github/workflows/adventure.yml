@@ -59,7 +59,7 @@ jobs:
         run: python3 $KIT/amiga/make.py check
       # The DOS player runs the same rules as 32-bit x86.
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq gcc-multilib
-      - run: cd $KIT/amiga && cargo test --locked -p ami-rules --target i686-unknown-linux-gnu
+      - run: cd $KIT && cargo test --locked -p adv-rules --target i686-unknown-linux-gnu
 
   # A game of another kind needs nothing from kits/: everything outside builds without it.
   without-kits:
@@ -181,7 +181,7 @@ jobs:
           python3 $KIT/amiga/make.py disk --out $D
           python3 $KIT/amiga/make.py disk --story $T/story/two --out $D/xmas
           cd $KIT/amiga
-          orders() { cargo run -q --release --locked -p ami-pack -- orders --assets $T/assets "$@"; }
+          orders() { cargo run -q --release --locked -p amiga-pack -- orders --assets $T/assets "$@"; }
           orders --more test/whole-mill.txt --story $T/story/first --out $D/whole.orders
           orders --more test/whole-two.txt --story $T/story/two --out $D/xmas/whole.orders
           orders --more test/whole-two-en.txt --steps $T/story/two/walkthrough.en.txt --story $T/story/two --out $D/xmas/en.orders

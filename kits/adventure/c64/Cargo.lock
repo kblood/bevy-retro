@@ -37,48 +37,36 @@ dependencies = [
 ]
 
 [[package]]
-name = "adv-script"
+name = "adv-pack"
 version = "0.1.0"
 dependencies = [
+ "adv-art",
  "adv-contract",
+ "adv-core",
+ "adv-parts",
+ "adv-script",
+ "amiga-bare-pack",
 ]
 
 [[package]]
-name = "ami-contract"
+name = "adv-parts"
 version = "0.1.0"
 dependencies = [
  "amiga-bare-format",
 ]
 
 [[package]]
-name = "ami-pack"
+name = "adv-rules"
 version = "0.1.0"
 dependencies = [
- "adv-art",
+ "adv-parts",
+]
+
+[[package]]
+name = "adv-script"
+version = "0.1.0"
+dependencies = [
  "adv-contract",
- "adv-core",
- "adv-script",
- "ami-contract",
- "ami-rules",
- "ami-sound-make",
- "amiga-bare-pack",
- "retro-amiga-picture",
-]
-
-[[package]]
-name = "ami-rules"
-version = "0.1.0"
-dependencies = [
- "ami-contract",
-]
-
-[[package]]
-name = "ami-sound-make"
-version = "0.1.0"
-dependencies = [
- "adv-art",
- "ami-contract",
- "amiga-bare-pack",
 ]
 
 [[package]]
@@ -113,18 +101,11 @@ version = "0.1.0"
 dependencies = [
  "adv-art",
  "adv-contract",
+ "adv-pack",
+ "adv-parts",
+ "adv-rules",
  "adv-script",
- "ami-contract",
- "ami-pack",
- "ami-rules",
  "cc",
-]
-
-[[package]]
-name = "c64-first"
-version = "0.1.0"
-dependencies = [
- "ami-pack",
 ]
 
 [[package]]
@@ -133,10 +114,10 @@ version = "0.1.0"
 dependencies = [
  "adv-art",
  "adv-contract",
+ "adv-pack",
+ "adv-parts",
+ "adv-rules",
  "adv-script",
- "ami-contract",
- "ami-pack",
- "ami-rules",
  "c64-sound",
  "retro-c64-cart",
  "retro-c64-picture",
@@ -292,10 +273,6 @@ checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
 dependencies = [
  "proc-macro2",
 ]
-
-[[package]]
-name = "retro-amiga-picture"
-version = "0.1.0"
 
 [[package]]
 name = "retro-c64-cart"

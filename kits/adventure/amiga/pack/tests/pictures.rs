@@ -5,7 +5,7 @@ use adv_view::{
     flat,
     pixels::{Pic, Rect},
 };
-use ami_contract::{
+use adv_parts::{
     Machine, ROOM_HIGH,
     disk::Kind,
     letters::{Face, Letters},
@@ -35,10 +35,10 @@ fn pages_fit(letters: &Letters) {
 #[test]
 fn the_same_rooms() {
     let home = adv_view::home();
-    let story = ami_pack::read_story(&home.join("story/first")).expect("a story");
+    let story = adv_pack::read_story(&home.join("story/first")).expect("a story");
     let mut art = Art::new(home.join("assets"));
-    let (parts, _) = ami_pack::make(&story, &home.join("assets")).expect("it can be packed");
-    let parts = ami_pack::of(&parts, Machine::Aga);
+    let (parts, _) = amiga_pack::make(&story, &home.join("assets")).expect("it can be packed");
+    let parts = amiga_pack::of(&parts, Machine::Aga);
     pages_fit(&Letters(&parts.iter().find(|p| p.kind == Kind::Letters).expect("letters").bytes));
     for (nr, (id, r)) in story.rooms.iter().enumerate() {
         let find = |kind, sub| &parts.iter().find(|p| (p.kind, p.id, p.sub) == (kind, nr as u8, sub)).expect("a part").bytes;
@@ -46,7 +46,7 @@ fn the_same_rooms() {
         // As it is when no thing has changed it.
         let (ground, palette) = packed.ground(|_, _| false);
         let palette = packed.palette(palette, Machine::Aga);
-        let mut dots = vec![0xff; Machine::Aga.picture(packed.width(), ami_contract::ROOM_HIGH)];
+        let mut dots = vec![0xff; Machine::Aga.picture(packed.width(), adv_parts::ROOM_HIGH)];
         assert!(room::join(find(Kind::Ground, ground), find(Kind::FinerGround, ground), packed.width(), &mut dots));
         let mut pc = Pic::new(packed.width() as i32, ROOM_HIGH as i32);
         pc.fill([0, 0, 0, 255]);

@@ -1,6 +1,6 @@
 //! The walkthrough's orders as the mouse gives them: each `act` of a thing in the room, with no thing in hand, becomes the click the
 //! player gets from INT 33h, so the mouse's handlers play the same steps as the orders do. The orders' `act` line ends with the
-//! dots where a click finds the thing (`ami_pack::orders`); the first is the click. The verb is chosen first with `verb`, as the
+//! dots where a click finds the thing (`adv_pack::orders`); the first is the click. The verb is chosen first with `verb`, as the
 //! panel does. Before it the game runs on for a while ([`QUIET`]): somebody may be speaking to whoever has just come in, which `calm` does not
 //! wait for, and a click then ends the line, as it should, and does nothing else. Look is the right button (`rclick`), as on the PC. Every other line stays as it is.
 

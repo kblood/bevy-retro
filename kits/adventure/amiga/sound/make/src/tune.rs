@@ -4,7 +4,7 @@
 
 use crate::{MOST, MUSIC, period};
 use adv_view::tone::{self, PLUCK, Piece};
-use ami_contract::{Machine, TICKS, sound::CLOCK};
+use adv_parts::{Machine, TICKS, sound::CLOCK};
 use amiga_bare_pack::{
     notes::{Tick, part, row},
     samples::resample,

@@ -1,6 +1,8 @@
 > The plan as it was before the build, kept for its numbers and reasons. The scripts and pictures it names are not in the repository. What was
 
 > Working notes from AdventureBevy, where this kit began: `crates/adv-editor`, `story/`, `art/`, `EDITOR.md` and lane or commit names are of that repository.
+> Later names: `amiga/contract` (`ami-contract`) is `crates/adv-parts`, `amiga/rules` (`ami-rules`) is `crates/adv-rules`, `story`, `orders`,
+> `language` and `floor` of `amiga/pack` are in `crates/adv-pack`, and the rest of `ami-…` is called `amiga-…`.
 
 > really built for the C64: [C64.md](C64.md) and [../C64.md](../C64.md). DOS is not begun. The owner chose the C64 before DOS.
 

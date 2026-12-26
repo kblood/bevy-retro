@@ -1,11 +1,11 @@
 //! Turns the sounds and tunes that the PC makes by program (`adv_view::tone`) into parts for the Amiga: small samples and rows of
-//! notes, see `ami_contract::sound`. The packer calls [`sound`] and [`music`]; the test plays both through a sound chip made of
+//! notes, see `adv_parts::sound`. The packer calls [`sound`] and [`music`]; the test plays both through a sound chip made of
 //! sums and compares them with the PC. Files that go before them (`adv_view::heard`) become samples too: [`recorded`], [`round`].
 
 mod tune;
 
 use adv_view::{heard::Heard, tone};
-use ami_contract::Machine;
+use adv_parts::Machine;
 use amiga_bare_pack::samples::{self, Recording, fewest, means};
 
 /// As loud as the PC plays them (`tone::LOUD` and `tone::MUSIC`).

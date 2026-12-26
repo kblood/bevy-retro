@@ -130,8 +130,8 @@ fn put_together(story: &Story, assets: &Path, art: &mut Art, told: &mut Told) ->
     if !told.faults.is_empty() {
         return Err(told.faults.join("\n").into());
     }
-    let packed = ami_pack::story::pack(story, &ami_pack::story::told(story, art))?;
-    ami_rules::fits(ami_contract::story::Story(&packed.story))?;
+    let packed = adv_pack::story::pack(story, &adv_pack::story::told(story, art))?;
+    adv_rules::fits(adv_parts::story::Story(&packed.story))?;
     if !told.limit("rules of the story", packed.story.len(), cart::HALF, "bytes") {
         return Err(
             format!("the story is too long for a C64: its rules take {} bytes, {} are the most", packed.story.len(), cart::HALF).into()

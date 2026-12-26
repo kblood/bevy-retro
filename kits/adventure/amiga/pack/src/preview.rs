@@ -1,9 +1,10 @@
 //! Whole screens as a machine will show them, put together from the packed parts with the Amiga's own readers, to look at on the PC.
 
-use crate::{Made, Res, read_big, story::Names};
+use crate::{Made, Res, read_big};
+use adv_pack::story::Names;
 use adv_contract::{Facing, Name, Spot, Stmt, Story};
 use adv_view::pixels::Pic;
-use ami_contract::{
+use adv_parts::{
     BLACK, Machine, PANEL_HIGH, PANEL_TOP, POINTER, ROOM_HIGH, WIDE, WORDS,
     disk::Kind,
     figure::{Figure, View},
@@ -58,7 +59,7 @@ impl Page {
             self.dot((b.x + i) as i32, (b.y + j) as i32, colour);
         }
     }
-    /// As `ami-screen` draws it: every other dot of a flat round thing.
+    /// As `amiga-screen` draws it: every other dot of a flat round thing.
     fn shadow(&mut self, x: i32, y: i32, wide: i32) {
         for (j, part) in [10, 14, 16, 14, 10].into_iter().enumerate() {
             let half = (wide * part) >> 5;
@@ -102,7 +103,7 @@ pub fn all(story: &Story, parts: &[Made], machine: Machine) -> Res<Vec<(String, 
         let nr = nr as u8;
         let room = Room { shared: find(Kind::Room, nr, 0)?, finer: finer(Kind::FinerRoom, nr, 0)? };
         let mut people: Vec<Person> = vec![];
-        crate::story::every(story, &mut |s| {
+        adv_pack::story::every(story, &mut |s| {
             if let Stmt::Put { who, room, at, facing } = s
                 && room == id
                 && people.iter().all(|p| p.who != who)
@@ -139,7 +140,7 @@ pub fn all(story: &Story, parts: &[Made], machine: Machine) -> Res<Vec<(String, 
                 Cut { words: Machine::A500.row(wide) / 2, rows: ROOM_HIGH, dots: bytes, finer: finer(Kind::FinerGround, nr, ground)? };
             page.cut(&whole, 0, 0, false);
             let layers: Vec<_> = (0..room.layers()).map(|i| room.layer(i)).filter(|l| is(l.object, l.state)).collect();
-            let lay = |page: &mut Page, l: &ami_contract::room::Layer| {
+            let lay = |page: &mut Page, l: &adv_parts::room::Layer| {
                 page.cut(&room.cut(l, turn % l.frames as usize, machine), l.x as i32, l.y as i32, false)
             };
             layers.iter().filter(|l| l.baseline == 0).for_each(|l| lay(&mut page, l));

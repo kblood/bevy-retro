@@ -7,7 +7,7 @@
 //! Nothing here reads a disk: it is the arithmetic that `adf` and the report use.
 
 use crate::{Made, adf};
-use ami_contract::disk::{Kind, SECTOR};
+use adv_parts::disk::{Kind, SECTOR};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// What a part costs on a disk: its bytes as the disk takes them, sectors rounded up.

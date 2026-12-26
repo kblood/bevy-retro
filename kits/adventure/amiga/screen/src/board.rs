@@ -5,14 +5,14 @@ use crate::{
     MORE, Screen,
     blit::{self, Stamp},
 };
-use ami_contract::{
+use adv_parts::{
     PANEL_HIGH, WIDE,
     letters::Face,
     panel::{self, BACK, Box, CELLS, DIM, FORTH, ICON, ICON_BYTES, LINE, MENU, NIGHT, PALE, Place, ROWS, SENTENCE, WARM},
 };
 use amiga_bare::{chips::address, time};
 
-/// What the panel shows. Its places are in `ami_contract::panel`.
+/// What the panel shows. Its places are in `adv_parts::panel`.
 pub enum Board<'a> {
     Play {
         /// "Use lantern with ..."

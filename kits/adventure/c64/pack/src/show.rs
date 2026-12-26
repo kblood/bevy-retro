@@ -15,7 +15,7 @@ use adv_view::{
     flat,
     pixels::{Pic, Rect, ink},
 };
-use ami_pack::story::Names;
+use adv_pack::story::Names;
 use retro_c64_picture::choose::Settings;
 use serde::Serialize;
 use std::{collections::BTreeMap, path::Path};

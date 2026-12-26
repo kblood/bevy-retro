@@ -1,4 +1,4 @@
-# What `ami-pack orders --more amiga/test/whole-xmas.txt` puts between the steps of story/xmas/walkthrough.txt (the same anchors as c64/test/whole-xmas.txt).
+# What `amiga-pack orders --more amiga/test/whole-xmas.txt` puts between the steps of story/xmas/walkthrough.txt (the same anchors as c64/test/whole-xmas.txt).
 # `@ step` is the line of the walkthrough, then the orders that follow it (drive.py). The pictures are those of story/xmas/shots.txt,
 # each placed at the step where its moment stands. Lines before the first `@` come first.
 # Where a step text repeats (`choose Farvel.` three times), only the first occurrence is named here.

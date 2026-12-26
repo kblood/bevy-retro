@@ -45,12 +45,57 @@ dependencies = [
 ]
 
 [[package]]
+name = "adv-pack"
+version = "0.1.0"
+dependencies = [
+ "adv-art",
+ "adv-contract",
+ "adv-core",
+ "adv-parts",
+ "adv-script",
+ "amiga-bare-pack",
+]
+
+[[package]]
+name = "adv-parts"
+version = "0.1.0"
+dependencies = [
+ "amiga-bare-format",
+]
+
+[[package]]
+name = "adv-rules"
+version = "0.1.0"
+dependencies = [
+ "adv-art",
+ "adv-contract",
+ "adv-core",
+ "adv-pack",
+ "adv-parts",
+ "adv-script",
+]
+
+[[package]]
 name = "adv-script"
 version = "0.1.0"
 dependencies = [
  "adv-art",
  "adv-contract",
  "adv-core",
+]
+
+[[package]]
+name = "amiga-bare-format"
+version = "0.1.0"
+source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3cba823ff41a412da#d48b73b013753569078a27a3cba823ff41a412da"
+
+[[package]]
+name = "amiga-bare-pack"
+version = "0.1.0"
+source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3cba823ff41a412da#d48b73b013753569078a27a3cba823ff41a412da"
+dependencies = [
+ "amiga-bare-format",
+ "lz4_flex",
 ]
 
 [[package]]
@@ -116,6 +161,12 @@ dependencies = [
  "ogg",
  "tinyvec",
 ]
+
+[[package]]
+name = "lz4_flex"
+version = "0.11.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "13591d77a9b6d941f7e6fcade7f9dfd9e801308752bde50c0a9bb5852778c22c"
 
 [[package]]
 name = "memchr"

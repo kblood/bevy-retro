@@ -2,7 +2,7 @@
 //! `CARGO_TARGET_TMPDIR`/heard for whoever wants to listen.
 
 use adv_view::{heard::Heard, tone};
-use ami_contract::{
+use adv_parts::{
     Machine, TICKS,
     sound::{CLOCK, Music, Sound},
 };
@@ -173,10 +173,10 @@ fn keep(name: &str, machine: Machine, samples: &[f64]) {
 }
 
 fn sound(name: &str, machine: Machine) -> Sound<'static> {
-    Sound(ami_sound_make::sound(name, machine).unwrap().leak())
+    Sound(amiga_sound_make::sound(name, machine).unwrap().leak())
 }
 fn music(name: &str, machine: Machine) -> Music<'static> {
-    Music(ami_sound_make::music(name, machine).unwrap().leak())
+    Music(amiga_sound_make::music(name, machine).unwrap().leak())
 }
 
 #[test]
@@ -308,11 +308,11 @@ fn recordings_are_taken_too() {
         rate: 44_100,
     };
     for machine in [Machine::A500, Machine::Aga] {
-        let s = Sound(ami_sound_make::recorded(&tone(0.25, 0.5), machine).unwrap().leak());
+        let s = Sound(amiga_sound_make::recorded(&tone(0.25, 0.5), machine).unwrap().leak());
         assert!(s.volume() == 64 && s.samples().len() < 1100 && s.samples()[..2] == [0, 0]);
-        assert_eq!(Sound(&ami_sound_make::recorded(&tone(0.25, 0.25), machine).unwrap()).volume(), 32);
+        assert_eq!(Sound(&amiga_sound_make::recorded(&tone(0.25, 0.25), machine).unwrap()).volume(), 32);
         // Music goes round and round without a gap: 110 turns of the tone.
-        let m = Music(ami_sound_make::round(&tone(0.25, 0.5), machine).unwrap().leak());
+        let m = Music(amiga_sound_make::round(&tone(0.25, 0.5), machine).unwrap().leak());
         let there = play(150, |t, p| {
             if t == 0 {
                 p.music(Some(m))
@@ -324,8 +324,8 @@ fn recordings_are_taken_too() {
         let most = levels.iter().fold(0.0f64, |m, v| m.max(*v));
         assert!(most > 0.1 && levels.iter().all(|v| *v > most * 0.7), "{machine:?} {levels:?}");
         // What is too long is said, not cut.
-        assert!(ami_sound_make::recorded(&tone(13.0, 0.5), machine).unwrap_err().contains("12 are the most"));
-        assert!(ami_sound_make::recorded(&tone(11.9, 0.5), machine).unwrap().len() <= 48 * 1024 + 10);
-        assert!(ami_sound_make::round(&tone(17.0, 0.5), machine).unwrap_err().contains("16 are the most"));
+        assert!(amiga_sound_make::recorded(&tone(13.0, 0.5), machine).unwrap_err().contains("12 are the most"));
+        assert!(amiga_sound_make::recorded(&tone(11.9, 0.5), machine).unwrap().len() <= 48 * 1024 + 10);
+        assert!(amiga_sound_make::round(&tone(17.0, 0.5), machine).unwrap_err().contains("16 are the most"));
     }
 }

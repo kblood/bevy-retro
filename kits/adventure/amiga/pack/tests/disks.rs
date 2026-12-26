@@ -1,11 +1,11 @@
 //! The disks of a story, two of them: every list names every entry of every disk, and each entry's part is where it says, on the
 //! disk it says, and is the part. Runs on the PC.
 
-use ami_contract::disk::{HEAD, Kind, List, PART, PARTS, PROGRAM_AT, SECTOR, SECTORS, list_at};
-use ami_contract::{Machine, lz4};
-use ami_pack::adf::{self, Side};
-use ami_pack::elf::Program;
-use ami_pack::Made;
+use adv_parts::disk::{HEAD, Kind, List, PART, PARTS, PROGRAM_AT, SECTOR, SECTORS, list_at};
+use adv_parts::{Machine, lz4};
+use amiga_pack::adf::{self, Side};
+use amiga_pack::elf::Program;
+use amiga_pack::Made;
 
 fn noise(n: usize, seed: u32) -> Vec<u8> {
     let mut x = seed;

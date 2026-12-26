@@ -1,4 +1,4 @@
-//! The story as numbers: what `ami-pack` makes of [`adv_contract::Story`] and `ami-rules` runs.
+//! The story as numbers: what `amiga-pack` makes of [`adv_contract::Story`] and `adv-rules` runs.
 //!
 //! One part, less than 64 KB; a "place" is a word that counts from its beginning. Rooms, actors, items, talks, scripts and vars have
 //! the numbers of their order in the maps of `adv-contract` (by name), sounds and pieces of music too; verbs that of the story.

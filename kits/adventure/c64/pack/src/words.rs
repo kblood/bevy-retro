@@ -6,8 +6,8 @@ use adv_view::{
     letters::{self, Face},
     pixels::{Pic, ink},
 };
-use ami_contract::story::{NEW_ROW, Words, part_ticks};
-use ami_pack::story::Packed;
+use adv_parts::story::{NEW_ROW, Words, part_ticks};
+use adv_pack::story::Packed;
 
 /// Letters are kept as they are in the story: ASCII from the blank on, then those it has beyond that.
 const FIRST: u8 = 32;

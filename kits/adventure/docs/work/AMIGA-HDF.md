@@ -1,6 +1,8 @@
 # Amiga HDF: research (T13) and decision D5
 
 > Working notes from AdventureBevy, where this kit began: `crates/adv-editor`, `story/`, `art/`, `EDITOR.md` and lane or commit names are of that repository.
+> Later names: `amiga/contract` (`ami-contract`) is `crates/adv-parts`, `amiga/rules` (`ami-rules`) is `crates/adv-rules`, `story`, `orders`,
+> `language` and `floor` of `amiga/pack` are in `crates/adv-pack`, and the rest of `ami-…` is called `amiga-…`.
 
 Written by the implementation agent. Each claim names its source. Where the source was only a search snippet, that is said.
 

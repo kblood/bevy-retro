@@ -1,5 +1,5 @@
 [package]
-name = "ami-pack"
+name = "amiga-pack"
 description = "Runs on the PC: turns story, pictures and program into a disk for each Amiga"
 version.workspace = true
 edition.workspace = true
@@ -9,10 +9,11 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-ami-contract.workspace = true
-ami-rules.workspace = true
+adv-pack.workspace = true
+adv-parts.workspace = true
+adv-rules.workspace = true
 amiga-bare-pack.workspace = true
-ami-sound-make = { path = "../sound/make" }
+amiga-sound-make = { path = "../sound/make" }
 adv-contract = { path = "../../crates/adv-contract" }
 adv-core = { path = "../../crates/adv-core" }
 adv-script = { path = "../../crates/adv-script" }

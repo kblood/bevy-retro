@@ -5,7 +5,7 @@ use crate::{Res, story::Names};
 use adv_contract::{Input, Story};
 use adv_core::Game;
 use adv_script::{Step, parse_steps};
-use ami_contract::scene::ThingKind;
+use adv_parts::scene::ThingKind;
 use std::{fmt::Write, sync::Arc};
 
 /// Longest rest between two steps, in ticks: a cutscene, or a walk through a wide room.

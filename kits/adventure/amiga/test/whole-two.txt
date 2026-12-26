@@ -1,4 +1,4 @@
-# What `ami-pack orders --more` puts between the steps of the kit's own story in two languages (test/story/two), see whole.txt.
+# What `amiga-pack orders --more` puts between the steps of the kit's own story in two languages (test/story/two), see whole.txt.
 run 900
 page 8 3000
 @ set language da

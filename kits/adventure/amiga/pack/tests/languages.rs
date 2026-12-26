@@ -3,12 +3,12 @@
 //! the English one with the English words.
 //! Runs on the PC.
 
-use ami_contract::{
+use adv_parts::{
     Machine,
     disk::Kind,
     panel::{ICON_BYTES, Pictures},
 };
-use ami_pack::{make, orders, packed, read_story};
+use {adv_pack::{orders, packed, read_story}, amiga_pack::make};
 
 /// How many words a table has: its first two bytes.
 fn count(words: &[u8]) -> usize {

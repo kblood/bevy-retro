@@ -5,7 +5,7 @@
 //!   usage: packstory <story folder> <assets folder> <out folder> [walkthrough]
 //!
 //! With the walkthrough (`story/first/walkthrough.txt`), it also writes ORDERS.TXT: the orders the Amiga's test reads, made by
-//! `ami_pack::orders` from the same steps, which the DOS player plays through the rules (dos/player).
+//! `adv_pack::orders` from the same steps, which the DOS player plays through the rules (dos/player).
 
 mod clicks;
 mod langs;
@@ -16,8 +16,8 @@ mod live;
 #[path = "../../shared/live_core.rs"]
 mod live_core;
 
-use ami_contract::story::{Story, Words};
-use ami_rules::{Game, SAVED};
+use adv_parts::story::{Story, Words};
+use adv_rules::{Game, SAVED};
 use std::{error::Error, path::Path};
 
 /// The chance seed of the first game. The player begins with this seed too (`SEED_LO` in dos/play/play.asm).
@@ -40,7 +40,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         );
     }
     let (story_dir, assets, out) = (Path::new(&args[1]), Path::new(&args[2]), Path::new(&args[3]));
-    let (story, packed) = ami_pack::packed(story_dir, assets)?;
+    let (story, packed) = adv_pack::packed(story_dir, assets)?;
     let mut game = Box::new(Game::empty());
     game.begin(Story(packed.story.as_slice()), Words(packed.words.as_slice()), SEED);
     let mut save = vec![0u8; SAVED];
@@ -64,17 +64,17 @@ fn main() -> Result<(), Box<dyn Error>> {
         let _ = std::fs::remove_file(out.join("LANGS.BIN"));
     }
     // The live screen's data: the rooms, grounds and figures as the Amiga's pictures have them (see live.rs).
-    let (parts, _) = ami_pack::make(&story, assets)?;
+    let (parts, _) = amiga_pack::make(&story, assets)?;
     println!("{}", live::write(&parts, packed.names.rooms.len(), packed.names.actors.len(), out)?);
-    // The panel's letters: the Amiga's own blob (ami_pack's panel), which the player reads as LETTERS.BIN (dos/player/src/panel.rs).
-    let letters = parts.iter().find(|p| matches!(p.kind, ami_contract::disk::Kind::Letters)).ok_or("the parts have no letters")?;
+    // The panel's letters: the Amiga's own blob (amiga_pack's panel), which the player reads as LETTERS.BIN (dos/player/src/panel.rs).
+    let letters = parts.iter().find(|p| matches!(p.kind, adv_parts::disk::Kind::Letters)).ok_or("the parts have no letters")?;
     if letters.bytes.len() > LETTERS_CAP {
         return Err(format!("the letters are {} bytes, the player has {LETTERS_CAP} for them", letters.bytes.len()).into());
     }
     std::fs::write(out.join("LETTERS.BIN"), &letters.bytes)?;
     if let Some(walkthrough) = args.get(4) {
         let steps = std::fs::read_to_string(walkthrough)?;
-        let orders = ami_pack::orders::orders(&story, &packed.names, &steps, "")?;
+        let orders = adv_pack::orders::orders(&story, &packed.names, &steps, "")?;
         std::fs::write(out.join("ORDERS.TXT"), &orders)?;
         // The same steps as the mouse gives them (room clicks, the verb first): the player's second run (dos.yml, play job).
         let clicks = clicks::clicks(&orders);

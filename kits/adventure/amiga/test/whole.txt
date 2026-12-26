@@ -1,4 +1,4 @@
-# What `ami-pack orders` puts between the steps of story/first/walkthrough.txt: `@ step`, then the orders that follow it, see
+# What `amiga-pack orders` puts between the steps of story/first/walkthrough.txt: `@ step`, then the orders that follow it, see
 # look.cpp. The first ones come before the story.
 run 900
 picture 01-loading 3

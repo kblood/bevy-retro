@@ -6,9 +6,9 @@
 //! and the sentence of a thing under the pointer (the device sends no pointer motion, only clicks).
 
 use crate::live_core::{PLANE_BYTES, WIN_H, WIN_W};
-use ami_contract::letters::{ABOVE, Face, Letters, ROWS};
-use ami_contract::scene::Scene;
-use ami_contract::story::{Story, Words};
+use adv_parts::letters::{ABOVE, Face, Letters, ROWS};
+use adv_parts::scene::Scene;
+use adv_parts::story::{Story, Words};
 
 /// The panel's rows, under the room's.
 pub const HIGH: usize = 60;

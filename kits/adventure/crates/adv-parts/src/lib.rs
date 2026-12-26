@@ -1,4 +1,4 @@
-//! What `ami-pack` writes on the PC and the game reads on the Amiga, and what the parts of the game tell each other.
+//! What `amiga-pack` writes on the PC and the game reads on the Amiga, and what the parts of the game tell each other.
 //! `docs/AMIGA.md` has the same formats as tables. Everything is big-endian, whole numbers only, no allocation.
 #![cfg_attr(not(test), no_std)]
 
@@ -32,7 +32,7 @@ pub const PANEL_HIGH: usize = 72;
 pub const BLACK: u8 = 0;
 /// Sprite 0 has these three: edge, fill, and the mark on it.
 pub const POINTER: u8 = 17;
-/// Spoken words. `ami-screen` sets them to the colour of who speaks; a third voice at once takes the older one.
+/// Spoken words. `amiga-screen` sets them to the colour of who speaks; a third voice at once takes the older one.
 pub const WORDS: [u8; 2] = [20, 21];
 /// The first colour of the hero, who looks the same in every room: the ten from here on. The pictures of a room and the
 /// other people may use them too.

@@ -1,9 +1,9 @@
-//! Where one can walk, and all ways between the corners worked out by the PC's own floor. See `ami_contract::story::Floor`.
+//! Where one can walk, and all ways between the corners worked out by the PC's own floor. See `adv_parts::story::Floor`.
 
 use crate::Res;
 use adv_contract::Spot;
 use adv_core::walk::Floor;
-use ami_contract::story::NO;
+use adv_parts::story::NO;
 
 /// 1/16 dots.
 fn fine(s: Spot) -> Res<[u8; 4]> {

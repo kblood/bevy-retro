@@ -1,6 +1,6 @@
 //! The splitter of the disks: what lies where, and that the walk changes disks seldom. Runs on the PC.
 
-use ami_pack::split::{Group, Space, changes, plan};
+use amiga_pack::split::{Group, Space, changes, plan};
 use std::collections::BTreeMap;
 
 const BIG: Space = Space { first: 1000, next: 1000 };
@@ -10,7 +10,7 @@ fn room(room: u8, bytes: usize) -> Group {
 }
 
 /// Every room lies on some disk, and the disks hold what the plan says, to the byte.
-fn adds_up(groups: &[Group], p: &ami_pack::split::Plan) {
+fn adds_up(groups: &[Group], p: &amiga_pack::split::Plan) {
     let mut sum = vec![0; p.disks()];
     for g in groups {
         for d in p.disks_of(g) {
@@ -103,7 +103,7 @@ fn the_changes_count_the_walk_from_disk_one() {
 /// The whole story with its walkthrough: what the packer makes is split, and each disk holds what its rooms need.
 #[test]
 fn the_story_is_split_and_played_with_few_changes() {
-    use ami_pack::{make, orders, packed};
+    use {adv_pack::{orders, packed}, amiga_pack::make};
     let home = adv_view::home();
     let story_dir = home.join("story/first");
     let assets = home.join("assets");
@@ -111,7 +111,7 @@ fn the_story_is_split_and_played_with_few_changes() {
     let steps = std::fs::read_to_string(story_dir.join("walkthrough.txt")).expect("the walkthrough");
     let walk = orders::visits(&story, &packed.names, &steps).expect("the walkthrough is played");
     let (parts, _) = make(&story, &assets).expect("the parts are made");
-    let groups = ami_pack::split::groups(&parts);
+    let groups = amiga_pack::split::groups(&parts);
     let space = Space { first: 600_000, next: 880_000 };
     let auto = plan(&groups, &walk, space, None, &BTreeMap::new());
     assert!(auto.faults.is_empty(), "{:?}", auto.faults);

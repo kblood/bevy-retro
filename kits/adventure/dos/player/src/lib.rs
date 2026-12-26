@@ -1,4 +1,4 @@
-//! The DOS player's game (32-bit x86, `no_std`, no C runtime): the Amiga's rules (`amiga/rules`) run on the orders of a walkthrough,
+//! The DOS player's game (32-bit x86, `no_std`, no C runtime): the Amiga's rules (`crates/adv-rules`) run on the orders of a walkthrough,
 //! and each step's screen is composed here, from the Amiga's room data (`dos/shared/live_core.rs`).
 //!
 //! The loader (`dos/play/play.asm`) puts this flat image at the base of a 2 MB block, with the packed story, its words and the
@@ -19,10 +19,10 @@ mod live_core;
 mod page;
 mod panel;
 
-use ami_contract::letters::Letters;
-use ami_contract::scene::{Input, Scene, Thing};
-use ami_contract::story::{Story, Words};
-use ami_rules::{Game, LOOK};
+use adv_parts::letters::Letters;
+use adv_parts::scene::{Input, Scene, Thing};
+use adv_parts::story::{Story, Words};
+use adv_rules::{Game, LOOK};
 use live_core::{Act, FRAME_BYTES, REC, Rec, Room, WIN_H, WIN_W, compose, hash, planar};
 
 // The block, as offsets from its base. play.asm has the same numbers.

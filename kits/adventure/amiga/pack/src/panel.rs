@@ -11,7 +11,7 @@ use adv_view::{
     letters::{self, Face},
     pixels::{Pic, Rect, ink},
 };
-use ami_contract::{
+use adv_parts::{
     Machine, PANEL_PLANES,
     disk::Kind,
     letters::{ABOVE, FIRST, ROWS},

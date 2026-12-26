@@ -1,10 +1,10 @@
 //! Rows in place of the panel: what can be said, or a page of the program. What does not fit comes on the next page.
 
-use ami_contract::{
+use adv_parts::{
     letters::{Face, Letters},
     panel::{ROWS, row},
 };
-use ami_screen::text;
+use amiga_screen::text;
 
 /// In place of what a row does: nothing.
 pub const NOTHING: u8 = 255;

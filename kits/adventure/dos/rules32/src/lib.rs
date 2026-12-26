@@ -1,10 +1,10 @@
-//! The Amiga's rules (`amiga/rules`) built for the DOS player: 32-bit x86, `no_std`, no C runtime.
+//! The Amiga's rules (`crates/adv-rules`) built for the DOS player: 32-bit x86, `no_std`, no C runtime.
 //! The player keeps one `Game` in its own memory, of `rules_game_size()` bytes, and calls these functions. The game is started
 //! with the packed story and its words, as bytes; nothing is copied, so the bytes must stay where they are.
 #![no_std]
 
-use ami_contract::story::{Story, Words};
-use ami_rules::Game;
+use adv_parts::story::{Story, Words};
+use adv_rules::Game;
 
 /// For the player: `rules_panic` is 0x50 once a panic has happened, and `rules_line` is the line it was on. Both start
 /// nonzero so that they are in the flat image. `rules_esp` is the stack pointer at the entry of the last far stub.

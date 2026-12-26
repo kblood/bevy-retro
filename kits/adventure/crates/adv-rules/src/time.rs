@@ -4,7 +4,7 @@ use crate::{
     state::*,
     walk::{Map, Spot, deep},
 };
-use ami_contract::{
+use adv_parts::{
     scene::{Thing, ThingKind},
     story::{NO, STAND, TALK, WALK, part_ticks},
 };

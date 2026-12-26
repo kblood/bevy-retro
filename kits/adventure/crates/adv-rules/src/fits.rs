@@ -4,7 +4,7 @@ use crate::{
     state::*,
     walk::CORNERS,
 };
-use ami_contract::{
+use adv_parts::{
     scene::{ITEMS, OBJECTS},
     story::{Ex, Op, Story},
     word,

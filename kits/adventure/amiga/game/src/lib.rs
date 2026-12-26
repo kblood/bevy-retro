@@ -9,12 +9,12 @@ mod rows;
 mod store;
 mod told;
 
-use ami_contract::{disk::Kind, letters::Letters, panel::Pictures};
+use adv_parts::{disk::Kind, letters::Letters, panel::Pictures};
 use amiga_bare::{
     Machine, os,
     parts::{Parts, Trouble},
 };
-use ami_screen::{MACHINE, Screen};
+use amiga_screen::{MACHINE, Screen};
 use line::Line;
 use store::Store;
 

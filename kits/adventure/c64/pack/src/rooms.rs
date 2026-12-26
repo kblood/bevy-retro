@@ -16,7 +16,7 @@ use adv_view::{
     flat::{self, Eye, owner},
     pixels::Pic,
 };
-use ami_pack::story::Names;
+use adv_pack::story::Names;
 use retro_c64_cart::Full;
 use retro_c64_picture::choose::{Scheme, Settings};
 use retro_c64_scroll::{Numbers, Scroll, Thing};
@@ -314,7 +314,7 @@ impl Painter<'_> {
             });
         }
         let mut given: Vec<(&String, &String)> = self.room.objects.iter().map(|(id, o)| (id, &o.state)).collect();
-        ami_pack::story::every(self.story, &mut |s| {
+        adv_pack::story::every(self.story, &mut |s| {
             if let Stmt::State { object, to } = s {
                 given.extend(self.room.objects.get_key_value(object).map(|o| (o.0, to)));
             }

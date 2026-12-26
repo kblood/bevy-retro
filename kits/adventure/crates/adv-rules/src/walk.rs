@@ -1,6 +1,6 @@
 //! The floor and the ways on it, in whole numbers. The packer has worked out the ways between the corners; what is left is to
 //! see which corners the two ends can be reached from. Places are off by up to 1/16 dot, so everything here forgives 3/16.
-use ami_contract::{
+use adv_parts::{
     story::{Floor, NO},
     word,
 };

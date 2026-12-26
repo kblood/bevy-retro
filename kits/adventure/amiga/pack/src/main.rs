@@ -1,22 +1,22 @@
 //! Runs on the PC. Turns the story, its pictures and the program into one disk for both Amigas.
 //!
-//!     ami-pack disk --a500 game.elf --aga game.elf --boot boot.o --out gannet.adf
-//!     ami-pack numbers --machine a500        what everything takes, for docs/AMIGA.md
-//!     ami-pack look --out x                  the pictures as each machine shows them, as PNG
-//!     ami-pack orders --more test/whole.txt --out x    the walkthrough for `test/look.cpp` (`--steps FILE`: another walkthrough)
-//!     ami-pack disk ... --report disks.json --disks auto --place rooms.txt
-//!     ami-pack disk ... --out gannet.adf --hdf game.hdf    the same disk as a hard disk image (one disk only; D6)
+//!     amiga-pack disk --a500 game.elf --aga game.elf --boot boot.o --out gannet.adf
+//!     amiga-pack numbers --machine a500        what everything takes, for docs/AMIGA.md
+//!     amiga-pack look --out x                  the pictures as each machine shows them, as PNG
+//!     amiga-pack orders --more test/whole.txt --out x    the walkthrough for `test/look.cpp` (`--steps FILE`: another walkthrough)
+//!     amiga-pack disk ... --report disks.json --disks auto --place rooms.txt
+//!     amiga-pack disk ... --out gannet.adf --hdf game.hdf    the same disk as a hard disk image (one disk only; D6)
 //!
 //! `--story` and `--assets` name other folders than those of this repository. `--report` writes what lies on which disk
 //! (see `report.rs`); with `--out` alone the one-disk ADF is written. A story that needs more than one disk is reported, but
 //! its disks are not written yet.
 
 use adv_contract::Story;
-use ami_contract::{
+use adv_parts::{
     Machine,
     disk::{Kind, SECTOR},
 };
-use ami_pack::{Made, Res, adf, elf, hdf, ofs, orders, pictures, preview, report, split};
+use {adv_pack::orders, amiga_pack::{Made, Res, adf, elf, hdf, ofs, pictures, preview, report, split}};
 use std::path::PathBuf;
 
 struct Args {
@@ -86,8 +86,8 @@ fn args() -> Res<Args> {
 }
 
 fn make(a: &Args) -> Res<(Story, Vec<Made>, Vec<pictures::Shown>)> {
-    let story = ami_pack::read_story(&a.story)?;
-    let (parts, shown) = ami_pack::make(&story, &a.assets)?;
+    let story = adv_pack::read_story(&a.story)?;
+    let (parts, shown) = amiga_pack::make(&story, &a.assets)?;
     Ok((story, parts, shown))
 }
 
@@ -95,7 +95,7 @@ fn numbers(a: &Args) -> Res<()> {
     let (_, parts, shown) = make(a)?;
     let (mut size, mut stored) = (0, 0);
     println!("{:?}", a.machine);
-    for p in &ami_pack::of(&parts, a.machine) {
+    for p in &amiga_pack::of(&parts, a.machine) {
         let packed = adf::pack(&p.bytes).1.len();
         println!("{:8} {:24} {:7} {:7}", format!("{:?}", p.kind), p.name, p.bytes.len(), packed);
         size += p.bytes.len();
@@ -121,11 +121,11 @@ fn disk(a: &Args) -> Res<()> {
         None | Some("auto") => None,
         Some(n) => Some(n.parse::<usize>().ok().filter(|n| *n >= 1).ok_or_else(|| format!("--disks {n}: `auto` or a number from 1"))?),
     };
-    let (story, packed) = ami_pack::packed(&a.story, &a.assets)?;
-    let (parts, _) = ami_pack::make(&story, &a.assets)?;
+    let (story, packed) = adv_pack::packed(&a.story, &a.assets)?;
+    let (parts, _) = amiga_pack::make(&story, &a.assets)?;
     let side = |machine, program: &PathBuf| -> Res<adf::Side<Kind>> {
         let program = elf::program(&std::fs::read(program)?)?;
-        Ok(adf::Side { machine, program, parts: ami_pack::of(&parts, machine) })
+        Ok(adf::Side { machine, program, parts: amiga_pack::of(&parts, machine) })
     };
     let sides = [side(Machine::A500, a500)?, side(Machine::Aga, aga)?];
 
@@ -156,10 +156,10 @@ fn disk(a: &Args) -> Res<()> {
     }
     for (side, lie) in sides.iter().zip(&lies) {
         let entries: usize = lie.iter().map(|d| d.len()).sum();
-        if entries > ami_contract::disk::PARTS {
+        if entries > adv_parts::disk::PARTS {
             faults.push(split::Fault {
                 code: "too-many-parts",
-                text: format!("{:?} has {entries} entries on the disks, a list holds {}", side.machine, ami_contract::disk::PARTS),
+                text: format!("{:?} has {entries} entries on the disks, a list holds {}", side.machine, adv_parts::disk::PARTS),
             });
         }
     }
@@ -226,7 +226,7 @@ fn main() -> Res<()> {
             std::fs::create_dir_all(out)?;
             let (story, parts, _) = make(&a)?;
             for machine in [Machine::A500, Machine::Aga] {
-                for (name, pic) in preview::all(&story, &ami_pack::of(&parts, machine), machine)? {
+                for (name, pic) in preview::all(&story, &amiga_pack::of(&parts, machine), machine)? {
                     pic.save(&out.join(format!("{name}-{machine:?}.png").to_lowercase()))?;
                 }
             }
@@ -234,7 +234,7 @@ fn main() -> Res<()> {
         }
         "orders" => {
             let (Some(more), Some(out)) = (&a.more, &a.out) else { return Err("--more and --out are needed".into()) };
-            let (story, packed) = ami_pack::packed(&a.story, &a.assets)?;
+            let (story, packed) = adv_pack::packed(&a.story, &a.assets)?;
             let steps = std::fs::read_to_string(a.steps.clone().unwrap_or_else(|| a.story.join("walkthrough.txt")))?;
             std::fs::write(out, orders::orders(&story, &packed.names, &steps, &std::fs::read_to_string(more)?)?)?;
             Ok(())

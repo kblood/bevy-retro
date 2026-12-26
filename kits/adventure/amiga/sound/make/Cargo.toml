@@ -1,5 +1,5 @@
 [package]
-name = "ami-sound-make"
+name = "amiga-sound-make"
 description = "Runs on the PC: turns its sounds and tunes into samples and notes for the Amiga"
 version.workspace = true
 edition.workspace = true
@@ -9,7 +9,7 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-ami-contract.workspace = true
+adv-parts.workspace = true
 amiga-bare-pack.workspace = true
 adv-view = { package = "adv-art", path = "../../../crates/adv-art" }
 

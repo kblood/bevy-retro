@@ -4,11 +4,11 @@ use crate::{Game, USE, fits, state::What};
 use adv_contract as pc;
 use adv_script::{Step, parse_steps};
 use adv_view::{art::Art, home, letters};
-use ami_contract::{
+use adv_parts::{
     scene::{Event, Input, Scene, Thing},
     story::{NEW_ROW, NEXT_PART, NO, Story, Words},
 };
-use ami_pack::story::{Names, Packed, Told, pack, told};
+use adv_pack::story::{Names, Packed, Told, pack, told};
 use pc::{Expr, Op, Value};
 use std::{collections::BTreeMap, path::PathBuf, sync::Arc};
 
@@ -31,7 +31,7 @@ fn both(story: pc::Story, told: BTreeMap<String, Told>) -> Both {
 /// The story that ships; `STORY` names the folder of another one.
 fn shipped() -> Both {
     let folder = std::env::var("STORY").map_or_else(|_| home().join("story/first"), PathBuf::from);
-    let story = ami_pack::read_story(&folder).unwrap();
+    let story = adv_pack::read_story(&folder).unwrap();
     let told = told(&story, &mut Art::new(home().join("assets")));
     both(story, told)
 }
@@ -563,7 +563,7 @@ fn can_save(ami: &mut Game, what: &str) {
     assert!(
         n > 0,
         "{what}: save is {n} bytes: held {held} of {}, choices {choices} of {}, speaking {speaking} of {}, deepest thread {deep} of {}",
-        ami_contract::scene::ITEMS,
+        adv_parts::scene::ITEMS,
         crate::state::CHOICES,
         crate::state::ACTORS,
         crate::state::FRAMES,

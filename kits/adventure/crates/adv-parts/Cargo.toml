@@ -1,5 +1,5 @@
 [package]
-name = "ami-contract"
+name = "adv-parts"
 description = "What the packer writes, the Amiga reads and the parts of the game tell each other"
 version.workspace = true
 edition.workspace = true

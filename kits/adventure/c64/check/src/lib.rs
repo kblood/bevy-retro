@@ -1,4 +1,4 @@
-//! Plays the same inputs on the C64's rules (`player/rules.c`, compiled for the PC) and on the Amiga's (`ami-rules`, which are proven
+//! Plays the same inputs on the C64's rules (`player/rules.c`, compiled for the PC) and on the Amiga's (`adv-rules`, which are proven
 //! against `adv-core`), and compares every byte of what they remember after every tick, and every event.
 //!
 //! [`tape`] writes such a game down for `test/sim.c`: there the same C runs as 6502 code, in a simulator, where whole numbers are
@@ -7,12 +7,12 @@
 use adv_contract::Story as Pc;
 use adv_view::home;
 use adv_script::{Step, parse_steps};
-use ami_contract::{
+use adv_parts::{
     scene::{Event, Input, Scene, Thing},
     story::{Story, Words, part_ticks},
 };
-use ami_pack::story::{Names, Packed, Told};
-use ami_rules::{Game, SAVED};
+use adv_pack::story::{Names, Packed, Told};
+use adv_rules::{Game, SAVED};
 use std::sync::{Mutex, MutexGuard};
 
 #[repr(C)]
@@ -60,16 +60,16 @@ pub struct Both {
 }
 
 pub fn shipped() -> Both {
-    let (pc, packed) = ami_pack::packed(&home().join("story/first"), &home().join("assets")).unwrap();
+    let (pc, packed) = adv_pack::packed(&home().join("story/first"), &home().join("assets")).unwrap();
     Both { pc, packed: Box::leak(Box::new(packed)) }
 }
 
-/// What the shipped story does not use: see `amiga/rules/check`.
+/// What the shipped story does not use: see `crates/adv-rules/check`.
 pub fn odd() -> Both {
-    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../amiga/rules/check/odd.adv")).unwrap();
+    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../crates/adv-rules/check/odd.adv")).unwrap();
     let pc = adv_script::parse(&[("odd.adv".into(), text)]).unwrap_or_else(|f| panic!("{f:#?}"));
     let told = pc.actors.keys().map(|a| (a.clone(), Told { wide: 24.0, tall: 52.0, clips: Default::default() })).collect();
-    let packed = ami_pack::story::pack(&pc, &told).unwrap();
+    let packed = adv_pack::story::pack(&pc, &told).unwrap();
     Both { pc, packed: Box::leak(Box::new(packed)) }
 }
 

@@ -1,4 +1,4 @@
-/* Writes everything that a game remembers in the bytes of the Amiga's saved game (amiga/rules/src/state.rs, `State::all`), so that the
+/* Writes everything that a game remembers in the bytes of the Amiga's saved game (crates/adv-rules/src/state.rs, `State::all`), so that the
    two can be compared after every tick. Not part of the player. */
 #include "rules.h"
 

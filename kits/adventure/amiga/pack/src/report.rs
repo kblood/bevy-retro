@@ -7,7 +7,7 @@ use crate::{
     Made, adf,
     split::{self, Fault, Plan, Space},
 };
-use ami_contract::disk::{PROGRAM_AT, SAVES_AT, SECTOR};
+use adv_parts::disk::{PROGRAM_AT, SAVES_AT, SECTOR};
 use std::collections::{BTreeMap, BTreeSet};
 
 pub const VERSION: u32 = 1;

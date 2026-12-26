@@ -1,0 +1,20 @@
+[package]
+name = "adv-pack"
+description = "Runs on the PC: turns a story into the numbers and words that every old machine reads, and its walkthrough into orders"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+adv-parts.workspace = true
+adv-contract.workspace = true
+adv-core.workspace = true
+adv-script.workspace = true
+adv-view = { package = "adv-art", path = "../adv-art" }
+amiga-bare-pack.workspace = true
+
+[lints]
+workspace = true

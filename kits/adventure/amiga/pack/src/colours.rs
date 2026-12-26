@@ -1,6 +1,6 @@
 //! The colours of the story's pictures: `retro_amiga_picture` finds them, here is what the story fixes.
 
-use ami_contract::{POINTER, WORDS};
+use adv_parts::{POINTER, WORDS};
 use retro_amiga_picture::{
     Finer, Machine,
     palette::{Rgb, Shade},
@@ -14,10 +14,10 @@ pub fn pointer() -> Vec<(u8, Rgb)> {
     (POINTER..).zip(POINTER_COLOURS).collect()
 }
 
-pub fn of(machine: ami_contract::Machine) -> Machine {
+pub fn of(machine: adv_parts::Machine) -> Machine {
     match machine {
-        ami_contract::Machine::A500 => Machine::A500,
-        ami_contract::Machine::Aga => Machine::Aga,
+        adv_parts::Machine::A500 => Machine::A500,
+        adv_parts::Machine::Aga => Machine::Aga,
     }
 }
 
@@ -25,7 +25,7 @@ pub fn of(machine: ami_contract::Machine) -> Machine {
 pub fn finer(shades: &[Shade], base: &[u8], fixed: &[(u8, Rgb)], palettes: usize) -> Finer {
     let mut out = retro_amiga_picture::finer(shades, base, fixed, palettes);
     for p in &mut out.colours {
-        // `ami-screen` sets these two; until then they can be read.
+        // `amiga-screen` sets these two; until then they can be read.
         WORDS.iter().for_each(|w| p[*w as usize] = p[POINTER as usize + 1]);
     }
     out

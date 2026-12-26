@@ -14,7 +14,7 @@ mod walk;
 
 pub use fits::fits;
 
-use ami_contract::{
+use adv_parts::{
     scene::{ActorNow, Event, Facing, Saying, Scene, Thing, ThingKind},
     story::{EXIT, NO, NONE, Object, Story, Words},
 };
@@ -169,7 +169,7 @@ impl<'a> Game<'a> {
     fn size_at(&self, room: u8, y: i16) -> i32 {
         let at = self.story.room(room).sizes as usize;
         let (n, list) = (self.story.0[at] as usize, &self.story.0[at + 1..]);
-        let get = |i: usize| ami_contract::word(list, i * 2) as i16 as i32;
+        let get = |i: usize| adv_parts::word(list, i * 2) as i16 as i32;
         let y = y as i32;
         for i in 0..n {
             let (y1, s1) = (get(i * 2) * 16, get(i * 2 + 1));

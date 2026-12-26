@@ -11,7 +11,7 @@ use crate::{
 };
 use adv_contract::Story;
 use adv_view::pixels::{Pic, ink};
-use ami_pack::story::Names;
+use adv_pack::story::Names;
 use retro_c64_picture::sprites;
 use std::path::Path;
 

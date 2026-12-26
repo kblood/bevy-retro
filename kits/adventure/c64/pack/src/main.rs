@@ -125,8 +125,8 @@ fn build(args: &[String]) -> Res<()> {
         let more = args.path("--more").unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../test/whole.txt"));
         let (steps, chosen) = c64_pack::walk::steps(&story, &std::fs::read_to_string(&walk)?)?;
         let more = c64_pack::walk::start(&story, chosen.as_deref()) + &std::fs::read_to_string(&more)?;
-        let names = ami_pack::story::Names::new(&story);
-        write(&to, ami_pack::orders::orders_in(&story, &names, &steps, &more, chosen.as_deref())?)?;
+        let names = adv_pack::story::Names::new(&story);
+        write(&to, adv_pack::orders::orders_in(&story, &names, &steps, &more, chosen.as_deref())?)?;
     }
     if let Some(to) = args.path("--names") {
         let line = |s: &c64_pack::Sound| {
@@ -135,11 +135,11 @@ fn build(args: &[String]) -> Res<()> {
         write(&to, told.sounds.iter().map(line).collect::<String>())?;
     }
     if let Some(to) = args.path("--columns") {
-        let names = ami_pack::story::Names::new(&story);
+        let names = adv_pack::story::Names::new(&story);
         write(&to, c64_pack::preview::Console::new(&crt)?.columns(&names).ok_or("no room scrolls")?)?;
     }
     if let Some(to) = args.path("--people") {
-        write(&to, c64_pack::preview::Console::new(&crt)?.people(&ami_pack::story::Names::new(&story)))?;
+        write(&to, c64_pack::preview::Console::new(&crt)?.people(&adv_pack::story::Names::new(&story)))?;
     }
     if let Some(to) = args.path("--look") {
         c64_pack::preview::write(&story, &crt, &to)?;

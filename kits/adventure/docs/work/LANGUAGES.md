@@ -1,6 +1,8 @@
 # Languages: how the packers fit a second language
 
 > Working notes from AdventureBevy, where this kit began: `crates/adv-editor`, `story/`, `art/`, `EDITOR.md` and lane or commit names are of that repository.
+> Later names: `amiga/contract` (`ami-contract`) is `crates/adv-parts`, `amiga/rules` (`ami-rules`) is `crates/adv-rules`, `story`, `orders`,
+> `language` and `floor` of `amiga/pack` are in `crates/adv-pack`, and the rest of `ami-…` is called `amiga-…`.
 
 State 2026-12-24, branch `try/editor`. The program side is done: the reader (`adv-script`, `lang.rs`), the core (`adv-core`, `set_language`), the PC and web player (flags, Language row, remembered choice). The packers do not read `lang/*.txt` yet; they read only the `.adv` files. The language format is in [../SCRIPT.md](../SCRIPT.md), "Languages".
 

@@ -9,9 +9,9 @@ repository.workspace = true
 publish = false
 
 [dependencies]
-ami-contract.workspace = true
-ami-pack.workspace = true
-ami-rules.workspace = true
+adv-parts.workspace = true
+adv-pack.workspace = true
+adv-rules.workspace = true
 adv-contract.workspace = true
 adv-script.workspace = true
 adv-view.workspace = true

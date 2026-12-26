@@ -1,5 +1,5 @@
 [package]
-name = "ami-game"
+name = "amiga-game"
 description = "The program on the disk: main loop, rooms, clicks, saved games"
 version.workspace = true
 edition.workspace = true
@@ -14,17 +14,17 @@ test = false
 
 [features]
 # The A1200: 256 colours, wide fetches. Without it: the A500.
-aga = ["ami-screen/aga"]
+aga = ["amiga-screen/aga"]
 # The game is read from the hard disk image instead of the disks (D6).
 hdf = ["amiga-bare/hdf"]
 # Two drives: the game reads its second disk from DF1 (`make.py code two-a500 two-aga`, `make.py disk --two`).
 two = ["amiga-bare/two"]
 
 [dependencies]
-ami-contract.workspace = true
+adv-parts.workspace = true
 amiga-bare.workspace = true
-ami-rules.workspace = true
-ami-screen.workspace = true
+adv-rules.workspace = true
+amiga-screen.workspace = true
 amiga-bare-sound.workspace = true
 
 [lints]

@@ -1,7 +1,7 @@
 //! What was read from the disk stays in memory. The first room waits for the disk; everything else comes while the game runs, so
 //! another room is only a matter of unpacking. What finds no place is read each time it is needed; a tune or a sound is not heard then.
 
-use ami_contract::{
+use adv_parts::{
     disk::{Kind, PARTS, Part},
     lz4, room,
     sound::{Music, Sound},
@@ -11,7 +11,7 @@ use amiga_bare::{
     parts::{ALL, Parts, Trouble},
     time,
 };
-use ami_screen::MORE;
+use amiga_screen::MORE;
 
 /// Bytes that are unpacked for one picture while the game runs.
 const LITTLE: usize = 1024;
@@ -157,7 +157,7 @@ impl Store {
         if MORE == 0 {
             return self.unpack(m, Kind::Ground, id, sub, to);
         }
-        let (shared, finer) = by.split_at_mut(ami_contract::Machine::A500.picture(width, ami_contract::ROOM_HIGH));
+        let (shared, finer) = by.split_at_mut(adv_parts::Machine::A500.picture(width, adv_parts::ROOM_HIGH));
         self.unpack(m, Kind::Ground, id, sub, shared)?;
         self.unpack(m, Kind::FinerGround, id, sub, finer)?;
         if room::join(shared, finer, width, to) { Ok(()) } else { Err(Trouble::Broken) }

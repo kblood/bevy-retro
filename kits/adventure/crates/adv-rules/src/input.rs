@@ -1,6 +1,6 @@
 //! What the player does.
 use crate::{Game, state::*, walk::Spot};
-use ami_contract::{
+use adv_parts::{
     scene::{Input, Thing},
     story::{NO, ONCE, SILENT},
 };
@@ -35,7 +35,7 @@ impl<'a> Game<'a> {
                 if self.locked() {
                     return false;
                 }
-                let holds = |g: &Game, t: Thing| t.kind() == ami_contract::scene::ThingKind::Item && g.find(t);
+                let holds = |g: &Game, t: Thing| t.kind() == adv_parts::scene::ThingKind::Item && g.find(t);
                 if with != Thing::NONE && !holds(self, with) && holds(self, target) {
                     (target, with) = (with, target);
                 }

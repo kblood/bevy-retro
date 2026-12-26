@@ -10,6 +10,7 @@ publish = false
 [workspace]
 
 [dependencies]
-ami-pack = { path = "../../amiga/pack" }
-ami-rules = { path = "../../amiga/rules" }
-ami-contract = { path = "../../amiga/contract" }
+adv-pack = { path = "../../crates/adv-pack" }
+amiga-pack = { path = "../../amiga/pack" }
+adv-rules = { path = "../../crates/adv-rules" }
+adv-parts = { path = "../../crates/adv-parts" }

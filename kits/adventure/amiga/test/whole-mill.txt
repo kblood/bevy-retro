@@ -1,4 +1,4 @@
-# What `ami-pack orders --more` puts between the steps of the kit's own story (test/story/first), see whole.txt.
+# What `amiga-pack orders --more` puts between the steps of the kit's own story (test/story/first), see whole.txt.
 run 900
 picture 01-loading 3
 page 1 3000

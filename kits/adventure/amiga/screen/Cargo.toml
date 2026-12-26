@@ -1,5 +1,5 @@
 [package]
-name = "ami-screen"
+name = "amiga-screen"
 description = "Shows a scene: copper, blitter, palettes, letters, panel"
 version.workspace = true
 edition.workspace = true
@@ -12,7 +12,7 @@ publish = false
 aga = ["amiga-bare-screen/aga"]
 
 [dependencies]
-ami-contract.workspace = true
+adv-parts.workspace = true
 amiga-bare.workspace = true
 amiga-bare-screen.workspace = true
 

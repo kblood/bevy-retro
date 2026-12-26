@@ -24,7 +24,7 @@ off and going on. On a MiSTer (the machine rebuilt in a chip) the same disk star
 ## How it is built
 ```
 Rust -> LLVM bitcode -> llvm-link, opt -> ir2c -> C -> GCC 15.1 -> amiga/made/<machine>.s    make.py code
-made/*.s + start.s   -> as, ld -> ami-pack (story, pictures, program) -> gannet.adf           make.py disk
+made/*.s + start.s   -> as, ld -> amiga-pack (story, pictures, program) -> gannet.adf           make.py disk
 ```
 What every game without an operating system needs is in the folder `bare` of [rust-amiga](https://github.com/kblood/rust-amiga), at the commit that
 `amiga/Cargo.toml` names: the machine, the screen, the sound player, disks and formats, the boot block, `build.py` and the test program. Files named `bare/...`
@@ -35,7 +35,7 @@ LLVM makes wrong code for the 68000 family, so its last step is not used but `ir
 `amiga/made/`, is kept here, so that whoever makes disks needs only `as` and `ld`, and GitHub starts from there. The head of `bare/build.py`
 says which programs it needs. **`made/` is never merged by hand:** after a merge run `make.py code a500 aga` and commit. The first
 line has a stamp of the sources and of the flags for GCC; `make.py check` compares it, and GitHub refuses a stale one. Changes in `pack` and `test`
-need no new `made/`; another commit of rust-amiga does. One source, one feature: `ami-game` with `aga` is the
+need no new `made/`; another commit of rust-amiga does. One source, one feature: `amiga-game` with `aga` is the
 A1200, without it the A500 (`amiga_bare_screen::MACHINE`). Everybody who builds needs a `CARGO_TARGET_DIR` of his own.
 
 Rules for code that runs there: `no_std`, no floating point, no allocation behind the start, no `core::fmt` (it is larger than the
@@ -78,7 +78,7 @@ panel shows how many went wrong; both numbers must be 0.
 | 180..184 | black |
 | 184..256 | the panel, 320 x 72, with 32 colours of its own |
 
-Places in the panel (`contract/src/panel.rs`; y from its top; `place()` finds what lies under a dot):
+Places in the panel (`crates/adv-parts/src/panel.rs`; y from its top; `place()` finds what lies under a dot):
 
 | Place | x, y, w, h |
 |---|---|
@@ -114,7 +114,7 @@ The room and its people share one palette that is made for the room. The same nu
 |---|---|
 | 0 | black, and a hole in small pictures |
 | 17, 18, 19 | pointer: edge, fill, mark. Pictures use them too: a night, a cream, a gold |
-| 20, 21 | words of the two who spoke last; `ami-screen` sets them |
+| 20, 21 | words of the two who spoke last; `amiga-screen` sets them |
 | 22 to 31 | the hero, the same in every room: one figure on the disk and in memory for all rooms |
 | the rest: 16 | the room and who else is in it |
 
@@ -138,7 +138,7 @@ colours of the hero are the same in all rooms too; others may use them, but not 
 | Small things of the lamp room | 4.5 % of 12,664 | 18, one 58 |
 | Small things of the quay | 12.5 % of 3,166 | 4, one 15 |
 
-On the screens of `look` that is at most 114 dots of 81,920. `ami-pack numbers --machine aga` prints it anew, and `pack/tests/pictures.rs` compares the grounds with the PC.
+On the screens of `look` that is at most 114 dots of 81,920. `amiga-pack numbers --machine aga` prints it anew, and `pack/tests/pictures.rs` compares the grounds with the PC.
 
 **For the screen:** as 17 to 19 are in pictures too, they must get dark with the rest while a room fades, or the moon goes out last. They have to be lit again
 when the room is gone and only the pointer is seen.
@@ -172,7 +172,7 @@ and 666 + 654 KB (`aga`, under AROS, which keeps more for itself than Kickstart 
 |---|---|---|
 | Panel, copper lists, pointer | 15 | 20 |
 | Clean ground and two pages, the quay (320 wide: 105, 169) | 158 | 270 |
-| Figures and words ready for the blitter (`ami-screen`) | 28 | 56 |
+| Figures and words ready for the blitter (`amiga-screen`) | 28 | 56 |
 | All twelve sounds of the story | 84 | 114 |
 | All three tunes | 71 | 106 |
 | Sum | 356 of 484 | 566 of 666 |
@@ -209,7 +209,7 @@ Pictures, bytes in memory (packed on the disk):
 | Letters, panel | 2,474 (1,466), 3,404 (2,000) | the `aga` has a panel of its own: 3,468 (1,932) |
 | Story, words | 6,968 (5,734), 29,718 (20,144) | |
 
-`cargo run -p ami-pack -- numbers --machine a500` prints them anew, `-- look --out FOLDER` writes whole screens as each machine
+`cargo run -p amiga-pack -- numbers --machine a500` prints them anew, `-- look --out FOLDER` writes whole screens as each machine
 shows them, read back from the parts: every room with its people, words and the panel, once for each of its grounds.
 
 ## Time
@@ -316,7 +316,7 @@ How the `aga` puts the two parts together:
 - **Grounds** are unpacked into a page on which nothing lies yet, one part behind the other, and from there laid row by row into the clean ground (`room::join`), whose rows are longer. That takes no memory either.
 
 ## Parts, to the byte
-The code in `amiga/contract/src` and, for disks, letters, sounds and LZ4, in `bare/format/src` reads all of these and is the truth where the two differ.
+The code in `crates/adv-parts/src` and, for disks, letters, sounds and LZ4, in `bare/format/src` reads all of these and is the truth where the two differ.
 
 **Letters** (`letters.rs`). 0 first code, 32; 1 number of letters n; 2..4 0. Then for the big and again for the small ones: n widths, n x 12
 rows of a byte, left dot highest; row 2 is the top of a capital. One dot between letters. Codes 32 to 126 are ASCII; others of
@@ -446,7 +446,7 @@ tune has faded out and its place may be used again.
 
 Time in the vertical blank, measured on the emulated machines: with a tune 7 lines a tick on average and 18 at most (`a500`).
 
-How it is compared: `cargo test -p ami-sound-make` runs the same player on the PC with a sound chip made of sums, the filters of the machine behind it. The sounds are the PC's to
+How it is compared: `cargo test -p amiga-sound-make` runs the same player on the PC with a sound chip made of sums, the filters of the machine behind it. The sounds are the PC's to
 0.97 and more (1: the same wave), and within 1.2 dB as loud. The tunes are within 0.5 dB as loud and have the colour of the PC's within 3 dB in each third of an octave.
 The WAV files, with those of the PC beside them, lie in `tmp/heard` of the target folder; nothing is played. In an emulator the music and four sounds came out of the sockets as these sums say
 (branch `lane/amiga-sound-proof`, with an order for the test program that keeps the sound; not merged).
@@ -454,15 +454,16 @@ What is different: a note of the melody ends when the next one begins, the bass 
 
 ## The parts and who talks to whom
 ```
-ami-pack (PC) --files--> ami-game --Input--> ami-rules --Scene, Event--> ami-game --Now, Board--> ami-screen
-                                                                          \--Sound, Music--> ami-sound
-ami-contract: formats and types for all        ami-machine: memory, disk, mouse, keys, vertical blank
+amiga-pack (PC) --files--> amiga-game --Input--> adv-rules --Scene, Event--> amiga-game --Now, Board--> amiga-screen
+                                                                          \--Sound, Music--> amiga-bare-sound
+adv-parts: formats and types for all        amiga-bare: memory, disk, mouse, keys, vertical blank
 ```
 | Folder | Owner | Its face |
 |---|---|---|
-| `amiga/contract` | all; changes are told to all, `FORMAT` goes up | types and readers of all parts |
-| `amiga/pack` | packer | `ami-pack disk, numbers, look` |
-| `amiga/rules` | rules | `Game::empty, begin, load, save, tick, input, event, scene, hit, hit_hero, likely, joining, busy, skippable, fault`; `fits` for the packer; runs on the PC too |
+| `crates/adv-parts` | all; changes are told to all, `FORMAT` goes up | types and readers of all parts |
+| `crates/adv-pack` | packer | the story as numbers and words, orders for the tests; for all machines |
+| `amiga/pack` | packer | `amiga-pack disk, numbers, look, orders` |
+| `crates/adv-rules` | rules | `Game::empty, begin, load, save, tick, input, event, scene, hit, hit_hero, likely, joining, busy, skippable, fault`; `fits` for the packer; runs on the PC too |
 | `amiga/screen` | screen | `Screen::new, board, write, clear, dark, stop`; `Stage::new, renew, draw`; `Camera::at, follow` |
 | `amiga/sound/make` | sound | for the packer: `sound(name, machine)`, `music(name, machine)`: the whole part, or None if there is none of this name |
 | `amiga/game` | joiner | main loop, loading, clicks, menu, saved games |
@@ -480,7 +481,7 @@ while let Some(event) = game.event() { /* Entered(room): fade, stop sounds, load
 screen.board(&board, place(x, y - PANEL_TOP, rows));
 stage.draw(&mut screen, &Now { scene: &scene, room, figures, story, words, camera, names });
 ```
-Everything that is played or shown must stay where it is until it is not used any more: `ami_sound::stop()` and `Screen::dark()` come
+Everything that is played or shown must stay where it is until it is not used any more: `amiga_bare_sound::stop()` and `Screen::dark()` come
 before `Pool::back`.
 
 `game/src/play.rs` does all this:
@@ -492,15 +493,15 @@ before `Pool::back`.
 - **Rows:** break long lines with `text::fit` once, when the board opens; the second half begins with a space.
 
 ### Rules that must come out the same
-In whole numbers, but the same game. The test belongs to the rules (`cargo test -p ami-rules`): play `story/first/walkthrough.txt` in `adv-core` (tick 0.02 seconds) and
-in `ami-rules`, and after each step, when both are at rest, compare room, states, items, vars, lines to say, and the row of events
+In whole numbers, but the same game. The test belongs to the rules (`cargo test -p adv-rules`): play `story/first/walkthrough.txt` in `adv-core` (tick 0.02 seconds) and
+in `adv-rules`, and after each step, when both are at rest, compare room, states, items, vars, lines to say, and the row of events
 and spoken lines since the last step. Places may differ by one dot, times by two ticks for each line or walk.
 What `adv-core` has fixed: at most 20,000 statements a tick, 900 seconds for a script; one stands 36 dots beside an actor; speed 60 dots a second at size 1;
 clips last 0.75 (take, low), 0.5 (use), 0.65 (shrug), else 0.8 seconds if the figure does not say (the packer writes the real lengths);
 the smallest object under a click wins, an actor if the feet are not above the object's lower rim; the hero is never in the way;
 chance is splitmix64 with the seed. Pictures do not drift here (`hit_moved` with 0).
 
-Play the walkthrough with `cargo test -p ami-rules whole`. `GAMES=8 INPUTS=60 cargo test -p ami-rules wild` plays longer: 752 games of players who click without
+Play the walkthrough with `cargo test -p adv-rules whole`. `GAMES=8 INPUTS=60 cargo test -p adv-rules wild` plays longer: 752 games of players who click without
 sense, from every step of the walkthrough, with lines cut off, skipped cutscenes and saved games. `check/odd.adv` has what our story does not use. Where two places are as near as
 each other, one may end some dots elsewhere, and scripts that run beside the player may speak some ticks sooner or later; nothing else differs.
 
@@ -508,7 +509,7 @@ each other, one may end some dots elsewhere, and scripts that run beside the pla
 - **The game is a `static`** (`Game::empty()`), and `begin` or `load` fills it where it lies. It has 2.5 KB and the stack 8: one that is handed over by value
   breaks the program without a word. It needs no other memory.
 - Verb 0 is `look` and verb 1 is `use`. The right button and an exit's answer count on it.
-- The packer asks `ami_rules::fits(story)`; `Err` says what is too much: 8 actors, 64 vars, 128 `turns`, `any` and `fallback`, 32 items, 64 objects, 32 rooms, 16 options in a talk, 256 options,
+- The packer asks `adv_rules::fits(story)`; `Err` says what is too much: 8 actors, 64 vars, 128 `turns`, `any` and `fallback`, 32 items, 64 objects, 32 rooms, 16 options in a talk, 256 options,
   4 scripts begun with `start`, 24 blocks within blocks with everything that is called, 64 corners of a floor. A script that calls itself is refused. At most 4
   people are shown in one room.
 - `load` gives `Entered` and `Music` as its first events. `false`: damaged; then nothing runs until `begin`. A saved game has 322 bytes at most in our story, and never more than
@@ -562,7 +563,7 @@ of the emulator's own disk and hard disk; they do not show a real drive.
 
 ## Tests
 `.github/workflows/amiga.yml`, for every push that touches the Amiga, the story or the pictures:
-- `rules`: tests of `contract`, `pack`, `rules`, `sound/make` on the PC, and `make.py check`. `pack/tests/languages.rs` plays both walkthroughs of `story/xmas` on the PC, each with its own orders (`test/whole-xmas.txt` with `lang 0`, `test/whole-xmas-en.txt` with `lang 1`).
+- `rules`: tests of `crates`, `pack`, `sound/make` on the PC, and `make.py check`. `pack/tests/languages.rs` plays both walkthroughs of `story/xmas` on the PC, each with its own orders (`test/whole-xmas.txt` with `lang 0`, `test/whole-xmas-en.txt` with `lang 1`).
 - `disks`: makes the disk (artifact `amiga-disks`) and starts the same file on both machines (artifact `amiga-pictures`). The emulator is the core of vAmiga (MPL-2.0) without a
   window and without sound, driven by `amiga/test/look.cpp` on top of `bare/test/look.h`; the ROM is AROS (its own free licence). Both are fetched there and never shipped. The same orders
   give the same pictures. An order file (`test/*.txt`) moves the mouse, presses buttons and keys, takes the disk out, protects it and keeps pictures;
@@ -581,6 +582,6 @@ test. The emulator does not count the A1200's memory exactly.
 Looked at and not taken: the console programs of vAmiga alone (no order to move the mouse, one picture a run), libretro-uae (needs a front end of its own), FS-UAE and Amiberry (want a screen).
 
 ## Next
-1. Packer: done. For the joiner: `ami_rules::fits` in `ami_pack::make`, so that a story that is too much for the rules is refused when it is packed.
+1. Packer: done. For the joiner: `adv_rules::fits` in `amiga_pack::make`, so that a story that is too much for the rules is refused when it is packed.
 2. Rules, with the test above. 3. Screen: `Stage`, `Board`, quicker figures. 4. Sound: done, but for the game's calls. 5. Game: main loop, loading with what stays in memory, menu, saved games.
 6. On a real Kickstart 1.3 and 3: start, speed, keys, saving.

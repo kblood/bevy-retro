@@ -1,5 +1,5 @@
 //! The words of the program itself: its pages in the panel, and what it tells the player. All others are the story's.
-//! A page has six rows at most, none wider than 288 dots: a test in `ami-pack` looks after that.
+//! A page has six rows at most, none wider than 288 dots: a test in `amiga-pack` looks after that.
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u8)]

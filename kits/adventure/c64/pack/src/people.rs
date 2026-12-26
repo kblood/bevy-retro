@@ -13,7 +13,7 @@ use adv_view::{
     art::{Art, Figure, read_sheet},
     pixels::{Pic, ink},
 };
-use ami_pack::{pictures::acts, story::Names};
+use adv_pack::{acts, story::Names};
 use retro_c64_picture::figures::{self, Clip, Zones};
 use std::{
     collections::{BTreeSet, HashMap},

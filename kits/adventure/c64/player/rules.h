@@ -1,4 +1,4 @@
-/* The rules of the game on the C64: the packed story of `amiga/pack` run as `amiga/rules` runs it, function for function. That one is
+/* The rules of the game on the C64: the packed story of `crates/adv-pack` run as `crates/adv-rules` runs it, function for function. That one is
    right wherever the two differ; `c64/check` plays both and compares everything that is saved after every tick.
    One game, in one place: no allocation, no recursion that a story could make deep. */
 #ifndef RULES_H
@@ -139,7 +139,7 @@ extern u16 t_verbs, t_vars, t_actors, t_items, t_rooms, t_objects, t_talks, t_sc
 u16 object_at(u8 nr);
 u16 room_at(u8 nr);
 u16 actor_at(u8 nr);
-/* Places in the rows of these tables, as in amiga/contract/src/story.rs. */
+/* Places in the rows of these tables, as in crates/adv-parts/src/story.rs. */
 enum { R_WIDTH = 2, R_ENTER = 4, R_LEAVE = 6, R_FLOOR = 8, R_SIZES = 10, R_FIRST = 12, R_COUNT = 13 };
 enum { O_X = 2, O_Y = 4, O_W = 6, O_H = 8, O_STAND = 10, O_FACING = 14, O_STATE = 15, O_FLAGS = 16, O_VERB = 17, O_ANSWERS = 18, O_TO = 20, O_TO_FACING = 21, O_AT = 22 };
 enum { A_SPEED = 2, A_COLOUR = 4, A_VERB = 8, A_WIDE = 9, A_TALL = 10, A_ANSWERS = 12, A_CLIPS = 14 };

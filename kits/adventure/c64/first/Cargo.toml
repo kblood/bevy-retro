@@ -1,9 +1,0 @@
-[package]
-name = "c64-first"
-description = "Empty. See `members` in ../Cargo.toml"
-version.workspace = true
-edition.workspace = true
-publish = false
-
-[dependencies]
-ami-pack.workspace = true

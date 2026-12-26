@@ -1,5 +1,5 @@
 //! LANGS.BIN: the flags (drawn by the PC's own code, adv_view::flags) and the names of a story's languages, and the words of each
-//! language after the first (its table, as `ami_pack` packs them). The format is in dos/shared/langs.rs.
+//! language after the first (its table, as `amiga_pack` packs them). The format is in dos/shared/langs.rs.
 
 use crate::langs_format::{FLAG_H, FLAG_W, MAX_COLOURS, MAX_LANGS};
 
@@ -15,7 +15,7 @@ pub fn write(codes: &[String], tables: &[Vec<u8>]) -> Res<Vec<u8>> {
     let mut colours: Vec<[u8; 3]> = vec![];
     let mut langs = vec![];
     for code in codes {
-        let lang = ami_pack::language::language(code, FLAG_W, FLAG_H)?;
+        let lang = adv_pack::language::language(code, FLAG_W, FLAG_H)?;
         let mut dots = Vec::with_capacity(FLAG_W * FLAG_H);
         for rgb in &lang.dots {
             let nr = match colours.iter().position(|c| c == rgb) {

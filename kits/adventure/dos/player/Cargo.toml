@@ -1,4 +1,4 @@
-# The DOS player's game (32-bit x86, no_std): the Amiga's rules, run on the orders of a walkthrough, as a flat image. A workspace of
+# The DOS player's game (32-bit x86, no_std): the rules, run on the orders of a walkthrough, as a flat image. A workspace of
 # its own, like dos/rules32/: built in CI, not here.
 [package]
 name = "dos-player"
@@ -13,8 +13,8 @@ publish = false
 crate-type = ["staticlib"]
 
 [dependencies]
-ami-rules = { path = "../../amiga/rules" }
-ami-contract = { path = "../../amiga/contract" }
+adv-rules = { path = "../../crates/adv-rules" }
+adv-parts = { path = "../../crates/adv-parts" }
 
 [profile.release]
 panic = "abort"

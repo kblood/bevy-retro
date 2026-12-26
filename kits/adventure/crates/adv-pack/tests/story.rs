@@ -2,13 +2,13 @@
 
 use adv_contract as pc;
 use adv_contract::{Expr, Facing, Name, Place, Spot, Stmt, Value};
-use ami_contract::{
+use adv_parts::{
     long,
     scene::{Thing, ThingKind},
     story::*,
     word,
 };
-use ami_pack::story::Packed;
+use adv_pack::story::Packed;
 use std::path::PathBuf;
 
 struct Reader<'a> {
@@ -304,7 +304,7 @@ fn plain(mut s: pc::Story, states: &[Name]) -> pc::Story {
         (s.x, s.y) = (s.x.round(), s.y.round());
     }
     fn ticks(s: &mut f32) {
-        *s = ami_pack::story::ticks(*s) as f32 / 50.0;
+        *s = adv_pack::story::ticks(*s) as f32 / 50.0;
     }
     fn block(b: &mut pc::Block, states: &[Name]) {
         for s in b {
@@ -367,7 +367,7 @@ fn first() -> (pc::Story, Packed) {
     let home = adv_view::home();
     // Another folder can be tried without changing this one.
     let of = |name: &str, or: &str| std::env::var(name).map_or(home.join(or), PathBuf::from);
-    ami_pack::packed(&of("STORY", "story/first"), &of("ASSETS", "assets")).expect("it can be packed")
+    adv_pack::packed(&of("STORY", "story/first"), &of("ASSETS", "assets")).expect("it can be packed")
 }
 
 #[test]

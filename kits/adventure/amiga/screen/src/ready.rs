@@ -6,7 +6,7 @@ use crate::{
     blit::{self, Stamp},
     text,
 };
-use ami_contract::{
+use adv_parts::{
     Machine, SHARED,
     letters::{Face, Letters, ROWS},
     room::Cut,

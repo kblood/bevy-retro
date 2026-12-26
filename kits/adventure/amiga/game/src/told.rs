@@ -36,7 +36,7 @@ pub const PARTS: usize = 108;
 /// Faults of the sums and moves in `check`, and bytes of the stack that nobody has used yet: written with page `Numbers`.
 pub const WRONG: usize = 110;
 pub const STACK: usize = 111;
-/// Faults of the story: `ami_rules::Fault`.
+/// Faults of the story: `adv_rules::Fault`.
 pub const FAULT: usize = 112;
 /// Ticks from the start of the machine to the first page.
 pub const START: usize = 113;

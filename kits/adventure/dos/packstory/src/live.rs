@@ -1,6 +1,6 @@
 //! The live screen of the DOS player: the room data it composes on each step, and the reference composition that checks it.
 //!
-//! `write` takes the Amiga's packed parts (`ami_pack::make`) and writes, for each room, `RMnn.BIN` (its size, palettes, grounds
+//! `write` takes the Amiga's packed parts (`amiga_pack::make`) and writes, for each room, `RMnn.BIN` (its size, palettes, grounds
 //! and layers), `GRnn_gg.BIN` (ground `gg` of room `nn`: its width x 180 dots, chunky) and `FGnn_aa.BIN` (the figure of actor `aa`
 //! in room `nn`). Dots are palette indices; 0 is a hole where a layer or a figure is see-through. Palettes are 6-bit DAC values.
 //!
@@ -19,7 +19,7 @@
 //!
 //! Not yet in the composition: the animation of layers (each shows its first frame), the size of actors (all at size 1).
 
-use ami_contract::{Machine, disk::Kind, figure::Figure, room::Room};
+use adv_parts::{Machine, disk::Kind, figure::Figure, room::Room};
 use std::{error::Error, path::Path};
 
 type Res<T> = Result<T, Box<dyn Error>>;
@@ -27,7 +27,7 @@ type Res<T> = Result<T, Box<dyn Error>>;
 pub const WIN_W: usize = 320;
 pub const WIN_H: usize = 180;
 /// The height of a room's grounds and layers.
-const ROOM_H: usize = ami_contract::ROOM_HIGH;
+const ROOM_H: usize = adv_parts::ROOM_HIGH;
 /// The record of a step in SCENE.BIN.
 pub const REC: usize = 256;
 pub const HASH_AT: usize = 176;
@@ -42,7 +42,7 @@ const ANY: u8 = 255;
 const LEFT: u8 = 2;
 
 /// The part of the packed story of a kind, id and sub (255 in `sub` matches any sub).
-fn find<'a>(parts: &'a [ami_pack::Made], kind: Kind, id: u8, sub: u8) -> Option<&'a [u8]> {
+fn find<'a>(parts: &'a [amiga_pack::Made], kind: Kind, id: u8, sub: u8) -> Option<&'a [u8]> {
     parts.iter().find(|p| p.kind == kind && p.id == id && (p.sub == sub || p.sub == ANY)).map(|p| p.bytes.as_slice())
 }
 
@@ -90,7 +90,7 @@ fn le32(b: &[u8], at: usize) -> usize {
 }
 
 /// Writes the live data of every room and figure into `out`. Returns a line for the log.
-pub fn write(parts: &[ami_pack::Made], rooms: usize, actors: usize, out: &Path) -> Res<String> {
+pub fn write(parts: &[amiga_pack::Made], rooms: usize, actors: usize, out: &Path) -> Res<String> {
     let mut files: Vec<(String, Vec<u8>)> = vec![];
     for nr in 0..rooms {
         let nr8 = nr as u8;

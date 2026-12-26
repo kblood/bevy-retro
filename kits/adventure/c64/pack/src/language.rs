@@ -1,16 +1,16 @@
 //! The other languages of a story on the cartridge. The words of the files are packed as they are, so the rules do not change. A
 //! language is a second index of the same numbers: for each number that it translates, the address of its own text; the other
-//! numbers keep the text of the files. Texts are found by their bytes, the way `ami_pack` packs them (amiga/pack/src/story.rs).
+//! numbers keep the text of the files. Texts are found by their bytes, the way `adv-pack` packs them (crates/adv-pack/src/story.rs).
 //! docs/C64.md, "Languages".
 
 use crate::{Res, Told, cart::{Banks, Place}};
 use adv_contract::Story;
 use adv_view::letters::{self, Face};
-use ami_contract::story::{NEW_ROW, NEXT_PART, Words};
-use ami_pack::story::Packed;
+use adv_parts::story::{NEW_ROW, NEXT_PART, Words};
+use adv_pack::story::Packed;
 use std::collections::HashMap;
 
-/// How wide a spoken line may be, as the packer of the Amiga breaks it (`SPOKEN` in amiga/pack/src/story.rs).
+/// How wide a spoken line may be, as the packer of the Amiga breaks it (`SPOKEN` in crates/adv-pack/src/story.rs).
 const SPOKEN: i32 = 210;
 /// The letters of the font beyond ASCII: 128 letters in all, 95 of them ASCII.
 const MOST_BEYOND_ASCII: usize = 33;

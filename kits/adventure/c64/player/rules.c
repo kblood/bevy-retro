@@ -1,4 +1,4 @@
-/* See rules.h. The names and the order of everything are those of amiga/rules/src: run.rs, time.rs, walk.rs, input.rs, lib.rs. */
+/* See rules.h. The names and the order of everything are those of crates/adv-rules/src: run.rs, time.rs, walk.rs, input.rs, lib.rs. */
 #include "rules.h"
 #include <string.h>
 

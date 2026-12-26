@@ -56,7 +56,7 @@ OVER = [
 # taken out of here.
 HDF = "the program is started by the boot block, before the system has a dos.library to read the hard disk with (docs/work/AMIGA-HDF.md)"
 KNOWN = {"hdf-aga": HDF, "hdf-over": HDF}
-# The whole story, which `ami-pack orders` has put together from the walkthrough and whole.txt.
+# The whole story, which `amiga-pack orders` has put together from the walkthrough and whole.txt.
 WHOLE = "whole.orders"
 # After the click on the shed door: disk 1 goes out, the game asks for disk 2 and gets disk 1 (the wrong one) first, then disk 2.
 SPLIT_TAIL = """out

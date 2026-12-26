@@ -6,7 +6,7 @@ use crate::{
     copper::Colours,
     ready::{Ready, SHADOW, Shape, level, small},
 };
-use ami_contract::{
+use adv_parts::{
     BLACK, POINTER, ROOM_HIGH, SHARED, WIDE, WORDS,
     figure::{Figure, View},
     letters::Face,
@@ -387,11 +387,11 @@ fn frame<'a>(figure: &Figure<'a>, actor: &ActorNow) -> Option<(Cut<'a>, i16, i16
 /// Words and rows of a text in the shape that [`Ready::words`] gives it, and how wide it is in dots.
 fn size(screen: &Screen, face: Face, text: &[u8]) -> (usize, usize, i16) {
     let (mut wide, mut lines) = (0, 0);
-    for line in text.split(|b| *b == ami_contract::story::NEW_ROW) {
+    for line in text.split(|b| *b == adv_parts::story::NEW_ROW) {
         wide = wide.max(screen.letters.width(face, line));
         lines += 1;
     }
-    ((wide + 2).div_ceil(16), (lines - 1) * face.line() + ami_contract::letters::ROWS + 2, wide as i16 + 2)
+    ((wide + 2).div_ceil(16), (lines - 1) * face.line() + adv_parts::letters::ROWS + 2, wide as i16 + 2)
 }
 
 fn lay(ready: &mut Ready, screen: &Screen, to: &blit::Bitmap, piece: &Piece) {

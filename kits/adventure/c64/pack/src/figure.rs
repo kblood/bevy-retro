@@ -15,7 +15,7 @@ use adv_view::{
     letters::{self, Face},
     pixels::{Pic, Rect, ink},
 };
-use ami_pack::pictures::acts;
+use adv_pack::acts;
 use retro_c64_picture::figures::{self, Wanted, put};
 use std::{
     collections::{BTreeMap, BTreeSet},

@@ -1,7 +1,7 @@
 //! All that changes while a game runs, and how it is written down. The names are those of `adv-core/src/state.rs`; what is a list
 //! of any length there has a fixed number of places here.
 use crate::walk::{Spot, Way};
-use ami_contract::{
+use adv_parts::{
     scene::{ITEMS, OBJECTS, Thing},
     story::{NO, NONE, STAND, Story},
 };
@@ -13,7 +13,7 @@ pub const MEMORIES: usize = 128;
 pub const OPTIONS: usize = 256;
 pub const ROOMS: usize = 32;
 /// Options in one talk.
-pub const CHOICES: usize = ami_contract::scene::CHOICES;
+pub const CHOICES: usize = adv_parts::scene::CHOICES;
 /// Scripts that run at once, and blocks within blocks in each.
 pub const THREADS: usize = 8;
 pub const FRAMES: usize = 24;
@@ -289,7 +289,7 @@ impl State {
         for nr in 0..story.objects() {
             let o = story.object(nr);
             self.states[nr as usize] = o.state;
-            self.hidden[nr as usize] = o.flags & ami_contract::story::HIDDEN != 0;
+            self.hidden[nr as usize] = o.flags & adv_parts::story::HIDDEN != 0;
         }
     }
     pub fn speech(&self) -> &[Speech] {

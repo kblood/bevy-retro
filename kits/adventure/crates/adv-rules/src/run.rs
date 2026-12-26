@@ -1,6 +1,6 @@
 //! Scripts. A script is a stack of frames and one thing it waits for; nothing else remembers where it is.
 use crate::{Fault, Game, LOOK, USE, state::*, time, walk::Spot};
-use ami_contract::{
+use adv_parts::{
     scene::{Event, Thing, ThingKind},
     story::{EXIT, Ex, NO, NONE, ONCE, Op, STAND, Story},
     word,

@@ -37,48 +37,36 @@ dependencies = [
 ]
 
 [[package]]
-name = "adv-script"
+name = "adv-pack"
 version = "0.1.0"
 dependencies = [
+ "adv-art",
  "adv-contract",
+ "adv-core",
+ "adv-parts",
+ "adv-script",
+ "amiga-bare-pack",
 ]
 
 [[package]]
-name = "ami-contract"
+name = "adv-parts"
 version = "0.1.0"
 dependencies = [
  "amiga-bare-format",
 ]
 
 [[package]]
-name = "ami-pack"
+name = "adv-rules"
 version = "0.1.0"
 dependencies = [
- "adv-art",
+ "adv-parts",
+]
+
+[[package]]
+name = "adv-script"
+version = "0.1.0"
+dependencies = [
  "adv-contract",
- "adv-core",
- "adv-script",
- "ami-contract",
- "ami-rules",
- "ami-sound-make",
- "amiga-bare-pack",
- "retro-amiga-picture",
-]
-
-[[package]]
-name = "ami-rules"
-version = "0.1.0"
-dependencies = [
- "ami-contract",
-]
-
-[[package]]
-name = "ami-sound-make"
-version = "0.1.0"
-dependencies = [
- "adv-art",
- "ami-contract",
- "amiga-bare-pack",
 ]
 
 [[package]]
@@ -93,6 +81,31 @@ source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3c
 dependencies = [
  "amiga-bare-format",
  "lz4_flex",
+]
+
+[[package]]
+name = "amiga-pack"
+version = "0.1.0"
+dependencies = [
+ "adv-art",
+ "adv-contract",
+ "adv-core",
+ "adv-pack",
+ "adv-parts",
+ "adv-rules",
+ "adv-script",
+ "amiga-bare-pack",
+ "amiga-sound-make",
+ "retro-amiga-picture",
+]
+
+[[package]]
+name = "amiga-sound-make"
+version = "0.1.0"
+dependencies = [
+ "adv-art",
+ "adv-parts",
+ "amiga-bare-pack",
 ]
 
 [[package]]
@@ -126,9 +139,10 @@ dependencies = [
 name = "dos-packstory"
 version = "0.1.0"
 dependencies = [
- "ami-contract",
- "ami-pack",
- "ami-rules",
+ "adv-pack",
+ "adv-parts",
+ "adv-rules",
+ "amiga-pack",
 ]
 
 [[package]]

@@ -10,7 +10,7 @@ pub mod stage;
 
 pub use amiga_bare_screen::{MACHINE, MORE, blit, copper, pointer, text};
 
-use ami_contract::{
+use adv_parts::{
     GAP, PANEL_HIGH, PANEL_PLANES, POINTER, ROOM_HIGH, WIDE, WORDS,
     letters::{ABOVE, Face, Letters, ROWS},
     panel::{PALE, Pictures},
