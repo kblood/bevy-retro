@@ -170,6 +170,7 @@ mod tests {
         wanted: Option<Wanted>,
         pictures: Vec<(Vec<u8>, [u8; 3], bool)>,
         events: Vec<Event>,
+        wheel: i32,
         pointer: Option<(i32, i32)>,
         pointer_shown: Option<bool>,
     }
@@ -183,6 +184,9 @@ mod tests {
         }
         fn events(&mut self, out: &mut Vec<Event>) {
             out.append(&mut self.0.borrow_mut().events);
+        }
+        fn wheel(&mut self) -> i32 {
+            std::mem::take(&mut self.0.borrow_mut().wheel)
         }
         fn show(&mut self, p: &Picture) {
             self.0.borrow_mut().pictures.push((p.pixels.to_vec(), p.palette[1], p.new_palette));
@@ -243,6 +247,18 @@ mod tests {
         assert_eq!(cursor(&mut app), Some(Vec2::new(319.0, 199.0)));
         let moved: Vec<_> = app.world_mut().resource_mut::<Messages<CursorMoved>>().drain().map(|m| m.position).collect();
         assert_eq!(moved.last(), Some(&Vec2::new(319.0, 199.0)));
+    }
+
+    #[test]
+    fn the_wheel_turns_bevys_own() {
+        let (mut app, seen) = app((320, 200), (320, 200));
+        app.update();
+        seen.borrow_mut().wheel = -2;
+        app.update();
+        let turned = |app: &App| app.world().resource::<bevy::input::mouse::AccumulatedMouseScroll>().delta;
+        assert_eq!(turned(&app), Vec2::new(0.0, -2.0));
+        app.update();
+        assert_eq!(turned(&app), Vec2::ZERO);
     }
 
     /// Where the system has a pointer of its own, as in a window, ours is under it; here the canvas is shown twice as large.

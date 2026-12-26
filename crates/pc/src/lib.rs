@@ -16,6 +16,8 @@ struct Pc {
     held: Vec<minifb::Key>,
     buttons: [bool; 3],
     mouse: Option<(f32, f32)>,
+    /// Notches of the wheel that nobody has asked for yet; a turn may come in pieces.
+    wheel: f32,
 }
 /// The window's height for a picture 4 wide and 3 high.
 const HIGH: usize = 720;
@@ -56,6 +58,7 @@ impl Machine for Pc {
             }
         }
         self.mouse = new;
+        self.wheel += window.get_scroll_wheel().map_or(0.0, |(_, y)| y / notch());
         for (i, (from, button)) in
             [(MouseButton::Left, Button::Left), (MouseButton::Right, Button::Right), (MouseButton::Middle, Button::Middle)].into_iter().enumerate()
         {
@@ -71,6 +74,10 @@ impl Machine for Pc {
         let ((x, y), (w, h)) = (self.mouse?, self.window.as_ref()?.get_size());
         let dot = |a: f32, size: usize, dots: usize| ((a * dots as f32 / size.max(1) as f32) as i32).clamp(0, dots as i32 - 1);
         Some((dot(x, w, self.size.0), dot(y, h, self.size.1)))
+    }
+
+    fn wheel(&mut self) -> i32 {
+        whole(&mut self.wheel)
     }
 
     fn show_pointer(&mut self, shown: bool) {
@@ -90,6 +97,24 @@ impl Machine for Pc {
     fn close(&mut self) {
         self.window = None;
     }
+}
+
+/// What the window system says for one notch of the wheel away from the user, as `minifb` passes it on. It tries Wayland first.
+fn notch() -> f32 {
+    if cfg!(any(windows, target_os = "macos")) {
+        12.0
+    } else if std::env::var_os("WAYLAND_DISPLAY").is_some() {
+        -15.0
+    } else {
+        // One when it turns, and one more as it is let go.
+        2.0
+    }
+}
+/// Takes the whole notches out of a turn and leaves the rest.
+fn whole(turn: &mut f32) -> i32 {
+    let some = (*turn * 1.001).trunc();
+    *turn -= some;
+    some as i32
 }
 
 fn key(k: minifb::Key) -> Option<Key> {
@@ -114,4 +139,14 @@ fn key(k: minifb::Key) -> Option<Key> {
         M::LeftAlt => AltLeft, M::RightAlt => AltRight, M::LeftSuper => SuperLeft, M::RightSuper => SuperRight,
         _ => return None,
     })
+}
+
+#[test]
+fn a_notch_may_come_in_pieces() {
+    let mut turn = 0.0;
+    let mut told = |more: f32| {
+        turn += more;
+        whole(&mut turn)
+    };
+    assert_eq!([0.5, 0.5, -2.0, 0.0, -0.4, -0.6, 3.0].map(&mut told), [0, 1, -2, 0, 0, -1, 3]);
 }

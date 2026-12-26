@@ -106,6 +106,11 @@ pub trait Machine {
     }
     /// Whether that one is to be seen over the picture; a game that draws a pointer of its own hides it.
     fn show_pointer(&mut self, _shown: bool) {}
+    /// So many notches the mouse's wheel has turned since the last call, away from the user counted up. Asked after `events`. None of the old
+    /// machines' mice has a wheel.
+    fn wheel(&mut self) -> i32 {
+        0
+    }
     fn tone(&mut self, _voice: u8, _tone: Option<Tone>) {}
     fn assets(&self) -> PathBuf {
         PathBuf::from("assets")

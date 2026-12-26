@@ -71,7 +71,8 @@ fn paint(game: Res<Game>, mut canvas: ResMut<Canvas>) {
 - 320x200 is there on every machine. On a larger screen (`--size 640x480`) the picture is shown in whole multiples, in the middle; a smaller one
   shows only its middle. A VGA has 320x200, so a canvas of 320x240 loses 20 rows above and below on DOS.
 - `--frames`, `--check`, `--picture` and `--bench` work as with every game, so a game in whole numbers can be tested by one checksum everywhere.
-- The mouse wheel is not reported by any machine yet.
+- The mouse wheel comes as Bevy's own `MouseWheel` and `AccumulatedMouseScroll`, one line for each notch, in a window on the PC. The mice of the
+  old machines have none, so a game needs another way to the same thing.
 
 [games/doodle](../games/doodle) is a small one: a drawing board with paints, one of which moves by turning the palette. Its rules and its
 picture (`board.rs`) know nothing of Bevy.

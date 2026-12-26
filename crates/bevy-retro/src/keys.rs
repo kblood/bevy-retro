@@ -5,7 +5,8 @@ use bevy::{
         ButtonState,
         gamepad::{GamepadConnection, GamepadConnectionEvent, RawGamepadAxisChangedEvent, RawGamepadButtonChangedEvent, RawGamepadEvent},
         keyboard::{Key as Logical, KeyboardInput},
-        mouse::{MouseButtonInput, MouseMotion},
+        mouse::{MouseButtonInput, MouseMotion, MouseScrollUnit, MouseWheel},
+        touch::TouchPhase,
     },
     prelude::*,
     window::{CursorOptions, PrimaryWindow},
@@ -90,7 +91,7 @@ pub(crate) fn read(
     options: Query<&CursorOptions, (With<PrimaryWindow>, Changed<CursorOptions>)>,
     mut keys: MessageWriter<KeyboardInput>,
     mut buttons: MessageWriter<MouseButtonInput>,
-    mut moved: MessageWriter<MouseMotion>,
+    (mut moved, mut turned): (MessageWriter<MouseMotion>, MessageWriter<MouseWheel>),
     mut cursor: MessageWriter<CursorMoved>,
     mut pads: MessageWriter<RawGamepadEvent>,
     mut exit: MessageWriter<AppExit>,
@@ -149,6 +150,10 @@ pub(crate) fn read(
             }
             Event::Quit => _ = exit.write(AppExit::Success),
         }
+    }
+    let notches = screen.machine.wheel();
+    if notches != 0 {
+        turned.write(MouseWheel { unit: MouseScrollUnit::Line, x: 0.0, y: notches as f32, window: id, phase: TouchPhase::Moved });
     }
     if way != IVec2::ZERO {
         moved.write(MouseMotion { delta: way.as_vec2() });
