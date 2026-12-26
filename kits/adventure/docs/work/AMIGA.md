@@ -34,9 +34,9 @@ thread. **[CI]** a CI run. Nothing that needs an emulator or a Bevy build has ru
 | CI: `rules` (cargo test of the PC crates, `make.py check`), `disks` (vAmiga core and AROS ROM, `look.cpp` drives it, pictures), editor tour | `.github/workflows/amiga.yml` | [C] |
 | The C64 agent's code uses `ami_pack`: `story::Packed`, `Names`, `pack`, `told`, `packed`, `read_story`, `orders::orders` | `c64/` | [C]. Keep these signatures |
 | `ir2c`, the program that turns LLVM's C into the Amiga's C, is a Rust crate in the public `kblood/rust-amiga` at `ir2c/` (HEAD 19a8fd6) | rust-amiga | [C]. The draft said "not in the repository": it is public, just not in this one |
-| On this PC, per the owner's agent (2026-12-23; I have not run it): `ir2c` built at `E:/Devstuff/GameDev/AdventureBevy-target/ir2c/release/ir2c.exe`, nightly-2026-12-22 installed. The program is only run, its sources are not read | this PC | [T] |
+| On this PC, per the owner's agent (2026-12-23; I have not run it): `ir2c` built, nightly-2026-12-22 installed. The program is only run, its sources are not read | this PC | [T] |
 | On this PC: GCC for m68k at `~/.cargo/amiga/gcc/bin` (as, ld, gcc). A rustc nightly folder at `~/.cargo/amiga/rustc-1.103.0-nightly-...` | this PC | [C] for GCC; [T] for the nightly (`AMIGA_RUST` wants `bin/` and `lib/rustlib`, not checked) |
-| Python 3.13 | `C:/Python313/python` | [C] |
+| Python 3.13 | - | [C] |
 
 ## Checked today
 

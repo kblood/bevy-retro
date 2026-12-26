@@ -2182,6 +2182,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "retro-pixels"
+version = "0.1.0"
+dependencies = [
+ "png",
+]
+
+[[package]]
 name = "retro-platform"
 version = "0.1.0"
 dependencies = [

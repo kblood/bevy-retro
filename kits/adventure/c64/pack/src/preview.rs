@@ -4,7 +4,7 @@ use crate::{
     Res,
     fine::Change,
     cart::{BANK, HALF, HEADS, HOME},
-    look::{self, CELLS, COLUMNS, FINE, HIGH, Sprites, WIDE},
+    look::{CELLS, COLUMNS, HIGH, STYLE, Sprites, WIDE},
     people::{ENTRY, SET},
     rooms::{ANY, SCROLLS, SEEN, States},
     scroll, sheet,
@@ -12,6 +12,7 @@ use crate::{
 use adv_contract::Story;
 use adv_view::pixels::{Pic, ink};
 use ami_pack::story::Names;
+use retro_c64_picture::sprites;
 use std::path::Path;
 
 pub struct Console(Vec<u8>);
@@ -313,30 +314,11 @@ impl Wide<'_> {
 
 /// What the chip shows of a person, 48 x 42 single dots with the foot in the middle below them.
 pub fn person(sprites: &Sprites) -> Vec<Option<u8>> {
-    moved(sprites, sprites.corner.0 as i32 + FINE.0 as i32 / 2)
+    sprites::shown(sprites, &STYLE)
 }
 /// The same with the corner at this dot of the 48, wherever the foot is then.
 pub fn moved(sprites: &Sprites, corner: i32) -> Vec<Option<u8>> {
-    let mut out = vec![None; FINE.0 * FINE.1];
-    for (half, who) in [0, 1].into_iter().flat_map(|half| [2, 1, 0].map(|who| (half, who))) {
-        let data = &sprites.dots[(half * 3 + who) * 64..][..64];
-        let left = corner + (sprites.dots[who * 64 + 63] >> 4) as i32 * 2;
-        for (y, x) in (0..21).flat_map(|y| (0..24).map(move |x| (y, x))) {
-            let line = half * 21 + y;
-            let new = sprites.changes.iter().rfind(|c| c.sprite as usize == who && (half * 21..=line).contains(&(c.may as usize)));
-            let own = new.map_or(data[63] & 15, |c| c.colour);
-            let bits = data[y * 3 + x / 8];
-            let colour = match who {
-                0 => (bits >> (7 - x % 8) & 1 == 1).then_some(own),
-                _ => [None, Some(look::SHARED[0]), Some(own), Some(look::SHARED[1])][(bits >> (6 - x % 8 / 2 * 2) & 3) as usize],
-            };
-            let x = left + x as i32;
-            if colour.is_some() && (0..FINE.0 as i32).contains(&x) {
-                out[line * FINE.0 + x as usize] = colour;
-            }
-        }
-    }
-    out
+    sprites::moved(sprites, &STYLE, corner)
 }
 
 /// Every picture of a cartridge as a PNG.

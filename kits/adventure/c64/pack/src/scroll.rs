@@ -8,13 +8,13 @@
 use crate::{
     Bytes, Res, Told,
     cart::{BANK, Banks, Place, WINDOW},
-    choose::between,
     hand::Grid,
     look::{Cell, HIGH, ROWS},
     rooms::{ANY, SEEN, States},
 };
 use adv_contract::Name;
 use ami_pack::story::Names;
+use retro_c64_picture::choose::between;
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Cells of a row that the chip reads.

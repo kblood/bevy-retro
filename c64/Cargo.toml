@@ -1,7 +1,7 @@
 # The Commodore 64: what a PC does to make a cartridge for it. A workspace of its own: nothing here needs Bevy, and nothing knows
 # about any game. A C64 cannot run Bevy, so it is not a back end of `Machine`: a game is packed for it.
 [workspace]
-members = ["cart", "sound"]
+members = ["cart", "picture", "sound"]
 resolver = "3"
 
 [workspace.package]

@@ -8,7 +8,7 @@ pub mod flags;
 pub mod flat;
 pub mod heard;
 pub mod letters;
-pub mod pixels;
+pub use retro_pixels as pixels;
 pub mod tone;
 
 /// The folder with `story/first` and `assets` for a program or a test that is told no other: the one in `ADVENTURE_HOME` (a whole path),

@@ -5,10 +5,10 @@
 //! is, whether its hue stays, and whether groups that lie side by side can still be told apart. Areas of one colour stay areas of one
 //! colour: there is no pattern of dots unless somebody asks for it.
 
-use crate::look::{Costs, Lab, palette};
+use crate::colours::{Costs, Lab, palette};
 use serde::{Deserialize, Serialize};
 
-/// What a game maker can choose for a room: `settings.json` in its folder `c64`.
+/// What a game maker can choose for a picture.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {

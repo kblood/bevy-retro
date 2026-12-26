@@ -18,6 +18,7 @@ ami-pack = { path = "../amiga/pack" }
 ami-rules = { path = "../amiga/rules" }
 c64-sound = { path = "sound" }
 # The general C64 layer.
+retro-c64-picture = { path = "../../../c64/picture" }
 retro-c64-cart = { path = "../../../c64/cart" }
 retro-c64-sound = { path = "../../../c64/sound" }
 adv-contract = { path = "../crates/adv-contract" }

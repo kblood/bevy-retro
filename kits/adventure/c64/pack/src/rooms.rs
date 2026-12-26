@@ -7,9 +7,8 @@
 use crate::{
     Bytes, Res, Told,
     cart::Banks,
-    choose::{Scheme, Settings},
     hand::{self, Hand, plain},
-    look::{CELLS, COLUMNS, Cell, Dot, HIGH, View, WIDE},
+    look::{self, CELLS, COLUMNS, Cell, Dot, HIGH, View, WIDE},
     scroll::{Scroll, Thing},
 };
 use adv_contract::{Layer, ObjectNow, Room, RoomKind, Scene, Stmt, Story};
@@ -19,6 +18,7 @@ use adv_view::{
     pixels::Pic,
 };
 use ami_pack::story::Names;
+use retro_c64_picture::choose::{Scheme, Settings};
 use std::{
     collections::{BTreeMap, BTreeSet},
     path::Path,
@@ -182,7 +182,7 @@ impl Painter<'_> {
     /// The room with those layers that `with` takes, seen from `left`, the objects in these states.
     fn seen(&mut self, left: i32, states: &States, clock: f32, parts: &[Part], with: &dyn Fn(&Layer) -> bool) -> View {
         if self.hand.base.is_none() {
-            return View::new(&self.pc(left, states, clock, with));
+            return look::view(&self.pc(left, states, clock, with));
         }
         let crop = |g: &hand::Grid, x: usize, y: usize| g.dots.get(y * g.wide + x + left as usize / 2).copied().flatten();
         let at = |i: usize| (i % WIDE, i / WIDE);
@@ -200,12 +200,12 @@ impl Painter<'_> {
                     out.iter_mut().enumerate().for_each(|(i, d)| *d = crop(g, at(i).0, at(i).1).map_or(*d, Dot::Is));
                 }
             } else if !part.in_base {
-                let without = View::new(&self.pc(left, states, clock, &|l| plain_layer(parts, l)));
-                let alone = View::new(&self.pc(left, states, clock, &|l| plain_layer(parts, l) || same(l, &part.layer)));
-                out.iter_mut().zip(without.0.iter().zip(&alone.0)).filter(|(_, (a, b))| a != b).for_each(|(d, (_, b))| *d = *b);
+                let without = look::view(&self.pc(left, states, clock, &|l| plain_layer(parts, l)));
+                let alone = look::view(&self.pc(left, states, clock, &|l| plain_layer(parts, l) || same(l, &part.layer)));
+                out.iter_mut().zip(without.dots.iter().zip(&alone.dots)).filter(|(_, (a, b))| a != b).for_each(|(d, (_, b))| *d = *b);
             }
         }
-        View(out)
+        View { wide: WIDE, dots: out }
     }
     /// The room as one that scrolls, if it is wide enough and drawn for the C64.
     fn scroll(&self, parts: &[Part], wide: i32) -> Option<Res<Scroll>> {
@@ -401,7 +401,7 @@ fn paint_room(story: &Story, names: &Names, art: &mut Art, assets: &Path, id: &s
                 large.insert(of);
             }
             let mut sheet = seen.sheet();
-            sheet.dots.iter_mut().zip(seen.0.iter().zip(&bare.0)).filter(|(_, (a, b))| a == b).for_each(|(d, _)| *d = None);
+            sheet.dots.iter_mut().zip(seen.dots.iter().zip(&bare.dots)).filter(|(_, (a, b))| a == b).for_each(|(d, _)| *d = None);
             sheets.push(sheet);
         }
         sheets.push(bare.sheet());
@@ -567,7 +567,7 @@ fn picture(
     let mut drawn: Vec<&View> = vec![&bare];
     drawn.extend(all.iter().flat_map(|s| &s.frames));
     let bare_costs = bare.costs(scheme);
-    let ground = View::ground(&bare_costs, &drawn);
+    let ground = bare_costs.ground(&drawn);
     let wrong =
         |v: &View, cells: &mut dyn Iterator<Item = usize>| -> Broken { cells.filter_map(|c| Some((c, v.broken(c, ground)?))).collect() };
     let called = |of: &Option<String>| of.clone().unwrap_or("something of the room".into());
@@ -587,7 +587,7 @@ fn picture(
         }
         let frame = |v: &View| {
             let costs = v.costs(scheme);
-            (s.cells.iter().map(|c| (*c, View::cell(&costs, *c, ground))).collect(), wrong(v, &mut s.cells.iter().copied()))
+            (s.cells.iter().map(|c| (*c, costs.cell(*c, ground))).collect(), wrong(v, &mut s.cells.iter().copied()))
         };
         made.push(PartArt {
             of: s.part.of.clone(),
@@ -596,7 +596,7 @@ fn picture(
             frames: s.frames.iter().map(frame).collect(),
         });
     }
-    let cells = (0..CELLS).map(|c| View::cell(&bare_costs, c, ground)).collect();
+    let cells = (0..CELLS).map(|c| bare_costs.cell(c, ground)).collect();
     Picture { left, on: on.to_vec(), ground, cells, broken: wrong(&bare, &mut (0..CELLS)), parts: made }
 }
 

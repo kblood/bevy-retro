@@ -1,19 +1,11 @@
 //! Pictures of a room drawn for the C64: `assets/rooms/<look>/c64/`, see docs/C64.md.
 
-use crate::{
-    Res,
-    choose::Settings,
-    look::{HIGH, Inks},
-};
+use crate::{Res, look::HIGH};
 use adv_view::pixels::Pic;
+use retro_c64_picture::choose::Settings;
 use std::{collections::BTreeMap, path::Path};
 
-/// Colours of the sixteen; `None`: what lies under it is seen.
-#[derive(Clone, Debug)]
-pub struct Grid {
-    pub wide: usize,
-    pub dots: Vec<Option<u8>>,
-}
+pub use retro_c64_picture::cells::{Grid, grid};
 
 #[derive(Default)]
 pub struct Hand {
@@ -28,14 +20,6 @@ pub struct Hand {
 
 pub fn plain(name: &str) -> String {
     name.to_lowercase().replace(['_', ' '], "-")
-}
-
-/// Reads one picture dot for dot, and says what colours it has.
-pub fn grid(pic: &Pic) -> (Grid, Inks) {
-    let inks = Inks::of(pic);
-    let mut seen: std::collections::HashMap<[u8; 3], u8> = Default::default();
-    let dots = pic.dots.iter().map(|d| (d[3] > 127).then(|| *seen.entry([d[0], d[1], d[2]]).or_insert_with_key(|rgb| inks.nr(*rgb).0)));
-    (Grid { wide: pic.w as usize, dots: dots.collect() }, inks)
 }
 
 /// `wide`: width of the room in dots of the C64.

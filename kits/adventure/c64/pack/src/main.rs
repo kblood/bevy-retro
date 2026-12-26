@@ -150,9 +150,9 @@ fn build(args: &[String]) -> Res<()> {
 fn paint(args: &[String]) -> Res<()> {
     let (from, args) = args.split_first().filter(|a| !a.0.starts_with("--")).ok_or(format!("which picture?\n\n{HELP}"))?;
     let args = Args::read(args, &["--out", "--wide", "--light", "--dots", "--base", "--only", "--marked", "--report"])?;
-    let usual = c64_pack::choose::Settings::default();
+    let usual = retro_c64_picture::choose::Settings::default();
     let settings =
-        c64_pack::choose::Settings { light: args.number("--light", usual.light)?, dots: args.number("--dots", usual.dots)? }.checked()?;
+        retro_c64_picture::choose::Settings { light: args.number("--light", usual.light)?, dots: args.number("--dots", usual.dots)? }.checked()?;
     let mut to = paint::Options { wide: args.number("--wide", 160.0)? as usize, settings, base: None, only: None };
     if !(160..=640).contains(&to.wide) {
         return Err("--wide goes from 160 to 640".into());

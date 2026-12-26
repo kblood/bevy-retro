@@ -15,7 +15,7 @@ dependencies = [
  "adv-contract",
  "adv-script",
  "lewton",
- "png",
+ "retro-pixels",
  "serde",
  "serde_json",
 ]
@@ -120,6 +120,7 @@ dependencies = [
  "ami-rules",
  "c64-sound",
  "retro-c64-cart",
+ "retro-c64-picture",
  "serde",
  "serde_json",
 ]
@@ -277,10 +278,25 @@ name = "retro-c64-cart"
 version = "0.1.0"
 
 [[package]]
+name = "retro-c64-picture"
+version = "0.1.0"
+dependencies = [
+ "retro-pixels",
+ "serde",
+]
+
+[[package]]
 name = "retro-c64-sound"
 version = "0.1.0"
 dependencies = [
  "lewton",
+]
+
+[[package]]
+name = "retro-pixels"
+version = "0.1.0"
+dependencies = [
+ "png",
 ]
 
 [[package]]

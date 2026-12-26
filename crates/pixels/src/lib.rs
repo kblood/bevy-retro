@@ -1,4 +1,6 @@
-//! Pictures as plain rows of dots, and drawing on them.
+//! Pictures as plain rows of dots, and drawing on them. What turns pictures into those of an old machine begins and ends here. No Bevy.
+
+#![forbid(unsafe_code)]
 
 use std::path::Path;
 
@@ -298,4 +300,29 @@ pub fn mix(a: u32, b: u32, t: f32) -> u32 {
         ((x + (y - x) * t.clamp(0.0, 1.0)).round() as u32) << shift
     };
     part(16) | part(8) | part(0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_picture_goes_out_as_png_and_comes_back() {
+        let mut pic = Pic::new(5, 3);
+        pic.rect(Rect::new(1, 1, 9, 1), thin(0x102030, 200));
+        pic.dot(0, 0, ink(0xffffff));
+        assert_eq!(Pic::decode(&pic.encode().unwrap()).unwrap(), pic);
+        assert_eq!(pic.seen(pic.whole()), Some(Rect::new(0, 0, 5, 2)));
+        assert!(Pic::decode(b"no picture").is_err());
+    }
+    #[test]
+    fn stretching_by_a_whole_number_hits_every_dot_equally_often() {
+        let mut pic = Pic::new(2, 1);
+        (pic.dots[0], pic.dots[1]) = (ink(0xff0000), ink(0x0000ff));
+        let large = pic.enlarged(3);
+        assert_eq!((large.w, large.h, large.dots.iter().filter(|d| **d == ink(0xff0000)).count()), (6, 3, 9));
+        let mut turned = Pic::new(2, 1);
+        turned.stretch(&pic, pic.whole(), 0.0, 0.0, 2.0, 1.0, true);
+        assert_eq!(turned.at(0, 0), ink(0x0000ff));
+    }
 }

@@ -2,8 +2,7 @@
 
 use crate::{
     Res, Told,
-    choose::Settings,
-    look::{self, COLUMNS, FINE, HIGH, View, WIDE},
+    look::{self, COLUMNS, FINE, HIGH, WIDE},
     paint,
     people::Person,
     preview::{self, Clip, Console},
@@ -17,6 +16,7 @@ use adv_view::{
     pixels::{Pic, Rect, ink},
 };
 use ami_pack::story::Names;
+use retro_c64_picture::choose::Settings;
 use serde::Serialize;
 use std::{collections::BTreeMap, path::Path};
 
@@ -93,7 +93,7 @@ struct Seen {
 impl Seen {
     fn new(pc: &Pic, c64: &[u8]) -> Seen {
         let all = look::palette();
-        Seen { pc: View::new(pc).labs(), c64: c64.iter().map(|c| all[*c as usize & 15]).collect(), dots: c64.to_vec() }
+        Seen { pc: look::view(pc).labs(), c64: c64.iter().map(|c| all[*c as usize & 15]).collect(), dots: c64.to_vec() }
     }
     /// How much of the shapes that the PC has in this box are there on the C64, window by window: 1 is all, 0 nothing.
     fn clear(&self, area: &Rect) -> Option<f32> {

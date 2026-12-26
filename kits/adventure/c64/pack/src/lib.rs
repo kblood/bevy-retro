@@ -2,7 +2,6 @@
 //! No compiler for the C64 is needed: `player.bin` is in the repository, and [`cartridge`] puts it together with everything else.
 
 pub mod cart;
-pub mod choose;
 pub mod figure;
 pub mod fine;
 pub mod hand;

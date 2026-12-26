@@ -1,0 +1,9 @@
+[package]
+name = "retro-pixels"
+description = "A picture as rows of dots: PNG in and out, drawing, stretching. For whoever converts pictures for an old machine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+png = "0.18"

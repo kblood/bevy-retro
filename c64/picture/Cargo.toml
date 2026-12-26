@@ -1,0 +1,10 @@
+[package]
+name = "retro-c64-picture"
+description = "Pictures and figures for the Commodore 64: sixteen colours chosen per picture and per cell, sprites in several layers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+retro-pixels = { path = "../../crates/pixels" }
+serde = { version = "1", features = ["derive"] }
