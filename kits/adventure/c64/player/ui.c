@@ -688,8 +688,6 @@ static void open_page(u8 to) {
             for (u8 i = 0; i < low_languages(); i++) add_row(0, language_name(i), D_LANG + i);
             break;
         case P_START:
-            add_row(0, "The lighthouse has gone dark,", D_NOTHING);
-            add_row(0, "and the keeper says it is not broken.", D_NOTHING);
             if (saved) add_row(0, "Go on where you were", D_LOAD);
             add_row(0, saved ? "Begin anew" : "Begin", D_BEGIN);
             add_row(0, "How to play", D_HELP);
