@@ -222,7 +222,12 @@ struct Player : Look {
             act(x, y, with, dots);
         } else if (what == "choose") choose(x, y);
         else if (what == "row") {
-            if (!row(x)) throw std::runtime_error("no such row");
+            // The game tells of the page first and of its rows a moment later: a picture of the beam can come between.
+            wait(line, 50, [&] {
+                for (int i = 0; i < 6; i++) if (word(ROWS + i) == x) return true;
+                return false;
+            });
+            row(x);
         } else if (what == "lang") {
             if (int got = word(LANGUAGE); got != x) throw std::runtime_error("the language is " + std::to_string(got) + ", not " + std::to_string(x));
         } else if (what == "go") {
