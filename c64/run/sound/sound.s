@@ -2,7 +2,7 @@
 ; sound, which takes the voices 3 and 2 from the tune while it lasts. The orders come straight from the cartridge; c64/sound/src/curve.rs
 ; says what they look like.
 
-.globl sound_frame, sound_hold, sound_loud, bank_now, v_bank, v_lo, v_hi, v_wait, r_ctrl, r_rate
+.globl sound_frame, sound_hold, sound_loud, bank_now, v_bank, v_lo, v_hi, v_wait, r_lo, r_hi, r_width, r_ctrl, r_rate
 .section .zp.sound,"aw",@nobits
 bank_now: .fill 1       ; the bank that the main program sees
 sound_hold: .fill 1     ; the cartridge can not be read: it is being written
@@ -95,7 +95,7 @@ next_order:
 	bne 1f
 	lda command+1           ; it goes on somewhere else, or ends
 	sta v_bank,x
-	beq .Lended
+	beq .Lsound_ended
 	lda command+2
 	sta v_lo,x
 	lda command+3
@@ -133,7 +133,7 @@ next_order:
 	bcc 4f
 	inc v_hi,x
 4:	rts
-.Lended:                        ; the tune gets its voice back, silent until the next note there
+.Lsound_ended:                        ; the tune gets its voice back, silent until the next note there
 	stx pulse
 	lda #5
 	sec

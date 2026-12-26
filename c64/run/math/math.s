@@ -20,12 +20,12 @@ mul16:
 2:	lda #0
 	sta __rc6               ; result: __rc2, __rc3, __rc6, A; b leaves it to the right
 	ldy __rc3
-	beq .Lsmall
+	beq .Lmath_small
 	ldx #16
 	lsr __rc3
 	ror __rc2
-.Lbit:
-	bcc .Lnone
+.Lmath_bit:
+	bcc .Lmath_none
 	tay
 	clc
 	lda __rc6
@@ -33,13 +33,13 @@ mul16:
 	sta __rc6
 	tya
 	adc __rc5
-.Lnone:
+.Lmath_none:
 	ror
 	ror __rc6
 	ror __rc3
 	ror __rc2
 	dex
-	bne .Lbit
+	bne .Lmath_bit
 	sta __rc7
 	lda __rc2
 	ldy __rc3
@@ -52,12 +52,12 @@ mul16:
 	tax
 	pla
 	rts
-.Lsmall:                        ; b < 256: only eight steps; the result has three bytes: __rc3, __rc6, A
+.Lmath_small:                        ; b < 256: only eight steps; the result has three bytes: __rc3, __rc6, A
 	ldx #8
 	sty __rc7
 	lsr __rc2
-.Lbit8:
-	bcc .Lnone8
+.Lmath_bit8:
+	bcc .Lmath_none8
 	tay
 	clc
 	lda __rc6
@@ -65,12 +65,12 @@ mul16:
 	sta __rc6
 	tya
 	adc __rc5
-.Lnone8:
+.Lmath_none8:
 	ror
 	ror __rc6
 	ror __rc2
 	dex
-	bne .Lbit8
+	bne .Lmath_bit8
 	ldx __rc6
 	ldy __rc2
 	sta __rc2
@@ -104,20 +104,20 @@ div32:
 	sta __rc6
 	ldy #8
 1:	ldx __rc3
-.Lstep:
+.Lmath_step:
 	asl __rc6
 	rol __rc7
 	rol __rc2
 	txa
 	rol
 	tax
-	bcs .Ltake
+	bcs .Lmath_take
 	lda __rc2
 	cmp __rc4
 	txa
 	sbc __rc5
-	bcc .Lnext
-.Ltake:
+	bcc .Lmath_next
+.Lmath_take:
 	lda __rc2
 	sec
 	sbc __rc4
@@ -126,9 +126,9 @@ div32:
 	sbc __rc5
 	tax
 	inc __rc6
-.Lnext:
+.Lmath_next:
 	dey
-	bne .Lstep
+	bne .Lmath_step
 	lda __rc6
 	ldx __rc7
 	rts

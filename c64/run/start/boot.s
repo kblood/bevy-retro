@@ -1,5 +1,6 @@
 ; The first that the machine does: EasyFlash starts with bank 0, its lower half at $8000 and its upper half at $E000, and nothing of the
-; C64's own ROMs. Copies the player into memory and starts it.
+; C64's own ROMs. Copies the program into memory and goes to its `begin`, with memory everywhere but for the chips at $D000, and with
+; whatever the page zero has.
 
 .section .boot,"ax",@progbits
 reset:

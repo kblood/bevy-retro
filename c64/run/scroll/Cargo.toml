@@ -1,0 +1,10 @@
+[package]
+name = "retro-c64-scroll"
+description = "Rooms wider than the screen for the Commodore 64: a program for the 6502 for each column, made on the PC and tried out there"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+retro-c64-cart = { path = "../../cart" }
+retro-c64-picture = { path = "../../picture" }

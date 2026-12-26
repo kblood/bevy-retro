@@ -16,27 +16,27 @@ put_letter:
 	lda #$35
 	sta $01
 	ldy #7
-.Lrow:
+.Lletter_row:
 	lda (__rc2),y
-	beq .Lempty
+	beq .Lletter_empty
 	ldx #0
 	stx __rc7
 	ldx __rc6
-	beq .Lstraight
+	beq .Lletter_straight
 1:	lsr
 	ror __rc7
 	dex
 	bne 1b
-.Lstraight:
+.Lletter_straight:
 	ora (__rc4),y
 	sta (__rc4),y
 	lda __rc7
-	beq .Lempty
+	beq .Lletter_empty
 	ora (__rc8),y
 	sta (__rc8),y
-.Lempty:
+.Lletter_empty:
 	dey
-	bpl .Lrow
+	bpl .Lletter_row
 	lda #$37
 	sta $01
 	rts

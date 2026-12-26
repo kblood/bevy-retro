@@ -174,4 +174,4 @@ refuses an EasyFlash; whether the owner has a real one.
 - **MultiCore:** README, INSTALL, manual chapters 11 and 16, `docs/turbo-measurements-gideon.md`, specs T182 (the core), T268 (REST) and
   T310 (cartridges), `coreapp/src/rest.cc`; in `trx64-mc/c64scpu`: README, `cores/c64scpu/app/lib/c64scpu.cc`, `scpu_mem.v`.
 - **llvm-mos:** `MOSDevices.td`.
-- **Ours:** `c64/player` (`boot.s`, `irq.s`, `low.s`, `flash.s`, `link.ld`, `ui.c`, `save.c`), `c64/pack/src/cart.rs`, `c64/scroll/README.md`.
+- **Ours** (parts of it lie in bevy-retro's `c64/run` by now)**:** `c64/player` (`boot.s`, `irq.s`, `low.s`, `flash.s`, `link.ld`, `ui.c`, `save.c`), `c64/pack/src/cart.rs`, `c64/scroll/README.md`.

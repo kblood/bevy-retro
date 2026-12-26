@@ -2,14 +2,13 @@
 //!
 //! What a room shows depends on the states of its objects. Objects with layers that cover much of the picture (a light that goes on) have a
 //! whole picture for each of their states; the layers of all others are lists of cells that are laid over it. A room wider than the
-//! screen scrolls if it is drawn for the C64 (`scroll.rs`), else it has several such views side by side.
+//! screen scrolls if it is drawn for the C64 (`retro-c64-scroll` of bevy-retro), else it has several such views side by side.
 
 use crate::{
     Bytes, Res, Told,
     cart::Banks,
     hand::{self, Hand, plain},
     look::{self, CELLS, COLUMNS, Cell, Dot, HIGH, View, WIDE},
-    scroll::{Scroll, Thing},
 };
 use adv_contract::{Layer, ObjectNow, Room, RoomKind, Scene, Stmt, Story};
 use adv_view::{
@@ -18,16 +17,17 @@ use adv_view::{
     pixels::Pic,
 };
 use ami_pack::story::Names;
+use retro_c64_cart::Full;
 use retro_c64_picture::choose::{Scheme, Settings};
+use retro_c64_scroll::{Numbers, Scroll, Thing};
 use std::{
     collections::{BTreeMap, BTreeSet},
     path::Path,
 };
 
 /// Every state, or any in which it can be seen at all.
-pub const ANY: u8 = 255;
-pub const SEEN: u8 = 254;
-/// In place of the number of pictures: the bank of what `scroll.rs` made comes next.
+pub use retro_c64_scroll::{ANY, SEEN};
+/// In place of the number of pictures: the bank of what [`Scroll::put`] made comes next.
 pub const SCROLLS: u8 = 128;
 /// The widest room that scrolls, in dots of the PC: the player has room for the 21 columns of it.
 const WIDEST: i32 = 480;
@@ -474,6 +474,16 @@ fn shots(p: &mut Painter, room: &RoomArt, parts: &[Part], lefts: &[i32]) -> Vec<
     out
 }
 
+/// A room that scrolls into the cartridge; gives the bank with its table.
+fn put_scroll(scroll: &Scroll, names: &Names, id: &str, banks: &mut Banks, told: &mut Told) -> Res<u8> {
+    let numbers = Numbers { thing: &|n| Names::nr(&names.objects, n), state: &|n| Names::nr(&names.states, n) };
+    let size = scroll.put(&numbers, banks).map_err(|e| if e.is::<Full>() { e } else { format!("room {id}: {e}").into() })?;
+    let (columns, steps, writes) = (size.columns, size.steps, size.writes);
+    let text = format!("{id}, which scrolls: {columns} columns, {} steps of the processor for one, at most {}; bytes written over it {writes:?}", steps.0, steps.1);
+    told.sizes.push((text, size.bytes));
+    Ok(size.bank)
+}
+
 /// The table: for each room a word with the place of its list from the table's beginning; the list: width of the room, number of pictures, then for each its
 /// left edge, bank, and three pairs of an object and its state. The first that fits is shown. A room that scrolls: [`SCROLLS`] and a bank.
 ///
@@ -499,7 +509,7 @@ pub fn make(names: &Names, all: &[RoomArt], banks: &mut Banks, told: &mut Told) 
         let room = all.iter().find(|r| r.id == *id).ok_or_else(|| format!("room {id} has no picture"))?;
         let mut list = Bytes::default();
         if let Some(scroll) = &room.scroll {
-            let table = scroll.put(names, id, banks, told)?;
+            let table = put_scroll(scroll, names, id, banks, told)?;
             list.w(room.wide as u16).b(SCROLLS).b(table);
         } else {
             list.w(room.wide as u16).b(room.pictures.len() as u8);

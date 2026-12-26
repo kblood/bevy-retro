@@ -1,21 +1,59 @@
-//! A room wider than the screen that the C64 scrolls, dot by dot, with a far layer that lags behind. How it is shown: `docs/C64.md`,
-//! "Rooms that scroll"; the prototype with its measurements: `c64/scroll`.
+//! A room wider than the screen that the C64 scrolls, dot by dot, with a far layer that lags behind.
 //!
 //! Of the picture two screens lie in memory, for even and for odd columns. Everything here is done beforehand: for each column of the
 //! room, programs for the 6502 that change one of these screens from two columns before or behind to this one, and others that lay the far
-//! layer over it. They write only what differs, and each is tried out here on what it may find.
+//! layer over it. They write only what differs, and each is tried out here on what it may find. `scroll.s` and `columns.c` beside this
+//! show it on the machine.
+//!
+//! What changes in a room belongs to a thing that is in some state. Here both have names; the game gives their numbers ([`Numbers`]) when
+//! all is put into the cartridge, and answers for them there (`SCROLL_IS` in columns.c).
 
-use crate::{
-    Bytes, Res, Told,
-    cart::{BANK, Banks, Place, WINDOW},
-    hand::Grid,
-    look::{Cell, HIGH, ROWS},
-    rooms::{ANY, SEEN, States},
+#![forbid(unsafe_code)]
+
+use retro_c64_cart::{BANK, Banks, Place, WINDOW};
+use retro_c64_picture::{
+    cells::{Cell, Grid},
+    choose::between,
 };
-use adv_contract::Name;
-use ami_pack::story::Names;
-use retro_c64_picture::choose::between;
 use std::collections::{BTreeMap, BTreeSet};
+
+type Name = String;
+type Res<T> = Result<T, Box<dyn std::error::Error>>;
+/// The things and the state that each is in now; one that is not there is not in the list.
+pub type States = [(String, String)];
+
+/// Rows of the room, and its height in dots. What is below is the game's: a panel.
+pub const ROWS: usize = 18;
+pub const HIGH: usize = ROWS * 8;
+/// In place of the number of a thing: always so.
+pub const ANY: u8 = 255;
+/// In place of the number of a state: any in which the thing is there at all.
+pub const SEEN: u8 = 254;
+/// A state that no thing has.
+const NEVER: u8 = 253;
+
+/// What the game calls things and states. The numbers of things of the far layer are below 64.
+pub struct Numbers<'a> {
+    pub thing: &'a dyn Fn(&str) -> Res<u8>,
+    pub state: &'a dyn Fn(&str) -> Res<u8>,
+}
+
+#[derive(Default)]
+struct Bytes(Vec<u8>);
+impl Bytes {
+    fn b(&mut self, n: u8) -> &mut Self {
+        self.0.push(n);
+        self
+    }
+    fn w(&mut self, n: u16) -> &mut Self {
+        self.0.extend(n.to_le_bytes());
+        self
+    }
+    fn all(&mut self, more: &[u8]) -> &mut Self {
+        self.0.extend(more);
+        self
+    }
+}
 
 /// Cells of a row that the chip reads.
 const SEE: usize = 40;
@@ -32,7 +70,7 @@ pub const VARIANTS: usize = 4;
 /// In a cell where at most so many of the 8 bytes change they are written one by one, which is faster than copying all, but longer.
 const SINGLE: usize = 6;
 
-/// A picture that is seen only while an object has this state.
+/// A picture that is seen only while a thing has this state.
 pub struct Thing {
     pub of: Option<Name>,
     pub state: Option<Name>,
@@ -48,7 +86,7 @@ type Dots = Vec<[u8; 8]>;
 
 /// One picture of the far layer, seen from everywhere.
 struct Variant {
-    /// Which objects of the far layer must be in which states; `None`: any other.
+    /// Which things of the far layer must be in which states; `None`: any other.
     on: Vec<(Name, Option<Name>)>,
     /// For each column: the cells' colours, and their dots for both places of the far layer.
     columns: Vec<Column>,
@@ -90,7 +128,7 @@ pub struct Scroll {
     patch: Patch,
     under: Cells,
     parts: Vec<Part>,
-    /// Objects of the far layer.
+    /// Things of the far layer.
     pub far: BTreeSet<Name>,
     pub warnings: Vec<String>,
 }
@@ -213,7 +251,7 @@ impl Look<'_> {
 }
 
 impl Scroll {
-    pub fn new(base: &Grid, far: Option<&Grid>, things: &[Thing], far_objects: BTreeSet<Name>) -> Res<Scroll> {
+    pub fn new(base: &Grid, far: Option<&Grid>, things: &[Thing], far_names: BTreeSet<Name>) -> Res<Scroll> {
         let wide = base.wide / 4;
         let columns = columns(wide);
         let near = match far {
@@ -395,16 +433,18 @@ impl Scroll {
             taken.push((t.of.clone(), numbers));
             parts.push(Part { of: t.of.clone(), state: t.state.clone(), ticks: if frames.len() > 1 { t.ticks } else { 0 }, frames, broken });
         }
-        Ok(Scroll { ground, wide, variants, patch, under, parts, far: far_objects, warnings })
+        Ok(Scroll { ground, wide, variants, patch, under, parts, far: far_names, warnings })
     }
 
     pub fn parts(&self) -> usize {
         self.parts.len()
     }
-    /// What is seen from there, dot by dot, and the cells with too many colours. `left`: a multiple of 8.
+    /// What is seen from there, dot by dot, and the cells with too many colours. The first column is the one that holds the dot `left` + 7:
+    /// where the chip's fine scrolling begins, 7 - (`left` + 7) % 8 dots further to the right.
     pub fn seen(&self, left: i32, states: &States) -> (Vec<u8>, BTreeMap<usize, Vec<u8>>) {
         let is = |o: &str| states.iter().find(|s| s.0 == o).map(|s| s.1.as_str());
-        let col = (left as usize / 8).min(columns(self.wide) - 1);
+        let cam = left.max(0) as usize + 7;
+        let (col, place) = ((cam / 8).min(columns(self.wide) - 1), cam / 4 % PHASES);
         let fits = |v: &&Variant| v.on.iter().all(|(o, s)| s.as_ref().is_none_or(|s| is(o).is_some_and(|now| s.is_empty() || now == s)));
         let Some(v) = self.variants.iter().find(fits) else { return (vec![0; SEE * 4 * HIGH], BTreeMap::new()) };
         let from = &v.columns[col];
@@ -427,7 +467,7 @@ impl Scroll {
             let i = r * SEE + k;
             let cell = match self.patch.nr(r, col + k) {
                 Some(nr) => patch[nr],
-                None => Cell { dots: from.dots[1][i], two: from.colours[i].0, third: from.colours[i].1 },
+                None => Cell { dots: from.dots[place][i], two: from.colours[i].0, third: from.colours[i].1 },
             };
             for (d, c) in cell.colours(self.ground).into_iter().enumerate() {
                 out[(r * 8 + d / 4) * SEE * 4 + k * 4 + d % 4] = c;
@@ -591,13 +631,18 @@ impl Codes {
     }
 }
 
-/// How large a room is in the cartridge, and how long its programs take.
+/// Where a room is in the cartridge, how large it is, and how long its programs take.
 #[derive(Debug, Default)]
 pub struct Size {
+    /// The bank with the table of it all.
+    pub bank: u8,
+    pub columns: usize,
     pub bytes: usize,
     pub banks: usize,
     /// Steps of the processor for one column: on average and at most.
     pub steps: (usize, usize),
+    /// The most bytes that each of the six kinds of programs writes over the dots of a column.
+    pub writes: [usize; 6],
 }
 
 impl Scroll {
@@ -635,8 +680,8 @@ impl Scroll {
         (0..ROWS * SEE).map(|i| self.patch.nr(i / SEE, col + i % SEE).is_none()).collect()
     }
 
-    /// Everything into the cartridge; gives the bank with the table of it all.
-    pub fn put(&self, names: &Names, id: &str, banks: &mut Banks, told: &mut Told) -> Res<u8> {
+    /// Everything into the cartridge.
+    pub fn put(&self, numbers: &Numbers, banks: &mut Banks) -> Res<Size> {
         let columns = columns(self.wide);
         let usual = self.usual();
         let mut random = 1u32;
@@ -758,25 +803,24 @@ impl Scroll {
             }
         }
 
-        let slab_at: Vec<Place> = slabs.iter().map(|b| banks.whole(b)).collect::<Res<_>>()?;
-        let code_at: Vec<Place> = codes.open.iter().map(|b| banks.whole(b)).collect::<Res<_>>()?;
+        let slab_at: Vec<Place> = slabs.iter().map(|b| banks.whole(b)).collect::<Result<_, _>>()?;
+        let code_at: Vec<Place> = codes.open.iter().map(|b| banks.whole(b)).collect::<Result<_, _>>()?;
 
         // The bank with the table: a head of 64 bytes, then what it points to.
-        let number = |list: &[String], what: &str| Names::nr(list, what);
         let mut on = Bytes::default();
         for v in 0..VARIANTS {
             for i in 0..3 {
                 match self.variants.get(v).and_then(|v| v.on.get(i)) {
                     Some((o, Some(s))) => on
-                        .b(number(&names.objects, o)?)
-                        .b(if s.is_empty() { SEEN } else { number(&names.states, s).unwrap_or(253) }),
+                        .b((numbers.thing)(o)?)
+                        .b(if s.is_empty() { SEEN } else { (numbers.state)(s).unwrap_or(NEVER) }),
                     _ => on.b(ANY).b(ANY),
                 };
             }
         }
         let mut far = [0u8; 8];
         for o in &self.far {
-            let nr = number(&names.objects, o)? as usize & 63;
+            let nr = (numbers.thing)(o)? as usize & 63;
             far[nr / 8] |= 1 << (nr % 8);
         }
         const HEAD: usize = 64;
@@ -819,15 +863,16 @@ impl Scroll {
             rest.w(list.len() as u16);
             list.iter().for_each(|(i, c)| _ = rest.w(*i).b(c.0).b(c.1));
         }
-        // What changes: as in rooms.rs, but the cells are those of the patch, and the length of a list stands beside it.
+        // What changes: whose it is, its state, how many pictures and ticks for each, where its list is and how long; then the lists: how many
+        // cells of the patch, and for each its number, dots and colours.
         let parts_at = here(&rest);
         let mut at = parts_at + self.parts.len() as u16 * 8;
         let mut lists = Bytes::default();
         for part in &self.parts {
-            let of = part.of.as_ref().map_or(Ok(ANY), |o| number(&names.objects, o))?;
+            let of = part.of.as_ref().map_or(Ok(ANY), |o| (numbers.thing)(o))?;
             let state = match &part.state {
                 _ if part.of.is_none() => ANY,
-                Some(s) => number(&names.states, s)?,
+                Some(s) => (numbers.state)(s)?,
                 None => SEEN,
             };
             let long = 2 + part.frames[0].len() as u16 * 12;
@@ -865,18 +910,18 @@ impl Scroll {
         head.0.resize(HEAD, 0);
         head.all(&rest.0);
         if head.0.len() > BANK {
-            return Err(format!("room {id}: its table takes {} bytes, {BANK} are the most", head.0.len()).into());
+            return Err(format!("its table takes {} bytes, {BANK} are the most", head.0.len()).into());
         }
         let table = banks.whole(&head.0)?;
         let bytes = head.0.len() + slabs.iter().map(Vec::len).sum::<usize>() + codes.bytes;
         let some: Vec<usize> = steps.into_iter().filter(|s| *s > 0).collect();
-        let size = Size {
+        Ok(Size {
+            bank: table.bank,
+            columns,
             bytes,
             banks: 1 + slabs.len() + codes.open.len(),
             steps: (some.iter().sum::<usize>() / some.len().max(1), some.iter().copied().max().unwrap_or(0)),
-        };
-        told.sizes.push((format!("{id}, which scrolls: {} columns, {} steps of the processor for one, at most {}; bytes written over it {writes:?}", columns, size.steps.0, size.steps.1), bytes));
-        Ok(table.bank)
+            writes,
+        })
     }
 }
-

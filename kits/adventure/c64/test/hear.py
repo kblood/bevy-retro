@@ -12,7 +12,8 @@ import sys
 import time
 import wave
 
-from drive import Vice, come_up, roms
+from drive import come_up
+from vice import Vice, roms, symbols as addresses
 
 HOME, HEADS = 6, 0x9FA0
 
@@ -34,7 +35,7 @@ def main():
     folder = pathlib.Path(f"roms-{chip}").absolute()
     folder.mkdir(exist_ok=True)
     roms(folder)
-    at = {p[2]: int(p[0], 16) & 0xFFFF for p in (line.split() for line in symbols.read_text().splitlines()) if len(p) == 3}
+    at = addresses(symbols)
     home = bank(crt.read_bytes(), HOME)
     table = struct.unpack("<H", home[HEADS + 8 - 0x8000 : HEADS + 10 - 0x8000])[0] - 0x8000
     sounds = home[table + 1] + 1

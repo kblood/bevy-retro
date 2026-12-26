@@ -13,9 +13,6 @@ enum { LETTERS = 128, PARTS = 32, PEOPLE = 2, CELL_ROW = 320 };
 
 /* ---------- irq.s: sprites/stage.h, input/pointer.h ---------- */
 
-/* The edge of the room then, for each press. */
-extern u8 pr_left[8];
-
 /* ---------- banks ---------- */
 
 /* Banks: the screen's program (ui.c) is seen but for moments in here; the story with the ways, and once more with the clicks; the tables,

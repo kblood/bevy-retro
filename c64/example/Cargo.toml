@@ -1,0 +1,14 @@
+[package]
+name = "retro-c64-example"
+description = "A small cartridge that uses every method in c64/run, to begin a game from; its tests play it in VICE"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+retro-c64-cart = { path = "../cart" }
+retro-c64-picture = { path = "../picture" }
+retro-c64-scroll = { path = "../run/scroll" }
+retro-c64-sound = { path = "../sound" }
+retro-pixels = { path = "../../crates/pixels" }

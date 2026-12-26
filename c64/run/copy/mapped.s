@@ -13,7 +13,7 @@ cart_mapped:
 	ldx __rc3
 	stx to+1
 	ldx __rc9
-	stx .Lmap+2
+	stx .Lmapped_map+2
 	ldy bank_now
 	sty back
 	sta bank_now
@@ -21,22 +21,22 @@ cart_mapped:
 	ldy #0
 	inc __rc6
 	lda __rc5
-	bne .Lgo
+	bne .Lmapped_go
 	dec __rc6
-.Lgo:
+.Lmapped_go:
 	lda (from),y
 	tax
-.Lmap:	lda $ff00,x
+.Lmapped_map:	lda $ff00,x
 	sta (to),y
 	iny
-	bne .Lsame
+	bne .Lmapped_same
 	inc from+1
 	inc to+1
-.Lsame:
+.Lmapped_same:
 	dec __rc5
-	bne .Lgo
+	bne .Lmapped_go
 	dec __rc6
-	bne .Lgo
+	bne .Lmapped_go
 	lda back
 	sta bank_now
 	sta $de00

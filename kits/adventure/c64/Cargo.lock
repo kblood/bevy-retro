@@ -121,6 +121,7 @@ dependencies = [
  "c64-sound",
  "retro-c64-cart",
  "retro-c64-picture",
+ "retro-c64-scroll",
  "serde",
  "serde_json",
 ]
@@ -283,6 +284,14 @@ version = "0.1.0"
 dependencies = [
  "retro-pixels",
  "serde",
+]
+
+[[package]]
+name = "retro-c64-scroll"
+version = "0.1.0"
+dependencies = [
+ "retro-c64-cart",
+ "retro-c64-picture",
 ]
 
 [[package]]

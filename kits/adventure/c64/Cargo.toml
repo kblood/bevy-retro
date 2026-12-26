@@ -20,6 +20,7 @@ c64-sound = { path = "sound" }
 # The general C64 layer.
 retro-c64-picture = { path = "../../../c64/picture" }
 retro-c64-cart = { path = "../../../c64/cart" }
+retro-c64-scroll = { path = "../../../c64/run/scroll" }
 retro-c64-sound = { path = "../../../c64/sound" }
 adv-contract = { path = "../crates/adv-contract" }
 adv-core = { path = "../crates/adv-core" }

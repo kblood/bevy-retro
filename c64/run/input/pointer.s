@@ -67,7 +67,7 @@ input:
 	and #$0f
 	bne 5f
 	sta push
-	beq .Lfire
+	beq .Linput_fire
 5:	inc push
 	lda push
 	cmp #40
@@ -104,76 +104,76 @@ input:
 	jsr go_x
 	pla
 9:	lsr
-	bcc .Lfire
+	bcc .Linput_fire
 	lda keep
 	jsr go_x
-.Lfire:
+.Linput_fire:
 	; a short press is the left button, a long one the right
 	lda stick
 	and #$10
 	beq 1f
 	lda fire
 	cmp #26
-	bcs .Lkeys
+	bcs .Linput_keys
 	inc fire
 	lda fire
 	cmp #25
-	bne .Lkeys
+	bne .Linput_keys
 	lda #2
 	jsr press
-	jmp .Lkeys
+	jmp .Linput_keys
 1:	ldx fire
-	beq .Lkeys
+	beq .Linput_keys
 	sta fire
 	cpx #25
-	bcs .Lkeys
+	bcs .Linput_keys
 	lda #1
 	jsr press
-.Lkeys:
+.Linput_keys:
 	; keys, unless a stick or button disturbs them
 	lda stick
 	ora buttons
-	bne .Ldone
+	bne .Linput_done
 	lda #$ff
 	sta $dc02
 	ldy #0                  ; number of a key: 8 * line + place, 1 more
 	lda #$fe
 	sta keep
-.Lline:
+.Linput_line:
 	lda keep
 	sta $dc00
 	lda $dc01
 	cmp #$ff
-	bne .Lfound
+	bne .Linput_found
 	tya
 	clc
 	adc #8
 	tay
 	sec
 	rol keep
-	bcs .Lline
+	bcs .Linput_line
 	ldy #0
-	beq .Lkey
-.Lfound:
+	beq .Linput_key
+.Linput_found:
 	iny
 	lsr
-	bcs .Lfound
+	bcs .Linput_found
 	cpy #16                 ; shift, by itself
-	beq .Lnone
+	beq .Linput_none
 	cpy #53
-	bne .Lkey
-.Lnone:
+	bne .Linput_key
+.Linput_none:
 	ldy #0
-.Lkey:
+.Linput_key:
 	cpy held_key
-	beq .Ldone
+	beq .Linput_done
 	sty held_key
 	tya
-	beq .Ldone
+	beq .Linput_done
 	clc
 	adc #2
 	jsr press
-.Ldone:
+.Linput_done:
 	; the next look at the mouse is prepared: it needs its time
 	lda #$c0
 	sta $dc02
@@ -216,7 +216,7 @@ go_x:
 	tay
 	lda mouse_x+1
 	adc high_new
-	bmi .Lleft
+	bmi .Linput_left
 	beq 2f
 	cpy #64
 	bcc 2f
@@ -225,7 +225,7 @@ go_x:
 2:	sty mouse_x
 	sta mouse_x+1
 	rts
-.Lleft:
+.Linput_left:
 	ldy #0
 	tya
 	beq 2b

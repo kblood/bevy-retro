@@ -16,8 +16,8 @@ cart_cells:
 	ldx __rc2
 	stx from+1
 	ldx __rc5
-	stx .Lm1+2
-	stx .Lm2+2
+	stx .Lcells_m1+2
+	stx .Lcells_m2+2
 	sta bank_now
 	sta $de00
 	ldy #0
@@ -30,15 +30,15 @@ cart_cells:
 	lda from
 	adc #2
 	sta from
-	bcc .Lcell
+	bcc .Lcells_cell
 	inc from+1
-.Lcell:
+.Lcells_cell:
 	lda to_do
-	bne .Lmore
+	bne .Lcells_more
 	lda to_do+1
-	beq .Lend
+	beq .Lcells_end
 	dec to_do+1
-.Lmore:
+.Lcells_more:
 	dec to_do
 	ldy #1
 	lda (from),y
@@ -63,20 +63,20 @@ cart_cells:
 	ora #>DOTS
 	sta to+1
 	cmp #$ff                ; 0 - 2 has become $FFFE
-	bne .Lfine
+	bne .Lcells_fine
 	lda cell_nr
 	ora cell_nr+1
-	bne .Lfine
+	bne .Lcells_fine
 	lda #>(DOTS-1)
 	sta to+1
-.Lfine:
+.Lcells_fine:
 	ldy #2
-.Ldot:
+.Lcells_dot:
 	lda (from),y
 	sta (to),y
 	iny
 	cpy #10
-	bne .Ldot
+	bne .Lcells_dot
 	; the colours, at SCREEN and $D800
 	lda cell_nr
 	sec
@@ -89,7 +89,7 @@ cart_cells:
 	sta to+1
 	lda (from),y
 	tax
-.Lm1:	lda $ff00,x
+.Lcells_m1:	lda $ff00,x
 	sta (to),y
 	lda to+1
 	clc
@@ -99,16 +99,16 @@ cart_cells:
 	lda (from),y
 	tax
 	dey
-.Lm2:	lda $ff00,x
+.Lcells_m2:	lda $ff00,x
 	sta (to),y
 	clc
 	lda from
 	adc #12
 	sta from
-	bcc .Lcell
+	bcc .Lcells_cell
 	inc from+1
-	bne .Lcell
-.Lend:
+	bne .Lcells_cell
+.Lcells_end:
 	lda #BACK
 	sta bank_now
 	sta $de00
@@ -124,8 +124,8 @@ cart_restore:
 	ldx __rc2
 	stx from+1
 	ldx __rc5
-	stx .Lr1+2
-	stx .Lr2+2
+	stx .Lcells_r1+2
+	stx .Lcells_r2+2
 	sta bank_now
 	sta $de00
 	ldy #0
@@ -138,13 +138,13 @@ cart_restore:
 	lda from
 	adc #2
 	sta from
-	bcc .Lnext
+	bcc .Lcells_next
 	inc from+1
-.Lnext:
+.Lcells_next:
 	lda to_do
 	bne 1f
 	lda to_do+1
-	beq .Lready
+	beq .Lcells_ready
 	dec to_do+1
 1:	dec to_do
 	ldy #1
@@ -189,7 +189,7 @@ cart_restore:
 	ldy #0
 	lda (src),y
 	tax
-.Lr1:	lda $ff00,x
+.Lcells_r1:	lda $ff00,x
 	sta (to),y
 	lda cell_nr+1
 	ora #$d8
@@ -203,7 +203,7 @@ cart_restore:
 	sta src+1
 	lda (src),y
 	tax
-.Lr2:	lda $ff00,x
+.Lcells_r2:	lda $ff00,x
 	sta (to),y
 	clc
 	lda from
@@ -211,8 +211,8 @@ cart_restore:
 	sta from
 	bcc 3f
 	inc from+1
-3:	jmp .Lnext
-.Lready:
+3:	jmp .Lcells_next
+.Lcells_ready:
 	lda #BACK
 	sta bank_now
 	sta $de00

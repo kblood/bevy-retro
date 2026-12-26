@@ -28,13 +28,13 @@ come:
 again:
 .if PANEL
 	cpy #6
-	beq .Lpanel
+	beq .Levents_panel
 .endif
 	cpy #8
 	bne near
 	jmp end                 ; its line is the first that will do, and it takes many
 .if PANEL
-.Lpanel:
+.Levents_panel:
 	lda l_line,x
 	sta line
 1:	lda $d012
@@ -215,7 +215,7 @@ end:
 	lda nx_ready            ; `step` has to see it first
 	cmp #2
 	bcs 1f
-	jmp .Lold
+	jmp .Levents_old
 2:
 .endif
 	lda #MULTI
@@ -224,7 +224,7 @@ end:
 	sta $dd00
 	lda nx_ready
 	bne 1f
-	jmp .Lold
+	jmp .Levents_old
 1:
 	ldx #255
 1:	inx
@@ -244,7 +244,7 @@ end:
 	sta $d026
 .if SCROLLS
 	lda wide
-	bne .Lscrolls
+	bne .Levents_scrolls
 .endif
 	lda n_xh
 	sta high
@@ -261,7 +261,7 @@ end:
 	sta $d00a
 	lda n_x+5
 	sta $d00c
-.Lscrolls:
+.Levents_scrolls:
 	lda n_on
 	sta keep_on
 	lda n_y
@@ -315,7 +315,7 @@ end:
 	sta c3f+1
 	lda #0
 	sta nx_ready
-.Lold:
+.Levents_old:
 	; the upper halves, in every picture anew
 	ldx #5
 3:	lda keep_p,x
@@ -432,12 +432,12 @@ lower:
 	sta p3e+4
 	sta p3f+4
 1:	lda more_pointers,x
-	sta .Lmore+1
+	sta .Levents_more+1
 	ldy #5
 	ldx #25
 2:	lda keep_p2,y
 	clc
-.Lmore:	adc #0
+.Levents_more:	adc #0
 	cpy #3
 	bcc 3f
 	sta p2a+1-15,x

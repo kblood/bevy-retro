@@ -11,7 +11,8 @@ import struct
 import sys
 import time
 
-from drive import Fault, Player, Stops, changes_of, come_up, dressed, grey_dots, png, roms
+from drive import Player, come_up
+from vice import Fault, Stops, changes_of, dressed, grey_dots, png, roms
 
 WIDE, HIGH = 160, 144
 

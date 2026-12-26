@@ -4,9 +4,9 @@ name: Adventure kit
 
 on:
   push:
-    paths: ["kits/**", "c64/**", "tools/retro/**", "Cargo.toml", ".github/workflows/adventure.yml"]
+    paths: ["kits/**", "c64/**", "crates/pixels/**", "tools/retro/**", "Cargo.toml", ".github/workflows/adventure.yml"]
   pull_request:
-    paths: ["kits/**", "c64/**", "tools/retro/**", "Cargo.toml", ".github/workflows/adventure.yml"]
+    paths: ["kits/**", "c64/**", "crates/pixels/**", "tools/retro/**", "Cargo.toml", ".github/workflows/adventure.yml"]
   workflow_dispatch:
 
 permissions:
@@ -70,7 +70,7 @@ jobs:
         with: { persist-credentials: false }
       - run: rustup toolchain install $RUST --profile minimal && rustup default $RUST
       - run: rm -rf kits
-      - run: cargo test --locked -p retro-platform -p retro-draw
+      - run: cargo test --locked -p retro-platform -p retro-draw -p retro-pixels
       - run: cargo test --locked --manifest-path tools/retro/Cargo.toml
       - run: cargo test --locked --manifest-path c64/Cargo.toml
 
@@ -94,11 +94,11 @@ jobs:
       - name: The player is what its sources give
         run: |
           mkdir -p play && python3 $KIT/c64/make.py ~/llvm-mos --check
-          cp $KIT/c64/target-player/player.sym $KIT/c64/test/*.py play
+          cp $KIT/c64/target-player/player.sym $KIT/c64/test/*.py c64/test/vice.py play
       - name: The rules as 6502 code play the story as the PC does
         run: |
           C="$KIT/c64"; cd "$C" && cargo run -q --locked -p c64-check -- /tmp/sim && cd /tmp/sim
-          ~/llvm-mos/bin/mos-sim-clang -Oz -flto -I"$C/player" "$C/test/sim.c" "$C/test/dump.c" "$C/player/rules.c" "$C/player/math.s" -o sim
+          ~/llvm-mos/bin/mos-sim-clang -Oz -flto -I"$C/player" "$C/test/sim.c" "$C/test/dump.c" "$C/player/rules.c" "$C/../../../c64/run/math/math.s" -o sim
           timeout 600 ~/llvm-mos/bin/mos-sim sim
       - name: The cartridge by the command
         run: |

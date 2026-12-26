@@ -7,7 +7,7 @@ use crate::{
     look::{CELLS, COLUMNS, HIGH, STYLE, Sprites, WIDE},
     people::{ENTRY, SET},
     rooms::{ANY, SCROLLS, SEEN, States},
-    scroll, sheet,
+    sheet,
 };
 use adv_contract::Story;
 use adv_view::pixels::{Pic, ink};
@@ -214,7 +214,7 @@ impl Console {
     }
 }
 
-/// A room that scrolls, see `Scroll::put`.
+/// A room that scrolls, see `retro_c64_scroll::Scroll::put`.
 struct Wide<'a> {
     crt: &'a Console,
     table: usize,
@@ -261,7 +261,7 @@ impl Wide<'_> {
     }
     fn program(&self, memory: &mut [u8], bank: usize, at: usize) -> Res<usize> {
         let rom = self.crt.0.get(bank * BANK..(bank + 1) * BANK).ok_or("no such bank")?;
-        Ok(scroll::run(rom, at & 0x3fff, memory, rom).ok_or("a program is broken")?)
+        Ok(retro_c64_scroll::run(rom, at & 0x3fff, memory, rom).ok_or("a program is broken")?)
     }
     /// From the column before, or with `back` from the one behind.
     fn step(&self, memory: &mut [u8], variant: usize, column: usize, back: bool, phase: usize) -> Res<()> {

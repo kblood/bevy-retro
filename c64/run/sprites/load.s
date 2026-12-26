@@ -11,8 +11,8 @@ LONG = 6
 .section .text.cart_people,"ax",@progbits
 .globl cart_people
 cart_people:
-	sta .Lto+1
-	stx .Lto+2
+	sta .Lload_to+1
+	stx .Lload_to+2
 	ldy bank_now
 	sty back
 	lda __rc2
@@ -20,42 +20,42 @@ cart_people:
 	sta $de00
 	ldx #0
 	clc
-.Lset:                          ; three times 128 bytes: X goes by the length of one's code
+.Lload_set:                          ; three times 128 bytes: X goes by the length of one's code
 	lda __rc3
-	sta .Lcopy+1,x
+	sta .Lload_copy+1,x
 	eor #$80
 	sta __rc3
 	lda __rc4
-	sta .Lcopy+2,x
+	sta .Lload_copy+2,x
 	ldy __rc3
 	bmi 1f
 	inc __rc4
-1:	lda .Lto+1
-	sta .Lcopy+4,x
+1:	lda .Lload_to+1
+	sta .Lload_copy+4,x
 .if SPRITES_B
 	clc
 	adc #<SPRITES_B
-	sta .Lcopy+7,x
-	lda .Lto+2
+	sta .Lload_copy+7,x
+	lda .Lload_to+2
 	adc #>SPRITES_B
-	sta .Lcopy+8,x
+	sta .Lload_copy+8,x
 .endif
-	lda .Lto+2
+	lda .Lload_to+2
 	ora #>SPRITES
-	sta .Lcopy+5,x
-	lda .Lto+1
+	sta .Lload_copy+5,x
+	lda .Lload_to+1
 	eor #$80
-	sta .Lto+1
+	sta .Lload_to+1
 	bmi 2f
-	inc .Lto+2
+	inc .Lload_to+2
 2:	txa
 	clc
 	adc #LONG
 	tax
 	cmp #3*LONG
-	bne .Lset
+	bne .Lload_set
 	ldy #127
-.Lcopy:
+.Lload_copy:
 .rept 3
 	lda $ffff,y
 	sta $ffff,y
@@ -64,10 +64,10 @@ cart_people:
 .endif
 .endr
 	dey
-	bpl .Lcopy
+	bpl .Lload_copy
 	lda back
 	sta bank_now
 	sta $de00
 	rts
-.Lto:	bit $ffff
+.Lload_to:	bit $ffff
 

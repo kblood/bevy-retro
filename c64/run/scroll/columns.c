@@ -77,7 +77,7 @@ static SCROLL_IN void whole(u8 col, u8 place, bool seen) {
     static struct { u16 parts[16]; u8 dots_bank; struct { u8 bank, at[2]; } runs[6]; u8 dots[2]; } r;
     cart_copy(&r, bank, h.records + (u16)number_of(variant, col) * 64, sizeof r);
     u16 from = r.dots[0] | (u16)r.dots[1] << 8, to = dots_of(col);
-    for (u8 row = 0; row < HIGH; row++, from += h.stride, to += CELL_ROW_) cart_copy((u8 *)to, r.dots_bank, from, CELL_ROW);
+    for (u8 row = 0; row < HIGH; row++, from += h.stride, to += CELL_ROW_) cart_copy((u8 *)to, r.dots_bank, from, CELL_ROW_);
     cart_run(r.runs[place].bank, r.runs[place].at[0] | (u16)r.runs[place].at[1] << 8);
     colours(col, seen);
 }

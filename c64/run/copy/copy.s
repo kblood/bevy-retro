@@ -24,29 +24,29 @@ cart_copy:
 	sta $de00
 	ldy #0
 	ldx __rc6
-	beq .Lrest
-.Lpage:
+	beq .Lcopy_rest
+.Lcopy_page:
 	lda (from),y
 	sta (to),y
 	iny
 	lda (from),y
 	sta (to),y
 	iny
-	bne .Lpage
+	bne .Lcopy_page
 	inc from+1
 	inc to+1
 	dex
-	bne .Lpage
-.Lrest:
+	bne .Lcopy_page
+.Lcopy_rest:
 	ldx __rc5
-	beq .Ldone
-.Lbyte:
+	beq .Lcopy_done
+.Lcopy_byte:
 	lda (from),y
 	sta (to),y
 	iny
 	dex
-	bne .Lbyte
-.Ldone:
+	bne .Lcopy_byte
+.Lcopy_done:
 	lda back                ; who called may lie in any bank
 	sta bank_now
 	sta $de00

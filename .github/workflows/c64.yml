@@ -1,0 +1,57 @@
+# The methods for the Commodore 64 by themselves, without the adventure kit: their tests on a PC, and the example that uses them all, built
+# with llvm-mos and played in VICE on both kinds of television. No ROM is published or needed.
+name: C64 methods
+
+on:
+  push:
+    paths: ["c64/**", "crates/pixels/**", ".github/workflows/c64.yml"]
+  pull_request:
+    paths: ["c64/**", "crates/pixels/**", ".github/workflows/c64.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: c64-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_TERM_COLOR: never
+  RUST: "1.99.0"
+  MOS: https://github.com/llvm-mos/llvm-mos-sdk/releases/download/v23.4.0/llvm-mos-linux.tar.xz
+  MOS_SHA256: 0b1dbc8a2b15db88a1a400a687ea24cf1a38548c5ba9fdd61a473e4580ba00c1
+
+jobs:
+  methods:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: rustup toolchain install $RUST --profile minimal && rustup default $RUST
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with: { shared-key: c64, workspaces: c64 }
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        id: mos
+        with: { path: /home/runner/llvm-mos, key: "mos-${{ env.MOS_SHA256 }}" }
+      - if: steps.mos.outputs.cache-hit != 'true'
+        run: |
+          curl -sSfL -o /tmp/mos.tar.xz "$MOS" && echo "$MOS_SHA256  /tmp/mos.tar.xz" | sha256sum -c
+          tar -xJf /tmp/mos.tar.xz -C ~
+      - run: sudo apt-get update -q && sudo apt-get install -yq vice xvfb
+      - run: rm -rf kits
+      - run: cargo test --locked --manifest-path crates/pixels/Cargo.toml
+      - run: cargo test --locked --manifest-path c64/Cargo.toml
+      - run: python3 c64/example/make.py ~/llvm-mos built --check
+      - name: Played in VICE
+        run: |
+          mkdir told; bad=
+          for tv in pal ntsc; do
+            for n in all plain example; do timeout 600 python3 c64/example/test.py built $n $tv > told/$n-$tv.txt 2>&1 || touch told/bad-$n-$tv & done; wait
+          done
+          tail -n 60 told/*.txt; ! ls told/bad-* 2> /dev/null
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: c64-example, path: "built/*/example.crt\nbuilt/*/fault-*.png\ntold" }

@@ -131,11 +131,30 @@ name = "retro-c64-cart"
 version = "0.1.0"
 
 [[package]]
+name = "retro-c64-example"
+version = "0.1.0"
+dependencies = [
+ "retro-c64-cart",
+ "retro-c64-picture",
+ "retro-c64-scroll",
+ "retro-c64-sound",
+ "retro-pixels",
+]
+
+[[package]]
 name = "retro-c64-picture"
 version = "0.1.0"
 dependencies = [
  "retro-pixels",
  "serde",
+]
+
+[[package]]
+name = "retro-c64-scroll"
+version = "0.1.0"
+dependencies = [
+ "retro-c64-cart",
+ "retro-c64-picture",
 ]
 
 [[package]]

@@ -1,5 +1,8 @@
 # Mouse and joystick
 
+Two versions with the same care: `pointer.s` for llvm-mos, which also reads the keys and keeps what was pressed in a ring of eight (its head says how,
+`pointer.h` is for C, and the interrupts in [sprites](../sprites) call it); and `input.s` for ca65, described here.
+
 `input.s` reads a 1351 mouse in port 1 and a joystick in port 2 (ca65; `input.h` for cc65 C). It keeps a pointer within 320 x 200.
 
 ```

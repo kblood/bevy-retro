@@ -14,7 +14,8 @@ import struct
 import sys
 import time
 
-from drive import ACTORS, Fault, Player, State, Stops, changes_of, come_up, grey_dots, png, roms
+from drive import ACTORS, Player, State, come_up
+from vice import Fault, Stops, changes_of, grey_dots, png, roms
 
 WIDE, HIGH = 320, 144
 # The highest that somebody is moved for want of time, in lines.

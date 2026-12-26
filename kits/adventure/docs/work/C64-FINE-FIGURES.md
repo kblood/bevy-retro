@@ -3,7 +3,7 @@
 > Working notes from AdventureBevy, where this kit began: `crates/adv-editor`, `story/`, `art/`, `EDITOR.md` and lane or commit names are of that repository.
 
 The people of both games are drawn in it: `art/c64/people/fine/`. Packer: `c64/pack/src/fine.rs`, `look.rs`, `people.rs`. Player: `lines.c`,
-`irq.s`, `place()` in `ui.c`. The rules are those of `sprites()` in [fine.py](https://github.com/kblood/AdventureBevy/blob/main/art/c64/people/fine/fine.py), which the pictures are drawn
+`irq.s`, `place()` in `ui.c` (now `c64/run/sprites` of bevy-retro). The rules are those of `sprites()` in [fine.py](../../../../c64/tools/figures/fine.py), which the pictures are drawn
 with. `c64/pack/tests/figures.rs` shows all 93 cells dot for dot, both ways round; `c64/test/fine.py` does it on the screen, in VICE.
 
 ## The picture

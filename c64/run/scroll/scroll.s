@@ -1,8 +1,8 @@
-; A room that scrolls (docs/C64.md, "Rooms that scroll"). Where people and the view are is reckoned here in every picture of the screen,
+; A room that scrolls (kits/adventure/docs/C64.md, "Rooms that scroll", says more). Where people and the view are is reckoned here in every picture of the screen,
 ; whatever the main program does meanwhile: that hands over where somebody is, how fast and how far (`nx`).
 ;
 ; Two screens lie in memory, one for even and one for odd columns of the room: A with dots at $E000 and colours at $CC00, B at $A000 and
-; $8C00. One is seen; the other gets the next column, piece by piece, by programs that c64/pack/src/scroll.rs wrote into the cartridge.
+; $8C00. One is seen; the other gets the next column, piece by piece, by programs that src/lib.rs beside this wrote into the cartridge.
 ; The colour RAM exists once, so it changes when the other screen comes, below the room's last line.
 ;
 ; `step` is called at the panel's first line and must be done at its last one; what is left of the time goes to `build`, then to the main
@@ -132,7 +132,7 @@ wide_dots:
 
 ; ---------- behind the window ----------
 .section .behind.bss,"aw",@progbits
-RECORDS: .fill 21*64    ; what scroll.rs has written for each column
+RECORDS: .fill 21*64    ; what src/lib.rs has written for each column
 P_DOTS:	.fill 96*8
 
 ; The rectangle's part that is seen from column A onto a screen: 1 and 2 are pointers, n the number of cells in a row.
@@ -354,26 +354,26 @@ two_other:
 ; From the panel's interrupt, with the next one's line set.
 w_step:
 	lda step_busy
-	bne .Lleave
+	bne .Lscroll_leave
 	inc step_busy
 	cli
 	jsr step
 	sei
 	dec step_busy
 	lda build_busy
-	bne .Lleave
+	bne .Lscroll_leave
 	inc build_busy
 	cli
 	jsr build
 	sei
 	dec build_busy
-.Lleave:
+.Lscroll_leave:
 	jmp leave
 
 step:
 	lda nx_ready
 	cmp #1
-	bne .Ltaken
+	bne .Lscroll_taken
 	lda n_move
 	beq 3f
 	ldx #11
@@ -408,7 +408,7 @@ step:
 	bpl 4b
 3:	lda #2
 	sta nx_ready
-.Ltaken:
+.Lscroll_taken:
 	ldx #0
 	ldy #0
 	jsr move
@@ -419,7 +419,7 @@ step:
 	lda w_hold
 	ora sound_hold
 	beq 1f
-	jmp .Lsprites
+	jmp .Lscroll_sprites
 1:	jsr camera
 	; what changes has changed
 	lda w_col
@@ -427,14 +427,14 @@ step:
 	tax
 	lda bits,x
 	and w_stale
-	beq .Lsprites
+	beq .Lscroll_sprites
 	eor w_stale
 	sta w_stale
 	jsr dots_seen
 	jsr two_seen
 	jsr third_seen
 
-.Lsprites:
+.Lscroll_sprites:
 	lda #0
 	sta t_xh
 	; which of them comes first: that has the sprites 1 to 3
@@ -568,7 +568,7 @@ camera:
 	lda g_look
 	beq 1f
 	lda g_to
-	jmp .Lto
+	jmp .Lscroll_to
 1:	ldx #0
 	jsr dot
 	sta t1+1
@@ -587,7 +587,7 @@ camera:
 	bmi 4f
 	bne 3f
 	cpy #9
-	bcc .Lnone
+	bcc .Lscroll_none
 3:	lda t1                  ; too far right
 	sec
 	sbc #8
@@ -598,7 +598,7 @@ camera:
 4:	cmp #$ff
 	bne 5f
 	cpy #256-8
-	bcs .Lnone
+	bcs .Lscroll_none
 5:	lda t1
 	clc
 	adc #8
@@ -609,19 +609,19 @@ camera:
 	bmi 7f
 	bne 8f
 	lda t1
-	jmp .Lto
+	jmp .Lscroll_to
 7:	lda #0
-	beq .Lto
-.Lnone:	rts
+	beq .Lscroll_to
+.Lscroll_none:	rts
 8:	lda w_most
-.Lto:	cmp w_most
+.Lscroll_to:	cmp w_most
 	bcc 9f
 	lda w_most
 9:	; A: where to
 	ldy #0
 	sec
 	sbc w_left
-	beq .Lnone
+	beq .Lscroll_none
 	bcc 1f
 	cmp #2
 	bcc 2f
@@ -642,35 +642,35 @@ camera:
 	lsr
 	lsr
 	cmp w_col
-	bne .Lflip
+	bne .Lscroll_flip
 	lda t1
 	lsr
 	lsr
 	and #1
 	cmp w_phase
-	beq .Lsame
+	beq .Lscroll_same
 	sta w_phase
 	eor #1                  ; program 2 for place 1, 3 for place 0
 	clc
 	adc #2
 	jsr program
-.Lsame:
+.Lscroll_same:
 	lda new_left
 	sta w_left
 	rts
-.Lflip:
+.Lscroll_flip:
 	; the next screen, if it is ready
 	cmp b_col
-	bne .Lnone
+	bne .Lscroll_none
 	tay
 	and #1
 	tax
 	lda bits,x
 	and w_stale
-	bne .Lnone
+	bne .Lscroll_none
 	lda b_job
 	cmp #DONE
-	bne .Lnone
+	bne .Lscroll_none
 	lda w_col
 	sta b_col
 	sty w_col
@@ -682,7 +682,7 @@ camera:
 	lda #5
 	jsr program
 	jsr third_seen
-	jmp .Lsame
+	jmp .Lscroll_same
 
 ; Runs program A of the column that is seen.
 program:
@@ -723,7 +723,7 @@ record:
 build:
 	lda #JOBS
 	sta b_jobs
-.Lnext:
+.Lscroll_next:
 	lda w_hold
 	ora sound_hold
 	beq 2f
@@ -766,15 +766,15 @@ build:
 	rts
 9:	ldx #DONE-1             ; so that `step` does not take it now
 	stx b_job
-	bne .Lpatch
+	bne .Lscroll_patch
 6:	cli
 	jsr record
 	sta b_rec
 	stx b_rec+1
 	lda b_job
 	cmp #7
-	beq .Lover
-	bcs .Llast
+	beq .Lscroll_over
+	bcs .Lscroll_last
 	asl
 	ldx b_way
 	beq 7f
@@ -791,10 +791,10 @@ build:
 	sta run_b_bank+1
 	jsr run_b
 	inc b_job
-	bne .Lcount
+	bne .Lscroll_count
 8:	lda #7
 	sta b_job
-.Lover:
+.Lscroll_over:
 	ldy #33                 ; the far layer as it is when this column comes: from the left the first place, else the second
 	lda b_col
 	cmp w_col
@@ -804,13 +804,13 @@ build:
 	ldy #45
 	jsr from_record
 	inc b_job
-	bne .Lcount
-.Llast:
+	bne .Lscroll_count
+.Lscroll_last:
 	lda b_col
 	and #1
 	tax
 	lda bits,x
-.Lpatch:
+.Lscroll_patch:
 	eor #$ff
 	sei
 	and w_stale
@@ -819,10 +819,10 @@ build:
 	jsr other
 	lda #DONE
 	sta b_job
-.Lcount:
+.Lscroll_count:
 	dec b_jobs
 	beq 1f
-	jmp .Lnext
+	jmp .Lscroll_next
 1:	rts
 from_record:
 	lda (b_rec),y
@@ -868,13 +868,13 @@ w_regs:
 ; Person X / 2 = Y.
 move:
 	lda g_time,y
-	beq .Lstands
+	beq .Lscroll_stands
 	sec
 	sbc #1
 	sta g_time,y
 	lda g_v,x
 	ora g_v+1,x
-	beq .Lstands
+	beq .Lscroll_stands
 	clc
 	lda g_x,x
 	adc g_v,x
@@ -898,30 +898,30 @@ move:
 	sbc g_end+1,x
 	tay
 	ora t1
-	beq .Lend
+	beq .Lscroll_end
 	tya
 	eor g_v+1,x             ; still before it: the difference has the other sign
-	bmi .Lstands
-.Lend:	lda g_end,x
+	bmi .Lscroll_stands
+.Lscroll_end:	lda g_end,x
 	sta g_x,x
 	lda g_end+1,x
 	sta g_x+1,x
 	lda #0
 	sta g_v,x
 	sta g_v+1,x
-.Lstands:
+.Lscroll_stands:
 	sec
 	lda g_x,x
 	sbc s_x,x
 	tay
 	lda g_x+1,x
 	sbc s_x+1,x
-	bmi .Lless
+	bmi .Lscroll_less
 	bne 1f
 	cpy #SLOW
-	bcc .Lthere
+	bcc .Lscroll_there
 1:	cmp #JUMP/4
-	bcs .Lthere
+	bcs .Lscroll_there
 	lda #SLOW
 	clc
 	adc s_x,x
@@ -929,13 +929,13 @@ move:
 	bcc 2f
 	inc s_x+1,x
 2:	rts
-.Lless:
+.Lscroll_less:
 	cmp #$ff
 	bne 1f
 	cpy #256-SLOW
-	bcs .Lthere
+	bcs .Lscroll_there
 1:	cmp #256-JUMP/4
-	bcc .Lthere
+	bcc .Lscroll_there
 	lda s_x,x
 	sec
 	sbc #SLOW
@@ -943,7 +943,7 @@ move:
 	bcs 2f
 	dec s_x+1,x
 2:	rts
-.Lthere:
+.Lscroll_there:
 	lda g_x,x
 	sta s_x,x
 	lda g_x+1,x
