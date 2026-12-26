@@ -10,6 +10,7 @@
 //! a few parts of the same names: see [`pbr`], [`ui`] and [`render`].
 pub use bevy::*;
 
+mod canvas;
 mod convert;
 mod keys;
 pub mod pbr;
@@ -26,11 +27,12 @@ pub mod text {
 
 pub use retro_draw as draw;
 pub use retro_platform as platform;
+pub use canvas::Canvas;
 pub use run::{DefaultPlugins, RetroPlugin, Told, Trial};
 
 pub mod prelude {
     pub use crate::{
-        DefaultPlugins, RetroPlugin, Trial,
+        Canvas, DefaultPlugins, RetroPlugin, Trial,
         pbr::{AlphaMode, DistanceFog, FogFalloff, Material, MeshMaterial3d, SkyAbove, StandardMaterial},
         sound::{Beep, Sound, Wave},
         sprite::{Sheet, Sprite3d, Sprites},

@@ -99,6 +99,13 @@ pub trait Machine {
     /// What happened since the last call, oldest first.
     fn events(&mut self, out: &mut Vec<Event>);
     fn show(&mut self, picture: &Picture);
+    /// Where the system's own pointer is, in dots of the screen, if there is one: a window has it, a machine that belongs to the game does
+    /// not. Asked after `events` has told of a `Move`.
+    fn pointer(&self) -> Option<(i32, i32)> {
+        None
+    }
+    /// Whether that one is to be seen over the picture; a game that draws a pointer of its own hides it.
+    fn show_pointer(&mut self, _shown: bool) {}
     fn tone(&mut self, _voice: u8, _tone: Option<Tone>) {}
     fn assets(&self) -> PathBuf {
         PathBuf::from("assets")

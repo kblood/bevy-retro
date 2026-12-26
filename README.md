@@ -15,6 +15,8 @@ were written with the help of AI. What has been tried and what has not stands [b
 
 - [docs/START.md](docs/START.md): from a new project to an `.EXE` on a DOS disk
 - [docs/BEVY.md](docs/BEVY.md): what of Bevy works, what does not, and how to move a game over
+- [docs/BEVY.md](docs/BEVY.md#a-game-that-draws-its-picture-itself), `Canvas`: for a 2D game that draws its picture itself, dot by dot, such as
+  [games/doodle](games/doodle)
 - [docs/SPEED.md](docs/SPEED.md): how much an old machine can draw
 - [docs/SPRITES.md](docs/SPRITES.md): pictures made beforehand instead of meshes, for cars, people and trees
 - [docs/FROM-ABOVE.md](docs/FROM-ABOVE.md): a town seen from above, all in whole numbers

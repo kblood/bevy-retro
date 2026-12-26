@@ -1,5 +1,5 @@
 //! What the machine reports, as Bevy's own messages.
-use crate::picture::Screen;
+use crate::{canvas::Fit, picture::Screen};
 use bevy::{
     input::{
         ButtonState,
@@ -8,7 +8,7 @@ use bevy::{
         mouse::{MouseButtonInput, MouseMotion},
     },
     prelude::*,
-    window::PrimaryWindow,
+    window::{CursorOptions, PrimaryWindow},
 };
 use retro_platform::{Button, Event, Key, PadButton};
 
@@ -87,6 +87,7 @@ pub(crate) fn read(
     mut screen: NonSendMut<Screen>,
     mut kept: Local<Kept>,
     mut window: Query<(Entity, &mut Window), With<PrimaryWindow>>,
+    options: Query<&CursorOptions, (With<PrimaryWindow>, Changed<CursorOptions>)>,
     mut keys: MessageWriter<KeyboardInput>,
     mut buttons: MessageWriter<MouseButtonInput>,
     mut moved: MessageWriter<MouseMotion>,
@@ -96,6 +97,9 @@ pub(crate) fn read(
 ) {
     let Kept { events, pads: known, held } = &mut *kept;
     events.clear();
+    if let Ok(options) = options.single() {
+        screen.machine.show_pointer(options.visible);
+    }
     screen.machine.events(events);
     let state = |down: bool| if down { ButtonState::Pressed } else { ButtonState::Released };
     let id = window.single().map_or(Entity::PLACEHOLDER, |w| w.0);
@@ -151,7 +155,9 @@ pub(crate) fn read(
         if let Ok((_, mut w)) = window.single_mut() {
             let size = w.physical_size().as_vec2();
             let at = w.physical_cursor_position().unwrap_or(size / 2.0);
-            let new = (at + way.as_vec2()).clamp(Vec2::ZERO, size - 1.0);
+            // The system's own pointer, where there is one, has its own way of moving, and ours must stay under it.
+            let new = screen.machine.pointer().map(|(x, y)| screen.canvas.unwrap_or(Fit::SAME).back(IVec2::new(x, y)).as_vec2());
+            let new = new.unwrap_or(at + way.as_vec2()).clamp(Vec2::ZERO, size - 1.0);
             w.set_physical_cursor_position(Some(new.as_dvec2()));
             let position = w.cursor_position().unwrap_or_default();
             cursor.write(CursorMoved { window: id, position, delta: Some(way.as_vec2() / w.scale_factor()) });

@@ -67,6 +67,18 @@ impl Machine for Pc {
         }
     }
 
+    fn pointer(&self) -> Option<(i32, i32)> {
+        let ((x, y), (w, h)) = (self.mouse?, self.window.as_ref()?.get_size());
+        let dot = |a: f32, size: usize, dots: usize| ((a * dots as f32 / size.max(1) as f32) as i32).clamp(0, dots as i32 - 1);
+        Some((dot(x, w, self.size.0), dot(y, h, self.size.1)))
+    }
+
+    fn show_pointer(&mut self, shown: bool) {
+        if let Some(window) = &mut self.window {
+            window.set_cursor_visibility(shown);
+        }
+    }
+
     fn show(&mut self, picture: &Picture) {
         let Some(window) = &mut self.window else { return };
         let colours = picture.palette.map(|[r, g, b]| u32::from_be_bytes([0, r, g, b]));

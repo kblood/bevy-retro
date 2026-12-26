@@ -25,6 +25,7 @@ A back end depends on `retro-platform` (and with it `retro-draw`) and exports on
 | `open(&Wanted) -> Result<Opened, String>` | set up a screen as near to the wanted size as there is and say what it became; at least 320x200 or 320x240 in 256 colours | `card`: a [`Gl`](crates/draw/src/gl.rs) if there is a 3D card and one is wanted |
 | `events(&mut Vec<Event>)` | keys pressed and let go, by their place on a PC keyboard; once a picture, never waiting | mouse, joystick, `Quit` |
 | `show(&Picture)` | bring 8-bit pixels to the screen, with their palette when `new_palette` says so | waiting for the beam |
+| `pointer()`, `show_pointer(bool)` | | only for a machine whose system has a pointer of its own over the picture, such as a window: where it is, in dots of the screen, and whether it is seen |
 | `tone(voice, Option<Tone>)` | | all of it: a silent machine is fine. Four voices, 0 to 3; a tone lasts until the next call for its voice |
 | `assets() -> PathBuf` | the folder in which `std::fs` finds the game's files; default `assets` | |
 | `close()` | give screen, keyboard and sound back; also called when the game ends early | |

@@ -29,7 +29,7 @@ jobs:
       - name: Tests of the build tool
         run: cargo test --release --locked --manifest-path tools/retro/Cargo.toml
       - name: Tests of the kit and the game
-        run: cargo test --release --locked -p retro-platform -p retro-draw -p bevy-retro -p skiff -p from-above
+        run: cargo test --release --locked -p retro-platform -p retro-draw -p bevy-retro -p skiff -p from-above -p doodle
       - name: Skiff as a player gets it
         run: cargo retro build pc games/skiff
       - name: Its fortieth picture is the one every machine draws
@@ -37,6 +37,11 @@ jobs:
           games/skiff/retro/pc/bin/skiff --frames 40 --check | tee pictures.txt
           tr -d '\r' < pictures.txt | grep -x last_picture=ca6cd820
           grep -q "^bevy_ecs 0.20.1: MIT OR Apache-2.0" games/skiff/retro/pc/bin/LICENCES.TXT
+      - name: Doodle's thirtieth picture, and the same on a larger screen
+        run: |
+          cargo run --release --locked -p doodle -- --frames 30 --check | tee pictures.txt
+          tr -d '\r' < pictures.txt | grep -x last_picture=d7886ffc
+          cargo run --release --locked -p doodle -- --frames 30 --check --size 640x480 | tr -d '\r' | grep -x "screen=none 640x480"
       # Neither the runner's home nor its work folder: on another PC they would tell a person's name.
       - name: No folder of the builder in it
         run: |

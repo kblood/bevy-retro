@@ -1209,6 +1209,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "doodle"
+version = "0.1.0"
+dependencies = [
+ "bevy-retro",
+]
+
+[[package]]
 name = "downcast-rs"
 version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

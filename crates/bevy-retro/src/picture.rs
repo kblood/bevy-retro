@@ -1,5 +1,6 @@
 //! From the world to the screen: finds the camera, the lights and the meshes and hands them to the renderer.
 use crate::{
+    canvas::{Canvas, Fit},
     convert,
     pbr::{AlphaMode, DistanceFog, MeshMaterial3d, SkyAbove, StandardMaterial},
     run::{PARTS, RetroPlugin, Told, Trial},
@@ -149,8 +150,11 @@ impl Clock {
 
 pub(crate) struct Screen {
     pub machine: Box<dyn Machine>,
+    /// `None` also if the game draws by itself.
     out: Option<Out>,
-    size: (u16, u16),
+    /// Where its picture lies, if it does.
+    pub canvas: Option<Fit>,
+    pub size: (u16, u16),
     aspect: f32,
     palette: u32,
     panel: Panel,
@@ -177,6 +181,7 @@ impl Screen {
         Screen {
             machine,
             out: None,
+            canvas: None,
             size: (0, 0),
             aspect: 4.0 / 3.0,
             palette: 0,
@@ -210,16 +215,19 @@ impl Screen {
 pub(crate) fn open(
     wish: Res<Wish>,
     trial: Res<Trial>,
+    canvas: Option<Res<Canvas>>,
     mut screen: NonSendMut<Screen>,
     mut told: ResMut<Told>,
     mut window: Query<&mut Window, With<PrimaryWindow>>,
     mut exit: MessageWriter<AppExit>,
 ) {
+    let canvas = canvas.map(|c| (c.width(), c.height()));
     let asked = window.single().map_or(Vec2::new(320.0, 200.0), |w| w.size());
-    let fits = asked.x <= 640.0 && asked.y <= 480.0;
+    let asked = canvas.map_or(asked, |(w, h)| Vec2::new(w as f32, h as f32));
+    let fits = canvas.is_some() || asked.x <= 640.0 && asked.y <= 480.0;
     let (width, height) = wish.0.size.unwrap_or(if fits { (asked.x as u16, asked.y as u16) } else { (320, 200) });
     let title = window.single().map_or(String::new(), |w| w.title.clone());
-    let wanted = Wanted { title, width, height, card: wish.0.card, blind: trial.blind };
+    let wanted = Wanted { title, width, height, card: wish.0.card && canvas.is_none(), blind: trial.blind };
     trial.log("opening the screen");
     let opened = match screen.machine.open(&wanted) {
         Ok(o) => o,
@@ -235,6 +243,17 @@ pub(crate) fn open(
     screen.size = (opened.width, opened.height);
     // A trial run looks the same everywhere.
     screen.aspect = if trial.blind { 4.0 / 3.0 } else { opened.aspect };
+    trial.log(&format!("screen {}", opened.name));
+    told.screen = opened.name;
+    if let Some(size) = canvas {
+        screen.canvas = Some(Fit::new(size, screen.size));
+        if let Ok(mut window) = window.single_mut() {
+            window.resolution.set_physical_resolution(size.0 as u32, size.1 as u32);
+            window.resolution.set_scale_factor_override(Some(1.0));
+            window.set_physical_cursor_position(Some((asked / 2.0).floor().as_dvec2()));
+        }
+        return;
+    }
     screen.panel = Panel::new(w, h);
     let soft = || Box::new(Turn::new(Soft::coarse(w, h, [wish.0.coarse.0 as i32, wish.0.coarse.1 as i32])));
     screen.out = Some(match opened.card {
@@ -242,8 +261,6 @@ pub(crate) fn open(
         None if trial.blind && trial.tape.is_some() => Out::Tape(Box::new(Tape::new(soft()))),
         None => Out::Soft(soft()),
     });
-    trial.log(&format!("screen {}", opened.name));
-    told.screen = opened.name;
     if let Ok(mut window) = window.single_mut() {
         window.resolution.set_physical_resolution(w as u32, h as u32);
         window.resolution.set_scale_factor_override(Some(w as f32 / asked.x.max(1.0)));
@@ -306,7 +323,7 @@ pub(crate) fn draw(
     (boxes, new_boxes, mut gone_boxes): (Boxes, Query<(), NewBox>, RemovedComponents<ui::Node>),
     (meshes, materials, images): (Res<Assets<Mesh>>, Res<Assets<StandardMaterial>>, Res<Assets<Image>>),
     (mut meshed, mut painted, mut pictured): (MessageReader<AssetEvent<Mesh>>, MessageReader<AssetEvent<StandardMaterial>>, MessageReader<AssetEvent<Image>>),
-    mut exit: MessageWriter<AppExit>,
+    exit: MessageWriter<AppExit>,
 ) {
     let begun = Instant::now();
     let mut clock = Clock { since: begun, part: FIND, parts: default() };
@@ -555,13 +572,7 @@ pub(crate) fn draw(
         told.counts = vec![("things", told.things)];
         told.counts.extend(gl.told());
         let pixels = gl.read();
-        told.checksum = pixels.as_deref().map(checksum);
-        if let (Some(file), Some(pixels)) = (&trial.picture, &pixels)
-            && let Err(e) = std::fs::write(file, bmp(screen.size.0 as usize, pixels))
-        {
-            eprintln!("{file}: {e}");
-        }
-        exit.write(AppExit::Success);
+        last_picture(&mut told, &trial, screen.size.0, pixels.as_deref(), exit);
     }
     gl.end();
     if let (true, Out::Tape(t), Some(file)) = (last, &out, &trial.tape)
@@ -579,17 +590,35 @@ pub(crate) fn draw(
         screen.machine.show(&Picture { pixels: s.fill.shown(), palette: s.fill.colours(), new_palette: new, wait: wish.0.wait });
     }
     screen.out = Some(out);
-    // The first picture carries all the loading, so time begins after it.
-    if told.begun.is_none() {
-        trial.log("first picture shown");
-        told.begun = Some(Instant::now());
-    } else {
-        told.draw += drawn - begun;
+    if wrap_up(&mut told, &trial, drawn - begun, drawn.elapsed()) {
         for (all, part) in told.parts.iter_mut().zip(clock.parts) {
             *all += part;
         }
-        told.show += drawn.elapsed();
     }
+}
+
+/// Of a trial run: keeps the picture, as 5-6-5, and ends the program.
+pub(crate) fn last_picture(told: &mut Told, trial: &Trial, width: u16, pixels: Option<&[u16]>, mut exit: MessageWriter<AppExit>) {
+    told.checksum = pixels.map(checksum);
+    if let (Some(file), Some(pixels)) = (&trial.picture, pixels)
+        && let Err(e) = std::fs::write(file, bmp(width as usize, pixels))
+    {
+        eprintln!("{file}: {e}");
+    }
+    exit.write(AppExit::Success);
+}
+
+/// The first picture carries all the loading, so time begins after it: `false` for that one.
+pub(crate) fn wrap_up(told: &mut Told, trial: &Trial, draw: Duration, show: Duration) -> bool {
+    let counts = told.begun.is_some();
+    if counts {
+        told.draw += draw;
+        told.show += show;
+    } else {
+        trial.log("first picture shown");
+        told.begun = Some(Instant::now());
+    }
+    counts
 }
 
 fn look(m: &StandardMaterial, screen: &mut Screen, gl: &mut dyn Gl, images: &Assets<Image>) -> Look {

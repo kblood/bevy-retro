@@ -1,0 +1,9 @@
+[package]
+name = "doodle"
+description = "A drawing board: a game that draws its whole picture itself, shown through a Canvas"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bevy = { package = "bevy-retro", path = "../../crates/bevy-retro" }

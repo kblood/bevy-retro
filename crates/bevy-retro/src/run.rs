@@ -1,5 +1,5 @@
 //! The plugin group, the command line and the loop.
-use crate::{keys, machine, picture, sound};
+use crate::{canvas, keys, machine, picture, sound};
 use bevy::{
     app::{PluginGroupBuilder, PluginsState},
     asset::AssetPlugin,
@@ -153,7 +153,7 @@ impl Plugin for RetroPlugin {
             .add_systems(PreUpdate, keys::read.before(InputSystems))
             .add_systems(PostUpdate, propagate_visibility.in_set(VisibilitySystems::VisibilityPropagate).after(TransformSystems::Propagate))
             .add_systems(PostUpdate, picture::shape_cameras)
-            .add_systems(Last, (sound::advance, picture::draw).chain())
+            .add_systems(Last, (sound::advance, picture::draw, canvas::show).chain())
             .set_runner(run);
     }
 }

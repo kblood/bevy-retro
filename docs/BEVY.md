@@ -23,7 +23,7 @@ textures. Not suitable are games built on Bevy's renderer itself: own shaders, `
 | `Node`, `Text`, `TextFont`, `TextColor`, `BackgroundColor` | boxes and texts in rows, columns, or at fixed places; one font. No buttons, borders, pictures or scrolling |
 | `Window` | its size and title. A size above 640x480 becomes 320x200 and texts shrink with it; `--size` or `RetroPlugin::size` set another |
 
-Only here: `SkyAbove` beside a camera (the sky changes from the fog's colour to this one), `Sound` with `Beep` and `Wave` (four voices of simple tones; silent on the
+Only here: `Canvas` (see [below](#a-game-that-draws-its-picture-itself)), `SkyAbove` beside a camera (the sky changes from the fog's colour to this one), `Sound` with `Beep` and `Wave` (four voices of simple tones; silent on the
 PC for now), and `Trial`, which tells the game that it is being tested and should play by itself.
 
 ## Missing
@@ -31,7 +31,7 @@ PC for now), and `Trial`, which tells the game that it is being tested and shoul
 | | Instead |
 |---|---|
 | Own shaders, `Material` of your own, wgpu, render graph, post-processing, bloom, shadows, environment maps | colours, textures, fog |
-| 2D: `Sprite`, `Text2d`, `Mesh2d`, `Camera2d` | small meshes with `unlit`, or texts and boxes |
+| 2D: `Sprite`, `Text2d`, `Mesh2d`, `Camera2d` | a `Canvas` that the game draws into; or small meshes with `unlit`, texts and boxes |
 | `SpotLight` | `PointLight` |
 | glTF, animated skeletons, morphing | meshes made in code; move parts by their `Transform` |
 | Gizmos, picking | |
@@ -44,6 +44,39 @@ Two features of `bevy-retro` are off, so that nobody waits for what they do not 
     bevy = { package = "bevy-retro", path = "...", features = ["scene", "png"] }
 
 `scene` is `bevy_scene` with `bsn!`; `png` reads PNG textures. Images made in code need neither.
+
+## A game that draws its picture itself
+
+A 2D game may not need the renderer at all: it has a buffer of 320x200 colour numbers and a palette, and wants them on the screen. `Canvas` is
+that buffer. Everything else is Bevy as always: entities, states, `Time`, keys, mouse and joystick.
+
+```rust
+use bevy::prelude::*;
+
+fn main() -> AppExit {
+    App::new().add_plugins(DefaultPlugins).insert_resource(Canvas::new(320, 200)).add_systems(Update, (play, paint).chain()).run()
+}
+
+fn paint(game: Res<Game>, mut canvas: ResMut<Canvas>) {
+    game.draw(canvas.pixels_mut()); // &mut [u8], width * height colour numbers, the top row first
+    canvas.palette = PALETTE;       // [[u8; 3]; 256]; it may change in every picture
+}
+```
+
+- Insert it with the plugins, before the app runs: the screen is opened in its size, and no 3D card is used. Then nothing else is drawn: no cameras,
+  meshes, sprites or texts.
+- **The mouse** is told in dots of the canvas, by Bevy's own `Window::cursor_position` and `CursorMoved`, on every machine and in a window of any
+  size. It begins in the middle. The game draws the pointer. In a window on the PC the system's pointer is seen as well, unless
+  `CursorOptions { visible: false, .. }` hides it, as in Bevy.
+- 320x200 is there on every machine. On a larger screen (`--size 640x480`) the picture is shown in whole multiples, in the middle; a smaller one
+  shows only its middle. A VGA has 320x200, so a canvas of 320x240 loses 20 rows above and below on DOS.
+- `--frames`, `--check`, `--picture` and `--bench` work as with every game, so a game in whole numbers can be tested by one checksum everywhere.
+- The mouse wheel is not reported by any machine yet.
+
+[games/doodle](../games/doodle) is a small one: a drawing board with paints, one of which moves by turning the palette. Its rules and its
+picture (`board.rs`) know nothing of Bevy.
+
+![Doodle](pictures/doodle.png)
 
 ## Moving a game over
 
