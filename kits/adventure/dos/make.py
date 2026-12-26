@@ -6,6 +6,9 @@
     python dos/make.py --tools <folder>                          only what makes such folders without this one: dos-tools (the packer) and
                                                                  dos-player (the player and its DPMI host), for the editor and adv-build
 
+    python dos/make.py --player <folder>                         only PLAYER.BIN and PLAY.COM, and what a test wants to know of them:
+                                                                 PLAYER.MAP (the places of its names) and PLAY.LST (the loader by lines)
+
     python dos/make.py --bare                                    where the folder `bare` of rust-dos is, which cargo fetches: lib/modex.inc
                                                                  for the small programs in card, room and walk, and cwsdpmi
 
@@ -60,12 +63,21 @@ def tools():
     return [folder / "rust-lld", "-flavor", "gnu", *more], folder / "llvm-objcopy", folder / "llvm-nm"
 
 
-def player(out):
-    """PLAYER.BIN and PLAY.COM."""
+def nameless():
+    """For cargo, when it builds the player: the places in its panics name files of this repository and of cargo, not the folders of
+    whoever builds it, for the program is given to others. This is added to player/.cargo/config.toml; flags in the environment would
+    take its place, and the player would be for a newer processor than a 486."""
+    homes = {HOME.parents[2]: "retro", Path(os.environ.get("CARGO_HOME", Path.home() / ".cargo")).resolve(): "cargo"}
+    return ["--config", f"target.{X86}.rustflags=" + json.dumps([f"--remap-path-prefix={a}={b}" for a, b in homes.items()])]
+
+
+def player(out, notes=False):
+    """PLAYER.BIN and PLAY.COM; with `notes` also PLAYER.MAP and PLAY.LST."""
     nasm = os.environ.get("DOS_NASM") or shutil.which("nasm") or sys.exit("no NASM: put it on the PATH, or its program in DOS_NASM")
     ld, objcopy, nm = tools()
     # The player: a flat image at address 0, its zero variables in it.
-    run("cargo", "build", "--release", "--target", X86, cwd=HOME / "player", env=ENV)
+    env = {name: value for name, value in ENV.items() if name not in ("RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS")}
+    run("cargo", *nameless(), "build", "--release", "--target", X86, cwd=HOME / "player", env=env)
     work = TARGET / "loader"
     work.mkdir(parents=True, exist_ok=True)
     elf, image = work / "player.elf", out / "PLAYER.BIN"
@@ -75,12 +87,17 @@ def player(out):
     run(objcopy, "-O", "binary", "--set-section-flags", ".bss=alloc,load,contents", elf, image)
     if image.stat().st_size > MOST:
         sys.exit(f"the player has {image.stat().st_size} bytes, at most {MOST} fit")
+    if any(str(folder).encode() in image.read_bytes() for folder in (Path.home(), HOME.parents[2])):
+        sys.exit(f"{image} names folders of this machine")
 
     # The loader, which calls the player by the places of its names.
     said = run(nm, elf, stdout=subprocess.PIPE, text=True).stdout
     rows = [line.split() for line in said.splitlines()]
     (work / "PLAYER.INC").write_text("".join(f"{r[2]} equ 0x{r[0]}\n" for r in rows if len(r) == 3 and r[2].startswith("rules_")), newline="\n")
-    run(nasm, "-f", "bin", "-i", f"{work}{os.sep}", HOME / "play/play.asm", "-o", out / "PLAY.COM")
+    more = ["-l", out / "PLAY.LST"] if notes else []
+    if notes:
+        (out / "PLAYER.MAP").write_text("".join(f"{line}\n" for line in sorted(said.splitlines())), newline="\n")
+    run(nasm, "-f", "bin", *more, "-i", f"{work}{os.sep}", HOME / "play/play.asm", "-o", out / "PLAY.COM")
 
 
 def programs(to):
@@ -105,10 +122,14 @@ def main():
     args.add_argument("--out", type=Path, default=HOME.parent / "dist/dos")
     args.add_argument("--orders", action="store_true")
     args.add_argument("--tools", type=Path)
+    args.add_argument("--player", type=Path)
     args.add_argument("--bare", action="store_true")
     a = args.parse_args()
     if a.bare:
         return print(bare())
+    if a.player:
+        a.player.mkdir(parents=True, exist_ok=True)
+        return player(a.player.resolve(), notes=True)
     if a.tools:
         return programs(a.tools.resolve())
     story, assets, out = a.story.resolve(), a.assets.resolve(), a.out.resolve()
