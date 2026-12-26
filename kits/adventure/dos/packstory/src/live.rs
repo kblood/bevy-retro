@@ -17,7 +17,7 @@
 //!    stand from the side, else the first clip. A walk uses the way gone; other clips the ticks. A figure facing left is mirrored.
 //! 5. The hash is `h = h * 31 + dot` over the window's 57,600 dots, as a 32-bit number, row after row.
 //!
-//! Not yet in the composition: the animation of layers (each shows its first frame), the size of actors (all at size 1).
+//! A record shows the first frame of a layer that moves; live play shows them all.
 
 use adv_parts::{Machine, disk::Kind, figure::Figure, room::Room};
 use std::{error::Error, path::Path};
@@ -30,16 +30,11 @@ pub const WIN_H: usize = 180;
 const ROOM_H: usize = adv_parts::ROOM_HIGH;
 /// The record of a step in SCENE.BIN.
 pub const REC: usize = 256;
-pub const HASH_AT: usize = 176;
 /// The sizes the DOS player has room for (see docs/work/DOS.md).
-pub const ROOM_MAX: usize = 0x18000;
+pub const ROOM_MAX: usize = 0x30000;
 pub const FIG_MAX: usize = 0x20000;
 pub const GROUND_MAX: usize = 480;
-const STAND: u8 = 0;
-const WALK: u8 = 1;
 const ANY: u8 = 255;
-/// The facings, as the rules number them.
-const LEFT: u8 = 2;
 
 /// The part of the packed story of a kind, id and sub (255 in `sub` matches any sub).
 fn find<'a>(parts: &'a [amiga_pack::Made], kind: Kind, id: u8, sub: u8) -> Option<&'a [u8]> {
@@ -81,13 +76,7 @@ fn be16(b: &[u8], at: usize) -> usize {
     u16::from_be_bytes([b[at], b[at + 1]]) as usize
 }
 
-fn le16(b: &[u8], at: usize) -> usize {
-    u16::from_le_bytes([b[at], b[at + 1]]) as usize
-}
 
-fn le32(b: &[u8], at: usize) -> usize {
-    u32::from_le_bytes([b[at], b[at + 1], b[at + 2], b[at + 3]]) as usize
-}
 
 /// Writes the live data of every room and figure into `out`. Returns a line for the log.
 pub fn write(parts: &[amiga_pack::Made], rooms: usize, actors: usize, out: &Path) -> Res<String> {
@@ -140,7 +129,12 @@ pub fn write(parts: &[amiga_pack::Made], rooms: usize, actors: usize, out: &Path
         for (key, l) in &order {
             let layer = room.layer(*l);
             let cut = room.cut(&layer, 0, Machine::A500);
-            let chunky = decode(cut.words, cut.rows, cut.dots);
+            let frames = layer.frames.max(1);
+            let mut chunky = vec![];
+            for f in 0..frames {
+                let cut = room.cut(&layer, f as usize, Machine::A500);
+                chunky.extend(decode(cut.words, cut.rows, cut.dots));
+            }
             entries.extend([layer.object, layer.state]);
             entries.extend(layer.x.to_le_bytes());
             entries.extend(layer.y.to_le_bytes());
@@ -148,6 +142,8 @@ pub fn write(parts: &[amiga_pack::Made], rooms: usize, actors: usize, out: &Path
             entries.extend(((cut.words * 16) as u16).to_le_bytes());
             entries.extend((cut.rows as u16).to_le_bytes());
             entries.extend((dots.len() as u32).to_le_bytes());
+            entries.extend((frames as u16).to_le_bytes());
+            entries.extend((layer.ticks as u16).to_le_bytes());
             dots.extend(chunky);
         }
         let palettes_at = 32;
@@ -248,7 +244,7 @@ pub fn check(folder: &Path) -> Res<String> {
         }
         let figs: Vec<(u8, &[u8])> = figs_data.iter().map(|(id, d)| (*id, d.as_slice())).collect();
         let mut window = vec![0u8; WIN_W * WIN_H];
-        compose(&room, &ground, &figs, &rec, &mut window);
+        compose(&room, &ground, &figs, &rec, None, 0, &mut window);
         let h = hash(&window);
         if h != rec.hash || palette != rec.palette {
             bad.push(format!(

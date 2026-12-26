@@ -214,7 +214,8 @@ jobs:
       - run: AMIGA_JOBS=4 python3 $KIT/amiga/make.py code a500 aga
       - run: git diff --stat -- kits/adventure/amiga/made
 
-  # The parts of the DOS player that need no story, then the story as the command builds it, played in DOSBox with no window and no sound.
+  # The parts of the DOS player that need no story, then the story as the command builds it, played in DOSBox with no window and no sound,
+  # and by hand: with a mouse and keys on a virtual screen.
   dos:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -224,7 +225,7 @@ jobs:
       - run: rustup toolchain install $RUST --profile minimal -t i686-unknown-linux-gnu && rustup default $RUST
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with: { shared-key: kit-dos, workspaces: "kits/adventure/dos\nkits/adventure" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nasm dosbox
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nasm dosbox xvfb xdotool imagemagick
       - run: BARE=$(python3 $KIT/dos/make.py --bare) && echo "BARE=$BARE" >> "$GITHUB_ENV" && cd $BARE/cwsdpmi && sha256sum -c SHA256SUMS
       - name: The test card, dot by dot, in real mode and through the DPMI host
         run: |
@@ -265,6 +266,14 @@ jobs:
             cmp $f/SAVE.BIN play/SAVE0.BIN
           done
           for what in steps checks; do test "$(grep "^$what " play/RESULT.TXT)" = "$(grep "^$what " clicks/RESULT.TXT)"; done
+      - name: By hand, the story of one language and the one of two
+        run: |
+          python3 $KIT/dos/make.py --story $KIT/test/story/two --assets $KIT/test/assets --out two
+          for f in play two; do (python3 $KIT/dos/ci/live.py $f out/live-$f > live-$f.log 2>&1; echo "exit $?" >> live-$f.log) & done
+          wait
+          cat live-play.log live-two.log
+          rm -rf out/live-*/game
+          for f in play two; do grep -qx 'exit 0' live-$f.log; done
       - name: Each screen against the one the PC composes
         run: cd $KIT/dos/packstory && cargo run --release -q --locked -- check $GITHUB_WORKSPACE/play
       - if: always()

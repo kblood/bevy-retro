@@ -8,18 +8,21 @@ The DOS build: a VGA picture of 320 x 240 with 256 colours and square dots, mous
 under **Build**. No compiler is needed on the user's machine. Plan and status: [work/DOS.md](work/DOS.md).
 
 **Status:** it works in DOSBox. The automatic tests pack a story, play it to its end by its walkthrough and once more by mouse clicks, compare
-each screen and the first save with those of the PC, and save and load in play (F5 and F9). The editor and `cargo retro build dos` build the folder.
-Not tried on a real PC yet. There is no sound yet.
+each screen and the first save with those of the PC, and play it by hand on a virtual screen: the pointer, a verb, saving and loading, the way out. The editor and `cargo retro build dos` build the folder.
+Both stories of AdventureBevy were played by hand in DOSBox-X in parts: the opening scene, talk, taking and using things, the wide room, the end.
+Not tried on a real PC yet, and nobody has listened to it there.
 
 ## What the user gets
 
 | | |
 |---|---|
-| Folder | `RUN.BAT` (starts the host, then the game), `CWSDPMI.EXE` and `CWSDPMI.DOC` (the DPMI host and its licence), `CREDITS.TXT`, `PLAY.COM` (the loader), `PLAYER.BIN` (the game), the packed story `STORY.BIN`, `WORDS.BIN`, `LANGS.BIN` (a story in more than one language: the flags, the names, and each other language's words; not in a one-language story), the pictures `RM*.BIN`, `GR*.BIN`, `FG*.BIN`, `LETTERS.BIN`, and `GAME.SAV` (written by the game when saving) |
-| Machine | a **486 or better** (the target is a fast 486; the tests run DOSBox at cputype=486, and a 386 is not enough) with 4 MB and VGA; a DPMI host (see below); mouse driver (INT 33h) if there is one; Sound Blaster optional |
+| Folder | `RUN.BAT` (starts the host, then the game), `CWSDPMI.EXE` and `CWSDPMI.DOC` (the DPMI host and its licence), `CREDITS.TXT`, `PLAY.COM` (the loader), `PLAYER.BIN` (the game), the packed story `STORY.BIN`, `WORDS.BIN`, `LANGS.BIN` (a story in more than one language: the flags, the names, and each other language's words; not in a one-language story), the pictures `RM*.BIN`, `GR*.BIN`, `FG*.BIN`, `LETTERS.BIN`, the sounds and tunes `SOUND.BIN`, and `GAME.SAV` (written by the game when saving) |
+| Machine | a **486 or better** (the target is a fast 486; the tests run DOSBox at cputype=486, and a 386 is not enough) with 4 MB and VGA; a DPMI host (see below); mouse driver (INT 33h); a Sound Blaster (1.x to 16) if there is one, as the variable `BLASTER` tells. The game takes 2.3 MB and the size of `SOUND.BIN` |
 | Picture | VGA Mode X, 320 x 240, 256 colours, square dots. Room: rows 0 to 179 (the Amiga's room size). Panel: rows 180 to 239 |
-| Controls | mouse (INT 33h): left click a verb in the panel and then a thing in the room or the satchel (no verb: the default action on the thing); a click on empty room walks there; right click looks at a thing or clears a verb; a click ends a line being said. Keys: 1 to 4 choose a verb; Enter or space ends a line; Esc skips a locked scene, else clears a verb, else quits. F5 saves the game to GAME.SAV, F9 loads it (live play). No hover: the panel's sentence is the line being said, else the chosen verb |
-| Panel | rows 180 to 239: the sentence on the top line, the verbs in a column (the chosen one lit), the satchel in twelve cells by name. Not yet: icons, the arrows of a longer satchel, the held item, the sentence of a thing under the pointer |
+| Controls | mouse (INT 33h): left click a verb in the panel and then a thing in the room or the satchel (no verb: the default action on the thing); a click on empty room walks there; right click looks at a thing or clears a verb; a click ends a line being said; a click on a thing in the satchel takes it in hand, and the next click uses it with what is there. The sentence tells what a click would do. Keys: 1 to 4 choose a verb; 1 to 9 choose an answer; Enter or space ends a line; Esc skips a scene, else clears a verb or the hand, else asks and leaves at the second time. F5 saves the game to GAME.SAV, F9 loads it, M turns the sound off and on |
+| Panel | rows 180 to 239: the sentence on the top line, the verbs in a column (the chosen one lit), the satchel in twelve cells by name, with arrows when there is more. The answers to choose from take its place. Not yet: icons |
+| Sound | effects and tunes, mixed as the Amiga's four voices are (`dos/shared/mixer.rs`) into a ring that the card plays by itself, without interrupts (rust-dos: `bare/lib/sb.inc`) |
+| Speed | live play draws a picture only when something in it has changed. In DOSBox at 12,000 cycles about 7 pictures a second, at 26,000 about 13; time goes at the right pace on both |
 | Saves | the same bytes as the Amiga's saved game, one file |
 
 ## Build it on your own machine

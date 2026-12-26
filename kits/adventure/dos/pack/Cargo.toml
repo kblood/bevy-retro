@@ -15,6 +15,6 @@ adv-script = { path = "../../crates/adv-script" }
 # Without Bevy: the drawing of rooms is plain dots.
 adv-view = { package = "adv-art", path = "../../crates/adv-art" }
 # The DPMI host and what goes with it; make.py takes the host itself from the same place.
-dos-ship = { git = "https://github.com/kblood/rust-dos", rev = "94bc251a9fd4f2121fe41ebbb2b40f504619729b" }
+dos-ship = { git = "https://github.com/kblood/rust-dos", rev = "d99464d1f84c4100a152435545b3aed2cdc75b89" }
 png = "0.18"
 serde_json = "1"

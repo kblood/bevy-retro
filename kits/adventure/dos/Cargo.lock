@@ -86,7 +86,7 @@ dependencies = [
 [[package]]
 name = "dos-ship"
 version = "0.1.0"
-source = "git+https://github.com/kblood/rust-dos?rev=94bc251a9fd4f2121fe41ebbb2b40f504619729b#94bc251a9fd4f2121fe41ebbb2b40f504619729b"
+source = "git+https://github.com/kblood/rust-dos?rev=d99464d1f84c4100a152435545b3aed2cdc75b89#d99464d1f84c4100a152435545b3aed2cdc75b89"
 
 [[package]]
 name = "fdeflate"

@@ -13,8 +13,13 @@ mod langs;
 #[path = "../../shared/langs.rs"]
 mod langs_format;
 mod live;
+#[allow(dead_code)]
 #[path = "../../shared/live_core.rs"]
 mod live_core;
+#[allow(dead_code)]
+#[path = "../../shared/mixer.rs"]
+mod mixer;
+mod sounds;
 
 use adv_parts::story::{Story, Words};
 use adv_rules::{Game, SAVED};
@@ -72,6 +77,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         return Err(format!("the letters are {} bytes, the player has {LETTERS_CAP} for them", letters.bytes.len()).into());
     }
     std::fs::write(out.join("LETTERS.BIN"), &letters.bytes)?;
+    std::fs::write(out.join("SOUND.BIN"), sounds::file(&parts))?;
     if let Some(walkthrough) = args.get(4) {
         let steps = std::fs::read_to_string(walkthrough)?;
         let orders = adv_pack::orders::orders(&story, &packed.names, &steps, "")?;

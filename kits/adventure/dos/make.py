@@ -82,7 +82,7 @@ def player(out, notes=False):
     work.mkdir(parents=True, exist_ok=True)
     elf, image = work / "player.elf", out / "PLAYER.BIN"
     names = [w for name in KEEP for w in ("-u", name)]
-    run(*ld, "-m", "elf_i386", "-Ttext=0", "-e", "rules_far", *names, "--gc-sections", "-o", elf, "--whole-archive",
+    run(*ld, "-m", "elf_i386", "-Ttext=0", "-T", HOME / "player/no-unwinding.ld", "-e", "rules_far", *names, "--gc-sections", "-o", elf, "--whole-archive",
         TARGET / X86 / "release/libdos_player.a")
     run(objcopy, "-O", "binary", "--set-section-flags", ".bss=alloc,load,contents", elf, image)
     if image.stat().st_size > MOST:
@@ -97,7 +97,7 @@ def player(out, notes=False):
     more = ["-l", out / "PLAY.LST"] if notes else []
     if notes:
         (out / "PLAYER.MAP").write_text("".join(f"{line}\n" for line in sorted(said.splitlines())), newline="\n")
-    run(nasm, "-f", "bin", *more, "-i", f"{work}{os.sep}", HOME / "play/play.asm", "-o", out / "PLAY.COM")
+    run(nasm, "-f", "bin", *more, "-i", f"{work}{os.sep}", "-i", f"{bare() / 'lib'}{os.sep}", HOME / "play/play.asm", "-o", out / "PLAY.COM")
 
 
 def programs(to):
