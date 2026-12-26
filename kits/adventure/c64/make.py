@@ -26,8 +26,10 @@ def tool(name):
     return str(found[0]) if name != "mos-common-clang" or len(found) < 2 else str(mos / f"{name}.bat")
 
 
-sources = [str(player / n) for n in ("boot.s", "low.s", "irq.s", "scroll.s", "math.s", "flash.s", "sound.s", "low.c", "lines.c", "wide.c", "rules.c", "save.c", "sound.c", "ui.c") if (player / n).exists()]
-flags = ["-Oz", "-flto", "-DSTORY_AT=0x8000", "-Wall", "-Wextra", "-nostartfiles", "-fno-ident", f"-T{player / 'link.ld'}", "-Wl,-Map,player.map", "-Wl,--emit-relocs"]
+run = here.parents[2] / "c64/run"
+sources = [str(p) for p in (run / "start/boot.s", player / "low.s", player / "irq.s", run / "scroll/scroll.s", run / "math/math.s", run / "flash/flash.s", run / "sound/sound.s",
+                            *(player / n for n in ("low.c", "lines.c", "wide.c", "rules.c", "save.c", "sound.c", "ui.c")))]
+flags = ["-Oz", "-flto", "-DSTORY_AT=0x8000", "-Wall", "-Wextra", f"-I{run}", f"-I{player}", "-nostartfiles", "-fno-ident", f"-T{player / 'link.ld'}", "-Wl,-Map,player.map", "-Wl,--emit-relocs"]
 if subprocess.run([tool("mos-common-clang"), *flags, *sources, "-o", "player.raw"], cwd=out).returncode:
     sys.exit("not built")
 raw = (out / "player.raw").read_bytes()

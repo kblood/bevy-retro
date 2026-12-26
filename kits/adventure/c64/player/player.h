@@ -3,62 +3,32 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 #include "rules.h"
-
-#define REG(at) (*(volatile u8 *)(at))
+#define SCROLLS 1
+#include "sprites/stage.h"
+#include "input/pointer.h"
+#include "scroll/scroll.h"
 
 enum { SCREEN = 0xcc00, DOTS = 0xe000, COLOURS = 0xd800, SPRITES = 0xc000, SPRITES_B = 0xb7c0 };
 enum { LETTERS = 128, PARTS = 32, PEOPLE = 2, CELL_ROW = 320 };
 
-/* ---------- irq.s ---------- */
+/* ---------- irq.s: sprites/stage.h, input/pointer.h ---------- */
 
-/* A whole picture of people. `first`, `second`: who stands nearer comes first; three sprites each. */
-typedef struct {
-    u8 x[6], y[2], xh, on;
-    u8 p1[6], c1[6], p2[6], c2[6];
-    u8 same, ground, line[8], what[8], reg[8], col[8];
-    /* In a room that scrolls, for the hero and the other one, in 64ths of a dot: see scroll.s. */
-    i16 at[2], end[2], by[2];
-    u8 dx[2], apart[6], near, look, to, snap, move;
-} Stage;
-extern Stage nx;
-#pragma clang diagnostic ignored "-Wignored-attributes"
-#define ZP extern volatile
-ZP u8 nx_ready __attribute__((section(".zp"))), mouse_y __attribute__((section(".zp"))), pr_in __attribute__((section(".zp"))), pr_out __attribute__((section(".zp")));
-ZP u8 held_key __attribute__((section(".zp"))), light_pointer __attribute__((section(".zp"))), show_pointer __attribute__((section(".zp")));
-ZP u16 ticks __attribute__((section(".zp"))), mouse_x __attribute__((section(".zp")));
-extern u8 pr_kind[8], pr_x[8], pr_xh[8], pr_y[8], pr_left[8];
-__attribute__((leaf)) void irq_begin(void);
+/* The edge of the room then, for each press. */
+extern u8 pr_left[8];
 
 /* ---------- banks ---------- */
 
-#define BANK (*(volatile u8 *)0xde00)
 /* Banks: the screen's program (ui.c) is seen but for moments in here; the story with the ways, and once more with the clicks; the tables,
    with what reads them. */
 enum { UI = 3, RULES = 4, CLICKS = 5, HOME = 6 };
-#define SEE(bank) do { bank_now = (bank); BANK = (bank); __asm__ volatile("" ::: "memory"); } while (0)
 #define SHUT() do { __asm__ volatile("" ::: "memory"); bank_now = UI; BANK = UI; } while (0)
 #define IN_TABLES __attribute__((noinline, section(".tables.text")))
-/* What is seen now: the interrupt looks elsewhere for a moment, for the sound. */
-ZP u8 bank_now __attribute__((section(".zp")));
 /* At $9fa0, the top of the lower half of the home bank (96 bytes): where the tables are (five pointers), the stamp by which a saved
    game knows its story (byte 10), the title (from byte 14), the number of languages (byte 64), the index of words of each (66 + 2 i)
    and its two-letter code (74 + 2 i). */
 #define HEADS ((const u16 *)0x9fa0)
 
-/* ---------- low.s ---------- */
-
-#define ASM __attribute__((leaf))
-ASM void cart_copy(void *to, u8 bank, u16 at, u16 n);
-/* The six sprites of a person, 384 bytes, for both screens. */
-ASM void cart_people(u16 to, u8 bank, u16 at);
-/* Each byte looked up in a table, which must begin a page below $8000. */
-ASM void cart_mapped(void *to, u8 bank, u16 at, u16 n, const u8 *map);
-/* A list of cells of a room, see rooms.rs. */
-ASM void cart_cells(u8 bank, u16 at, const u8 *map);
-/* The same cells as they are in the picture without its parts. */
-ASM void cart_restore(u8 bank, u16 at, const u8 *map);
-/* A letter into a row of cells. */
-ASM void put_letter(u8 shift, const u8 *from, u8 *to);
+/* low.s is made of the methods in bevy-retro's c64/run: see run.h there. */
 
 /* ---------- low.c ---------- */
 
@@ -101,13 +71,9 @@ void low_flag(u8 flag, u8 *to);
 /* The picture of the room that suits the states of its objects and somebody at `x`, seen from `left` by now. */
 typedef struct { u8 bank; i16 left; bool wide; } View;
 View low_view(i16 left, i16 x);
-typedef struct { u8 object, state, count, ticks; u16 at; } Part;
 
 /* ---------- wide.c, scroll.s ---------- */
 
-/* The room scrolls: the interrupt has both people and the view move. While `w_hold` is set, it leaves the screens to this program. */
-extern volatile u8 wide, w_hold, r_left;
-enum { NOWHERE = -32768 };
 /* Shows the room of this bank, seen from where `x` is in the middle; NOWHERE: from where it is seen now, and only if it looks different
    by the states of its objects. Gives whether it was drawn. */
 bool low_wide(u8 bank, i16 x, Part *parts, u16 *longs);
