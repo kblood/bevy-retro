@@ -1,0 +1,47 @@
+# What `c64-pack --orders` puts between the steps of story/first/walkthrough.txt: `@ step`, then the orders that follow it, see drive.py.
+page 1
+run 60
+picture 02-title
+row 200
+page 0
+run 90
+picture 04-quay
+@ look lighthouse
+talking
+run 20
+picture 05-speech
+@ talk barnaby
+calm 6000
+run 250
+picture 06-choices
+@ choose Your boat has a lantern hook.
+talking
+run 30
+picture 07-talk
+@ click shed_door
+run 60
+picture 08-walk
+calm 6000
+run 40
+picture 09-shed
+save 18
+go 60 150
+calm 1500
+go 220 150
+calm 1500
+load
+calm 1500
+@ click door
+calm 6000
+run 40
+picture 10-quay-right
+@ use boat
+calm 6000
+run 40
+picture 11-lamproom
+@ use winch
+calm 6000
+@ use lens with lit_lantern
+page 6
+run 80
+picture 12-end

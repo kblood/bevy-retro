@@ -1,0 +1,11 @@
+# The DOS packer. A workspace of its own, like amiga/: the game for the 386 is built on GitHub, not here.
+[workspace]
+members = ["pack"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/kblood/bevy-retro"

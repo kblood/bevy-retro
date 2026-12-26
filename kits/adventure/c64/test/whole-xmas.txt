@@ -1,0 +1,50 @@
+# What `c64-pack --story story/xmas --more c64/test/whole-xmas.txt --orders` puts between the steps of story/xmas/walkthrough.txt:
+# `@ step` is the line of the walkthrough, then the orders that follow it (drive.py). The pictures are those of story/xmas/shots.txt,
+# each placed at the step where its moment stands. Lines before the first `@` come first.
+# Where a step text repeats (`choose Farvel.` three times), only the first occurrence is named here.
+# The title page first: the story waits until Begin is pressed (ui.c runs the rules only with no page open), as in c64/test/whole.txt.
+page 1
+run 60
+row 200
+page 0
+run 90
+run 250
+picture 01-square-opening
+@ expect ida in square and aksel in square
+picture 02-square-the-promise
+@ talk aksel
+picture 04-square-aksel-speaks
+@ choose Hvor er stjernen?
+picture 05-square-the-box-is-empty
+@ choose Hvad nu?
+picture 06-square-talk-with-choices
+@ choose Farvel.
+picture 07-square-bare-tree
+@ expect ida in bakery and lund in bakery
+picture 08-bakery-lund-first-time
+@ choose Er der nyt fra bedstemor?
+picture 09-bakery-the-oven-is-out
+@ look snow_lantern
+picture 03-square-snow-lantern
+@ take snow_lantern
+picture 09b-square-the-candle
+@ use oven with candle
+picture 10-bakery-oven-lit
+@ use aksel with bun
+picture 11-square-the-key
+@ expect ida in belfry
+picture 12-belfry-arrival
+@ look nest
+picture 13-belfry-jackdaw-and-star
+@ choose Har du noget, der glimter?
+picture 14-bakery-the-cutter
+@ use nest with cutter
+picture 15-belfry-swapped-collar
+@ use tree with star
+picture 16-square-star-on-tree
+@ use switch
+picture 17-square-lit-tree
+@ expect state tree is lit and state window is lit
+run 400
+picture 18-square-gran-blinks
+picture 19-the-end

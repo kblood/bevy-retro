@@ -1,0 +1,40 @@
+# The story on two Amigas. A workspace of its own: the game builds for another processor, with another compiler.
+# See docs/AMIGA.md.
+[workspace]
+members = ["contract", "pack", "rules", "screen", "sound", "sound/make", "machine", "game"]
+default-members = ["contract", "pack", "rules", "sound", "sound/make"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/kblood/bevy-retro"
+
+[workspace.dependencies]
+ami-contract = { path = "contract" }
+ami-machine = { path = "machine" }
+ami-rules = { path = "rules" }
+ami-screen = { path = "screen" }
+ami-sound = { path = "sound" }
+
+[workspace.lints.clippy]
+too_many_arguments = "allow"
+missing_safety_doc = "allow"
+
+[profile.release]
+opt-level = 3
+panic = "abort"
+debug = false
+
+# Sums over whole pictures and pieces of music: a minute without this.
+[profile.dev.package]
+ami-pack.opt-level = 2
+ami-sound-make.opt-level = 2
+adv-art.opt-level = 2
+
+# The Amiga reads its program from the disk and keeps it in memory: 190 KB without this, and only a few places need the speed.
+[profile.release.package]
+ami-game.opt-level = "s"
+ami-rules.opt-level = "s"

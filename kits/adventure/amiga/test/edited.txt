@@ -1,0 +1,28 @@
+# Changes to story/first, made in the editor for amiga.yml: something to walk behind, a hole, a thing at another place, a new thing.
+room quay
+select object bell
+drag 222 84 232 80
+tool cut
+click 148 112
+click 194 112
+click 194 146
+click 148 146
+key enter
+drag 171 146 171 164
+room shed
+tool hole
+click 200 158
+click 230 158
+click 230 168
+click 200 168
+key enter
+tool object
+drag 120 60 160 90
+type "Old map"
+accept
+# Recordings in the place of a sound and of a tune.
+import test-results/raw/bell.wav test-results/raw/harbour.wav
+shot edited
+build pc
+build amiga
+shot built

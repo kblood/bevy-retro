@@ -1,0 +1,31 @@
+[package]
+name = "ami-game"
+description = "The program on the disk: main loop, rooms, clicks, saved games"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+test = false
+
+[features]
+# The A1200: 256 colours, wide fetches. Without it: the A500.
+aga = ["ami-screen/aga"]
+# The game is read from the hard disk image instead of the disks (D6).
+hdf = ["ami-machine/hdf"]
+# Two drives: the game reads its second disk from DF1 (`make.py code two-a500 two-aga`, `make.py disk --two`).
+two = ["ami-machine/two"]
+
+[dependencies]
+ami-contract.workspace = true
+ami-machine.workspace = true
+ami-rules.workspace = true
+ami-screen.workspace = true
+ami-sound.workspace = true
+
+[lints]
+workspace = true

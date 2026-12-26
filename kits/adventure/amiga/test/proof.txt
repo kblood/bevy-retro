@@ -1,0 +1,102 @@
+# What the story does not need: pages, names, a verb and a thing in hand, and a game that is saved, loaded, and the disk that is
+# protected or not there.
+page 1 3000
+run 60
+point 60 237
+row 206
+page 4 100
+run 20
+picture 01-help 20
+row 201
+page 1 100
+row 207
+page 5 100
+run 20
+picture 02-about 20
+key 45
+row 200
+page 0 300
+calm 3000
+key 25
+run 20
+picture 03-names 20
+key 25
+# A verb over a thing, by hand.
+point 28 203
+left
+point 100 110
+run 10
+picture 04-verb 20
+right
+point 309 210
+left
+page 2 100
+point 60 220
+run 20
+picture 05-menu 20
+row 204
+run 10
+row 204
+key 45
+page 0 100
+# At the left rim and at the right one.
+watch early.txt
+go 4 170
+calm 3000
+picture 06-left 20
+go 310 172
+calm 3000
+run 60
+go 462 172
+calm 3000
+watch
+picture 07-right 20
+# The same way back, when the disk has been read.
+run 2500
+watch late.txt
+go 4 170
+calm 3000
+watch
+key 59
+page 6 600
+run 60
+numbers
+picture 08-numbers 20
+key 45
+# On the cat: the message is seen before what a click would do.
+point 161 111
+key 54
+run 175
+picture 09-saved 20
+run 200
+picture 09-then 20
+numbers
+disk after.adf
+reset
+page 1 3000
+run 60
+picture 10-go-on 20
+row 203
+page 0 500
+run 30
+picture 11-loaded 20
+calm 3000
+is 1
+# Without a disk the game waits; with a protected one it says so.
+out
+run 150
+key 54
+run 200
+picture 12-no-disk 20
+in after.adf protected
+run 200
+key 54
+run 100
+picture 13-protected 20
+run 200
+key 58
+page 0 500
+run 250
+lit 300
+picture 14-loaded-again 20
+numbers

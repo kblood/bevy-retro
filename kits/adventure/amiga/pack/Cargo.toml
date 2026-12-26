@@ -1,0 +1,22 @@
+[package]
+name = "ami-pack"
+description = "Runs on the PC: turns story, pictures and program into a disk for each Amiga"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+ami-contract.workspace = true
+ami-rules.workspace = true
+ami-sound-make = { path = "../sound/make" }
+adv-contract = { path = "../../crates/adv-contract" }
+adv-core = { path = "../../crates/adv-core" }
+adv-script = { path = "../../crates/adv-script" }
+adv-view = { package = "adv-art", path = "../../crates/adv-art" }
+lz4_flex = { version = "0.11", default-features = false, features = ["std"] }
+
+[lints]
+workspace = true

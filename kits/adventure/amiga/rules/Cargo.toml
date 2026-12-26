@@ -1,0 +1,23 @@
+[package]
+name = "ami-rules"
+description = "Runs the packed story, as adv-core does on the PC"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+ami-contract.workspace = true
+
+# Only for the test, which plays on the PC's rules and on these.
+[dev-dependencies]
+ami-pack = { path = "../pack" }
+adv-contract = { path = "../../crates/adv-contract" }
+adv-core = { path = "../../crates/adv-core" }
+adv-script = { path = "../../crates/adv-script" }
+adv-view = { package = "adv-art", path = "../../crates/adv-art" }
+
+[lints]
+workspace = true

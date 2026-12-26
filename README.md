@@ -19,6 +19,8 @@ were written with the help of AI. What has been tried and what has not stands [b
 - [docs/SPRITES.md](docs/SPRITES.md): pictures made beforehand instead of meshes, for cars, people and trees
 - [docs/FROM-ABOVE.md](docs/FROM-ABOVE.md): a town seen from above, all in whole numbers
 - [PLATFORM.md](PLATFORM.md): what another machine would have to bring
+- [c64](c64): methods for getting a project onto the Commodore 64, which cannot run Bevy
+- [kits/adventure](kits/adventure): point-and-click adventures for the Amiga, DOS and the C64; optional, nothing else needs it
 
 ## Try it
 

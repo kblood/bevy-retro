@@ -1,0 +1,21 @@
+[package]
+name = "ami-machine"
+description = "Kickstart, disk, mouse, keys and memory of an Amiga"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+# The hard disk image (D6), see src/hdf.rs. Only the HDF build has it.
+[features]
+hdf = []
+# Two drives: the second disk is read from DF1 (the program is for the two-disk build).
+two = []
+
+[dependencies]
+ami-contract.workspace = true
+
+[lints]
+workspace = true

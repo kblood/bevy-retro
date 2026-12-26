@@ -1,0 +1,102 @@
+# For the test beside it: whatever the shipped story leaves out, all at once.
+story "Odd" hero nell
+verb look "Look at"
+verb use "Use" joiner "with"
+verb take "Take"
+actor nell "Nell" {
+  on look { any { { nell: "Me." } { nell: "Myself." } { nell: "I." } } }
+  on use with coin, rope { set told to told + 1 nell: "It tickles." }
+}
+actor barnaby "Barnaby" { speed 35 on use { barnaby: "Here I am." nell: "So you are." } on use with coin { lose coin talk deal } }
+actor cat "the cat" {
+  speed 90
+  default take
+  on take { cutscene { hero cat wait 0.4 cat: "Now I lead." } }
+  on use { hero nell nell: "And now I do again." }
+}
+# Walks about all the time. The test never clicks on him: some ticks would decide where the two meet.
+actor walker "a walker" { speed 35 }
+item coin "coin" { on use with rope { play nell use hold nell: "A coin on a rope. Now watch what I can do with it, for I have practised this on many a wet evening, and nobody ever came to see it, which was their loss." play nell shrug } }
+item rope "rope" { on look { return nell: "Never." } on use { get coin } }
+var told = 0
+var mood = "calm"
+var tide_on = no
+
+start {
+  put barnaby in quay at 200,150 left
+  put walker in quay at 150,120
+  put cat in shed at 60,140 front
+  put nell in quay at 20,150 right
+  get rope
+}
+
+fallback look { { nell: "I see it." } { nell: "Still there." } }
+fallback use { { nell: "No." } { play nell shrug nowait nell: "No and no." } { nell: "No, no, no." } }
+fallback take { { nell: "It stays." } }
+
+script tide {
+  set tide_on to yes
+  while told < 6 {
+    wait 0.7
+    set told to told + 1
+    if told is 3 { state gate to open }
+    if told is 5 { state gate to shut barnaby: "The tide!" }
+  }
+  set tide_on to no
+}
+script stroll {
+  while told < 1000 {
+    walk walker to 330,160
+    face walker back
+    wait 0.5
+    walk walker to bell
+    play walker wave
+    walk walker to 120,110
+  }
+}
+script greet { barnaby: "Ho there!" walk barnaby to nell call deeper return barnaby: "Never said." }
+script deeper { if nell in quay and (told > 2 or not has coin) { turns { { barnaby: "One." } { barnaby: "Two." } { barnaby: "More." } } } else { barnaby: "None." } }
+
+talk deal {
+  open { barnaby: "What now?" if told - 2 > 1 { barnaby: "You have been busy." } }
+  option "Sell me something." once { barnaby: "A rope." get rope }
+  option "Another matter." if mood is "calm" { talk other }
+  option "Come along." silent { cutscene { walk barnaby to 300,150 nowait walk nell to 260,150 barnaby: "This way." } end talk }
+  option "Bye." { end talk nell: "Never." }
+}
+talk other {
+  option "Is it so?" { barnaby: "So it is." set told to 0 }
+  option "Back." silent { talk deal }
+  option "Enough." { start greet end talk }
+}
+
+room quay "Quay" flat {
+  width 420
+  walk (0,140) (410,140) (410,178) (0,178)
+  walk (90,100) (150,100) (150,142) (90,142)
+  hole (170,150) (230,146) (240,165) (180,170)
+  scale 100:0.6 140:0.8 178:1.0
+  enter { if tide_on { nell: "Wet feet." } else { start tide } start stroll look at hero }
+  leave { stop stroll sound door set told to told + 1 }
+  object bell "bell" {
+    area 290,90,20,20 stand 300,145 back
+    on use { sound bell state bell to ringing nell: "Ding.\nDong." state bell to still if visited shed and mood is "calm" { set mood to "cross" } else { set mood to "calm" } look at 300 }
+    on use with rope { cutscene { fade out 0.5 lose rope wait 1 fade in 0.5 nell: "It rings by itself now." } start greet }
+    on take { put cat in quay at 60,160 right walk cat to nell nowait wait 0.3 nell: "Shoo." remove cat put cat in shed at 90,150 }
+    state still
+  }
+  object gate "gate" {
+    area 380,80,30,60 stand 390,144
+    state shut
+    on use { if state gate is open { put nell in shed at 20,150 } else { play nell use nell: "Shut." stop tide set told to 1 start tide } }
+    on take { hide bucket nell: "What bucket?" wait 0.5 show bucket }
+  }
+  object bucket "bucket" { area 100,90,20,20 stand 110,60 left on take { get coin hide bucket nell: "Mine." } on use { walk nell to 500,300 walk nell to 5,20 nell: "Far off." } }
+}
+room shed "Shed" flat {
+  walk (0,120) (320,120) (320,170) (0,170)
+  enter { music shanty cutscene { nell: "The shed." wait 0.5 if told > 7 { put nell in quay at 100,110 } } }
+  leave { music off set mood to "calm" }
+  object crate "crate" { area 200,100,40,40 stand 190,150 right default use on use { if told < 6 { cutscene { play nell low face cat left walk cat to crate } } else { end story } } }
+  exit out "way out" { area 0,60,20,90 stand 6,150 left to quay 380,150 }
+}

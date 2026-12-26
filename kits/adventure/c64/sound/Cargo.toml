@@ -1,0 +1,16 @@
+[package]
+name = "c64-sound"
+description = "Runs on the PC: turns sounds and tunes into orders for the three voices of a Commodore 64, and into files to listen to"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+adv-view.workspace = true
+retro-c64-sound.workspace = true
+
+[lints]
+workspace = true

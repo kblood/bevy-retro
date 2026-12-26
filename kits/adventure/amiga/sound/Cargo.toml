@@ -1,0 +1,19 @@
+[package]
+name = "ami-sound"
+description = "Sounds and music on the four channels"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+ami-contract.workspace = true
+
+# The player itself runs on the PC too, for the test in `make`.
+[target.'cfg(target_arch = "m68k")'.dependencies]
+ami-machine.workspace = true
+
+[lints]
+workspace = true

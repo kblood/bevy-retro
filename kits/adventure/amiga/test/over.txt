@@ -1,0 +1,12 @@
+# A game that was saved on the other machine.
+page 1 3000
+run 60
+row 203
+page 0 500
+lit 300
+picture 01-went-on 20
+calm 3000
+is 1
+go 310 172
+calm 3000
+picture 02-walked 20

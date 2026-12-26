@@ -1,0 +1,11 @@
+# The orders of the lamp room, played by WALK.COM in DOSBox, which starts with the hero at 238,160, left of the stair hatch (the hole
+# from 242 to 320 across, 149 to 166 down). The way to 300,170 is not straight: it goes round the hatch's corner at 242,166, which
+# dos/ci/walk_check.py checks with --via 242,166.
+SHOT
+CLICK 300 170
+WAIT 60
+SHOT
+CLICK 230 170
+WAIT 60
+SHOT
+KEY E

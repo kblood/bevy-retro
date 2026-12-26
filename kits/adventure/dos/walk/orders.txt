@@ -1,0 +1,25 @@
+# The orders of the quay, played by WALK.COM in DOSBox (dos/ci/walk_check.py checks them). A click is on the floor, so the hero stands on it.
+# Behind the bollard: the hero's feet at 173, above the bollard's baseline (175): the bollard covers the hero where it has dots.
+# In front of it: the feet at 176, below the baseline: the hero is drawn over the bollard.
+SHOT
+WAIT 3
+CLICK 300 165
+WAIT 60
+SHOT
+CLICK 40 165
+WAIT 60
+SHOT
+CLICK 445 173
+WAIT 60
+SHOT
+CLICK 400 176
+WAIT 60
+SHOT
+KEY R
+WAIT 30
+SHOT
+KEY L
+KEY L
+WAIT 30
+SHOT
+KEY E

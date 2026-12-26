@@ -1,0 +1,23 @@
+[package]
+name = "c64-check"
+description = "Plays the C64's rules, compiled for the PC, against those of the Amiga, and writes games down for the 6502 simulator"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+ami-contract.workspace = true
+ami-pack.workspace = true
+ami-rules.workspace = true
+adv-contract.workspace = true
+adv-script.workspace = true
+adv-view.workspace = true
+
+[build-dependencies]
+cc = "1"
+
+[lints]
+workspace = true

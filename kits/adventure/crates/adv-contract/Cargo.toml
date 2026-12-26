@@ -1,0 +1,15 @@
+[package]
+name = "adv-contract"
+description = "What a story is, what a player can do and what a picture needs to know"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+
+[lints]
+workspace = true

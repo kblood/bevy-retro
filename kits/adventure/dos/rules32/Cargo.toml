@@ -1,0 +1,21 @@
+# The Amiga's rules for the DOS player: a 32-bit x86 static library with no C runtime and no operating system, to be linked into
+# GANNET.EXE. A workspace of its own, like dos/pack/ and amiga/: built in CI, not here.
+[package]
+name = "dos-rules32"
+description = "The rules of the story for the DOS player (32-bit x86, no_std): a static library the player links"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+ami-rules = { path = "../../amiga/rules" }
+ami-contract = { path = "../../amiga/contract" }
+
+[profile.release]
+panic = "abort"
+opt-level = "s"

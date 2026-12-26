@@ -1,0 +1,15 @@
+# The story for the DOS player, packed on the PC: STORY.BIN and WORDS.BIN (the bytes the Amiga has), and SAVE0.BIN, the game after
+# `begin` with the seed the player uses, as the rules save it. A workspace of its own, like dos/rules32/: built in CI, not here.
+[package]
+name = "dos-packstory"
+description = "Runs on the PC: packs the story for the DOS player and writes the game's first save, to check the player against"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+ami-pack = { path = "../../amiga/pack" }
+ami-rules = { path = "../../amiga/rules" }
+ami-contract = { path = "../../amiga/contract" }

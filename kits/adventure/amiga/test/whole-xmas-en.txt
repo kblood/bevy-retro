@@ -1,0 +1,57 @@
+# What `ami-pack orders --more amiga/test/whole-xmas.txt` puts between the steps of story/xmas/walkthrough.txt (English: the steps of story/xmas/walkthrough.en.txt, the same anchors).
+# `@ step` is the line of the walkthrough, then the orders that follow it (drive.py). The pictures are those of story/xmas/shots.txt,
+# each placed at the step where its moment stands. Lines before the first `@` come first.
+# Where a step text repeats (`choose Farvel.` three times), only the first occurrence is named here.
+# The title page first, and Begin pressed, as in amiga/test/whole.txt.
+run 900
+page 8 3000
+@ set language en
+row 181
+page 1 3000
+lang 1
+run 60
+point 60 226
+run 10
+row 200
+page 0 300
+run 60
+run 250
+picture 01-square-opening 20
+@ expect ida in square and aksel in square
+picture 02-square-the-promise 20
+@ talk aksel
+picture 04-square-aksel-speaks 20
+@ choose Where's the star?
+picture 05-square-the-box-is-empty 20
+@ choose What now?
+picture 06-square-talk-with-choices 20
+@ choose Goodbye.
+picture 07-square-bare-tree 20
+@ expect ida in bakery and lund in bakery
+picture 08-bakery-lund-first-time 20
+@ choose Any news from Grandma?
+picture 09-bakery-the-oven-is-out 20
+@ look snow_lantern
+picture 03-square-snow-lantern 20
+@ take snow_lantern
+picture 09b-square-the-candle 20
+@ use oven with candle
+picture 10-bakery-oven-lit 20
+@ use aksel with bun
+picture 11-square-the-key 20
+@ expect ida in belfry
+picture 12-belfry-arrival 20
+@ look nest
+picture 13-belfry-jackdaw-and-star 20
+@ choose Have you got anything that sparkles?
+picture 14-bakery-the-cutter 20
+@ use nest with cutter
+picture 15-belfry-swapped-collar 20
+@ use tree with star
+picture 16-square-star-on-tree 20
+@ use switch
+picture 17-square-lit-tree 20
+@ expect state tree is lit and state window is lit
+run 400
+picture 18-square-gran-blinks 20
+picture 19-the-end 20

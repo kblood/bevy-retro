@@ -1,0 +1,38 @@
+# The story on a Commodore 64. A workspace of its own, like amiga/: nothing here needs Bevy. See docs/C64.md.
+[workspace]
+# `first` is there for cargo alone: it takes the workspace around everything for that of amiga/pack, once it has read a crate of
+# it, and only `first` has it read amiga/ before. `exclude = ["amiga", "c64"]` in the outermost Cargo.toml would do as well.
+members = ["first", "check", "pack", "sound"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/kblood/bevy-retro"
+
+[workspace.dependencies]
+ami-contract = { path = "../amiga/contract" }
+ami-pack = { path = "../amiga/pack" }
+ami-rules = { path = "../amiga/rules" }
+c64-sound = { path = "sound" }
+# The general C64 layer.
+retro-c64-cart = { path = "../../../c64/cart" }
+retro-c64-sound = { path = "../../../c64/sound" }
+adv-contract = { path = "../crates/adv-contract" }
+adv-core = { path = "../crates/adv-core" }
+adv-script = { path = "../crates/adv-script" }
+adv-view = { package = "adv-art", path = "../crates/adv-art" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[workspace.lints.clippy]
+too_many_arguments = "allow"
+
+# Sums over whole pictures and thousands of games: a minute without this.
+[profile.dev]
+opt-level = 2
+debug = 1
+[profile.release]
+panic = "abort"

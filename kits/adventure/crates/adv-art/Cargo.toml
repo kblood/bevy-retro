@@ -1,0 +1,21 @@
+[package]
+name = "adv-art"
+description = "Pictures and sounds of a story as dots and numbers: flat rooms, letters, flags, tunes. No Bevy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+adv-contract.workspace = true
+adv-script.workspace = true
+# Reads OGG; the same version that Bevy brings along.
+lewton = "0.10"
+png = "0.18"
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

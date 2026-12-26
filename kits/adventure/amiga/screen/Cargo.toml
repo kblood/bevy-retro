@@ -1,0 +1,19 @@
+[package]
+name = "ami-screen"
+description = "Shows a scene: copper, blitter, palettes, letters, panel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[features]
+aga = []
+
+[dependencies]
+ami-contract.workspace = true
+ami-machine.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,19 @@
+[package]
+name = "adv-script"
+description = "Reads .adv files into a story and reports faults with file and line"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+adv-contract.workspace = true
+
+[dev-dependencies]
+# Only to play the story to its end; the reader itself needs none of it.
+adv-core.workspace = true
+
+[lints]
+workspace = true
