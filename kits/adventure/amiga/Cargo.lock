@@ -46,23 +46,19 @@ dependencies = [
 [[package]]
 name = "ami-contract"
 version = "0.1.0"
+dependencies = [
+ "amiga-bare-format",
+]
 
 [[package]]
 name = "ami-game"
 version = "0.1.0"
 dependencies = [
  "ami-contract",
- "ami-machine",
  "ami-rules",
  "ami-screen",
- "ami-sound",
-]
-
-[[package]]
-name = "ami-machine"
-version = "0.1.0"
-dependencies = [
- "ami-contract",
+ "amiga-bare",
+ "amiga-bare-sound",
 ]
 
 [[package]]
@@ -76,7 +72,8 @@ dependencies = [
  "ami-contract",
  "ami-rules",
  "ami-sound-make",
- "lz4_flex",
+ "amiga-bare-pack",
+ "retro-amiga-picture",
 ]
 
 [[package]]
@@ -96,15 +93,8 @@ name = "ami-screen"
 version = "0.1.0"
 dependencies = [
  "ami-contract",
- "ami-machine",
-]
-
-[[package]]
-name = "ami-sound"
-version = "0.1.0"
-dependencies = [
- "ami-contract",
- "ami-machine",
+ "amiga-bare",
+ "amiga-bare-screen",
 ]
 
 [[package]]
@@ -113,7 +103,48 @@ version = "0.1.0"
 dependencies = [
  "adv-art",
  "ami-contract",
- "ami-sound",
+ "amiga-bare-pack",
+ "amiga-bare-sound",
+]
+
+[[package]]
+name = "amiga-bare"
+version = "0.1.0"
+source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3cba823ff41a412da#d48b73b013753569078a27a3cba823ff41a412da"
+dependencies = [
+ "amiga-bare-format",
+]
+
+[[package]]
+name = "amiga-bare-format"
+version = "0.1.0"
+source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3cba823ff41a412da#d48b73b013753569078a27a3cba823ff41a412da"
+
+[[package]]
+name = "amiga-bare-pack"
+version = "0.1.0"
+source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3cba823ff41a412da#d48b73b013753569078a27a3cba823ff41a412da"
+dependencies = [
+ "amiga-bare-format",
+ "lz4_flex",
+]
+
+[[package]]
+name = "amiga-bare-screen"
+version = "0.1.0"
+source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3cba823ff41a412da#d48b73b013753569078a27a3cba823ff41a412da"
+dependencies = [
+ "amiga-bare",
+ "amiga-bare-format",
+]
+
+[[package]]
+name = "amiga-bare-sound"
+version = "0.1.0"
+source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3cba823ff41a412da#d48b73b013753569078a27a3cba823ff41a412da"
+dependencies = [
+ "amiga-bare",
+ "amiga-bare-format",
 ]
 
 [[package]]
@@ -251,6 +282,10 @@ checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
 dependencies = [
  "proc-macro2",
 ]
+
+[[package]]
+name = "retro-amiga-picture"
+version = "0.1.0"
 
 [[package]]
 name = "retro-pixels"

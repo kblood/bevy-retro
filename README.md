@@ -21,6 +21,8 @@ were written with the help of AI. What has been tried and what has not stands [b
 - [docs/SPRITES.md](docs/SPRITES.md): pictures made beforehand instead of meshes, for cars, people and trees
 - [docs/FROM-ABOVE.md](docs/FROM-ABOVE.md): a town seen from above, all in whole numbers
 - [PLATFORM.md](PLATFORM.md): what another machine would have to bring
+- [amiga](amiga): pictures for the Amiga's palettes; games that take an Amiga without its operating system, from the A500 on, start
+  with [`bare`](https://github.com/kblood/rust-amiga/tree/main/bare) of rust-amiga
 - [c64](c64): methods for getting a project onto the Commodore 64, which cannot run Bevy
 - [kits/adventure](kits/adventure): point-and-click adventures for the Amiga, DOS and the C64; optional, nothing else needs it
 

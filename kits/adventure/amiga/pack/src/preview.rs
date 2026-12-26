@@ -180,7 +180,7 @@ pub fn all(story: &Story, parts: &[Made], machine: Machine) -> Res<Vec<(String, 
             let mut colours = room.palette(palette, machine).to_vec();
             // The colour of who speaks.
             if let Some(p) = people.first() {
-                let c = crate::palette::shown(machine, read_big(story.actors[p.who].color));
+                let c = retro_amiga_picture::palette::shown(crate::colours::of(machine), read_big(story.actors[p.who].color));
                 let at = WORDS[0] as usize * machine.colour_bytes();
                 match machine {
                     Machine::A500 => colours[at..at + 2].copy_from_slice(&[c[0] >> 4, (c[1] & 0xf0) | c[2] >> 4]),

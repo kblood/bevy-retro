@@ -1,8 +1,8 @@
 # The story on two Amigas. A workspace of its own: the game builds for another processor, with another compiler.
 # See docs/AMIGA.md.
 [workspace]
-members = ["contract", "pack", "rules", "screen", "sound", "sound/make", "machine", "game"]
-default-members = ["contract", "pack", "rules", "sound", "sound/make"]
+members = ["contract", "pack", "rules", "screen", "sound/make", "game"]
+default-members = ["contract", "pack", "rules", "sound/make"]
 resolver = "3"
 
 [workspace.package]
@@ -13,11 +13,15 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/kblood/bevy-retro"
 
 [workspace.dependencies]
+# The machine itself, without its operating system: see bare/README.md there. A new commit changes the stamp of made/.
+amiga-bare = { git = "https://github.com/kblood/rust-amiga", rev = "d48b73b013753569078a27a3cba823ff41a412da" }
+amiga-bare-format = { git = "https://github.com/kblood/rust-amiga", rev = "d48b73b013753569078a27a3cba823ff41a412da" }
+amiga-bare-pack = { git = "https://github.com/kblood/rust-amiga", rev = "d48b73b013753569078a27a3cba823ff41a412da" }
+amiga-bare-screen = { git = "https://github.com/kblood/rust-amiga", rev = "d48b73b013753569078a27a3cba823ff41a412da" }
+amiga-bare-sound = { git = "https://github.com/kblood/rust-amiga", rev = "d48b73b013753569078a27a3cba823ff41a412da" }
 ami-contract = { path = "contract" }
-ami-machine = { path = "machine" }
 ami-rules = { path = "rules" }
 ami-screen = { path = "screen" }
-ami-sound = { path = "sound" }
 
 [workspace.lints.clippy]
 too_many_arguments = "allow"
@@ -31,6 +35,8 @@ debug = false
 # Sums over whole pictures and pieces of music: a minute without this.
 [profile.dev.package]
 ami-pack.opt-level = 2
+amiga-bare-pack.opt-level = 2
+retro-amiga-picture.opt-level = 2
 ami-sound-make.opt-level = 2
 adv-art.opt-level = 2
 

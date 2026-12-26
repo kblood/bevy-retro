@@ -4,13 +4,17 @@
 The ROMs are AROS (free, AROS Public License), from the emulator's own sources; they are fetched for the test and never shipped."""
 import os
 import shutil
-import struct
 import subprocess
 import sys
 import tempfile
-import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+# What every game needs for this is in rust-amiga, at the commit that this kit names.
+sys.dont_write_bytecode = True
+bare = subprocess.run([sys.executable, Path(__file__).resolve().parents[1] / "make.py", "bare"], check=True, stdout=subprocess.PIPE, text=True)
+sys.path.insert(0, str(Path(bare.stdout.strip()) / "test"))
+import emulate  # noqa: E402
 
 # Name of the test, machine, ROM, more fast memory in KB, orders, and the disk if it is not that of the first game. The first game is on
 # as many disks as it needs (gannet.adf, or gannet-1.adf, gannet-2.adf ...); with more than one, the player of look.cpp changes them
@@ -104,32 +108,6 @@ def two_orders(whole):
     if not mark:
         sys.exit("the walkthrough has no 'page 1 3000' to put gannet-2 in DF1 after")
     return head + mark + "in1 gannet-2.adf\n" + rest + TWO_TAIL
-# When this AROS takes the processor from a task and an interrupt wakes another one just then, it can lose one of the two for ever: the
-# game stands still if it is the task of the drive. AROS has mended it on 2026-11-12 (d0b5fa16ab, "mask interrupts while Switch()
-# requeues the outgoing task"); until the emulator brings a newer one we close the same gap, in the copy for the test only.
-SWITCH = bytes.fromhex("46fc 2000 2f0d 4e6d 48e5fffe 2b5f0034 3b1f 2b1f 2f0d 4eb9")
-
-
-def mended(rom, to):
-    was = rom.read_bytes()
-    if rom.name == "aros-20260820-rom.bin":
-        if was.count(SWITCH) != 1:
-            sys.exit(f"{rom.name} is not the AROS that is mended here")
-        was = was.replace(SWITCH, bytes.fromhex("46fc 2700") + SWITCH[4:])
-    (to / rom.name).write_bytes(was)
-
-
-def png(ppm):
-    head, size, dots = ppm.read_bytes().split(b" ", 1)[0], *ppm.read_bytes().split(b" ", 1)[1].split(b"\n", 1)
-    wide, high, _ = map(int, size.split())
-    rows = b"".join(b"\0" + dots[y * wide * 3 : (y + 1) * wide * 3] for y in range(high))
-    part = lambda kind, data: struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
-    ppm.with_suffix(".png").write_bytes(
-        b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">IIBBBBB", wide, high, 8, 2, 0, 0, 0))
-        + part(b"IDAT", zlib.compress(rows, 9)) + part(b"IEND", b""))
-    ppm.unlink()
-
-
 def one(tried, look, roms, disks, out):
     name, machine, rom, fast, orders, *disk = tried
     folder = out / name
@@ -174,14 +152,7 @@ def one(tried, look, roms, disks, out):
             text = f"disks {names}\n" + orders.read_text(encoding="utf-8")
             orders = folder / "with-disks.orders"
             orders.write_text(text, encoding="utf-8")
-    command = [look, machine, roms / f"{rom}-rom.bin", roms / f"{rom}-ext.bin", str(fast), disk_file, orders, folder]
-    if not (split or two):
-        command += hard
-    try:
-        done = subprocess.run(command, timeout=900, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
-        code, said = done.returncode, done.stdout
-    except subprocess.TimeoutExpired as e:
-        code, said = "too slow", (e.stdout or b"").decode(errors="replace")
+    code, said = emulate.look(look, machine, roms, disk_file, orders, folder, rom, fast, None if split or two or not hard else hard[0])
     if split:
         # What the drive held after each insert, as the harness kept it (`disk probe-N.adf`), against the disk that was put in.
         for n in (1, 2):
@@ -197,8 +168,6 @@ def one(tried, look, roms, disks, out):
         for copy in folder.glob("gannet-*.adf"):
             if not two:
                 copy.unlink()
-    for ppm in folder.glob("*.ppm"):
-        png(ppm)
     return code, f"== {name}: {rom}, {fast} KB more memory\n{said}"
 
 
@@ -208,7 +177,7 @@ def main():
     bad = []
     with tempfile.TemporaryDirectory() as copies, ThreadPoolExecutor(int(os.environ.get("LOOK_JOBS", "4"))) as pool:
         for rom in roms.glob("*.bin"):
-            mended(rom, Path(copies))
+            emulate.mended(rom, Path(copies))
         roms = Path(copies)
         for tries in [[t for t in TRIES if not only or t[0] in only], [] if only else OVER]:
             for tried, (code, said) in zip(tries, pool.map(lambda t: one(t, look, roms, disks, out), tries)):

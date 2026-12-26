@@ -10,7 +10,7 @@ use ami_contract::{
     letters::Face,
     panel::{self, BACK, Box, CELLS, DIM, FORTH, ICON, ICON_BYTES, LINE, MENU, NIGHT, PALE, Place, ROWS, SENTENCE, WARM},
 };
-use ami_machine::{chips::address, time};
+use amiga_bare::{chips::address, time};
 
 /// What the panel shows. Its places are in `ami_contract::panel`.
 pub enum Board<'a> {

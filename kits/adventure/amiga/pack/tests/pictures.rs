@@ -46,7 +46,7 @@ fn the_same_rooms() {
         // As it is when no thing has changed it.
         let (ground, palette) = packed.ground(|_, _| false);
         let palette = packed.palette(palette, Machine::Aga);
-        let mut dots = vec![0xff; Machine::Aga.ground(packed.width())];
+        let mut dots = vec![0xff; Machine::Aga.picture(packed.width(), ami_contract::ROOM_HIGH)];
         assert!(room::join(find(Kind::Ground, ground), find(Kind::FinerGround, ground), packed.width(), &mut dots));
         let mut pc = Pic::new(packed.width() as i32, ROOM_HIGH as i32);
         pc.fill([0, 0, 0, 255]);

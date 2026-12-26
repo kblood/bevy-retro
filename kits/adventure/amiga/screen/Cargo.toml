@@ -9,11 +9,12 @@ repository.workspace = true
 publish = false
 
 [features]
-aga = []
+aga = ["amiga-bare-screen/aga"]
 
 [dependencies]
 ami-contract.workspace = true
-ami-machine.workspace = true
+amiga-bare.workspace = true
+amiga-bare-screen.workspace = true
 
 [lints]
 workspace = true

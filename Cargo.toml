@@ -2,8 +2,8 @@
 resolver = "3"
 members = ["crates/*", "games/*"]
 # Every machine's package is called retro-machine, so none of them may be a member: a build has exactly one.
-# c64 and what is in kits are workspaces of their own: they need no Bevy and no machine, and nothing here may need a kit.
-exclude = ["crates/pc", "tools", "c64", "kits"]
+# amiga, c64 and what is in kits are workspaces of their own: they need no Bevy and no machine, and nothing here may need a kit.
+exclude = ["crates/pc", "tools", "amiga", "c64", "kits"]
 
 [workspace.package]
 version = "0.1.0"

@@ -6,7 +6,7 @@ use ami_contract::{
     lz4, room,
     sound::{Music, Sound},
 };
-use ami_machine::{
+use amiga_bare::{
     Machine,
     parts::{ALL, Parts, Trouble},
     time,
@@ -27,7 +27,7 @@ enum State {
 }
 
 pub struct Store {
-    pub parts: Parts,
+    pub parts: Parts<Kind>,
     places: [*mut u8; PARTS],
     states: [State; PARTS],
     /// Of parts that are equal the number of the first one.
@@ -47,7 +47,7 @@ fn raw(part: &Part) -> bool {
 }
 
 impl Store {
-    pub fn new(parts: Parts) -> Store {
+    pub fn new(parts: Parts<Kind>) -> Store {
         let (places, states) = ([core::ptr::null_mut(); PARTS], [State::Away; PARTS]);
         let list = parts.list();
         // Sectors count on one disk only: the same sector on two disks is two different parts.
@@ -157,7 +157,7 @@ impl Store {
         if MORE == 0 {
             return self.unpack(m, Kind::Ground, id, sub, to);
         }
-        let (shared, finer) = by.split_at_mut(ami_contract::Machine::A500.ground(width));
+        let (shared, finer) = by.split_at_mut(ami_contract::Machine::A500.picture(width, ami_contract::ROOM_HIGH));
         self.unpack(m, Kind::Ground, id, sub, shared)?;
         self.unpack(m, Kind::FinerGround, id, sub, finer)?;
         if room::join(shared, finer, width, to) { Ok(()) } else { Err(Trouble::Broken) }

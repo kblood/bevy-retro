@@ -12,7 +12,10 @@
 //! its disks are not written yet.
 
 use adv_contract::Story;
-use ami_contract::{Machine, disk::SECTOR};
+use ami_contract::{
+    Machine,
+    disk::{Kind, SECTOR},
+};
 use ami_pack::{Made, Res, adf, elf, hdf, ofs, orders, pictures, preview, report, split};
 use std::path::PathBuf;
 
@@ -120,7 +123,7 @@ fn disk(a: &Args) -> Res<()> {
     };
     let (story, packed) = ami_pack::packed(&a.story, &a.assets)?;
     let (parts, _) = ami_pack::make(&story, &a.assets)?;
-    let side = |machine, program: &PathBuf| -> Res<adf::Side> {
+    let side = |machine, program: &PathBuf| -> Res<adf::Side<Kind>> {
         let program = elf::program(&std::fs::read(program)?)?;
         Ok(adf::Side { machine, program, parts: ami_pack::of(&parts, machine) })
     };
@@ -182,15 +185,15 @@ fn disk(a: &Args) -> Res<()> {
         if count != 1 {
             return Err("--hdf needs a story that fits on one disk".into());
         }
-        let bare: Vec<adf::Side> = sides
+        let bare: Vec<adf::Side<Kind>> = sides
             .iter()
             .map(|s| adf::Side { machine: s.machine, program: elf::Program { image: vec![], bss: 0, addresses: vec![] }, parts: s.parts.clone() })
             .collect();
         let story = adf::disks(&boot, &bare, &lies, 1)?.remove(0);
-        let floppy_sides: Vec<adf::Side> = sides.into_iter().map(|s| adf::Side { parts: vec![], ..s }).collect();
+        let floppy_sides: Vec<adf::Side<Kind>> = sides.into_iter().map(|s| adf::Side { parts: vec![], ..s }).collect();
         let floppy = adf::disks(&boot, &floppy_sides, &vec![vec![]; 2], 1)?.remove(0);
         std::fs::write(&names[0], floppy)?;
-        std::fs::write(path, hdf::image(&ofs::volume("GANNET", "gannet.adf", &story)?)?)?;
+        std::fs::write(path, hdf::image(&ofs::volume("GANNET", "gannet.adf", &story)?, "GANNET")?)?;
         return Ok(());
     }
     let disks = adf::disks(&boot, &sides, &lies, count)?;

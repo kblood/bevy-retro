@@ -10,7 +10,7 @@ the PC and its editor. A game of another kind needs nothing from here, and nothi
 | `crates/adv-core` | runs a story, without pictures |
 | `crates/adv-script` | reads `.adv` files |
 | `crates/adv-art` | rooms, people, letters and flags as dots, tunes and sound files; no Bevy |
-| `amiga` | disks for the A500 and the A1200. `amiga/{contract,rules}` are what all three machines share |
+| `amiga` | disks for the A500 and the A1200. `amiga/{contract,rules}` are what all three machines share. The machine itself comes from `bare` of [rust-amiga](https://github.com/kblood/rust-amiga) |
 | `dos` | a folder for a 486 with VGA |
 | `c64` | an EasyFlash cartridge |
 | `build` | makes disks, a folder or a cartridge from a story: the command `adv-build`, and the library that AdventureBevy's editor uses |

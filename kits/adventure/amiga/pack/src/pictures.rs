@@ -2,8 +2,7 @@
 
 use crate::{
     Made, Res,
-    finer::{Finer, finer},
-    palette::{self, Dots, Goal, Mixer, Palettes, Rgb, pointer},
+    colours::{finer, pointer},
     story::{Names, every},
 };
 use adv_contract::{Facing, Layer, Name, Room, Stmt, Story};
@@ -18,6 +17,11 @@ use ami_contract::{
     figure::{self, View},
     room::{self, ANY},
     story::NO,
+};
+use amiga_bare_pack::planar;
+use retro_amiga_picture::{
+    self as amiga, Finer,
+    palette::{self, Dots, Goal, Mixer, Palettes, Rgb},
 };
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -45,18 +49,6 @@ pub struct Off {
 /// The colour of a dot, or none where nothing is.
 fn solid(i: Ink) -> Option<Rgb> {
     (i[3] >= 128).then_some([i[0], i[1], i[2]])
-}
-
-/// Rows of all planes one after another.
-fn planar(w: usize, h: usize, planes: usize, row: usize, number: impl Fn(usize, usize) -> u8) -> Vec<u8> {
-    let mut out = vec![0; row * planes * h];
-    for (x, y) in (0..h).flat_map(|y| (0..w).map(move |x| (x, y))) {
-        let c = number(x, y);
-        for p in (0..planes).filter(|p| c >> p & 1 != 0) {
-            out[(y * planes + p) * row + x / 8] |= 0x80 >> (x % 8);
-        }
-    }
-    out
 }
 
 /// The numbers of a room on both machines.
@@ -238,7 +230,7 @@ impl Person {
 /// and in memory. Gives these too, for each machine.
 pub fn hero(story: &Story, names: &Names, art: &mut Art) -> Res<(Own, [Made; 2], Shown)> {
     let f = art.figure(story, &story.hero);
-    let mut mixer = Mixer::new(Machine::A500, 32, 1);
+    let mut mixer = Mixer::new(amiga::Machine::A500, 32, 1);
     let group = mixer.group(1.0, false);
     let person = person(story, names, &story.hero, &f, &mut mixer, group, 1)?;
     let own: Vec<u8> = (HERO..).take(HERO_COLOURS).collect();
@@ -330,7 +322,7 @@ pub fn room(story: &Story, names: &Names, art: &mut Art, nr: u8, actors: &[&Stri
     let layers = layers(names, room, wide, &back.layers);
     let count = layers.grounds.len();
 
-    let mut mixer = Mixer::new(Machine::A500, 32, count);
+    let mut mixer = Mixer::new(amiga::Machine::A500, 32, count);
     let mut grounds = vec![];
     for g in 0..count {
         let group = mixer.group(1.0, true);
@@ -441,7 +433,7 @@ fn piece(layers: &Layers, nr: usize, mixer: &mut Mixer, group: usize) -> Piece {
 /// The parts of kinds `Room` and `FinerRoom`, see `ami_contract::room`.
 fn small_things(wide: i32, layers: &Layers, pieces: &[Piece], colours: &Colours) -> Res<[Vec<u8>; 2]> {
     let (mut table, mut dots) = (vec![], vec![]);
-    let mut finer = palette::bytes(Machine::Aga, &colours.aga.colours);
+    let mut finer = palette::bytes(amiga::Machine::Aga, &colours.aga.colours);
     for p in pieces {
         let (l, _, [object, state]) = layers.list[p.nr];
         let layer = room::Layer {

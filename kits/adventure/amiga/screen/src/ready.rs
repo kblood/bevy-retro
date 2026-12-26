@@ -12,7 +12,7 @@ use ami_contract::{
     room::Cut,
     story::NEW_ROW,
 };
-use ami_machine::{chips::address, memory::Pool};
+use amiga_bare::{chips::address, memory::Pool};
 
 unsafe extern "C" {
     /// In `start.s`: every row turned round.

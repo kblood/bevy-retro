@@ -20,7 +20,7 @@ use ami_contract::{
     sound::GOT,
     story::{NONE, Story, WALK, Words},
 };
-use ami_machine::{
+use amiga_bare::{
     Machine,
     disk::Fault,
     input::{self, Press},
@@ -60,7 +60,7 @@ struct Play<'a> {
     m: &'a mut Machine,
     store: &'a mut Store,
     screen: &'a mut Screen,
-    saves: Saves,
+    saves: Saves<Kind>,
     /// Chip memory for one room after the other, and its mark while it is empty.
     space: Pool,
     empty: Mark,
@@ -134,7 +134,7 @@ pub fn run(m: &mut Machine, store: &mut Store, screen: &mut Screen) -> Result<In
         if p.kind == Kind::Ground as u8 && p.sub == 0 {
             let width = p.size as usize / SHARED / ROOM_HIGH * 8;
             let two = store.has(Kind::Ground, p.id, 1) as usize;
-            most = most.max(Stage::bytes(width) + two * MACHINE.ground(width));
+            most = most.max(Stage::bytes(width) + two * MACHINE.picture(width, ROOM_HIGH));
         }
     }
     let space = m.chip.part(most).ok_or(Trouble::NoMemory)?;
@@ -229,8 +229,8 @@ impl Play<'_> {
             }
             let Trouble::Disk(nr) = trouble else { break };
             let here = self.store.parts.look(&mut self.m.disk, nr);
-            for i in 0..ami_machine::parts::SEEN_LEN {
-                told::set(told::SEEN + i, ami_machine::parts::seen(i));
+            for i in 0..amiga_bare::parts::SEEN_LEN {
+                told::set(told::SEEN + i, amiga_bare::parts::seen(i));
             }
             if here {
                 break;
@@ -388,7 +388,7 @@ impl Play<'_> {
     }
     fn hear(&mut self, nr: u8) {
         if let Some(sound) = self.store.sound(nr) {
-            ami_sound::play(sound);
+            amiga_bare_sound::play(sound);
         }
     }
 
@@ -432,7 +432,7 @@ impl Play<'_> {
             let piece = self.tune.and_then(|t| self.store.music(t));
             if piece.is_some() || self.tune.is_none() {
                 self.plays = self.tune;
-                ami_sound::music(piece);
+                amiga_bare_sound::music(piece);
             }
         }
         if self.scene.locked || !self.scene.choices.all().is_empty() {
@@ -455,7 +455,7 @@ impl Play<'_> {
     fn point(&mut self, nr: usize, lit: bool) {
         if self.pointer != (nr, lit) {
             self.pointer = (nr, lit);
-            pointer::light(self.screen.pictures, nr, lit);
+            pointer::light(self.screen.pictures.pointer(nr), lit);
         }
     }
     /// Whether the panel shows rows.
@@ -922,7 +922,7 @@ impl Play<'_> {
     }
     fn turn_sound(&mut self) {
         self.sound = !self.sound;
-        ami_sound::allow(self.sound, self.sound);
+        amiga_bare_sound::allow(self.sound, self.sound);
     }
 
     fn begin(&mut self) {

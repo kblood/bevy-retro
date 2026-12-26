@@ -6,7 +6,7 @@ use ami_contract::{
     Machine, TICKS,
     sound::{CLOCK, Music, Sound},
 };
-use ami_sound::player::{Chip, Player};
+use amiga_bare_sound::player::{Chip, Player};
 use std::{f64::consts::TAU, path::PathBuf};
 
 const SOUNDS: [&str; 13] =

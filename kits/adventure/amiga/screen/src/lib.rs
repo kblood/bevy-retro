@@ -4,30 +4,32 @@
 //! drawn again. The two copper lists hold all colours, so that a fade or another light is only a change of numbers.
 #![no_std]
 
-pub mod blit;
 pub mod board;
-pub mod copper;
-pub mod pointer;
 pub mod ready;
 pub mod stage;
-pub mod text;
+
+pub use amiga_bare_screen::{MACHINE, MORE, blit, copper, pointer, text};
 
 use ami_contract::{
-    Machine, PANEL_HIGH, WIDE,
+    GAP, PANEL_HIGH, PANEL_PLANES, POINTER, ROOM_HIGH, WIDE, WORDS,
     letters::{ABOVE, Face, Letters, ROWS},
     panel::{PALE, Pictures},
 };
-use ami_machine::{chips, chips::address, memory::Pool, os, time};
+use amiga_bare::{chips::address, memory::Pool, time};
 use blit::Bitmap;
 use copper::{Colours, Part};
-use core::sync::atomic::{AtomicU32, Ordering::Relaxed};
 
-pub const MACHINE: Machine = if cfg!(feature = "aga") { Machine::Aga } else { Machine::A500 };
-/// How many second halves a small picture has: the finer planes of the A1200 lie in a part of their own.
-pub const MORE: usize = (MACHINE.finer() > 0) as usize;
+/// The room above, the panel below.
+pub struct Layout;
+impl copper::Layout for Layout {
+    const HIGH: usize = ROOM_HIGH;
+    const GAP: usize = GAP;
+    const POINTER: u8 = POINTER;
+    const VOICES: [u8; 2] = WORDS;
+}
 
 pub struct Screen {
-    lists: [copper::List; 2],
+    lists: [copper::List<Layout>; 2],
     /// Which of the two is not shown.
     back: usize,
     pub panel: Bitmap,
@@ -47,24 +49,11 @@ pub struct Grounds {
 
 impl Grounds {
     pub const fn bytes(width: usize) -> usize {
-        MACHINE.ground(width) + 2 * Bitmap::page_bytes(width)
+        MACHINE.picture(width, ROOM_HIGH) + 2 * Bitmap::page_bytes(width, ROOM_HIGH)
     }
     pub fn new(chip: &mut Pool, width: usize) -> Option<Grounds> {
-        let clean = Bitmap::new(chip, width, ami_contract::ROOM_HIGH, MACHINE.planes())?;
-        Some(Grounds { clean, pages: [Bitmap::page(chip, width)?, Bitmap::page(chip, width)?] })
-    }
-}
-
-/// The copper list for the next vertical blank; 0: it is shown already.
-static NEXT: AtomicU32 = AtomicU32::new(0);
-
-fn vertical_blank() {
-    pointer::vertical_blank();
-    let list = NEXT.load(Relaxed);
-    if list != 0 {
-        chips::set_long(chips::COP1LC, list);
-        chips::set(chips::COPJMP1, 0); // the copper has begun with the old one
-        NEXT.store(0, Relaxed);
+        let clean = Bitmap::new(chip, width, ROOM_HIGH, MACHINE.planes())?;
+        Some(Grounds { clean, pages: [Bitmap::page(chip, width, ROOM_HIGH)?, Bitmap::page(chip, width, ROOM_HIGH)?] })
     }
 }
 
@@ -75,50 +64,42 @@ const SMALL: usize = ROW * ROWS;
 impl Screen {
     /// Black, with an empty panel and the pointer. From now on the screen is ours.
     pub fn new(chip: &mut Pool, letters: Letters<'static>, pictures: Pictures<'static>) -> Option<Screen> {
-        let panel = Bitmap::new(chip, WIDE, PANEL_HIGH, MACHINE.panel_planes())?;
+        let panel = Bitmap::new(chip, WIDE, PANEL_HIGH, PANEL_PLANES)?;
         let small = chip.take(SMALL + 8 + WIDE / 8 + 8)?;
         small.fill(0);
         let small = small.as_mut_ptr();
-        let sprites = pointer::start(chip, pictures)?;
+        let sprites = pointer::start(chip, pictures.pointer(0))?;
         let lists = [copper::List::new(chip, &panel, sprites)?, copper::List::new(chip, &panel, sprites)?];
         let mut screen = Screen { lists, back: 1, panel, letters, pictures, small, seen: board::Seen::NOTHING };
-        // SAFETY: nobody else draws; the system's view is left for good.
-        unsafe {
-            os::LoadView(core::ptr::null());
-            os::WaitTOF();
-            os::WaitTOF();
-        }
-        chips::set(chips::DMACON, 0x8240); // the blitter
+        // SAFETY: nobody else draws.
+        unsafe { amiga_bare_screen::take() }
         screen.clear();
         for list in &mut screen.lists {
-            list.colours(Part::Panel, Colours::new(pictures.palette(), 0, [0; 2]).with_pointer());
+            list.colours(Part::Lower, Colours::new(pictures.palette(), 0, [0; 2]).with_pointer());
         }
         screen.dark();
-        chips::set_long(chips::COP1LC, screen.lists[0].address());
-        chips::set(chips::BEAMCON0, 0x0020); // fifty pictures a second, whatever the machine was built for
-        chips::set(chips::DMACON, 0x83e0); // copper, bitplanes, blitter, sprites
-        time::hook(0, vertical_blank);
+        amiga_bare_screen::begin(screen.lists[0].address());
         Some(screen)
     }
 
     /// The page to draw on now. If the last picture was not shown yet, waits until it is.
     pub fn page(&self) -> usize {
-        while NEXT.load(Relaxed) != 0 {}
+        amiga_bare_screen::shown();
         self.back
     }
 
     /// Colours of the room for the next picture.
     pub fn colours(&mut self, colours: Colours) {
-        self.lists[self.back].colours(Part::Room, colours);
+        self.lists[self.back].colours(Part::Upper, colours);
     }
 
     /// Shows the page that was drawn on, from dot `camera` of the room on, from the next vertical blank on.
     pub fn show(&mut self, grounds: &Grounds, camera: usize) {
         let light = if self.seen.quiet { QUIET } else { 0 };
         let list = &mut self.lists[self.back];
-        list.room(&grounds.pages[self.back], camera);
-        list.colours(Part::Panel, Colours::new(self.pictures.palette(), light, [0; 2]).with_pointer());
-        NEXT.store(list.address(), Relaxed);
+        list.upper(&grounds.pages[self.back], camera);
+        list.colours(Part::Lower, Colours::new(self.pictures.palette(), light, [0; 2]).with_pointer());
+        amiga_bare_screen::next(list.address());
         self.back ^= 1;
     }
 
@@ -129,7 +110,7 @@ impl Screen {
             // SAFETY: the empty row lies behind the small memory, at a multiple of 8.
             list.dark(address(unsafe { self.small.add(SMALL.next_multiple_of(8)) }));
             // The colours of the pointer are the same in the panel.
-            list.colours(Part::Room, Colours::new(self.pictures.palette(), 64, [0; 2]).with_pointer());
+            list.colours(Part::Upper, Colours::new(self.pictures.palette(), 64, [0; 2]).with_pointer());
         }
     }
 

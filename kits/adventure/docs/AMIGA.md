@@ -24,14 +24,19 @@ off and going on. On a MiSTer (the machine rebuilt in a chip) the same disk star
 ## How it is built
 ```
 Rust -> LLVM bitcode -> llvm-link, opt -> ir2c -> C -> GCC 15.1 -> amiga/made/<machine>.s    make.py code
-made/*.s + start/*.s -> as, ld -> ami-pack (story, pictures, program) -> gannet.adf           make.py disk
+made/*.s + start.s   -> as, ld -> ami-pack (story, pictures, program) -> gannet.adf           make.py disk
 ```
-LLVM makes wrong code for the 68000 family, so its last step is not used. `ir2c` is our own tool of another project that is not
-public; therefore its result, the assembler in `amiga/made/`, is kept here, and GitHub starts from there. The head of `amiga/make.py`
+What every game without an operating system needs is in the folder `bare` of [rust-amiga](https://github.com/kblood/rust-amiga), at the commit that
+`amiga/Cargo.toml` names: the machine, the screen, the sound player, disks and formats, the boot block, `build.py` and the test program. Files named `bare/...`
+below lie there; cargo fetches them, and `make.py bare` prints where. The colours are chosen by `amiga/picture` in the root of this repository. Here is only what
+an adventure needs.
+
+LLVM makes wrong code for the 68000 family, so its last step is not used but `ir2c`, a tool of rust-amiga. Its result, the assembler in
+`amiga/made/`, is kept here, so that whoever makes disks needs only `as` and `ld`, and GitHub starts from there. The head of `bare/build.py`
 says which programs it needs. **`made/` is never merged by hand:** after a merge run `make.py code a500 aga` and commit. The first
-line has a stamp of the sources and of the flags for GCC; `make.py check` compares it, and GitHub refuses a stale one. Changes in `pack`, `start` and `test`
-need no new `made/`. One source, one feature: `ami-game` with `aga` is the
-A1200, without it the A500 (`ami_screen::MACHINE`). Everybody who builds needs a `CARGO_TARGET_DIR` of his own.
+line has a stamp of the sources and of the flags for GCC; `make.py check` compares it, and GitHub refuses a stale one. Changes in `pack` and `test`
+need no new `made/`; another commit of rust-amiga does. One source, one feature: `ami-game` with `aga` is the
+A1200, without it the A500 (`amiga_bare_screen::MACHINE`). Everybody who builds needs a `CARGO_TARGET_DIR` of his own.
 
 Rules for code that runs there: `no_std`, no floating point, no allocation behind the start, no `core::fmt` (it is larger than the
 game), packed data only through `word()` and `long()`.
@@ -39,11 +44,11 @@ game), packed data only through `word()` and `long()`.
 ### What goes wrong on a 68000, and what settles it
 | Trouble | Settled by |
 |---|---|
-| No 32 bit multiply and divide | `__mulsi3`, `__udivsi3`, `__umodsi3`, `__divsi3`, `__modsi3`, `__clzsi2` in `start/start.s`; a divisor of 16 bits is quick (two `divu`), a larger one slow. 64 bit ones come from Rust's own library and are slow: only for the dice |
+| No 32 bit multiply and divide | `__mulsi3`, `__udivsi3`, `__umodsi3`, `__divsi3`, `__modsi3`, `__clzsi2` in `bare/start/start.s`; a divisor of 16 bits is quick (two `divu`), a larger one slow. 64 bit ones come from Rust's own library and are slow: only for the dice |
 | A word or long at an odd address stops the machine | `memcpy`, `memmove`, `memset`, `memcmp` in `start.s` look at the address; formats are read byte by byte |
 | GCC 15.1 makes a call of `memcpy` out of the loop of a `memcpy`, and wrong code out of some `-(a1)` (found in the other project, there is a test for it there) | flags in `make.py`: `-fno-tree-loop-distribute-patterns -fno-auto-inc-dec -fno-caller-saves` |
 | GCC 15.1 loads a number of 8 bytes from the stack *behind* the place that reads half of it (four `i16` in a struct are such a number to LLVM); it painted bars across the panel | flag `-fno-forward-propagate`; `right()` in `make.py` reads what GCC did and stops if it happens again. `-fno-split-wide-types` is not enough. Code made without the flag may have the fault: make it anew |
-| No compare-and-swap | target `amiga.json` has no `atomic-cas`; atomics are used with load and store only, `Disable()` where two could write |
+| No compare-and-swap | target `bare/amiga.json` has no `atomic-cas`; atomics are used with load and store only, `Disable()` where two could write |
 | Copies in ROM and boot block in chip memory are slow | the boot block puts the program at $C00000 if there is memory, else the fastest there is |
 | Instruction cache of a 68020 | `CacheClearU` after loading, on Kickstart from 2.0 |
 
@@ -119,12 +124,12 @@ eight it is. So the five planes lie on the disk once for both, and the three fin
 Each ground of a room has a palette of its own (the lamp room: dark and lit). The numbers of people and small things are the same in all of them, so these
 need no second picture; only the colours change with the light.
 
-How the 32 are chosen (`pack/src/palette.rs`): like somebody who paints for the machine, not by the smallest error. Distances are those of the eye (OKLab), a
+How the 32 are chosen (`amiga/picture/src/palette.rs` in the root of the repository): like somebody who paints for the machine, not by the smallest error. Distances are those of the eye (OKLab), a
 wrong hue counts three times a wrong light; light and strong colours (coat, flame, lens) count more than walls, heads three times the rest of a figure, each person as
 much as the whole room; neighbours that were different should stay so. Then the best sixteen are searched for with single exchanges and dice that always fall the
 same way: 25 seconds for all rooms, the same pictures always give the same colours. Nothing is dithered but the shadows.
 
-The finer ones come after that and change nothing of it (`pack/src/finer.rs`): behind each number are the colours that the PC has there. If there are more than eight, the two groups that harm least share one. The finer
+The finer ones come after that and change nothing of it (`finer.rs` beside it): behind each number are the colours that the PC has there. If there are more than eight, the two groups that harm least share one. The finer
 colours of the hero are the same in all rooms too; others may use them, but not change them. How far the `aga` is from the PC, all pictures of the story:
 
 | | Dots with another colour | By how much, of 255 |
@@ -184,7 +189,7 @@ and 666 + 654 KB (`aga`, under AROS, which keeps more for itself than Kickstart 
 | Sum | 360 of 467 | 530 of 654 |
 
 So **the whole story fits into memory at once, on both machines**, and a part has to be read only once. What is not needed at the start can be loaded
-while nothing happens; then a new room is a matter of copying 36 to 54 KB. A pool gives memory in a row and takes it back to a mark (`machine/src/memory.rs`).
+while nothing happens; then a new room is a matter of copying 36 to 54 KB. A pool gives memory in a row and takes it back to a mark (`bare/machine/src/memory.rs`).
 With less memory than this the game says so in the panel.
 
 What saved most: the packer takes only the clips and views that the story can show (`pictures::acts`; Barnaby and Odile only stand and talk to one side), and equal frames once.
@@ -254,7 +259,7 @@ A room that has its people in memory needs only its ground: 1.4 to 1.9 seconds o
 
 | Sector | |
 |---|---|
-| 0, 1 | boot block, `start/boot.s`. At byte 992 four longs for the `a500`, at 1008 for the `aga`: where the program begins, its bytes on the disk (whole sectors), of its image, to clear behind it |
+| 0, 1 | boot block, `bare/start/boot.s`. At byte 992 four longs for the `a500`, at 1008 for the `aga`: where the program begins, its bytes on the disk (whole sectors), of its image, to clear behind it |
 | 2, 3 | list of parts for the `a500` |
 | 4, 5 | the same for the `aga` (`list_at`) |
 | 6 on | the two programs, each from the beginning of a sector: the image, then a word for each address in it that must be corrected: how far it is from the last one; 0 ends them |
@@ -311,7 +316,7 @@ How the `aga` puts the two parts together:
 - **Grounds** are unpacked into a page on which nothing lies yet, one part behind the other, and from there laid row by row into the clean ground (`room::join`), whose rows are longer. That takes no memory either.
 
 ## Parts, to the byte
-The code in `amiga/contract/src` reads all of these and is the truth where the two differ.
+The code in `amiga/contract/src` and, for disks, letters, sounds and LZ4, in `bare/format/src` reads all of these and is the truth where the two differ.
 
 **Letters** (`letters.rs`). 0 first code, 32; 1 number of letters n; 2..4 0. Then for the big and again for the small ones: n widths, n x 12
 rows of a byte, left dot highest; row 2 is the top of a capital. One dot between letters. Codes 32 to 126 are ASCII; others of
@@ -458,11 +463,13 @@ ami-contract: formats and types for all        ami-machine: memory, disk, mouse,
 | `amiga/contract` | all; changes are told to all, `FORMAT` goes up | types and readers of all parts |
 | `amiga/pack` | packer | `ami-pack disk, numbers, look` |
 | `amiga/rules` | rules | `Game::empty, begin, load, save, tick, input, event, scene, hit, hit_hero, likely, joining, busy, skippable, fault`; `fits` for the packer; runs on the PC too |
-| `amiga/screen` | screen | `Screen::new, board, write, clear, dark, stop`; `Stage::new, renew, draw`; `Camera::at, follow`; `pointer::change, light`; `text::fit` |
-| `amiga/sound` | sound | `start, play, music, allow, quiet, stop`; runs in hook 1 of the vertical blank |
+| `amiga/screen` | screen | `Screen::new, board, write, clear, dark, stop`; `Stage::new, renew, draw`; `Camera::at, follow` |
 | `amiga/sound/make` | sound | for the packer: `sound(name, machine)`, `music(name, machine)`: the whole part, or None if there is none of this name |
 | `amiga/game` | joiner | main loop, loading, clicks, menu, saved games |
-| `amiga/machine`, `start`, `test`, `make.py`, `made` | joiner | `Machine { chip, other, disk }`, `Parts::new, find, load, load_into, look`, `Saves::new, load, save`, `input::mouse, press`, `time::ticks, lines, wait_tick, hook` |
+| `amiga/test`, `make.py`, `made` | joiner | programs, disks, tries |
+| `bare/screen` of rust-amiga | | `copper::List`, `blit`, `pointer::light, show`, `text::fit` |
+| `bare/sound` | | `start, play, music, allow, quiet, stop`; runs in hook 1 of the vertical blank |
+| `bare/machine` | | `Machine { chip, other, disk }`, `Parts::new, find, load, load_into, look`, `Saves::new, load, save`, `input::mouse, press`, `time::ticks, lines, wait_tick, hook` |
 
 Nobody but the game knows all: rules do not draw, the screen does not load. One round:
 ```rust
@@ -531,7 +538,7 @@ For a story that does not fit the floppies. `python make.py disk --out dist/hdf 
   The image is one head and 32 sectors a cylinder, rounded to whole cylinders.
 
 The program reads that file with dos.library (Open, Seek, Read, Write), so the sectors come where a floppy would have them, and
-saves are written into the file. Only the `hdf` build has this code (`machine/src/hdf.rs`, Cargo feature `hdf`); the plain
+saves are written into the file. Only the `hdf` build has this code (`bare/machine/src/hdf.rs`, Cargo feature `hdf`); the plain
 `gannet.adf` has none. If `DH0:gannet.adf` is not there, the game reads the floppy as before.
 
 Limits, honest: the image holds one story disk. A story that needs more disks is refused by the packer; several files and a choice
@@ -555,9 +562,9 @@ of the emulator's own disk and hard disk; they do not show a real drive.
 
 ## Tests
 `.github/workflows/amiga.yml`, for every push that touches the Amiga, the story or the pictures:
-- `rules`: tests of `contract`, `pack`, `rules`, `sound` on the PC, and `make.py check`. `pack/tests/languages.rs` plays both walkthroughs of `story/xmas` on the PC, each with its own orders (`test/whole-xmas.txt` with `lang 0`, `test/whole-xmas-en.txt` with `lang 1`).
+- `rules`: tests of `contract`, `pack`, `rules`, `sound/make` on the PC, and `make.py check`. `pack/tests/languages.rs` plays both walkthroughs of `story/xmas` on the PC, each with its own orders (`test/whole-xmas.txt` with `lang 0`, `test/whole-xmas-en.txt` with `lang 1`).
 - `disks`: makes the disk (artifact `amiga-disks`) and starts the same file on both machines (artifact `amiga-pictures`). The emulator is the core of vAmiga (MPL-2.0) without a
-  window and without sound, driven by `amiga/test/look.cpp`; the ROM is AROS (its own free licence). Both are fetched there and never shipped. The same orders
+  window and without sound, driven by `amiga/test/look.cpp` on top of `bare/test/look.h`; the ROM is AROS (its own free licence). Both are fetched there and never shipped. The same orders
   give the same pictures. An order file (`test/*.txt`) moves the mouse, presses buttons and keys, takes the disk out, protects it and keeps pictures;
   `test/look.py` has the list of tries. `whole.txt` is the whole story, `proof.txt` pages, saving and the disk, `over.txt` a game that the other machine has saved: three to six minutes of the Amiga in about one.
 

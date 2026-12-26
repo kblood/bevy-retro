@@ -11,12 +11,13 @@ publish = false
 [dependencies]
 ami-contract.workspace = true
 ami-rules.workspace = true
+amiga-bare-pack.workspace = true
 ami-sound-make = { path = "../sound/make" }
 adv-contract = { path = "../../crates/adv-contract" }
 adv-core = { path = "../../crates/adv-core" }
 adv-script = { path = "../../crates/adv-script" }
 adv-view = { package = "adv-art", path = "../../crates/adv-art" }
-lz4_flex = { version = "0.11", default-features = false, features = ["std"] }
+retro-amiga-picture = { path = "../../../../amiga/picture" }
 
 [lints]
 workspace = true

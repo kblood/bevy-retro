@@ -2,12 +2,12 @@
 //! machines have the same first five planes, and only the A1200 the three that say which of the eight it is.
 
 use crate::palette::{Goal, Rgb, Shade, seen};
-use ami_contract::{BLACK, POINTER, WORDS};
+use crate::HOLE;
 use std::collections::BTreeMap;
 
 const BEHIND: usize = 8;
 
-/// What became of the colours of a room on the A1200.
+/// What became of the colours on the A1200.
 #[derive(Clone, Debug, Default)]
 pub struct Finer {
     /// 256 for each palette.
@@ -35,7 +35,7 @@ fn off(slot: &Slot, goal: &Goal) -> Option<f64> {
 
 /// `base`: the A500's number of each shade. `fixed`: numbers of the A1200 whose colours are given.
 pub fn finer(shades: &[Shade], base: &[u8], fixed: &[(u8, Rgb)], palettes: usize) -> Finer {
-    let mut out = Finer { colours: vec![vec![[0; 3]; 32 * BEHIND]; palettes], numbers: vec![BLACK; shades.len()] };
+    let mut out = Finer { colours: vec![vec![[0; 3]; 32 * BEHIND]; palettes], numbers: vec![HOLE; shades.len()] };
     for nr in 0..32u8 {
         // The same colours in different pictures are one.
         let mut wanted: BTreeMap<&Goal, f64> = BTreeMap::new();
@@ -55,10 +55,6 @@ pub fn finer(shades: &[Shade], base: &[u8], fixed: &[(u8, Rgb)], palettes: usize
         for (i, s) in shades.iter().enumerate().filter(|(i, _)| base[*i] == nr) {
             out.numbers[i] = places[best(&slots, &s.goal).0];
         }
-    }
-    for p in &mut out.colours {
-        // `ami-screen` sets these two; until then they can be read.
-        WORDS.iter().for_each(|w| p[*w as usize] = p[POINTER as usize + 1]);
     }
     out
 }

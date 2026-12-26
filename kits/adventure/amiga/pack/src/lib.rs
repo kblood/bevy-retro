@@ -1,14 +1,9 @@
 //! Runs on the PC. Turns the story, its pictures and the program into one disk for both Amigas.
 
-pub mod adf;
-pub mod elf;
-pub mod hdf;
 pub mod language;
-pub mod ofs;
-mod finer;
+mod colours;
 mod floor;
 pub mod orders;
-mod palette;
 mod panel;
 pub mod pictures;
 pub mod preview;
@@ -19,28 +14,17 @@ pub mod story;
 use adv_contract::{Stmt, Story};
 use adv_view::art::Art;
 use ami_contract::{Machine, disk::Kind, sound::GOT};
-use std::{collections::BTreeSet, error::Error, path::Path};
+use std::{collections::BTreeSet, path::Path};
 
-pub type Res<T> = Result<T, Box<dyn Error>>;
+pub use amiga_bare_pack::{Res, adf, elf, hdf, of, ofs};
+/// A part before it goes to the disk.
+pub type Made = amiga_bare_pack::Made<Kind>;
 
 const BOTH: [Machine; 2] = [Machine::A500, Machine::Aga];
 
 /// 0xRRGGBB.
 fn read_big(c: u32) -> [u8; 3] {
     [(c >> 16) as u8, (c >> 8) as u8, c as u8]
-}
-
-/// A part before it goes to the disk.
-#[derive(Clone, Debug)]
-pub struct Made {
-    pub kind: Kind,
-    pub id: u8,
-    pub sub: u8,
-    /// For people.
-    pub name: String,
-    pub bytes: Vec<u8>,
-    /// None: both machines have it.
-    pub only: Option<Machine>,
 }
 
 /// The files of a folder as one story: the `.adv` files, and the translations in `lang/<code>.txt` (named `lang/<code>.txt` too).
@@ -111,11 +95,6 @@ fn heard(names: &story::Names, art: &Art, machine: Machine) -> Res<(Vec<Made>, V
     let sounds = sounds.filter_map(|(id, n)| made(Kind::Sound, id, n).transpose()).collect::<Res<_>>()?;
     let music = (0..).zip(&names.music).filter_map(|(id, n)| made(Kind::Music, id, n).transpose()).collect::<Res<_>>()?;
     Ok((sounds, music))
-}
-
-/// What one machine has of it, in the same order.
-pub fn of(parts: &[Made], machine: Machine) -> Vec<Made> {
-    parts.iter().filter(|p| p.only.is_none_or(|m| m == machine)).cloned().collect()
 }
 
 /// Everything that goes to the disk but the programs, for both machines, and what became of the colours.

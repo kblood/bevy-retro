@@ -24,8 +24,7 @@ pub const LANGUAGES: usize = 4;
 
 pub const ICON: usize = 20;
 pub const ICON_BYTES: usize = ICON * 5 * 4;
-pub const POINTER_ROWS: usize = 16;
-pub const POINTER_BYTES: usize = 4 + POINTER_ROWS * 4;
+pub use amiga_bare_format::{POINTER_BYTES, POINTER_ROWS};
 /// The two pointers: something can be done, or one has to wait.
 pub const ARROW: usize = 0;
 pub const WAIT: usize = 1;

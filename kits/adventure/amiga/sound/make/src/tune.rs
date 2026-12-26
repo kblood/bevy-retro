@@ -2,13 +2,13 @@
 //! next one comes; the sea. A whole chord with its slow beating is one wave of about a second. The melody is one turn of a string,
 //! in a few waves that get duller as it dies away.
 
-use crate::{
-    MOST, MUSIC,
-    notes::{Tick, part, row},
-    period, resample,
-};
+use crate::{MOST, MUSIC, period};
 use adv_view::tone::{self, PLUCK, Piece};
 use ami_contract::{Machine, TICKS, sound::CLOCK};
+use amiga_bare_pack::{
+    notes::{Tick, part, row},
+    samples::resample,
+};
 use std::f64::consts::TAU;
 
 /// The volume at the loudest place. Below 64, so that the samples have more steps; high enough for a smooth fall.

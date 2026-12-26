@@ -2,7 +2,7 @@
 
 use crate::{
     Made, Res,
-    palette::{Dots, Mixer, pointer},
+    colours::{self, pointer},
 };
 use adv_contract::Story;
 use adv_view::{
@@ -12,11 +12,12 @@ use adv_view::{
     pixels::{Pic, Rect, ink},
 };
 use ami_contract::{
-    Machine,
+    Machine, PANEL_PLANES,
     disk::Kind,
     letters::{ABOVE, FIRST, ROWS},
     panel::{DIM, ICON, LINE, NIGHT, PALE, POINTER_ROWS, WARM},
 };
+use retro_amiga_picture::palette::{Dots, Mixer};
 
 /// Where a flag sits in its icon: the middle, a little above the foot, as on the PC's pages.
 const FLAG: Rect = Rect::new(2, 5, 16, 10);
@@ -93,7 +94,7 @@ pub fn panel(story: &Story, art: &mut Art, machine: Machine) -> Res<Made> {
         (PALE, [0xe8, 0xe0, 0xd0]),
         (WARM, [0xff, 0xc8, 0x60]),
     ];
-    let mut mixer = Mixer::new(machine, 32, 1);
+    let mut mixer = Mixer::new(colours::of(machine), 32, 1);
     let mut picture = |pic: &Pic| {
         let group = mixer.group(1.0, false);
         mixer.picture(group, ICON, ICON, |x, y| {
@@ -128,7 +129,7 @@ pub fn panel(story: &Story, art: &mut Art, machine: Machine) -> Res<Made> {
             }
         }
     }
-    let planes = machine.panel_planes();
+    let planes = PANEL_PLANES;
     for icon in &icons {
         for y in 0..ICON {
             let numbers: Vec<u8> = (0..ICON).map(|x| icon.numbers(&colours.numbers)(x, y)).collect();

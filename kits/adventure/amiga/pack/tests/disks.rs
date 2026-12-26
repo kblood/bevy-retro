@@ -21,7 +21,7 @@ fn made(kind: Kind, id: u8, sub: u8, bytes: Vec<u8>) -> Made {
     Made { kind, id, sub, name: format!("{kind:?} {id} {sub}"), bytes, only: None }
 }
 
-fn side(machine: Machine, parts: Vec<Made>) -> Side {
+fn side(machine: Machine, parts: Vec<Made>) -> Side<Kind> {
     Side { machine, program: Program { image: vec![0x4e, 0x75, 0, 0], bss: 0, addresses: vec![] }, parts }
 }
 
@@ -41,7 +41,7 @@ fn lies() -> Vec<Vec<usize>> {
 }
 
 /// `part_lies`: the disks of each part, the same for both machines.
-fn two_disks(machines: &[Side], part_lies: Vec<Vec<usize>>) -> Vec<Vec<u8>> {
+fn two_disks(machines: &[Side<Kind>], part_lies: Vec<Vec<usize>>) -> Vec<Vec<u8>> {
     let boot = vec![0xAB; 2 * SECTOR];
     adf::disks(&boot, machines, &vec![part_lies; machines.len()], 2).expect("two disks")
 }
@@ -65,7 +65,7 @@ fn every_list_names_every_entry_and_each_entry_is_where_it_says() {
         let at = list_at(machine) * SECTOR;
         let mut lists = vec![];
         for (d, disk) in disks.iter().enumerate() {
-            let list = List::read(&disk[at..]).expect("a list of ours");
+            let list = List::read::<Kind>(&disk[at..]).expect("a list of ours");
             let head = list.head();
             assert_eq!((head.machine, head.disk as usize, head.disks as usize), (machine as u8, d, 2));
             assert_eq!(list.len(), expect.len(), "every disk's list names every entry");

@@ -5,6 +5,9 @@ version = 4
 [[package]]
 name = "ami-contract"
 version = "0.1.0"
+dependencies = [
+ "amiga-bare-format",
+]
 
 [[package]]
 name = "ami-rules"
@@ -12,6 +15,11 @@ version = "0.1.0"
 dependencies = [
  "ami-contract",
 ]
+
+[[package]]
+name = "amiga-bare-format"
+version = "0.1.0"
+source = "git+https://github.com/kblood/rust-amiga?rev=d48b73b013753569078a27a3cba823ff41a412da#d48b73b013753569078a27a3cba823ff41a412da"
 
 [[package]]
 name = "dos-player"

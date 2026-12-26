@@ -1,0 +1,8 @@
+[package]
+name = "retro-amiga-picture"
+description = "Pictures for the Amiga: 32 colours of 4096 for the A500, chosen as a painter would, and eight finer ones behind each for the A1200"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]

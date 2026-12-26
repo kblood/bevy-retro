@@ -4,9 +4,9 @@ name: Adventure kit
 
 on:
   push:
-    paths: ["kits/**", "c64/**", "crates/pixels/**", "tools/retro/**", "Cargo.toml", ".github/workflows/adventure.yml"]
+    paths: ["kits/**", "amiga/**", "c64/**", "crates/pixels/**", "tools/retro/**", "Cargo.toml", ".github/workflows/adventure.yml"]
   pull_request:
-    paths: ["kits/**", "c64/**", "crates/pixels/**", "tools/retro/**", "Cargo.toml", ".github/workflows/adventure.yml"]
+    paths: ["kits/**", "amiga/**", "c64/**", "crates/pixels/**", "tools/retro/**", "Cargo.toml", ".github/workflows/adventure.yml"]
   workflow_dispatch:
 
 permissions:
@@ -73,6 +73,7 @@ jobs:
       - run: cargo test --locked -p retro-platform -p retro-draw -p retro-pixels
       - run: cargo test --locked --manifest-path tools/retro/Cargo.toml
       - run: cargo test --locked --manifest-path c64/Cargo.toml
+      - run: cargo test --locked --manifest-path amiga/Cargo.toml
 
   # The C64's player made again from its sources, its rules run as 6502 code, and the cartridges.
   c64:
@@ -156,7 +157,7 @@ jobs:
         id: tools
         with:
           path: /home/runner/tools
-          key: tools-${{ env.GCC_SHA256 }}-${{ env.VAMIGA_COMMIT }}-${{ hashFiles('kits/adventure/amiga/test/look.cpp', 'kits/adventure/amiga/test/CMakeLists.txt') }}
+          key: tools-${{ env.GCC_SHA256 }}-${{ env.VAMIGA_COMMIT }}-${{ hashFiles('kits/adventure/amiga/test/look.cpp', 'kits/adventure/amiga/test/CMakeLists.txt', 'kits/adventure/amiga/Cargo.toml') }}
       - name: Fetch as and ld, make the emulator
         if: steps.tools.outputs.cache-hit != 'true'
         run: |

@@ -1,13 +1,10 @@
 //! Few colours in place of many, chosen as somebody who paints for the machine would: a face is worth more than a wall, what stands
 //! next to each other must stay apart, and only colours that the machine has are tried.
 
-use ami_contract::{BLACK, Machine, POINTER};
+use crate::{HOLE, Machine};
 use std::{collections::BTreeMap, sync::OnceLock};
 
 pub type Rgb = [u8; 3];
-
-/// What the pointer has in room and panel: edge, fill, mark. Pictures may use these too: a night, a cream and a gold.
-pub const POINTER_COLOURS: [Rgb; 3] = [[0x10, 0x08, 0x18], [0xf0, 0xe8, 0xd8], [0xff, 0xc8, 0x60]];
 
 type Seen = [f64; 3];
 
@@ -62,7 +59,7 @@ fn less(a: Seen, b: Seen) -> Seen {
     [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
 }
 
-/// A dot before it has a number: its colour under each palette of the room. None: it is not seen under that one.
+/// A dot before it has a number: its colour under each palette of the picture. None: it is not seen under that one.
 pub type Goal = Vec<Option<Rgb>>;
 
 /// A colour just as the PC has it. Those that are nearly the same are one [`Source`] for the A500.
@@ -114,7 +111,7 @@ pub struct Dots {
 impl Dots {
     /// The number of each dot; a hole is 0. `of`: the number of each shade.
     pub fn numbers<'a>(&'a self, of: &'a [u8]) -> impl Fn(usize, usize) -> u8 + 'a {
-        |x, y| self.dots[y * self.w + x].map_or(BLACK, |s| of[s])
+        |x, y| self.dots[y * self.w + x].map_or(HOLE, |s| of[s])
     }
     /// The shade of each dot.
     pub fn all(&self) -> impl Iterator<Item = usize> {
@@ -361,9 +358,9 @@ impl Work<'_> {
 
     fn best(&self, source: usize, neighbours: bool) -> u8 {
         let whole = self.mixer.groups[self.mixer.sources[source].group].whole;
-        let all = self.all.iter().copied().chain(whole.then_some(BLACK));
+        let all = self.all.iter().copied().chain(whole.then_some(HOLE));
         let priced = all.map(|nr| (self.price(source, nr, neighbours), nr));
-        priced.min_by(|a, b| a.0.total_cmp(&b.0)).map_or(BLACK, |b| b.1)
+        priced.min_by(|a, b| a.0.total_cmp(&b.0)).map_or(HOLE, |b| b.1)
     }
 
     fn cost(&self) -> f64 {
@@ -520,7 +517,7 @@ impl Palettes {
     }
 }
 
-/// As they lie in a part.
+/// As the machine has them: 0x0RGB words or 0x00RRGGBB longs, big-endian.
 pub fn bytes(machine: Machine, colours: &[Vec<Rgb>]) -> Vec<u8> {
     let one = |c: &Rgb| match machine {
         Machine::A500 => vec![c[0] >> 4, (c[1] & 0xf0) | c[2] >> 4],
@@ -529,17 +526,12 @@ pub fn bytes(machine: Machine, colours: &[Vec<Rgb>]) -> Vec<u8> {
     colours.iter().flatten().flat_map(one).collect()
 }
 
-/// The pointer's colours with their numbers.
-pub fn pointer() -> Vec<(u8, Rgb)> {
-    (POINTER..).zip(POINTER_COLOURS).collect()
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
 
     /// A game with no number free to choose (its colours all given, or no picture at all) must solve: it used to divide by zero in
-    /// `shake`, which stopped the packer on the editor's new game.
+    /// `shake`, which stopped the packer of an empty game.
     #[test]
     fn solves_without_free_numbers() {
         let _ = Mixer::new(Machine::A500, 16, 1).solve(&[], &[]);

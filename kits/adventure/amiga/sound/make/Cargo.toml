@@ -10,10 +10,11 @@ publish = false
 
 [dependencies]
 ami-contract.workspace = true
+amiga-bare-pack.workspace = true
 adv-view = { package = "adv-art", path = "../../../crates/adv-art" }
 
 [dev-dependencies]
-ami-sound.workspace = true
+amiga-bare-sound.workspace = true
 
 [lints]
 workspace = true

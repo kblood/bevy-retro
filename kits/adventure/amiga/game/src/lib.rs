@@ -10,7 +10,7 @@ mod store;
 mod told;
 
 use ami_contract::{disk::Kind, letters::Letters, panel::Pictures};
-use ami_machine::{
+use amiga_bare::{
     Machine, os,
     parts::{Parts, Trouble},
 };
@@ -22,14 +22,14 @@ use store::Store;
 unsafe extern "C" fn amiga_main(request: *mut os::Request) -> ! {
     told::paint();
     told::begin();
-    let mut machine = unsafe { ami_machine::start(request) };
+    let mut machine = unsafe { amiga_bare::start(request) };
     #[cfg(feature = "hdf")]
     diagnose(&mut machine);
     let memory = [machine.chip.size() as u32, machine.other.size() as u32];
     let (mut store, mut screen) = begin(&mut machine).expect("something is missing on the disk");
-    ami_sound::start();
+    amiga_bare_sound::start();
     let Err(trouble) = play::run(&mut machine, &mut store, &mut screen);
-    ami_sound::stop();
+    amiga_bare_sound::stop();
     let mut line = Line::new();
     line.text(match trouble {
         Trouble::NoMemory => b"Not enough memory.",
@@ -77,7 +77,7 @@ fn panic(info: &core::panic::PanicInfo) -> ! {
         for bit in (0..12).rev() {
             let colour = if line >> bit & 1 != 0 { 0xf00 } else { 0x00f };
             for _ in 0..60000 {
-                ami_machine::chips::set(ami_machine::chips::COLOR00, colour);
+                amiga_bare::chips::set(amiga_bare::chips::COLOR00, colour);
             }
         }
     }

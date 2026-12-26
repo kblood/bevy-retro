@@ -14,7 +14,7 @@ use ami_contract::{
     scene::{ACTORS, ActorNow, Facing, Scene},
     story::{STAND, Story, WALK, Words},
 };
-use ami_machine::{memory::Pool, time};
+use amiga_bare::{memory::Pool, time};
 use core::mem::MaybeUninit;
 
 /// What a picture needs.

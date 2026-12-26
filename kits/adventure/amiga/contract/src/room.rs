@@ -42,19 +42,7 @@ impl<'a> Cut<'a> {
 
 /// Puts the two parts of a ground together for the screen of the A1200, whose rows are longer. False: a part is too short.
 pub fn join(shared: &[u8], finer: &[u8], width: usize, to: &mut [u8]) -> bool {
-    let (row, long) = (Machine::A500.row(width), Machine::Aga.row(width));
-    let more = Machine::Aga.finer();
-    if shared.len() < row * SHARED * ROOM_HIGH || finer.len() < row * more * ROOM_HIGH || to.len() < Machine::Aga.ground(width) {
-        return false;
-    }
-    let mut to = to.chunks_exact_mut(long);
-    for (a, b) in shared.chunks_exact(row * SHARED).zip(finer.chunks_exact(row * more)) {
-        for (from, to) in a.chunks_exact(row).chain(b.chunks_exact(row)).zip(&mut to) {
-            to[..row].copy_from_slice(from);
-            to[row..].fill(0);
-        }
-    }
-    true
+    amiga_bare_format::picture::join(shared, finer, width, ROOM_HIGH, to)
 }
 
 /// One picture that lies in the room while an object is in a state.
@@ -162,7 +150,7 @@ mod tests {
             (0..ROOM_HIGH * planes * row).map(|i| ((i / row / planes) ^ ((first + i / row % planes) << 5) ^ (i % row)) as u8).collect()
         };
         let (shared, finer) = (part(SHARED, 0), part(3, SHARED));
-        let mut to = vec![0xff; Machine::Aga.ground(304)];
+        let mut to = vec![0xff; Machine::Aga.picture(304, ROOM_HIGH)];
         assert!(join(&shared, &finer, 304, &mut to));
         for (i, b) in to.iter().enumerate() {
             let (y, plane, x) = (i / 320, i / 40 % 8, i % 40);
