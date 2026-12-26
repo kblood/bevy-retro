@@ -11,7 +11,6 @@ use ami_contract::{
     letters::{Face, Letters},
     long, panel, room,
 };
-use std::path::PathBuf;
 
 /// The words of the program itself.
 #[path = "../../game/src/pages.rs"]
@@ -35,7 +34,7 @@ fn pages_fit(letters: &Letters) {
 
 #[test]
 fn the_same_rooms() {
-    let home = std::env::var_os("ADVENTURE_HOME").map_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../.."), PathBuf::from);
+    let home = adv_view::home();
     let story = ami_pack::read_story(&home.join("story/first")).expect("a story");
     let mut art = Art::new(home.join("assets"));
     let (parts, _) = ami_pack::make(&story, &home.join("assets")).expect("it can be packed");

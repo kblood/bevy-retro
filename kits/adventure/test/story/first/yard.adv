@@ -1,0 +1,42 @@
+# Wider than the screen, with a hill and the sails far behind it, and a post in front of everybody.
+room yard "The Yard" flat {
+  look "yard" width 480
+  walk (10,150) (470,150) (475,178) (5,178)
+  scale 150:0.8 178:1.0
+
+  exit mill_door "mill door" {
+    area 90,76,36,72 stand 108,153 back
+    to mill 40,160 right
+    on look { ada: "It is open. Nobody steals from a mill that stands still." }
+  }
+
+  object crate "crate" {
+    area 200,112,40,30 stand 220,153 back
+    state closed default use
+    on look { if state crate is closed { ada: "A crate, nailed shut. Badly." } else { ada: "Empty now." } }
+    on use {
+      if state crate is closed {
+        play ada take
+        sound pickup
+        state crate to open
+        get crank
+        ada: "There is the crank."
+      } else { ada: "There is nothing more in it." }
+    }
+  }
+
+  object bell "bell" {
+    area 300,60,20,26 stand 310,153 back
+    on look { ada: "For guests. There are none." }
+    on use {
+      cutscene { sound bell set knocks to knocks + 1 }
+      if knocks > 2 { set knocks to 0 ada: "Enough." } else { ada: "Ding." }
+    }
+  }
+
+  object sails "sails" {
+    area 380,20,60,60 stand 410,153 back
+    state still default look
+    on look { if state sails is still { ada: "They do not move at all." } else { ada: "Round and round." } }
+  }
+}

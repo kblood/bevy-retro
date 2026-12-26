@@ -1,6 +1,9 @@
 //! What the pictures of a game become, seen as the C64 shows them.
 
-use adv_view::pixels::{Pic, Rect, ink};
+use adv_view::{
+    bilingual, home,
+    pixels::{Pic, Rect, ink},
+};
 use ami_pack::story::Names;
 use c64_pack::{
     hand,
@@ -12,8 +15,9 @@ use c64_pack::{
 };
 use std::path::{Path, PathBuf};
 
-fn home() -> PathBuf {
-    std::env::var_os("ADVENTURE_HOME").map_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."), PathBuf::from)
+/// The small stories of the kit, whatever ADVENTURE_HOME says: what is asked about them here is what is in them.
+fn own() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../test")
 }
 /// A folder of its own for each test.
 fn folder(name: &str) -> PathBuf {
@@ -24,8 +28,8 @@ fn folder(name: &str) -> PathBuf {
 }
 
 /// Every room in every state looks in the finished cartridge as the converter says, and nothing has more colours than it may.
-fn same_in_the_cartridge(game: &str) {
-    let story = c64_pack::read_story(&home().join("story").join(game)).unwrap();
+fn same_in_the_cartridge(folder_of: &Path) {
+    let story = c64_pack::read_story(folder_of).unwrap();
     let assets = home().join("assets");
     let (crt, _) = c64_pack::cartridge(&story, &assets).unwrap();
     let console = Console::new(&crt).unwrap();
@@ -39,7 +43,7 @@ fn same_in_the_cartridge(game: &str) {
             assert!(room.hand || shot.broken.is_empty(), "{}", shot.name);
         }
     }
-    let to = folder(game);
+    let to = folder(&folder_of.file_name().unwrap().to_string_lossy());
     preview::write(&story, &crt, &to).unwrap();
     for name in story.rooms.keys().map(|r| format!("{r}-0.png")).chain(story.actors.keys().map(|a| format!("{a}.png"))) {
         assert!(to.join(&name).is_file(), "{name}");
@@ -48,26 +52,26 @@ fn same_in_the_cartridge(game: &str) {
 }
 #[test]
 fn the_first_game_looks_the_same_in_the_cartridge() {
-    same_in_the_cartridge("first");
+    same_in_the_cartridge(&home().join("story/first"));
 }
 #[test]
 fn a_game_in_two_languages_looks_the_same_in_the_cartridge() {
-    same_in_the_cartridge("xmas");
+    same_in_the_cartridge(&bilingual());
 }
 
-/// The quay scrolls: the programs that the player runs bring every column onto the screen as it is when drawn anew.
+/// The yard scrolls: the programs that the player runs bring every column onto the screen as it is when drawn anew.
 #[test]
 fn a_wide_room_scrolls_column_by_column() {
-    let story = c64_pack::read_story(&home().join("story/first")).unwrap();
-    let assets = home().join("assets");
+    let story = c64_pack::read_story(&own().join("story/first")).unwrap();
+    let assets = own().join("assets");
     let (crt, told) = c64_pack::cartridge(&story, &assets).unwrap();
-    println!("{:?}", told.sizes.iter().filter(|s| s.0.contains("quay") || s.0.contains("banks")).collect::<Vec<_>>());
-    println!("{:?}", told.warnings.iter().filter(|w| w.contains("quay")).collect::<Vec<_>>());
-    // Two variants (the lighthouse), 40 steps from end to end and back, two places of the far layer.
-    assert_eq!(Console::new(&crt).unwrap().walk(&Names::new(&story), "quay").unwrap(), 160);
-    let rooms = Game::new(&story, &assets).rooms(Some("quay"));
+    println!("{:?}", told.sizes.iter().filter(|s| s.0.contains("yard") || s.0.contains("banks")).collect::<Vec<_>>());
+    println!("{:?}", told.warnings.iter().filter(|w| w.contains("yard")).collect::<Vec<_>>());
+    // Two variants (the sails), 40 steps from end to end and back, two places of the far layer.
+    assert_eq!(Console::new(&crt).unwrap().walk(&Names::new(&story), "yard").unwrap(), 160);
+    let rooms = Game::new(&story, &assets).rooms(Some("yard"));
     let scroll = rooms[0].scroll.as_ref().unwrap();
-    assert_eq!(scroll.far.iter().map(String::as_str).collect::<Vec<_>>(), ["gannets", "lighthouse"]);
+    assert_eq!(scroll.far.iter().map(String::as_str).collect::<Vec<_>>(), ["sails"]);
     assert_eq!(rooms[0].shots.iter().filter(|s| s.other.is_none()).map(|s| s.left).collect::<Vec<_>>(), [0, 80, 160]);
 }
 
@@ -82,12 +86,12 @@ fn drawn(more: &[(Rect, usize)]) -> Pic {
 fn dots(pic: &Pic) -> Vec<u8> {
     hand::grid(pic).0.dots.into_iter().map(Option::unwrap).collect()
 }
-/// The bakery with pictures of its own for the C64.
-fn bakery(name: &str, files: &[(&str, &Pic)]) -> PathBuf {
+/// The kitchen with pictures of its own for the C64.
+fn kitchen(name: &str, files: &[(&str, &Pic)]) -> PathBuf {
     let assets = folder(name);
-    let to = assets.join("rooms/bakery");
+    let to = assets.join("rooms/kitchen");
     std::fs::create_dir_all(to.join("c64")).unwrap();
-    for f in std::fs::read_dir(home().join("assets/rooms/bakery")).unwrap().map(|f| f.unwrap().path()).filter(|p| p.is_file()) {
+    for f in std::fs::read_dir(own().join("assets/rooms/kitchen")).unwrap().map(|f| f.unwrap().path()).filter(|p| p.is_file()) {
         std::fs::copy(&f, to.join(f.file_name().unwrap())).unwrap();
     }
     files.iter().for_each(|(name, pic)| pic.save(&to.join("c64").join(name)).unwrap());
@@ -101,20 +105,20 @@ fn a_drawn_room_is_taken_dot_for_dot() {
     let base = drawn(&[(oven, 6), (star, 1)]);
     let lit = drawn(&[(oven, 6), (star, 1), (Rect::new(37, 71, 9, 13), 7)]);
     let gone = drawn(&[(oven, 6)]);
-    let assets = bakery("drawn", &[("base.png", &base), ("oven-lit.png", &lit), ("cutters-empty.png", &gone)]);
-    let story = c64_pack::read_story(&home().join("story/xmas")).unwrap();
+    let assets = kitchen("drawn", &[("base.png", &base), ("stove-lit.png", &lit), ("jar-empty.png", &gone)]);
+    let story = c64_pack::read_story(&own().join("story/two")).unwrap();
     let mut game = Game::new(&story, &assets);
-    let rooms = game.rooms(Some("bakery"));
+    let rooms = game.rooms(Some("kitchen"));
     assert!(game.told.faults.is_empty(), "{:?}", game.told.faults);
     assert!(rooms[0].hand);
     let shot = |name: &str| rooms[0].shots.iter().find(|s| s.name == name).unwrap_or_else(|| panic!("no {name}"));
-    assert!(shot("bakery").c64 == dots(&base));
-    assert!(shot("bakery-oven-lit").c64 == dots(&lit));
+    assert!(shot("kitchen").c64 == dots(&base));
+    assert!(shot("kitchen-stove-lit").c64 == dots(&lit));
     // The PC has no picture for this one.
-    assert!(shot("bakery-cutters-empty").c64 == dots(&gone));
+    assert!(shot("kitchen-jar-empty").c64 == dots(&gone));
     assert!(rooms[0].shots.iter().all(|s| s.broken.is_empty()));
     // Both at once: each changes only what is its own.
-    let both = [("oven", "lit"), ("cutters", "empty")].map(|(o, s)| (o.to_owned(), s.to_owned())).to_vec();
+    let both = [("stove", "lit"), ("jar", "empty")].map(|(o, s)| (o.to_owned(), s.to_owned())).to_vec();
     let want = drawn(&[(oven, 6), (Rect::new(37, 71, 9, 13), 7)]);
     assert!(rooms[0].seen(0, &both).0 == dots(&want));
     std::fs::remove_dir_all(assets).unwrap();
@@ -127,32 +131,32 @@ fn a_cell_with_too_many_colours_is_told_with_its_place() {
         drawn(&[(Rect::new(40, 40, 1, 2), 2), (Rect::new(41, 40, 1, 2), 5), (Rect::new(42, 40, 1, 2), 6), (Rect::new(43, 40, 1, 2), 0)]);
     let (_, faults, broken) = paint::check(&wrong, WIDE, None);
     assert_eq!((faults.len(), broken.len()), (1, 1), "{faults:?}");
-    let assets = bakery("broken", &[("base.png", &wrong)]);
-    let story = c64_pack::read_story(&home().join("story/xmas")).unwrap();
+    let assets = kitchen("broken", &[("base.png", &wrong)]);
+    let story = c64_pack::read_story(&own().join("story/two")).unwrap();
     let to = assets.join("look");
-    let report = show::look(&story, &assets, Some("bakery"), &to).unwrap();
+    let report = show::look(&story, &assets, Some("kitchen"), &to).unwrap();
     let shot = &report.rooms[0].shots[0];
     assert_eq!(
         shot.broken.iter().map(|b| (b.column, b.row)).collect::<Vec<_>>(),
         broken.iter().map(|b| (b.column, b.row)).collect::<Vec<_>>()
     );
     assert_eq!((shot.broken[0].column, shot.broken[0].row), (10, 5));
-    assert!(to.join("bakery-marked.png").is_file() && to.join("bakery-pc.png").is_file());
+    assert!(to.join("kitchen-marked.png").is_file() && to.join("kitchen-pc.png").is_file());
     let read: serde_json::Value = serde_json::from_slice(&std::fs::read(to.join("report.json")).unwrap()).unwrap();
     assert_eq!(read["rooms"][0]["shots"][0]["broken"][0]["column"], 10);
-    assert!(read["rooms"][0]["files"].as_array().unwrap().iter().any(|f| f["name"] == "cutters-empty" && f["there"] == false));
+    assert!(read["rooms"][0]["files"].as_array().unwrap().iter().any(|f| f["name"] == "jar-empty" && f["there"] == false));
     // The PC's shapes say nothing about a drawn room; how much a state changes does, and where things can be clicked.
-    assert!(shot.clear.is_empty() && shot.dots.is_none() && shot.things.contains_key("oven"));
-    assert!(to.join("bakery-things.png").is_file());
+    assert!(shot.clear.is_empty() && shot.dots.is_none() && shot.things.contains_key("stove"));
+    assert!(to.join("kitchen-things.png").is_file());
     std::fs::remove_dir_all(assets).unwrap();
 }
 
 #[test]
 fn a_drawn_room_of_the_wrong_size_is_refused_and_says_what_to_do() {
-    let assets = bakery("size", &[("base.png", &Pic::new(320, 180))]);
-    let story = c64_pack::read_story(&home().join("story/xmas")).unwrap();
+    let assets = kitchen("size", &[("base.png", &Pic::new(320, 180))]);
+    let story = c64_pack::read_story(&own().join("story/two")).unwrap();
     let mut game = Game::new(&story, &assets);
-    assert!(game.rooms(Some("bakery")).is_empty());
+    assert!(game.rooms(Some("kitchen")).is_empty());
     let fault = &game.told.faults[0];
     assert!(fault.contains("320 x 180") && fault.contains("160 x 144") && fault.contains("c64-pack paint"), "{fault}");
     std::fs::remove_dir_all(assets).unwrap();
@@ -223,19 +227,19 @@ fn a_state_differs_from_its_base_only_where_it_may() {
 
 #[test]
 fn a_game_that_does_not_fit_says_why_and_how_much() {
-    let mut story = c64_pack::read_story(&home().join("story/xmas")).unwrap();
+    let mut story = c64_pack::read_story(&own().join("story/two")).unwrap();
     let mut told = c64_pack::Told::default();
-    c64_pack::cartridge_told(&story, &home().join("assets"), &mut told).unwrap();
+    c64_pack::cartridge_told(&story, &own().join("assets"), &mut told).unwrap();
     assert!(told.faults.is_empty() && told.limits.iter().all(|l| l.used <= l.most), "{told:?}");
     assert!(told.limits.iter().any(|l| l.what == "the whole cartridge" && l.used > 6));
     // Each screen of this one is a picture that fills a bank.
-    let square = story.rooms.get_mut("square").unwrap();
-    square.width = 160.0 * 60.0;
+    let wide = story.rooms.get_mut("kitchen").unwrap();
+    wide.width = 160.0 * 60.0;
     // Any other than its own: that is drawn for the C64, as wide as one screen.
-    square.look = "none".into();
+    wide.look = "none".into();
     let mut told = c64_pack::Told::default();
-    assert!(c64_pack::cartridge_told(&story, &home().join("assets"), &mut told).is_err());
-    assert!(told.faults[0].contains("square 59") && told.faults[0].contains("narrower"), "{:?}", told.faults);
+    assert!(c64_pack::cartridge_told(&story, &own().join("assets"), &mut told).is_err());
+    assert!(told.faults[0].contains("kitchen 59") && told.faults[0].contains("narrower"), "{:?}", told.faults);
     let full = told.limits.iter().find(|l| l.used > l.most).unwrap();
-    assert_eq!((full.what, full.used), ("whole pictures of rooms", 61));
+    assert_eq!((full.what, full.used), ("whole pictures of rooms", 59));
 }

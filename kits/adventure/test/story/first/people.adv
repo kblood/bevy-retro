@@ -1,0 +1,29 @@
+actor ada "Ada" {
+  look "ada" color "#e8c860" speed 70
+  on look { ada: "My boots are still clean." }
+  on talk { ada: "I only talk to myself when nobody listens." }
+}
+
+actor bo "Bo" {
+  look "bo" color "#7fc0e0" speed 50
+  on look { ada: "The miller. White from top to toe." }
+  on use { bo: "Hands off." }
+  on talk { talk work }
+  on use with crank { bo: "That goes on the stones, not on me." }
+  on use with grease { bo: "I am smooth enough." }
+}
+
+talk work {
+  open { bo: "Well?" }
+  option "What is wrong with the mill?" once {
+    bo: "The crank is gone, and the sails are locked up in the loft."
+    set asked to yes
+  }
+  option "Have you seen the crank?" if asked {
+    turns {
+      { bo: "In the crate in the yard, I should think." }
+      { bo: "The crate. In the yard." }
+    }
+  }
+  option "I will be back." { bo: "Everybody says that." end talk }
+}

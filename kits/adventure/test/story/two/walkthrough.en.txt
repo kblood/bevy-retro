@@ -1,0 +1,7 @@
+set language en
+talk bo
+choose Have you got
+take jar
+expect has match and state jar is empty
+use stove with match
+expect state stove is lit

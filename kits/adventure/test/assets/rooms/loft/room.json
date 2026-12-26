@@ -1,0 +1,56 @@
+{
+ "layers": [
+  {
+   "file": "loft.png",
+   "at": [
+    0,
+    0
+   ],
+   "baseline": null,
+   "drift": 1.0,
+   "of": null,
+   "state": null,
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "lock-shut.png",
+   "at": [
+    214,
+    60
+   ],
+   "baseline": null,
+   "drift": 1.0,
+   "of": "lock",
+   "state": "shut",
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "lock-free.png",
+   "at": [
+    214,
+    60
+   ],
+   "baseline": null,
+   "drift": 1.0,
+   "of": "lock",
+   "state": "free",
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "tin.png",
+   "at": [
+    120,
+    120
+   ],
+   "baseline": null,
+   "drift": 1.0,
+   "of": "tin",
+   "state": null,
+   "frames": 1,
+   "fps": 0.0
+  }
+ ]
+}

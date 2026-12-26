@@ -1,0 +1,49 @@
+# A hole in the floor to walk around, and a post that hides who stands behind it.
+room mill "The Mill" flat {
+  look "mill"
+  walk (8,146) (312,146) (312,178) (8,178)
+  hole (120,154) (170,154) (174,168) (116,168)
+  scale 146:0.8 178:1.0
+  enter { if visited mill { bo: "Mind the hatch." } else { bo: "Close the door. The flour gets cold." } }
+
+  exit yard_door "door" { area 0,70,26,80 stand 16,156 left to yard 108,158 front
+    on look { ada: "Daylight." }
+  }
+  exit ladder "ladder" { area 280,20,26,126 stand 292,150 back to loft 60,160 right
+    on look { ada: "Steep." }
+  }
+
+  object stones "millstones" {
+    area 184,96,70,46 stand 200,150 back
+    state still
+    on look { ada: "Two stones, and nothing between them." }
+    on use { ada: "Without a crank I can push all day." }
+    on use with grease { ada: "Flour with grease. No." }
+    on use with crank {
+      if state lock is free { call turn } else { ada: "It will not budge. Something up there holds the sails." }
+    }
+  }
+
+  object hatch "hatch" {
+    area 116,154,58,14 stand 108,162 right default look
+    on look { ada: "A long way down." }
+    on use with crank, grease { ada: "I would never see it again." }
+  }
+}
+
+script turn {
+  cutscene {
+    lose crank
+    play ada take
+    state stones to turning
+    sound winch
+    wait 0.5
+    bo: "She turns!"
+    fade out 0.5
+    put ada in yard at 340,166 right
+    state sails to turning
+    fade in 0.5
+    ada: "And that was that."
+  }
+  end story
+}

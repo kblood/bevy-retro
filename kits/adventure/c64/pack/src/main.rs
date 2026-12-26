@@ -1,4 +1,5 @@
 //! What it can do is in `HELP`; see docs/C64.md.
+use adv_view::home;
 use adv_view::pixels::Pic;
 use c64_pack::{Res, hand, paint, sheet};
 use std::path::{Path, PathBuf};
@@ -104,11 +105,6 @@ impl<'a> Args<'a> {
         self.path("--assets").unwrap_or_else(|| home().join("assets"))
     }
 }
-/// Where `story` and `assets` are: the folder in ADVENTURE_HOME, or the kit itself.
-fn home() -> PathBuf {
-    std::env::var_os("ADVENTURE_HOME").map_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../.."), PathBuf::from)
-}
-
 fn build(args: &[String]) -> Res<()> {
     let args = Args::read(args, &["--story", "--assets", "--out", "--more", "--look", "--names", "--orders", "--walk", "--report", "--columns", "--people"])?;
     let folder = args.story();

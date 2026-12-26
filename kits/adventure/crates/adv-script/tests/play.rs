@@ -3,44 +3,27 @@ use adv_contract::*;
 use adv_core::Game;
 use adv_script::*;
 use std::collections::BTreeSet;
-use std::path::PathBuf;
-use std::sync::{Arc, LazyLock};
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
-/// Where the stories are: `story` in the folder in ADVENTURE_HOME, or in the kit itself.
-fn stories() -> PathBuf {
-    std::env::var_os("ADVENTURE_HOME").map_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../.."), PathBuf::from).join("story")
-}
-
-/// `file` with its folder below `story`.
-fn read(file: &str) -> String {
-    std::fs::read_to_string(stories().join(file)).unwrap()
-}
-
-static FIRST: LazyLock<Arc<Story>> = LazyLock::new(|| {
-    let files = ["story", "people", "items", "quay", "shed", "lamproom"].map(|f| (f.to_string(), read(&format!("first/{f}.adv"))));
-    Arc::new(parse(&files).unwrap_or_else(|f| panic!("{f:#?}")))
-});
-
-fn story() -> Arc<Story> {
-    FIRST.clone()
-}
-
-/// The Christmas story: its `.adv` files and its translations.
-static XMAS: LazyLock<Arc<Story>> = LazyLock::new(|| {
-    let folder = stories().join("xmas");
+/// Every `.adv` file of a folder, and the translations in `lang`.
+fn read(folder: &Path) -> Arc<Story> {
     let mut files = Vec::new();
-    for entry in std::fs::read_dir(&folder).unwrap() {
-        let path = entry.unwrap().path();
-        if path.extension().is_some_and(|e| e == "adv") {
-            files.push((path.file_name().unwrap().to_string_lossy().into_owned(), std::fs::read_to_string(&path).unwrap()));
+    for (inner, ending) in [("", "adv"), ("lang", "txt")] {
+        for path in std::fs::read_dir(folder.join(inner)).into_iter().flatten().map(|e| e.unwrap().path()) {
+            if path.extension().is_some_and(|e| e == ending) {
+                let name = path.file_name().unwrap().to_string_lossy();
+                let name = if inner.is_empty() { name.into_owned() } else { format!("{inner}/{name}") };
+                files.push((name, std::fs::read_to_string(&path).unwrap()));
+            }
         }
     }
-    for entry in std::fs::read_dir(folder.join("lang")).unwrap() {
-        let path = entry.unwrap().path();
-        files.push((format!("lang/{}", path.file_name().unwrap().to_string_lossy()), std::fs::read_to_string(&path).unwrap()));
-    }
     Arc::new(parse(&files).unwrap_or_else(|f| panic!("{f:#?}")))
-});
+}
+
+fn first() -> PathBuf {
+    adv_art::home().join("story/first")
+}
 
 fn rest(game: &mut Game) -> Vec<Event> {
     let mut events = game.events();
@@ -50,26 +33,17 @@ fn rest(game: &mut Game) -> Vec<Event> {
         }
         game.tick(0.1);
         events.extend(game.events());
-        off_the_hatch(game);
     }
     assert!(!game.busy(), "nothing comes to an end in `{}`", game.scene().room);
     assert_eq!(game.faults(), Vec::<String>::new());
     events
 }
 
-/// Nobody walks over the open stairs of the painted lamp room.
-fn off_the_hatch(game: &Game) {
-    let scene = game.scene();
-    if scene.room == "lamproom" {
-        let hatch = FIRST.rooms["lamproom"].objects["stairs"].area;
-        let over = |s: Spot| s.x > hatch.x && s.x < hatch.x + hatch.w && s.y > hatch.y && s.y < hatch.y + hatch.h;
-        assert!(scene.actors.iter().all(|a| !over(a.at)), "{:?}", scene.actors);
-    }
-}
-
 /// Every input and every `expect` waits until the story has come to rest.
-fn run(game: &mut Game, file: &str, mut after: impl FnMut(&Game)) {
-    for (line, step) in parse_steps(&read(file)).unwrap_or_else(|f| panic!("{file}: {f:#?}")) {
+fn run(game: &mut Game, file: &Path, mut after: impl FnMut(&Game)) {
+    let text = std::fs::read_to_string(file).unwrap();
+    let file = file.display();
+    for (line, step) in parse_steps(&text).unwrap_or_else(|f| panic!("{file}: {f:#?}")) {
         let input = match step {
             Step::Go(to) => Input::Go(to),
             Step::Act { verb, target, with } => Input::Act { verb, target, with },
@@ -109,39 +83,31 @@ fn run(game: &mut Game, file: &str, mut after: impl FnMut(&Game)) {
     rest(game);
 }
 
-/// The Christmas story plays to the end in Danish and in English, and the English list chooses by its English words.
+/// Nothing is out of reach, the lists speak of things that are there, and they play to the end, each in its language.
 #[test]
-fn the_christmas_story_plays_in_both_languages() {
-    for (file, language) in [("walkthrough.txt", "da"), ("walkthrough.en.txt", "en"), ("shots.en.txt", "en")] {
-        let mut game = Game::new(XMAS.clone(), 1);
-        run(&mut game, &format!("xmas/{file}"), |_| {});
-        assert!(game.scene().ended, "{file} does not reach the end: {:#?}", game.scene());
-        assert_eq!(game.language(), language, "{file}");
+fn the_stories_are_sound_and_play_to_the_end() {
+    for (folder, lists) in [(first(), &[("walkthrough.txt", "en")][..]), (adv_art::bilingual(), &[("walkthrough.txt", "da"), ("walkthrough.en.txt", "en")])] {
+        let story = read(&folder);
+        assert_eq!(warnings(&story), Vec::<String>::new());
+        for (list, language) in lists {
+            let file = folder.join(list);
+            assert_eq!(check_steps(&story, list, &parse_steps(&std::fs::read_to_string(&file).unwrap()).unwrap()), vec![], "{list}");
+            let mut game = Game::new(story.clone(), 1);
+            run(&mut game, &file, |_| {});
+            assert!(game.scene().ended, "{list} does not reach the end: {:#?}", game.scene());
+            assert_eq!(game.language(), *language, "{list}");
+        }
     }
-}
-
-#[test]
-fn all_lists_play_to_the_end() {
-    let story = story();
-    for file in ["walkthrough.txt", "shots.txt"] {
-        let mut game = Game::new(story.clone(), 1);
-        run(&mut game, &format!("first/{file}"), |_| {});
-        assert!(game.scene().ended, "{file} does not reach the end: {:#?}", game.scene());
-    }
-    let space = parse(&[("space".into(), read("space/space.adv"))]).unwrap_or_else(|f| panic!("{f:#?}"));
-    let mut game = Game::new(Arc::new(space), 1);
-    run(&mut game, "space/shots.txt", |_| {});
-    assert!(game.scene().ended);
 }
 
 /// At every `expect` of the walkthrough: each verb on each thing, and each item on each thing, gets an answer in words
 /// or does something, and leaves no fault behind.
 #[test]
 fn nothing_goes_unanswered() {
-    let story = story();
+    let story = read(&first());
     let mut game = Game::new(story.clone(), 1);
     let (mut tried, mut fallbacks, mut pairs) = (BTreeSet::new(), BTreeSet::new(), 0);
-    run(&mut game, "first/walkthrough.txt", |game| {
+    run(&mut game, &first().join("walkthrough.txt"), |game| {
         let scene = game.scene();
         if scene.ended || !scene.choices.is_empty() {
             return;
@@ -178,7 +144,7 @@ fn nothing_goes_unanswered() {
 /// does, and in whatever order, the story can still be finished.
 #[test]
 fn nobody_gets_stuck() {
-    let story = story();
+    let story = read(&first());
     for seed in 1..=6 {
         let mut game = Game::new(story.clone(), seed);
         let mut dice = seed;

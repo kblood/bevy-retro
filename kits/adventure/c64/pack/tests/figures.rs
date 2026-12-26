@@ -2,6 +2,7 @@
 
 use adv_view::{
     art::Art,
+    bilingual, home,
     pixels::{Pic, ink},
 };
 use c64_pack::{
@@ -10,11 +11,7 @@ use c64_pack::{
     people::{self, Person},
     preview,
 };
-use std::path::{Path, PathBuf};
 
-fn home() -> PathBuf {
-    std::env::var_os("ADVENTURE_HOME").map_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."), PathBuf::from)
-}
 type Dots = Vec<Option<u8>>;
 fn mirrored(dots: &Dots) -> Dots {
     dots.chunks(dots.len() / 42).flat_map(|r| r.iter().rev().copied()).collect()
@@ -76,34 +73,28 @@ fn what_breaks_them_is_named() {
     assert!(!figure::check(&String::from_utf8_lossy(JSON).replace("42]", "41]").into_bytes(), &pic(&dots), None).faults.is_empty());
 }
 
-/// Every person of both games: the sheets in art/c64/people pass, and the packer takes one of them, dot for dot, for the C64 alone.
+/// Every person of both games: the sheets that `start` makes of them pass, and the packer takes one of them, dot for dot, for the C64 alone.
 #[test]
 fn a_sheet_beside_the_pictures_is_taken_for_the_c64_alone() {
     let to = std::env::temp_dir().join(format!("c64-figures-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&to);
-    for (game, actor, folder) in [
-        ("xmas", "ida", "ida"),
-        ("xmas", "aksel", "aksel"),
-        ("xmas", "lund", "lund"),
-        ("first", "barnaby", "barnaby"),
-        ("first", "nell", "nell/painted"),
-        ("first", "odile", "odile"),
-    ] {
-        let story = c64_pack::read_story(&home().join("story").join(game)).unwrap();
-        let (pcs, mine) = (home().join("assets/actors").join(folder), to.join("actors").join(folder));
+    let games = [home().join("story/first"), bilingual()].map(|f| c64_pack::read_story(&f).unwrap());
+    for (story, actor) in games.iter().flat_map(|s| s.actors.keys().map(move |a| (s, a))) {
+        let folder = Art::new(home().join("assets")).figure(story, actor).name.clone();
+        let (pcs, mine) = (home().join("assets/actors").join(&folder), to.join("actors").join(&folder));
         std::fs::create_dir_all(mine.join("c64")).unwrap();
         for f in ["sheet.json", "sheet.png"] {
             std::fs::copy(pcs.join(f), mine.join(f)).unwrap();
         }
-        let made = figure::start(&story, &mut Art::new(&to), actor).unwrap();
-        let faults = figure::check(&made.json, &made.sheet, Some(&figure::needs(&story, actor))).faults;
+        let made = figure::start(story, &mut Art::new(&to), actor).unwrap();
+        let faults = figure::check(&made.json, &made.sheet, Some(&figure::needs(story, actor))).faults;
         assert!(faults.is_empty(), "{actor}: {faults:?}");
         std::fs::write(mine.join("c64/sheet.json"), &made.json).unwrap();
         made.sheet.save(&mine.join("c64/sheet.png")).unwrap();
 
         let mut art = Art::new(&to);
-        assert_eq!(art.figure(&story, actor).name, folder, "the PC's pictures stay the PC's");
-        let who = Person::new(&story, &mut art, &to, actor).unwrap();
+        assert_eq!(art.figure(story, actor).name, folder, "the PC's pictures stay the PC's");
+        let who = Person::new(story, &mut art, &to, actor).unwrap();
         assert!(who.exact, "{actor}");
         for clip in who.figure.sheet.clips.values() {
             for nr in &clip.frames {
@@ -119,8 +110,11 @@ fn a_sheet_beside_the_pictures_is_taken_for_the_c64_alone() {
 /// The cast in single dots, drawn by art/c64/people/fine/fine.py: every cell comes out as it is drawn, both ways round.
 #[test]
 fn the_fine_cast_is_shown_dot_for_dot() {
-    for name in ["ida", "nell", "barnaby", "aksel", "lund", "odile"] {
-        let folder = home().join("art/c64/people/fine").join(name);
+    let cast = home().join("art/c64/people/fine");
+    // The kit's own people have no such drawings.
+    assert!(cast.is_dir() || std::env::var_os("ADVENTURE_HOME").is_none(), "{}", cast.display());
+    for folder in std::fs::read_dir(cast).into_iter().flatten().map(|f| f.unwrap().path()).filter(|f| f.is_dir()) {
+        let name = folder.file_name().unwrap().to_string_lossy().into_owned();
         let (json, pic) = (std::fs::read(folder.join("sheet.json")).unwrap(), Pic::load(&folder.join("sheet.png")).unwrap());
         let told = figure::check(&json, &pic, None);
         assert!(told.faults.is_empty(), "{name}: {:?}", told.faults);

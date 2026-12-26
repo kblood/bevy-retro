@@ -1,0 +1,271 @@
+# The adventure kit by itself: its tests, and its own two small stories (kits/adventure/test) built with the command that games use and played
+# to their ends in emulators of all three machines. Its first user, AdventureBevy, plays large stories with it. No ROM or picture is published.
+name: Adventure kit
+
+on:
+  push:
+    paths: ["kits/**", "c64/**", "tools/retro/**", "Cargo.toml", ".github/workflows/adventure.yml"]
+  pull_request:
+    paths: ["kits/**", "c64/**", "tools/retro/**", "Cargo.toml", ".github/workflows/adventure.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: adventure-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_TERM_COLOR: never
+  KIT: ${{ github.workspace }}/kits/adventure
+  RUST: "1.99.0"
+  # C for the 6502, with a simulator of the processor.
+  MOS: https://github.com/llvm-mos/llvm-mos-sdk/releases/download/v23.4.0/llvm-mos-linux.tar.xz
+  MOS_SHA256: 0b1dbc8a2b15db88a1a400a687ea24cf1a38548c5ba9fdd61a473e4580ba00c1
+  # GCC for the 68000 and an emulator. Like all tools here they are only used, never passed on.
+  GCC: https://github.com/BartmanAbyss/vscode-amiga-debug/releases/download/1.8.2/amiga-debug-1.8.2.vsix
+  GCC_SHA256: c1e2b11175a5c5036d47eef095a21a616fbeb9f1a681364519c7910583d7ee3e
+  VAMIGA: https://github.com/dirkwhoffmann/vAmiga
+  VAMIGA_COMMIT: 6691bdd8687f3762bad7cab25feca662964dfb01
+  RUST_AMIGA: https://github.com/kblood/rust-amiga
+  RUST_AMIGA_COMMIT: 19a8fd6a2cd7b70a4cfb4d01cee4951c8e377e19
+
+jobs:
+  # What a PC can say about the language, the rules, the pictures and the files for each machine.
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: rustup toolchain install $RUST --profile minimal -t i686-unknown-linux-gnu && rustup default $RUST
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          shared-key: kit-tests
+          workspaces: "kits/adventure\nkits/adventure/amiga\nkits/adventure/c64\nkits/adventure/dos\nkits/adventure/dos/packstory"
+      - run: cargo test --manifest-path $KIT/Cargo.toml --locked --no-fail-fast
+      - if: always()
+        run: cargo test --manifest-path $KIT/amiga/Cargo.toml --locked --no-fail-fast
+      - if: always()
+        run: cargo test --manifest-path $KIT/c64/Cargo.toml --locked --no-fail-fast
+      - if: always()
+        run: cargo test --manifest-path $KIT/dos/Cargo.toml --locked --no-fail-fast
+      - if: always()
+        run: cargo test --manifest-path $KIT/dos/packstory/Cargo.toml --locked --no-fail-fast
+      - name: The Amiga's machine code in made/ belongs to these sources
+        if: always()
+        run: python3 $KIT/amiga/make.py check
+      # The DOS player runs the same rules as 32-bit x86.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gcc-multilib
+      - run: cd $KIT/amiga && cargo test --locked -p ami-rules --target i686-unknown-linux-gnu
+
+  # A game of another kind needs nothing from kits/: everything outside builds without it.
+  without-kits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: rustup toolchain install $RUST --profile minimal && rustup default $RUST
+      - run: rm -rf kits
+      - run: cargo test --locked -p retro-platform -p retro-draw
+      - run: cargo test --locked --manifest-path tools/retro/Cargo.toml
+      - run: cargo test --locked --manifest-path c64/Cargo.toml
+
+  # The C64's player made again from its sources, its rules run as 6502 code, and the cartridges.
+  c64:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: rustup toolchain install $RUST --profile minimal && rustup default $RUST
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with: { shared-key: kit-c64, workspaces: "kits/adventure/c64\nkits/adventure" }
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        id: mos
+        with: { path: /home/runner/llvm-mos, key: "mos-${{ env.MOS_SHA256 }}" }
+      - if: steps.mos.outputs.cache-hit != 'true'
+        run: |
+          curl -sSfL -o /tmp/mos.tar.xz "$MOS" && echo "$MOS_SHA256  /tmp/mos.tar.xz" | sha256sum -c
+          tar -xJf /tmp/mos.tar.xz -C ~
+      - name: The player is what its sources give
+        run: |
+          mkdir -p play && python3 $KIT/c64/make.py ~/llvm-mos --check
+          cp $KIT/c64/target-player/player.sym $KIT/c64/test/*.py play
+      - name: The rules as 6502 code play the story as the PC does
+        run: |
+          C="$KIT/c64"; cd "$C" && cargo run -q --locked -p c64-check -- /tmp/sim && cd /tmp/sim
+          ~/llvm-mos/bin/mos-sim-clang -Oz -flto -I"$C/player" "$C/test/sim.c" "$C/test/dump.c" "$C/player/rules.c" "$C/player/math.s" -o sim
+          timeout 600 ~/llvm-mos/bin/mos-sim sim
+      - name: The cartridge by the command
+        run: |
+          cargo retro build c64 --story kits/adventure/test/story/first --out built && find built -type f | xargs ls -l
+      - name: The cartridges with their orders for the tests
+        run: |
+          T=$KIT/test; cd $KIT/c64
+          cargo build -q --release --locked -p c64-pack
+          pack() { target/release/c64-pack --assets $T/assets "$@"; }
+          P=$GITHUB_WORKSPACE/play
+          pack --story $T/story/first --out $P/mill.crt --more test/whole-mill.txt --orders $P/mill.txt --columns $P/columns.bin --people $P/people.bin
+          pack --story $T/story/two --out $P/two.crt --more test/whole-two.txt --orders $P/two.txt
+          pack --story $T/story/two --out $P/two-en.crt --more test/whole-two-en.txt --walk $T/story/two/walkthrough.en.txt --orders $P/two-en.txt
+          cmp $P/mill.crt $(find $GITHUB_WORKSPACE/built -name '*.crt')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: c64, path: play }
+
+  # Played with the mouse in VICE, which comes without the ROMs of the C64; test/drive.py has a stand-in of a few bytes.
+  c64-play:
+    needs: c64
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { tv: [pal, ntsc] }
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: c64, path: play }
+      - run: sudo apt-get update -q && sudo apt-get install -yq vice xvfb
+      - name: Both stories to the end, one of them in two languages, and each picture of the room that scrolls
+        run: |
+          cd play; bad=
+          timeout 900 python3 scroll.py mill.crt player.sym columns.bin ${{ matrix.tv }} scroll 40 > scroll.txt 2>&1 & scroll=$!
+          for s in mill two two-en; do
+            timeout 900 python3 drive.py $s.crt player.sym $s.txt pictures/$s ${{ matrix.tv }} > told-$s.txt 2>&1 || bad="$bad $s"
+            cat told-$s.txt; tail -n 3 told-$s.txt | sed "s/^/::notice title=$s ${{ matrix.tv }}::/"
+          done
+          wait $scroll || bad="$bad scroll"
+          cat scroll.txt; [ -z "$bad" ] || { echo "::error::not good:$bad"; exit 1; }
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: "c64-pictures-${{ matrix.tv }}", path: "play/pictures\nplay/scroll", if-no-files-found: ignore }
+
+  # The disks, played on both emulated Amigas with a free ROM (AROS).
+  amiga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: rustup toolchain install $RUST --profile minimal && rustup default $RUST
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with: { shared-key: kit-amiga, workspaces: "kits/adventure/amiga\nkits/adventure" }
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        id: tools
+        with:
+          path: /home/runner/tools
+          key: tools-${{ env.GCC_SHA256 }}-${{ env.VAMIGA_COMMIT }}-${{ hashFiles('kits/adventure/amiga/test/look.cpp', 'kits/adventure/amiga/test/CMakeLists.txt') }}
+      - name: Fetch as and ld, make the emulator
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/tools/gcc ~/tools/roms ~/vamiga
+          curl -sSfL -o /tmp/gcc.zip "$GCC" && echo "$GCC_SHA256  /tmp/gcc.zip" | sha256sum -c
+          unzip -q /tmp/gcc.zip 'extension/bin/linux/opt/bin/*' -d /tmp/gcc
+          cp /tmp/gcc/extension/bin/linux/opt/bin/m68k-amiga-elf-{as,ld} ~/tools/gcc/ && chmod 755 ~/tools/gcc/*
+          cd ~/vamiga && git init -q && git fetch -q --depth 1 "$VAMIGA" "$VAMIGA_COMMIT" && git checkout -q FETCH_HEAD
+          for rom in 20250219 20260820 svn55696; do for part in rom ext; do
+            cp Resources/Assets.xcassets/Binary/aros-$rom-$part.dataset/*.bin ~/tools/roms/aros-$rom-$part.bin
+          done; done
+          cmake -S "$KIT/amiga/test" -B /tmp/look -DVAMIGA="$HOME/vamiga" && cmake --build /tmp/look --target look -j 4
+          cp /tmp/look/look ~/tools/
+      - name: The disk by the command
+        run: |
+          AMIGA_GCC=~/tools/gcc AMIGA_JOBS=4 cargo retro build a500 --story kits/adventure/test/story/first --out built && find built -type f | xargs ls -l
+      # The names are those that look.py knows; its tries "xmas" are any second story, here the one in two languages.
+      - name: The disks with their orders for the tests
+        run: |
+          export AMIGA_GCC=~/tools/gcc AMIGA_JOBS=4; T=$KIT/test; D=$GITHUB_WORKSPACE/dist; mkdir -p $D/xmas
+          python3 $KIT/amiga/make.py disk --out $D
+          python3 $KIT/amiga/make.py disk --story $T/story/two --out $D/xmas
+          cd $KIT/amiga
+          orders() { cargo run -q --release --locked -p ami-pack -- orders --assets $T/assets "$@"; }
+          orders --more test/whole-mill.txt --story $T/story/first --out $D/whole.orders
+          orders --more test/whole-two.txt --story $T/story/two --out $D/xmas/whole.orders
+          orders --more test/whole-two-en.txt --steps $T/story/two/walkthrough.en.txt --story $T/story/two --out $D/xmas/en.orders
+      - name: Both stories to the end on the A500 and the A1200
+        run: python3 $KIT/amiga/test/look.py ~/tools/look ~/tools/roms dist pictures a500 aga xmas-a500 xmas-aga xmas-en-a500 xmas-en-aga
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: amiga-pictures, path: pictures, if-no-files-found: ignore }
+
+  # The Amiga's machine code made again. Not a byte compare: rustc on Linux and on Windows makes different code from the same sources (register
+  # allocation, frame sizes, symbol hashes), so made/ cannot be matched here. It shows that the sources build, and how far they differ.
+  amiga-code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: rustup toolchain install $RUST --profile minimal && rustup default $RUST
+      - name: ir2c, the nightly that made made/, and GCC
+        run: |
+          mkdir -p ~/rust-amiga ~/tools /tmp/gcc && cd ~/rust-amiga && git init -q && git fetch -q --depth 1 "$RUST_AMIGA" "$RUST_AMIGA_COMMIT" && git checkout -q FETCH_HEAD
+          cargo build --release --locked --manifest-path ir2c/Cargo.toml
+          rustup toolchain install nightly-2026-12-22 --profile minimal -c rust-src -c llvm-tools
+          curl -sSfL -o /tmp/gcc.zip "$GCC" && echo "$GCC_SHA256  /tmp/gcc.zip" | sha256sum -c
+          unzip -q /tmp/gcc.zip 'extension/bin/linux/opt/*' -d /tmp/gcc && mv /tmp/gcc/extension/bin/linux/opt ~/tools/opt
+          chmod -R u+x ~/tools/opt/bin ~/tools/opt/libexec
+          echo "AMIGA_IR2C=$HOME/rust-amiga/ir2c/target/release/ir2c" >> "$GITHUB_ENV"
+          echo "AMIGA_RUST=$(rustc +nightly-2026-12-22 --print sysroot)" >> "$GITHUB_ENV"
+          echo "AMIGA_GCC=$HOME/tools/opt/bin" >> "$GITHUB_ENV"
+      - run: AMIGA_JOBS=4 python3 $KIT/amiga/make.py code a500 aga
+      - run: git diff --stat -- kits/adventure/amiga/made
+
+  # The parts of the DOS player that need no story, then the story as the command builds it, played in DOSBox with no window and no sound.
+  dos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: rustup toolchain install $RUST --profile minimal -t i686-unknown-linux-gnu && rustup default $RUST
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with: { shared-key: kit-dos, workspaces: "kits/adventure/dos\nkits/adventure" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nasm dosbox
+      - run: (cd $KIT/dos/vendor/cwsdpmi && sha256sum -c SHA256SUMS)
+      - name: The test card, dot by dot, in real mode and through the DPMI host
+        run: |
+          export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+          mkdir -p card start out
+          nasm -f bin $KIT/dos/card/card.asm -o card/CARD.COM
+          timeout 180 dosbox -exit -c "mount c $PWD/card" -c "c:" -c "CARD.COM" -c "exit"
+          python3 $KIT/dos/ci/shot.py card/SHOT.RAW out/card.png
+          # CWSDPMI refuses a CPU below a 386 and needs XMS. Redirects in the batch file stop DOSBox, and it does not quit after it: the
+          # timeout ends it, and the files are the verdict.
+          printf '[cpu]\ncore=normal\ncputype=486_slow\ncycles=max\n[dos]\nxms=true\nems=true\numb=true\n' > dosbox.conf
+          nasm -f bin -i $KIT/dos/lib/ $KIT/dos/start/start.asm -o start/START.COM
+          cp $KIT/dos/vendor/cwsdpmi/CWSDPMI.EXE start
+          printf '@ECHO OFF\r\nCWSDPMI.EXE -p -s-\r\nSTART.COM\r\n' > start/RUN.BAT
+          timeout 60 dosbox -conf dosbox.conf -c "mount c $PWD/start" -c "c:" -c "RUN.BAT" || true
+          test "$(cat start/STAGE.TXT)" = D
+          python3 $KIT/dos/ci/shot.py start/SHOT.RAW out/start32.png
+      - name: The folder by the command
+        run: cargo retro build dos --story kits/adventure/test/story/first --out built && find built -type f | xargs ls -l
+      - name: The same with the walkthrough, and once more as mouse clicks
+        run: |
+          python3 $KIT/dos/make.py --story $KIT/test/story/first --assets $KIT/test/assets --out play --orders
+          mkdir clicks && cp -r play/. clicks && cp play/CLICKS.TXT clicks/ORDERS.TXT
+          # What the command built is this folder without the orders.
+          game=$(dirname "$(find built -name PLAY.COM)")
+          for f in PLAY.COM PLAYER.BIN STORY.BIN WORDS.BIN RUN.BAT; do [ ! -e play/$f ] || cmp play/$f $game/$f; done
+          export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+          for f in play clicks; do
+            timeout 180 dosbox -conf dosbox.conf -c "mount c $PWD/$f" -c "c:" -c "RUN.BAT" > $f.log 2>&1 &
+          done
+          wait
+          for f in play clicks; do
+            echo "== $f"; cat $f/STAGE.TXT; echo; cat $f/RESULT.TXT
+            test "$(cat $f/STAGE.TXT)" = D
+            grep -qx 'status 0' $f/RESULT.TXT
+            grep -qx 'ended 1' $f/RESULT.TXT
+            grep -Eqx 'letters [1-9][0-9]*' $f/RESULT.TXT
+            cmp $f/SAVE.BIN play/SAVE0.BIN
+          done
+          for what in steps checks; do test "$(grep "^$what " play/RESULT.TXT)" = "$(grep "^$what " clicks/RESULT.TXT)"; done
+      - name: Each screen against the one the PC composes
+        run: cd $KIT/dos/packstory && cargo run --release -q --locked -- check $GITHUB_WORKSPACE/play
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: dos-pictures, path: out, if-no-files-found: ignore }

@@ -1,0 +1,95 @@
+{
+ "layers": [
+  {
+   "file": "far.png",
+   "at": [
+    0,
+    0
+   ],
+   "baseline": null,
+   "drift": 0.4,
+   "of": null,
+   "state": null,
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "sails-still.png",
+   "at": [
+    290,
+    20
+   ],
+   "baseline": null,
+   "drift": 0.4,
+   "of": "sails",
+   "state": "still",
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "sails-turning.png",
+   "at": [
+    290,
+    20
+   ],
+   "baseline": null,
+   "drift": 0.4,
+   "of": "sails",
+   "state": "turning",
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "yard.png",
+   "at": [
+    0,
+    0
+   ],
+   "baseline": null,
+   "drift": 1.0,
+   "of": null,
+   "state": null,
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "crate-closed.png",
+   "at": [
+    200,
+    112
+   ],
+   "baseline": null,
+   "drift": 1.0,
+   "of": "crate",
+   "state": "closed",
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "crate-open.png",
+   "at": [
+    200,
+    112
+   ],
+   "baseline": null,
+   "drift": 1.0,
+   "of": "crate",
+   "state": "open",
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "post.png",
+   "at": [
+    430,
+    152
+   ],
+   "baseline": 175.0,
+   "drift": 1.0,
+   "of": null,
+   "state": null,
+   "frames": 1,
+   "fps": 0.0
+  }
+ ]
+}

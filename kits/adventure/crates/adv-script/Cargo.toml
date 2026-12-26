@@ -14,6 +14,8 @@ adv-contract.workspace = true
 [dev-dependencies]
 # Only to play the story to its end; the reader itself needs none of it.
 adv-core.workspace = true
+# Knows where the stories are.
+adv-art.workspace = true
 
 [lints]
 workspace = true

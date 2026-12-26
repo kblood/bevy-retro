@@ -1,0 +1,31 @@
+# What `c64-pack --orders` puts between the steps of the kit's own story (test/story/first), see whole.txt.
+page 1
+run 60
+picture 02-title
+row 200
+page 0
+run 90
+picture 04-yard
+@ use crate
+picture 05-crate-open
+@ talk bo
+calm 6000
+run 250
+picture 06-choices
+@ use ladder
+calm 6000
+run 40
+picture 07-loft
+save 18
+go 200 160
+calm 1500
+load
+calm 1500
+@ go 440 170
+calm 6000
+run 40
+picture 10-yard-right
+@ use stones with crank
+page 6
+run 80
+picture 12-end

@@ -1,0 +1,16 @@
+[package]
+name = "adv-build"
+description = "Builds a story for the Amiga, DOS and the Commodore 64: a library for programs with a window, and a command"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+adv-art.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

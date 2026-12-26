@@ -13,24 +13,43 @@ the PC and its editor. A game of another kind needs nothing from here, and nothi
 | `amiga` | disks for the A500 and the A1200. `amiga/{contract,rules}` are what all three machines share |
 | `dos` | a folder for a 486 with VGA |
 | `c64` | an EasyFlash cartridge |
+| `build` | makes disks, a folder or a cartridge from a story: the command `adv-build`, and the library that AdventureBevy's editor uses |
+| `test` | two small stories of the kit's own, with pictures that `test/draw.py` draws |
+| `docs` | how to write a story, how each machine's part works, and the working notes (`docs/work`) |
 
 `amiga`, `dos` and `c64` are workspaces of their own, and so are `dos/player` and `dos/packstory`.
 
-## Stories
+## A story for an old machine
 
-There is no story in here yet. The tests, and the programs when they are given no `--story` and `--assets`, take `story/` and `assets/` from the
-folder that `ADVENTURE_HOME` names (a whole path), such as a checkout of AdventureBevy:
+From the root of bevy-retro, with any folder that has `.adv` files (how to write them: [docs/SCRIPT.md](docs/SCRIPT.md)):
 
 ```
-export ADVENTURE_HOME=/path/to/AdventureBevy
+cargo retro build c64  --story kits/adventure/test/story/first     a cartridge; needs Rust alone
+cargo retro build a500 --story kits/adventure/test/story/first     disks for the A500 and the A1200; needs Python, and GNU's as and ld (AMIGA_GCC)
+cargo retro build dos  --story kits/adventure/test/story/first     a folder with RUN.BAT; needs Python, NASM and `rustup target add i686-unknown-linux-gnu`
+```
+
+`--assets` names the pictures and sounds (else the folder `assets` beside the story or above it), `--out` the folder to build in. What is known
+to be missing on each machine is said when it is built.
+
+| Machine | How it works, and what a story may use there |
+|---|---|
+| Amiga | [docs/AMIGA.md](docs/AMIGA.md) |
+| DOS | [docs/DOS.md](docs/DOS.md) |
+| Commodore 64 | [docs/C64.md](docs/C64.md) |
+
+## Tests
+
+```
 cargo test --manifest-path kits/adventure/Cargo.toml
 cargo test --manifest-path kits/adventure/amiga/Cargo.toml
 cargo test --manifest-path kits/adventure/dos/Cargo.toml
 cargo test --manifest-path kits/adventure/c64/Cargo.toml
 ```
 
-How each machine's part works and is built stands in AdventureBevy's `docs/AMIGA.md`, `docs/DOS.md` and `docs/C64.md`. Where the sources
-name a file in `docs/`, it is there. AdventureBevy's automatic tests also play the finished disks, folders and cartridges in emulators.
+They play the kit's own stories. With `ADVENTURE_HOME` set to the whole path of a folder with `story/` and `assets/`, such as a checkout of
+AdventureBevy, they play those instead. `.github/workflows/adventure.yml` also plays the finished disks, folder and cartridge to their ends in
+emulators; AdventureBevy's automatic tests do it with its large stories.
 
 ## Licences
 

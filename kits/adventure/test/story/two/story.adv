@@ -1,0 +1,41 @@
+# The other small story for the tests of the kit: written in Danish, with an English translation. It ends when the stove burns.
+story "Den kolde ovn" hero ada language da
+
+verb look "Se på"
+verb use "Brug" joiner "med"
+verb take "Tag"
+verb talk "Tal med"
+
+start { put bo in kitchen at 230,162 left put ada in kitchen at 60,164 right ada: "Her er koldt." }
+
+fallback look { { ada: "Ikke noget særligt." } }
+fallback use { { ada: "Det virker ikke." } { ada: "Nej." } }
+fallback take { { ada: "Den bliver her." } }
+fallback talk { { ada: "Den svarer ikke." } }
+
+actor ada "Ada" { look "ada" color "#e8c860" on look { ada: "Mig." } }
+actor bo "Bo" { look "bo" color "#7fc0e0" on look { ada: "Han fryser." } on talk { talk warmth } }
+
+item match "tændstik" { icon "match" on look { ada: "Den sidste." } }
+
+talk warmth {
+  open { bo: "Brr." }
+  option "Har du en tændstik?" { bo: "I krukken." end talk }
+  option "Farvel." { end talk }
+}
+
+room kitchen "Køkkenet" flat {
+  look "kitchen"
+  walk (8,150) (312,150) (312,178) (8,178)
+  object stove "ovn" {
+    area 56,68,84,80 stand 98,153 back state cold default use
+    on look { ada: "Den er gået ud." }
+    on use { ada: "Den mangler ild." }
+    on use with match { lose match state stove to lit sound fire bo: "Dejligt!" end story }
+  }
+  object jar "krukke" {
+    area 206,80,30,28 stand 220,153 back state full
+    on look { ada: "En krukke på en hylde." }
+    on use, take { if state jar is full { play ada take get match state jar to empty ada: "Én tændstik." } else { ada: "Tom." } }
+  }
+}

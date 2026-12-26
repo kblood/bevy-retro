@@ -198,8 +198,8 @@ mod tests {
 
     #[test]
     fn the_story_has_states_past_the_start() {
-        let story = crate::read_story(&crate::home().join("story/first")).unwrap();
-        let walkthrough = std::fs::read_to_string(crate::home().join("story/first/walkthrough.txt")).unwrap();
+        let story = crate::read_story(&adv_view::home().join("story/first")).unwrap();
+        let walkthrough = std::fs::read_to_string(adv_view::home().join("story/first/walkthrough.txt")).unwrap();
         let found = survey(story, &walkthrough, 60).unwrap();
         assert!(found.states > 1, "{found:?}");
         assert!(found.edges >= found.states - 1, "{found:?}");

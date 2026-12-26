@@ -1,0 +1,56 @@
+{
+ "layers": [
+  {
+   "file": "mill.png",
+   "at": [
+    0,
+    0
+   ],
+   "baseline": null,
+   "drift": 1.0,
+   "of": null,
+   "state": null,
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "stones-still.png",
+   "at": [
+    184,
+    96
+   ],
+   "baseline": null,
+   "drift": 1.0,
+   "of": "stones",
+   "state": "still",
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "stones-turning.png",
+   "at": [
+    184,
+    96
+   ],
+   "baseline": null,
+   "drift": 1.0,
+   "of": "stones",
+   "state": "turning",
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "post.png",
+   "at": [
+    64,
+    144
+   ],
+   "baseline": 176.0,
+   "drift": 1.0,
+   "of": null,
+   "state": null,
+   "frames": 1,
+   "fps": 0.0
+  }
+ ]
+}

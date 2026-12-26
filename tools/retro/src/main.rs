@@ -11,6 +11,7 @@ const USAGE: &str = "usage: retro <command> dos|amiga|pc [folder of the game] [-
   retro build  the finished program and what belongs beside it, into <folder of the game>/retro/<machine>
   retro test   the same, and then thirty pictures without window or sound
   retro run    pc only: builds and starts the game; what follows -- is for the game
+  retro build a500|dos|c64 --story FOLDER   a story of the adventure kit (kits/adventure) for an old machine; without FOLDER it says more
   retro bake   makes a sheet of pictures of a model, for Sprite3d; `retro bake` alone says more
 --disk (dos only) makes a hard disk image too, which starts by itself.
 The folder is the one you are in if you name none. rust-dos and rust-amiga are looked for beside bevy-retro, or where
@@ -45,6 +46,11 @@ fn plain(program: &str) -> Command {
 fn go(words: &[String]) -> Result<(), String> {
     if words.first().is_some_and(|w| w == "bake") {
         return bake::go(&words[1..]);
+    }
+    // A kit is asked only for what is its own: this builds and runs without the folder kits.
+    if words.first().is_some_and(|w| w == "build") && words.iter().any(|w| w == "--story") {
+        let kit = Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(2).unwrap().join("kits/adventure/Cargo.toml");
+        return done(cargo().args(["run", "--quiet", "--release", "--manifest-path"]).arg(kit).args(["-p", "adv-build", "--"]).args(words));
     }
     let (ours, for_game) = words.split_at(words.iter().position(|w| w == "--").unwrap_or(words.len()));
     let (command, machine) = match ours {

@@ -1,0 +1,43 @@
+{
+ "layers": [
+  {
+   "file": "kitchen.png",
+   "at": [
+    0,
+    0
+   ],
+   "baseline": null,
+   "drift": 1.0,
+   "of": null,
+   "state": null,
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "stove-cold.png",
+   "at": [
+    56,
+    68
+   ],
+   "baseline": null,
+   "drift": 1.0,
+   "of": "stove",
+   "state": "cold",
+   "frames": 1,
+   "fps": 0.0
+  },
+  {
+   "file": "stove-lit.png",
+   "at": [
+    56,
+    68
+   ],
+   "baseline": null,
+   "drift": 1.0,
+   "of": "stove",
+   "state": "lit",
+   "frames": 1,
+   "fps": 0.0
+  }
+ ]
+}

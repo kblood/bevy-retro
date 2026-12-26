@@ -1,0 +1,26 @@
+# What `ami-pack orders --more` puts between the steps of the kit's own story (test/story/first), see whole.txt.
+run 900
+picture 01-loading 3
+page 1 3000
+run 60
+picture 02-title 6
+row 200
+page 0 300
+run 60
+picture 03-yard 10
+@ use crate
+picture 04-crate-open 10
+@ talk bo
+calm 6000
+run 60
+picture 05-choices 10
+@ use ladder
+calm 6000
+picture 06-loft 10
+@ go 440 170
+calm 6000
+picture 07-yard-right 10
+@ use stones with crank
+page 7 6000
+run 60
+picture 30-end 10

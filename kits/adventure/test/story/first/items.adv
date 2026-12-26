@@ -1,0 +1,12 @@
+item crank "crank" {
+  icon "crank"
+  on look { ada: "Iron, and heavier than it looks." }
+  on use { ada: "It has to sit on something first." }
+  on use with grease { ada: "Now it is slippery as well." }
+}
+
+item grease "grease" {
+  icon "grease"
+  on look { ada: "A tin of grease. It has a hair in it." }
+  on use { ada: "Not on my hands." }
+}

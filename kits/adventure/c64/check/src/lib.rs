@@ -5,6 +5,7 @@
 //! only 16 bits wide, and must come to the same sums.
 
 use adv_contract::Story as Pc;
+use adv_view::home;
 use adv_script::{Step, parse_steps};
 use ami_contract::{
     scene::{Event, Input, Scene, Thing},
@@ -12,10 +13,7 @@ use ami_contract::{
 };
 use ami_pack::story::{Names, Packed, Told};
 use ami_rules::{Game, SAVED};
-use std::{
-    path::PathBuf,
-    sync::{Mutex, MutexGuard},
-};
+use std::sync::{Mutex, MutexGuard};
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -53,11 +51,6 @@ static WORDS: Mutex<&'static [u8]> = Mutex::new(&[]);
 #[unsafe(export_name = "part_ticks")]
 extern "C" fn part_long(text: u16, part: u8) -> u16 {
     Words(*WORDS.lock().unwrap()).part(text, part).map_or(0, |p| part_ticks(p) as u16)
-}
-
-/// Where `story` and `assets` are: the folder in ADVENTURE_HOME, or the kit itself.
-pub fn home() -> PathBuf {
-    std::env::var_os("ADVENTURE_HOME").map_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../.."), PathBuf::from)
 }
 
 /// A story as the PC and the small machines read it.

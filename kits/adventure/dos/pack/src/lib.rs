@@ -246,16 +246,10 @@ pub fn sheet(states: &[State], path: &Path) -> Res<()> {
     write_png(path, width, height, &rgb)
 }
 
-/// Where `story` and `assets` are for the tests: the folder in ADVENTURE_HOME, or the kit itself.
-#[cfg(test)]
-pub(crate) fn home() -> std::path::PathBuf {
-    let kit = || Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-    std::env::var_os("ADVENTURE_HOME").map_or_else(kit, std::path::PathBuf::from)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+    use adv_view::home;
 
     #[test]
     fn palette_matches_the_card() {
@@ -298,28 +292,26 @@ mod tests {
         assert!(bin[768..].iter().all(|&i| i != key), "the room never uses the key");
     }
 
+    /// In the kit's own story, whatever ADVENTURE_HOME says.
     #[test]
-    fn the_floor_keeps_out_of_the_hole_and_the_bollard_is_in_front() {
-        let story = read_story(&home().join("story/first")).unwrap();
-        let stand = adv_contract::Spot { x: 238.0, y: 160.0 };
-        let lamp = walk::parts(story, &home().join("assets"), Some(("lamproom", stand))).unwrap();
-        let on = |x: i32, y: i32| walk::mask_at(&lamp.floor, x, y);
-        assert!(!on(260, 155), "the stair hatch is a hole: no floor in it");
-        assert!(on(260, 172), "below the hatch is floor");
-        assert!(on(230, 155), "left of the hatch is floor");
-        assert!(on(300, 176), "the far corner of the walk area is floor");
+    fn the_floor_keeps_out_of_the_hole_and_the_post_is_in_front() {
+        let own = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../test");
+        let parts = |place| walk::parts(read_story(&own.join("story/first")).unwrap(), &own.join("assets"), place).unwrap();
+        let mill = parts(Some(("mill", adv_contract::Spot { x: 40.0, y: 160.0 })));
+        let on = |x: i32, y: i32| walk::mask_at(&mill.floor, x, y);
+        assert!(!on(145, 160), "the hatch is a hole: no floor in it");
+        assert!(on(145, 173), "below the hatch is floor");
+        assert!(on(100, 160), "left of the hatch is floor");
+        assert!(on(306, 176), "the far corner of the walk area is floor");
         assert!(!on(0, 0), "outside the walk area is no floor");
-        assert!(lamp.corners.contains(&(242, 166)), "the hatch's corner is a turning point: {:?}", lamp.corners);
-        let quay = walk::parts(read_story(&home().join("story/first")).unwrap(), &home().join("assets"), None).unwrap();
-        assert_eq!(quay.area[6], 480, "the quay is 480 dots wide: the camera goes over it");
-        assert_eq!(quay.layers.len(), 1, "the bollard is the one layer in front of the hero in the quay");
-        assert_eq!(quay.layers[0].0, 175, "the bollard's baseline");
-        assert!(quay.layers[0].1.iter().any(|&b| b != 0), "the bollard has dots");
-        // The dots the orders click on, out of the first screen: the far end of the quay is floor, and so is the bollard's foot.
-        assert!(walk::mask_at(&quay.floor, 452, 160), "the far end of the quay is floor");
-        assert!(walk::mask_at(&quay.floor, 400, 176), "the quay's edge at the bollard is floor");
-        let bollard = (160..178).any(|y| (430..470).any(|x| walk::mask_at(&quay.layers[0].1, x, y)));
-        assert!(bollard, "the bollard's dots are at its place in the room, near (438, 166)");
+        assert!(mill.corners.contains(&(116, 168)), "the hatch's corner is a turning point: {:?}", mill.corners);
+        let yard = parts(None);
+        assert_eq!(yard.area[6], 480, "the yard is 480 dots wide: the camera goes over it");
+        assert_eq!(yard.layers.len(), 1, "the post is the one layer in front of the hero in the yard");
+        assert_eq!(yard.layers[0].0, 175, "the post's baseline");
+        assert!(walk::mask_at(&yard.floor, 452, 160), "the far end of the yard is floor");
+        let post = (152..176).any(|y| (430..444).any(|x| walk::mask_at(&yard.layers[0].1, x, y)));
+        assert!(post, "the post's dots are at its place in the room");
     }
 
     #[test]

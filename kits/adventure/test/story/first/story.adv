@@ -1,0 +1,25 @@
+# A small story for the tests of the kit: three rooms, two people, one language. It ends when the mill turns.
+story "The Still Mill" hero ada
+
+verb look "Look at"
+verb use "Use" joiner "with"
+verb take "Take"
+verb talk "Talk to"
+
+var asked = no          # Bo has said what is wrong
+var knocks = 0
+
+start {
+  put bo in mill at 230,160 left
+  put ada in yard at 40,166 right
+  cutscene {
+    fade in 0.5
+    walk ada to 110,166
+    ada: "The mill stands still. That is why I am here."
+  }
+}
+
+fallback look { { ada: "Dust, mostly." } { ada: "It is what it looks like." } }
+fallback use { { ada: "That does nothing." } { play ada take nowait ada: "Those two will not work together." } { ada: "No." } }
+fallback take { { ada: "It stays where it is." } { ada: "I have enough to carry." } }
+fallback talk { { ada: "Hello? No answer." } }

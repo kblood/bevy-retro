@@ -1,0 +1,27 @@
+# Each verb, a talk, every room, to the end.
+use crate
+expect has crank and state crate is open
+use bell
+look sails
+use mill_door
+expect ada in mill
+talk bo
+choose What is wrong
+choose Have you seen
+choose I will be back
+expect asked
+use stones with crank
+expect state stones is still
+use ladder
+expect ada in loft
+take tin
+expect has grease
+use lock with grease
+expect state lock is free and not has grease
+use down
+use yard_door
+expect ada in yard
+go 440 170
+use mill_door
+use stones with crank
+expect state sails is turning

@@ -37,7 +37,7 @@ struct Args {
 }
 
 fn args() -> Res<Args> {
-    let home = std::env::var_os("ADVENTURE_HOME").map_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../.."), PathBuf::from);
+    let home = adv_view::home();
     let mut a = Args {
         what: String::new(),
         machine: Machine::A500,

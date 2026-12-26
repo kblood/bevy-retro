@@ -1,0 +1,14 @@
+# What `ami-pack orders --more` puts between the steps of the kit's own story in two languages (test/story/two), see whole.txt.
+run 900
+page 8 3000
+@ set language en
+row 181
+page 1 3000
+lang 1
+run 60
+row 200
+page 0 300
+run 60
+@ use stove with match
+run 400
+picture 02-the-end 20

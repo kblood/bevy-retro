@@ -1,0 +1,30 @@
+room loft "The Loft" flat {
+  look "loft"
+  walk (20,148) (300,148) (300,176) (20,176)
+
+  exit down "ladder" { area 30,100,30,50 stand 48,152 back to mill 290,152 front
+    on look { ada: "The same ladder from above." }
+  }
+
+  object lock "lock" {
+    area 214,60,30,50 stand 228,152 back
+    state shut default use
+    on look { if state lock is shut { ada: "Rusted. It wants grease." } else { ada: "Free as a bird." } }
+    on use { if state lock is shut { ada: "It is rusted solid." } else { ada: "It is open, and stays open." } }
+    on use with grease {
+      play ada take
+      lose grease
+      state lock to free
+      sound pickup
+      ada: "There it goes."
+    }
+    on use with crank { ada: "Wrong hole." }
+  }
+
+  object tin "tin" {
+    area 120,120,16,14 stand 128,152 back
+    default take
+    on look { ada: "Grease." }
+    on take, use { play ada take get grease hide tin ada: "That will do for the lock." }
+  }
+}

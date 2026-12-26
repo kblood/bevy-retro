@@ -104,7 +104,7 @@ fn the_changes_count_the_walk_from_disk_one() {
 #[test]
 fn the_story_is_split_and_played_with_few_changes() {
     use ami_pack::{make, orders, packed};
-    let home = std::env::var_os("ADVENTURE_HOME").map_or_else(|| std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../.."), std::path::PathBuf::from);
+    let home = adv_view::home();
     let story_dir = home.join("story/first");
     let assets = home.join("assets");
     let (story, packed) = packed(&story_dir, &assets).expect("the story packs");

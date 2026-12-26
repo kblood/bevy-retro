@@ -364,7 +364,7 @@ fn plain(mut s: pc::Story, states: &[Name]) -> pc::Story {
 }
 
 fn first() -> (pc::Story, Packed) {
-    let home = std::env::var_os("ADVENTURE_HOME").map_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../.."), PathBuf::from);
+    let home = adv_view::home();
     // Another folder can be tried without changing this one.
     let of = |name: &str, or: &str| std::env::var(name).map_or(home.join(or), PathBuf::from);
     ami_pack::packed(&of("STORY", "story/first"), &of("ASSETS", "assets")).expect("it can be packed")

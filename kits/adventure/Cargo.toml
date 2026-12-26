@@ -1,7 +1,7 @@
 # The adventure kit: a language for point-and-click stories, its rules, and players and packers for the Amiga, DOS and the
 # Commodore 64. A workspace of its own that nothing outside kits/ may depend on; amiga/, dos/ and c64/ are workspaces too.
 [workspace]
-members = ["crates/*"]
+members = ["crates/*", "build"]
 exclude = ["amiga", "dos", "c64"]
 resolver = "3"
 

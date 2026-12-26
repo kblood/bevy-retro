@@ -1,0 +1,7 @@
+set language da
+talk bo
+choose Har du
+take jar
+expect has match and state jar is empty
+use stove with match
+expect state stove is lit

@@ -3,7 +3,7 @@
 use crate::{Game, USE, fits, state::What};
 use adv_contract as pc;
 use adv_script::{Step, parse_steps};
-use adv_view::{art::Art, letters};
+use adv_view::{art::Art, home, letters};
 use ami_contract::{
     scene::{Event, Input, Scene, Thing},
     story::{NEW_ROW, NEXT_PART, NO, Story, Words},
@@ -13,11 +13,6 @@ use pc::{Expr, Op, Value};
 use std::{collections::BTreeMap, path::PathBuf, sync::Arc};
 
 const TICK: f32 = 0.02;
-
-/// Where `story` and `assets` are: the folder in ADVENTURE_HOME, or the kit itself.
-fn home() -> PathBuf {
-    std::env::var_os("ADVENTURE_HOME").map_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../.."), PathBuf::from)
-}
 
 /// A story as both read it.
 struct Both {

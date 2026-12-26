@@ -1,63 +1,8 @@
 use adv_contract::*;
 use adv_script::*;
-use std::path::PathBuf;
-
-/// The folder `name` of `story`. Where `story` and `assets` are: the folder in ADVENTURE_HOME, or the kit itself.
-fn folder(name: &str) -> PathBuf {
-    std::env::var_os("ADVENTURE_HOME").map_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../.."), PathBuf::from).join("story").join(name)
-}
 
 fn faults(text: &str) -> Vec<String> {
     parse(&[("a.adv".into(), text.into())]).err().unwrap_or_default().iter().map(Fault::to_string).collect()
-}
-
-/// A story that ships has no faults and nothing out of reach, and its lists of steps speak of things it has.
-fn sound(name: &str, lists: &[&str]) -> Story {
-    let mut files = Vec::new();
-    for entry in std::fs::read_dir(folder(name)).unwrap() {
-        let path = entry.unwrap().path();
-        if path.extension().is_some_and(|e| e == "adv") {
-            files.push((path.file_name().unwrap().to_string_lossy().into_owned(), std::fs::read_to_string(&path).unwrap()));
-        }
-    }
-    let lang = folder(name).join("lang");
-    if lang.is_dir() {
-        for entry in std::fs::read_dir(&lang).unwrap() {
-            let path = entry.unwrap().path();
-            let file = path.file_name().unwrap().to_string_lossy().into_owned();
-            files.push((format!("lang/{file}"), std::fs::read_to_string(&path).unwrap()));
-        }
-    }
-    let story = parse(&files).unwrap_or_else(|f| panic!("{}", f.iter().map(|f| format!("{f}\n")).collect::<String>()));
-    assert_eq!(warnings(&story), Vec::<String>::new());
-    for file in lists {
-        let steps = parse_steps(&std::fs::read_to_string(folder(name).join(file)).unwrap()).unwrap_or_else(|f| panic!("{file}: {f:#?}"));
-        assert_eq!(check_steps(&story, file, &steps), vec![], "{file}");
-    }
-    story
-}
-
-/// One story keeps one style: the first is painted, `space` keeps the other half of the engine in use.
-#[test]
-fn the_stories_are_sound() {
-    let first = sound("first", &["walkthrough.txt", "shots.txt", "looks.txt"]);
-    assert_eq!(first.rooms.len(), 3);
-    assert!(first.rooms.values().all(|r| r.kind == RoomKind::Flat));
-    let space = sound("space", &["shots.txt"]);
-    assert!(space.rooms.values().all(|r| r.kind == RoomKind::Space));
-}
-
-/// The Christmas story is written in Danish and comes in English too: each list has its own language, and every line has its English.
-#[test]
-fn the_christmas_story_speaks_two_languages() {
-    let xmas = sound("xmas", &["walkthrough.txt", "shots.txt", "walkthrough.en.txt", "shots.en.txt"]);
-    assert_eq!(xmas.source_language(), "da");
-    assert_eq!(xmas.languages(), vec!["da".to_string(), "en".to_string()]);
-    let english = &xmas.texts["en"];
-    assert_eq!(english["title"], "The Star on Juniper Square");
-    for text in texts(&xmas) {
-        assert!(english.contains_key(&text.key), "no English for {}", text.key);
-    }
 }
 
 /// One of everything the contract knows.
