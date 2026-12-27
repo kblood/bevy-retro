@@ -6,7 +6,7 @@ Each statement says how it is known: **measured** (by us), **documented** (vendo
 ## The short answer
 
 - On a **C64 Ultimate or Ultimate 64**, keep the files on SD/USB (FAT, limited only by the card) and let the program pull them into the
-  REU through the Command Interface. Documented, untried by us.
+  REU through the Command Interface. **Tried** on a C64 Ultimate, firmware 1.2.1.
 - A **cartridge** can now be 4 MB there (documented), and compressed level data may fit (measured, see below).
 - A **1541-style disk** is too slow and too small for this much data.
 
@@ -32,6 +32,19 @@ Each statement says how it is known: **measured** (by us), **documented** (vendo
 - C64 Ultimate firmware 1.2.1: fixes to the Software IEC drive; IEC Drive is `UCI Only`, `Enabled` or `Disabled`.
 - Ultimate 64 and 64-II firmware 3.15: 4 MB cartridge ROM, CRT types 86 and 87 (Megabyter, TwoMegabyter).
 - The pages do not say which firmware first had the REU load commands.
+
+## Tried on a C64 Ultimate, firmware 1.2.1 (measured)
+
+- Open, seek and load-to-REU work (Ultimate-DOS target, identifies as `ULTIMATE-II DOS V1.2`). 512 KB arrived byte for byte, from
+  `/Temp` and from a 60 MB file on a USB stick. So one big file of ready-made REU images needs no packing and no unpacking.
+- A USB stick with two partitions appeared as `/USB0L0` and `/USB0L1`, so try several paths. A missing file answers status 81.
+- "Command Interface" is off by default. The REST API can switch it on:
+  `PUT /v1/configs/C64%20and%20Cartridge%20Settings/Command%20Interface?value=Enabled` (not saved to flash).
+- Real screenshots come from the video stream: `PUT /v1/streams/video:start?ip=239.0.1.64:11000` and join the multicast group.
+  A unicast address was answered with "Network Host Resolve Error". Packets are a 12-byte header and 4 lines of 384 4-bit pixels.
+- `readmem` sees memory as the CPU has it mapped: a bitmap under BASIC ROM reads back as ROM. Check pictures with the video stream,
+  not with memory dumps: a game can pass memory checks while its screen is blank.
+- VIC bank bits in `$DD00` are inverted: `11` is bank 0, `00` is bank 3.
 
 ## Cartridge and REU together
 
@@ -64,7 +77,7 @@ The REU cannot copy from itself to itself: moving a level into place goes throug
 
 ## Open
 
-- A trial of the REU load commands on real hardware.
+- How long a REU load takes (not noticeable for 512 KB from USB, not timed reliably).
 - Which cartridge types use more than 1 MB on the C64 Ultimate.
 - A 6502 unpacker and its speed on this data.
 - The "CPU Speed" setting (1, 2, 4) made no measurable difference to a busy loop on firmware 1.2.1; cause unknown.
