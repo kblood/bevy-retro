@@ -19,5 +19,7 @@ tried on its own, to be picked as the game wants them. The game keeps its rules 
 | 3D by polygons | none | nothing here; wants a trial, probably a turbo machine |
 | Rules shared with the PC | whole numbers only, and a hash after each step compared | done in a game with Rust on the 6502, not here yet |
 
+Where a game with much data keeps it (REU, SD/USB, cartridge, disk): [docs/C64-STORAGE.md](../docs/C64-STORAGE.md).
+
 "Works" means that a program in this repository uses it and CI tests it in an emulator. [run](run) says how the parts are put together, and
 [test](test) has what tests need: VICE without a window, and llvm-mos.
