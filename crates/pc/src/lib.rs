@@ -1,7 +1,8 @@
-//! A window on the PC: to work in, and to see what the old machines will show. It is silent and has no 3D card.
+//! A window on the PC: to work in, and to see what the old machines will show. It has no 3D card.
+mod audio;
 mod maths;
 use minifb::{MouseButton, MouseMode, Scale, ScaleMode, Window, WindowOptions};
-use retro_platform::{Button, Event, Key, Machine, Opened, Picture, Wanted};
+use retro_platform::{Button, Event, Key, Machine, Opened, Picture, Tone, Wanted};
 
 pub fn machine() -> Box<dyn Machine> {
     Box::new(Pc::default())
@@ -18,6 +19,7 @@ struct Pc {
     mouse: Option<(f32, f32)>,
     /// Notches of the wheel that nobody has asked for yet; a turn may come in pieces.
     wheel: f32,
+    audio: Option<audio::Audio>,
 }
 /// The window's height for a picture 4 wide and 3 high.
 const HIGH: usize = 720;
@@ -33,6 +35,7 @@ impl Machine for Pc {
             // As a monitor of the time.
             window.set_target_fps(70);
             self.window = Some(window);
+            self.audio = audio::Audio::open();
         }
         let name = format!("{} {width}x{height}", if wanted.blind { "none" } else { "window" });
         Ok(Opened { width, height, card: None, aspect: 4.0 / 3.0, name })
@@ -92,9 +95,19 @@ impl Machine for Pc {
         self.pixels.clear();
         self.pixels.extend(picture.pixels.iter().map(|&p| colours[p as usize]));
         _ = window.update_with_buffer(&self.pixels, self.size.0, self.size.1);
+        if let Some(audio) = &mut self.audio {
+            audio.pump();
+        }
+    }
+
+    fn tone(&mut self, voice: u8, tone: Option<Tone>) {
+        if let Some(audio) = &mut self.audio {
+            audio.tone(voice, tone);
+        }
     }
 
     fn close(&mut self) {
+        self.audio = None;
         self.window = None;
     }
 }

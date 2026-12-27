@@ -23,8 +23,8 @@ textures. Not suitable are games built on Bevy's renderer itself: own shaders, `
 | `Node`, `Text`, `TextFont`, `TextColor`, `BackgroundColor` | boxes and texts in rows, columns, or at fixed places; one font. No buttons, borders, pictures or scrolling |
 | `Window` | its size and title. A size above 640x480 becomes 320x200 and texts shrink with it; `--size` or `RetroPlugin::size` set another |
 
-Only here: `Canvas` (see [below](#a-game-that-draws-its-picture-itself)), `SkyAbove` beside a camera (the sky changes from the fog's colour to this one), `Sound` with `Beep` and `Wave` (four voices of simple tones; silent on the
-PC for now), and `Trial`, which tells the game that it is being tested and should play by itself.
+Only here: `Canvas` (see [below](#a-game-that-draws-its-picture-itself)), `SkyAbove` beside a camera (the sky changes from the fog's colour to this one), `Sound` with `Beep` and `Wave` (four voices of simple tones; a PC makes
+them itself, through ALSA or winmm), and `Trial`, which tells the game that it is being tested and should play by itself.
 
 ## Missing
 

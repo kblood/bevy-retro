@@ -1,4 +1,4 @@
-//! Four voices of plain tones, all that an OPL2 or a Paula does without samples. The PC stays silent.
+//! Four voices of plain tones, all that an OPL2 or a Paula does without samples.
 use bevy::prelude::*;
 use retro_platform::VOICES;
 pub use retro_platform::{Tone, Wave};

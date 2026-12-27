@@ -66,7 +66,8 @@ Arrow keys or WASD steer, Space boosts, Enter starts, Esc ends. With the mouse: 
 
 Not proved, so expect surprises:
 
-- **Sound**: the notes are sent to the sound hardware, but nobody has listened to them on DOS or the Amiga yet.
+- **Sound**: the notes are sent to the sound hardware on DOS and the Amiga, and a PC (Linux and Windows) makes them itself, but
+  nobody has listened to them yet.
 - **Real old machines**: no real 486, Pentium or Amiga has run it, only cores of an FPGA and emulators.
 - **Joysticks** on DOS and the Amiga.
 - **Linux and macOS** as the PC: only Windows has been tried.
