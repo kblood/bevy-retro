@@ -86,19 +86,61 @@ colourful picture, because the sixteen fixed colours remain the limit.
 
 ## Converting pictures to multicolour
 
-Tried on 320x200 game art shown at 160x200 (Lemmings 2, main menu and map). The first
-three came from reading a converter that Google Antigravity wrote for one of the screens.
+Tried on 320x200 game art shown at 160x200 (Lemmings 2, main menu and map), looked at in
+converter output and VICE. The method is plain arithmetic, with no AI in it.
 
-- Score both source pixels behind each wide pixel separately. Averaging them first makes
-  thin strokes turn into a mixed colour that neither had.
-- Weigh source pixels on edges higher (Oklab neighbour distance above 0.12 and 0.22), and
-  black outlines higher still. Lettering comes out much sharper.
-- Choose the cell colours and the shared background by that same weighted cost.
-- With a free palette, a low chroma weight (about 2 against 1 for lightness) works well.
-  With the fixed C64 palette it does not: greens turn brown. Keep a hue table there and
-  apply the weighting on top of it.
-- In hires, where a pixel has only one source pixel, edge weighting made signs and small
-  figures duller, so it is left out there.
+### The method
+
+1. **Weigh every source pixel.** `edge` is the largest Oklab distance to its four neighbours.
+   Weight 1, 1.48 if `edge` > 0.12, 2.2 if `edge` > 0.22. A dark pixel (L < 0.35) with a
+   neighbour more than 0.2 lighter is an outline: times 1.8.
+2. **Price each of the 16 colours for each wide pixel** as the sum over *both* source pixels
+   behind it: weight x distance, with distance = dL² + k (da² + db²). Averaging the two first
+   turns thin strokes into a mixed colour that neither had.
+3. **Per 4x8 cell, try every set of three colours** beside the shared ground colour (455
+   sets). A colour that is best for no single pixel can be the best compromise for several.
+4. **Choose the ground colour by the same sum** over all 1000 cells.
+5. Each pixel takes the cheapest of its cell's four colours.
+
+It is fast enough in Rust: a picture takes well under a second on a PC.
+
+### What depends on the palette
+
+| Palette | `k` | Target | Result |
+|---|---|---|---|
+| Own 16 colours (Ultimate) | 1 | the source colour | close to the original, sharp lettering |
+| Fixed C64, the menu | 4 | the source colour | calm areas, clear lettering; lilac turns grey and red turns pink |
+| Fixed C64, the map | - | a hand-written hue table, then steps 1 to 5 on top | greens stay green, but striped; without the table they turn brown |
+
+There is no one setting for the fixed palette: it is a choice per picture, made by looking.
+
+### What did not help
+
+- **Hires.** With one source pixel per pixel, edge weighting made signs and small figures
+  duller.
+- **FLUX.3 on the whole screen**, also in several rounds with this projection in the middle
+  of sampling: about the same picture as the projection alone.
+- **FLUX.3 redrawing enlarged crops** of buttons and logo: easier to read with an own palette,
+  but the letter shapes are no longer the original's, and results vary a lot between seeds.
+  With the fixed palette it gained little (tried only on a picture already reduced to an own
+  palette).
+
+### Where it came from
+
+Google Antigravity was asked to convert one screen and wrote its own script; scoring both
+source pixels, weighing edges and choosing the ground colour by the same sum came from
+reading it. A ComfyUI experiment on a second machine added the outline rule and the
+exhaustive search.
+
+### As a tool
+
+The reference code is `crates/l2-app/examples/c64-front.rs` in
+[lemmings2-bevy](https://github.com/kblood/lemmings2-bevy) (`weights`, `chunky`,
+`Palette::triple`; on the `c64` branch, not pushed yet). Here,
+[c64/picture](../c64/picture) (`retro-c64-picture`) already searches every set of three and
+picks the ground colour by the same sum; what it lacks of this is the weighting of edges and
+outlines and the choice of `k`. Adding those as options there is the natural next step
+(untried).
 
 ## Sources
 
