@@ -21,5 +21,7 @@ tried on its own, to be picked as the game wants them. The game keeps its rules 
 
 Where a game with much data keeps it (REU, SD/USB, cartridge, disk): [docs/C64-STORAGE.md](../docs/C64-STORAGE.md).
 
+More colour than the bitmap modes give (own palette, turbo, sprites): [docs/C64-GRAPHICS.md](../docs/C64-GRAPHICS.md).
+
 "Works" means that a program in this repository uses it and CI tests it in an emulator. [run](run) says how the parts are put together, and
 [test](test) has what tests need: VICE without a window, and llvm-mos.
