@@ -84,6 +84,22 @@ colourful picture, because the sixteen fixed colours remain the limit.
 - **Raster split** between hires and multicolour is cheap and safe between areas one above the other,
   and does not help when they sit side by side.
 
+## Converting pictures to multicolour
+
+Tried on 320x200 game art shown at 160x200 (Lemmings 2, main menu and map). The first
+three came from reading a converter that Google Antigravity wrote for one of the screens.
+
+- Score both source pixels behind each wide pixel separately. Averaging them first makes
+  thin strokes turn into a mixed colour that neither had.
+- Weigh source pixels on edges higher (Oklab neighbour distance above 0.12 and 0.22), and
+  black outlines higher still. Lettering comes out much sharper.
+- Choose the cell colours and the shared background by that same weighted cost.
+- With a free palette, a low chroma weight (about 2 against 1 for lightness) works well.
+  With the fixed C64 palette it does not: greens turn brown. Keep a hue table there and
+  apply the weighting on top of it.
+- In hires, where a pixel has only one source pixel, edge weighting made signs and small
+  figures duller, so it is left out there.
+
 ## Sources
 
 - <https://downloads.commodore-international.com/documentation/changelog-1.2.1.txt>
