@@ -10,7 +10,7 @@ emulator except where it says tried.
 | Method | Machine | Good for | State |
 |---|---|---|---|
 | Choose the two or four colours per cell on the PC | any C64 | everything | tried (VICE) |
-| Own 16-colour palette, set by the program | Ultimate 64, C64 Ultimate | everything, moving or not | documented; gain simulated |
+| Own 16-colour palette, set by the program | Ultimate 64, C64 Ultimate | everything, moving or not | tried (C64 Ultimate 1.2.1, `$51`/`$52` from the program) |
 | 16 colours on every pixel, turbo racing `$D021` | 64 MHz machines | still pictures | others; gain simulated |
 | Sprites under or over the bitmap | any C64 | small areas | gain simulated: modest |
 | FLI, NUFLI | any C64 | still pictures | read |
@@ -38,6 +38,11 @@ mean, in Oklab, of the pixels that use it. Keep black and white fixed if a point
 **Limits:** one palette for the whole screen, border and sprites included. Emulators cannot switch it
 from the program, so keep a fallback set of pictures, or accept wrong colours there. Read the old
 palette first and put it back on exit. Blank the screen while changing.
+
+**Tried:** December 2026, C64 Ultimate 1.2.1: read at start (`$51`), one palette per screen (`$52`,
+with the screen blanked for a frame), the machine's own put back before the game screen. A video stream
+or screenshot carries colour numbers only, so check the colours on the display itself. If the machine is
+reset meanwhile the palette stays; compare what you read with your own and send `$54` if it matches.
 
 **Gain (simulated):** mean colour error against the source fell to between a third and two thirds in
 two-colour and four-colour cells, and to under a tenth in one level with a narrow colour range.
