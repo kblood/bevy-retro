@@ -20,6 +20,7 @@ were written with the help of AI. What has been tried and what has not stands [b
 - [docs/SPEED.md](docs/SPEED.md): how much an old machine can draw
 - [docs/SPRITES.md](docs/SPRITES.md): pictures made beforehand instead of meshes, for cars, people and trees
 - [docs/FROM-ABOVE.md](docs/FROM-ABOVE.md): a town seen from above, all in whole numbers
+- [docs/PICTURES.md](docs/PICTURES.md): a picture for a screen with two colours to a cell, cut out and coloured thing by thing
 - [PLATFORM.md](PLATFORM.md): what another machine would have to bring
 - [amiga](amiga): pictures for the Amiga's palettes; games that take an Amiga without its operating system, from the A500 on, start
   with [`bare`](https://github.com/kblood/rust-amiga/tree/main/bare) of rust-amiga

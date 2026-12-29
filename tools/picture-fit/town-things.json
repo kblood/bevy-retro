@@ -1,0 +1,24 @@
+{
+  "line": [16, 24, 40],
+  "things": [
+    {"name": "woods", "points": [[15, 15], [40, 45], [70, 20]], "recolour_dark": true},
+    {"name": "sea", "points": [[290, 50], [300, 160], [240, 185], [200, 195]]},
+    {"name": "stairs", "box": [60, 36, 101, 90]},
+    {"name": "sea wall", "points": [[175, 135], [235, 122], [262, 100], [300, 72]]},
+    {"name": "red roof", "box": [100, 13, 190, 41]},
+    {"name": "red house", "points": [[135, 68], [180, 45], [143, 78]]},
+    {"name": "cream house", "box": [187, 20, 221, 66]},
+    {"name": "far roof", "box": [178, 0, 262, 27]},
+    {"name": "awning", "box": [222, 29, 262, 47], "shift": [5, 5], "weight": 8},
+    {"name": "left roof", "points": [[25, 90], [40, 100], [12, 115]]},
+    {"name": "left house", "box": [6, 100, 58, 160]},
+    {"name": "near roof", "box": [0, 160, 92, 200]},
+    {"name": "tree", "box": [60, 91, 127, 140]},
+    {"name": "car", "box": [158, 76, 202, 101], "shift": [3, 5], "weight": 12},
+    {"name": "boat", "box": [197, 160, 235, 181], "weight": 4},
+    {"name": "bushes below", "box": [62, 172, 130, 200]},
+    {"name": "bushes left", "box": [0, 135, 28, 165]},
+    {"name": "tree at the end", "box": [260, 17, 290, 37]},
+    {"name": "bush by the stairs", "box": [88, 33, 124, 66]}
+  ]
+}
