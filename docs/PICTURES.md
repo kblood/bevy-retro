@@ -87,8 +87,35 @@ redrawing of someone else's picture is still their picture.
 ## Colours the machine has
 
 The tool picks any sixteen colours. That suits a machine whose palette can be set: an Amiga, a VGA card, or a Commodore 64 Ultimate, whose firmware
-1.2.0 and newer lets a program set the palette. An ordinary Commodore 64 has sixteen fixed colours, and snapping the result to them has not been
-done here.
+1.2.0 and newer lets a program set the palette. An ordinary Commodore 64 has sixteen fixed colours, and the tool does not snap to them.
+[BevyWolf's C64 build](https://github.com/kblood/BevyWolf/blob/main/docs/C64-TITLE.md) does that when it takes such a picture in: each colour goes
+to one of the chip's, chosen so that areas which meet stay apart where that costs little, and the cells keep their two colours.
+
+With the palette set, BevyWolf's build makes its sixteen colours in two ways:
+
+- **A still picture** (its title, `own.rs`): the colours and the cells are found by turns. Every cell takes the two of the sixteen that show
+  it best, then every colour moves to the average of the dots shown with it. A dot in a flat area counts many times over, so that the ink of
+  lettering does not spill into the ground around it, and a wrong hue costs more than a wrong lightness.
+- **Pictures already turned into colour numbers** (walls, things, the status bar, `gamepal.rs`): nothing is converted again. Each colour
+  number only gets the average of the original's colours in the dots shown with it. It costs 48 bytes.
+
+Both give one set of sixteen for the whole screen: in BevyWolf setting them takes too long to give two parts of the screen a set each.
+The second has not been run on a real C64 Ultimate yet.
+
+## A small picture with four colours to a cell
+
+For a small picture that changes while the program runs, such as a face in a status bar, sprites can be laid on top without moving any of them down
+the screen. BevyWolf's C64 version does this with a face of 24x32 dots and four hires sprites (two above, two below, not stretched): each 8x8 cell
+keeps two colours in the bitmap and gets the two of the sprites above it.
+
+- **Choose the sprites' colours first**, one pair for the whole picture or for each row of sprites: the colours many cells need, such as black
+  outlines and a second skin shade. Then give each cell the two bitmap colours that fit what is left.
+- **Choose a colour by what the dot is, not by distance.** The nearest of sixteen made skin grey and hair pink. Sorting the dots into kinds first
+  (eye, hair, blood, skin by how light it is, sharpened a little) and giving each kind its own colours kept the face a face.
+- **Weight the few dots that matter.** An iris or a drop of blood is lost in an average; it has to cost many times more than a skin dot.
+- **Check it on the machine or in an emulator.** A picture blown up on the PC looks better than the same dots on the screen.
+
+It costs sprites, which the game may want elsewhere, and a copy of the sprite data at every change.
 
 ## Licences
 
