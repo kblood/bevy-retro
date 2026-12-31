@@ -136,7 +136,7 @@ exhaustive search.
 
 The reference code is `crates/l2-app/examples/c64-front.rs` in
 [lemmings2-bevy](https://github.com/kblood/lemmings2-bevy) (`weights`, `chunky`,
-`Palette::triple`; on the `c64` branch, not pushed yet). Here,
+`Palette::triple`; on the `c64` branch). Here,
 [c64/picture](../c64/picture) (`retro-c64-picture`) already searches every set of three and
 picks the ground colour by the same sum; what it lacks of this is the weighting of edges and
 outlines and the choice of `k`. Adding those as options there is the natural next step
