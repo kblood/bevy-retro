@@ -92,8 +92,8 @@ This repository holds source only: no finished `.EXE` and no disk images.
 
 ## Licence
 
-MIT or Apache-2.0, as you like. `games/parenting/src/main.rs` is `examples/3d/parenting.rs` of [Bevy](https://github.com/bevyengine/bevy)
-0.20.1, by the Bevy contributors, under the same two licences.
+[MIT](LICENSE). `games/parenting/src/main.rs` is `examples/3d/parenting.rs` of [Bevy](https://github.com/bevyengine/bevy)
+0.20.1, by the Bevy contributors, who offer it under MIT or Apache-2.0; it is used here under MIT.
 
 A finished game contains the work of many others. `retro build` puts what their licences ask for beside the program, in `LICENCES.TXT`, and for
 DOS a note about the DOS extender CWSDPMI in `CWSDPMI.TXT`: pass both on with the game. **A disk that starts by itself also holds FreeDOS

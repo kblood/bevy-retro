@@ -2,7 +2,7 @@
 
 **In short:** `retro build` writes a file `LICENCES.TXT` beside the program. Pass it on with the game, and on DOS `CWSDPMI.TXT` too.
 
-The kit is MIT or Apache-2.0, as you like. A game made with it also contains other people's crates. This is what they declared on 2026-12-22 for the
+The kit is MIT. A game made with it also contains other people's crates. This is what they declared on 2026-12-22 for the
 example game [Skiff](../games/skiff), read from the crates of the committed `Cargo.lock` with `cargo tree`. It is no legal advice, and your own
 dependencies come on top.
 
